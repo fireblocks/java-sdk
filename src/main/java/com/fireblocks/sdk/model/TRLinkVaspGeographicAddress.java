@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkVaspGeographicAddress */
 @JsonPropertyOrder({
@@ -31,31 +34,31 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkVaspGeographicAddress {
     public static final String JSON_PROPERTY_FORMATTED_ADDRESS = "formattedAddress";
-    @jakarta.annotation.Nullable private String formattedAddress;
+    private JsonNullable<String> formattedAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_COUNTRY = "country";
-    @jakarta.annotation.Nullable private String country;
+    private JsonNullable<String> country = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STREET_NAME = "streetName";
-    @jakarta.annotation.Nullable private String streetName;
+    private JsonNullable<String> streetName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BUILDING_NUMBER = "buildingNumber";
-    @jakarta.annotation.Nullable private String buildingNumber;
+    private JsonNullable<String> buildingNumber = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CITY = "city";
-    @jakarta.annotation.Nullable private String city;
+    private JsonNullable<String> city = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_POSTAL_CODE = "postalCode";
-    @jakarta.annotation.Nullable private String postalCode;
+    private JsonNullable<String> postalCode = JsonNullable.<String>undefined();
 
     public TRLinkVaspGeographicAddress() {}
 
     public TRLinkVaspGeographicAddress formattedAddress(
             @jakarta.annotation.Nullable String formattedAddress) {
-        this.formattedAddress = formattedAddress;
+        this.formattedAddress = JsonNullable.<String>of(formattedAddress);
         return this;
     }
 
@@ -65,20 +68,28 @@ public class TRLinkVaspGeographicAddress {
      * @return formattedAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FORMATTED_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getFormattedAddress() {
+        return formattedAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_FORMATTED_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getFormattedAddress_JsonNullable() {
         return formattedAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_FORMATTED_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setFormattedAddress(@jakarta.annotation.Nullable String formattedAddress) {
+    public void setFormattedAddress_JsonNullable(JsonNullable<String> formattedAddress) {
         this.formattedAddress = formattedAddress;
     }
 
+    public void setFormattedAddress(@jakarta.annotation.Nullable String formattedAddress) {
+        this.formattedAddress = JsonNullable.<String>of(formattedAddress);
+    }
+
     public TRLinkVaspGeographicAddress country(@jakarta.annotation.Nullable String country) {
-        this.country = country;
+        this.country = JsonNullable.<String>of(country);
         return this;
     }
 
@@ -88,20 +99,28 @@ public class TRLinkVaspGeographicAddress {
      * @return country
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCountry() {
+        return country.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCountry_JsonNullable() {
         return country;
     }
 
     @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCountry(@jakarta.annotation.Nullable String country) {
+    public void setCountry_JsonNullable(JsonNullable<String> country) {
         this.country = country;
     }
 
+    public void setCountry(@jakarta.annotation.Nullable String country) {
+        this.country = JsonNullable.<String>of(country);
+    }
+
     public TRLinkVaspGeographicAddress streetName(@jakarta.annotation.Nullable String streetName) {
-        this.streetName = streetName;
+        this.streetName = JsonNullable.<String>of(streetName);
         return this;
     }
 
@@ -111,21 +130,29 @@ public class TRLinkVaspGeographicAddress {
      * @return streetName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getStreetName() {
+        return streetName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getStreetName_JsonNullable() {
         return streetName;
     }
 
     @JsonProperty(JSON_PROPERTY_STREET_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setStreetName(@jakarta.annotation.Nullable String streetName) {
+    public void setStreetName_JsonNullable(JsonNullable<String> streetName) {
         this.streetName = streetName;
+    }
+
+    public void setStreetName(@jakarta.annotation.Nullable String streetName) {
+        this.streetName = JsonNullable.<String>of(streetName);
     }
 
     public TRLinkVaspGeographicAddress buildingNumber(
             @jakarta.annotation.Nullable String buildingNumber) {
-        this.buildingNumber = buildingNumber;
+        this.buildingNumber = JsonNullable.<String>of(buildingNumber);
         return this;
     }
 
@@ -135,20 +162,28 @@ public class TRLinkVaspGeographicAddress {
      * @return buildingNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBuildingNumber() {
+        return buildingNumber.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBuildingNumber_JsonNullable() {
         return buildingNumber;
     }
 
     @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBuildingNumber(@jakarta.annotation.Nullable String buildingNumber) {
+    public void setBuildingNumber_JsonNullable(JsonNullable<String> buildingNumber) {
         this.buildingNumber = buildingNumber;
     }
 
+    public void setBuildingNumber(@jakarta.annotation.Nullable String buildingNumber) {
+        this.buildingNumber = JsonNullable.<String>of(buildingNumber);
+    }
+
     public TRLinkVaspGeographicAddress city(@jakarta.annotation.Nullable String city) {
-        this.city = city;
+        this.city = JsonNullable.<String>of(city);
         return this;
     }
 
@@ -158,20 +193,28 @@ public class TRLinkVaspGeographicAddress {
      * @return city
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCity() {
+        return city.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCity_JsonNullable() {
         return city;
     }
 
     @JsonProperty(JSON_PROPERTY_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCity(@jakarta.annotation.Nullable String city) {
+    public void setCity_JsonNullable(JsonNullable<String> city) {
         this.city = city;
     }
 
+    public void setCity(@jakarta.annotation.Nullable String city) {
+        this.city = JsonNullable.<String>of(city);
+    }
+
     public TRLinkVaspGeographicAddress postalCode(@jakarta.annotation.Nullable String postalCode) {
-        this.postalCode = postalCode;
+        this.postalCode = JsonNullable.<String>of(postalCode);
         return this;
     }
 
@@ -181,16 +224,24 @@ public class TRLinkVaspGeographicAddress {
      * @return postalCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPostalCode() {
+        return postalCode.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPostalCode_JsonNullable() {
         return postalCode;
     }
 
     @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPostalCode(@jakarta.annotation.Nullable String postalCode) {
+    public void setPostalCode_JsonNullable(JsonNullable<String> postalCode) {
         this.postalCode = postalCode;
+    }
+
+    public void setPostalCode(@jakarta.annotation.Nullable String postalCode) {
+        this.postalCode = JsonNullable.<String>of(postalCode);
     }
 
     /** Return true if this TRLinkVaspGeographicAddress object is equal to o. */
@@ -203,18 +254,39 @@ public class TRLinkVaspGeographicAddress {
             return false;
         }
         TRLinkVaspGeographicAddress trLinkVaspGeographicAddress = (TRLinkVaspGeographicAddress) o;
-        return Objects.equals(this.formattedAddress, trLinkVaspGeographicAddress.formattedAddress)
-                && Objects.equals(this.country, trLinkVaspGeographicAddress.country)
-                && Objects.equals(this.streetName, trLinkVaspGeographicAddress.streetName)
-                && Objects.equals(this.buildingNumber, trLinkVaspGeographicAddress.buildingNumber)
-                && Objects.equals(this.city, trLinkVaspGeographicAddress.city)
-                && Objects.equals(this.postalCode, trLinkVaspGeographicAddress.postalCode);
+        return equalsNullable(this.formattedAddress, trLinkVaspGeographicAddress.formattedAddress)
+                && equalsNullable(this.country, trLinkVaspGeographicAddress.country)
+                && equalsNullable(this.streetName, trLinkVaspGeographicAddress.streetName)
+                && equalsNullable(this.buildingNumber, trLinkVaspGeographicAddress.buildingNumber)
+                && equalsNullable(this.city, trLinkVaspGeographicAddress.city)
+                && equalsNullable(this.postalCode, trLinkVaspGeographicAddress.postalCode);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                formattedAddress, country, streetName, buildingNumber, city, postalCode);
+                hashCodeNullable(formattedAddress),
+                hashCodeNullable(country),
+                hashCodeNullable(streetName),
+                hashCodeNullable(buildingNumber),
+                hashCodeNullable(city),
+                hashCodeNullable(postalCode));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -236,10 +308,7 @@ public class TRLinkVaspGeographicAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -278,6 +347,7 @@ public class TRLinkVaspGeographicAddress {
         if (getFormattedAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sformattedAddress%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +358,7 @@ public class TRLinkVaspGeographicAddress {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +369,7 @@ public class TRLinkVaspGeographicAddress {
         if (getStreetName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstreetName%s=%s",
                             prefix,
                             suffix,
@@ -308,6 +380,7 @@ public class TRLinkVaspGeographicAddress {
         if (getBuildingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbuildingNumber%s=%s",
                             prefix,
                             suffix,
@@ -318,6 +391,7 @@ public class TRLinkVaspGeographicAddress {
         if (getCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scity%s=%s",
                             prefix,
                             suffix,
@@ -328,6 +402,7 @@ public class TRLinkVaspGeographicAddress {
         if (getPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostalCode%s=%s",
                             prefix,
                             suffix,

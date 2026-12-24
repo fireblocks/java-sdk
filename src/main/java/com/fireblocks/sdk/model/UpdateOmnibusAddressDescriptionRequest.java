@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateOmnibusAddressDescriptionRequest.JSON_PROPERTY_DESCRIPTION})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateOmnibusAddressDescriptionRequest {
     public static final String JSON_PROPERTY_DESCRIPTION = "description";
     @jakarta.annotation.Nonnull private String description;
@@ -34,7 +34,7 @@ public class UpdateOmnibusAddressDescriptionRequest {
 
     @JsonCreator
     public UpdateOmnibusAddressDescriptionRequest(
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description) {
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description) {
         this.description = description;
     }
 
@@ -51,13 +51,13 @@ public class UpdateOmnibusAddressDescriptionRequest {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -96,10 +96,7 @@ public class UpdateOmnibusAddressDescriptionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +135,7 @@ public class UpdateOmnibusAddressDescriptionRequest {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,

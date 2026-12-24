@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkConnection {
     public static final String JSON_PROPERTY_LOCAL_NETWORK_ID = "localNetworkId";
     @jakarta.annotation.Nonnull private String localNetworkId;
@@ -48,10 +48,8 @@ public class NetworkConnection {
 
     @JsonCreator
     public NetworkConnection(
-            @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
-                    String localNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
-                    String remoteNetworkId) {
+            @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID) String localNetworkId,
+            @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID) String remoteNetworkId) {
         this.localNetworkId = localNetworkId;
         this.remoteNetworkId = remoteNetworkId;
     }
@@ -67,13 +65,13 @@ public class NetworkConnection {
      * @return localNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLocalNetworkId() {
         return localNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLocalNetworkId(@jakarta.annotation.Nonnull String localNetworkId) {
         this.localNetworkId = localNetworkId;
@@ -90,13 +88,13 @@ public class NetworkConnection {
      * @return remoteNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRemoteNetworkId() {
         return remoteNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRemoteNetworkId(@jakarta.annotation.Nonnull String remoteNetworkId) {
         this.remoteNetworkId = remoteNetworkId;
@@ -124,13 +122,13 @@ public class NetworkConnection {
      * @return routingPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, NetworkConnectionRoutingPolicyValue> getRoutingPolicy() {
         return routingPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRoutingPolicy(
             @jakarta.annotation.Nullable
@@ -174,10 +172,7 @@ public class NetworkConnection {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -216,6 +211,7 @@ public class NetworkConnection {
         if (getLocalNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slocalNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -226,6 +222,7 @@ public class NetworkConnection {
         if (getRemoteNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sremoteNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -241,12 +238,14 @@ public class NetworkConnection {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sroutingPolicy%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

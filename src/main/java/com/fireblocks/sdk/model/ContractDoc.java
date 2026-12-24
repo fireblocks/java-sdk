@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDoc {
     public static final String JSON_PROPERTY_DETAILS = "details";
     @jakarta.annotation.Nullable private String details;
@@ -55,10 +55,9 @@ public class ContractDoc {
 
     @JsonCreator
     public ContractDoc(
-            @JsonProperty(value = JSON_PROPERTY_KIND, required = true) String kind,
-            @JsonProperty(value = JSON_PROPERTY_METHODS, required = true)
-                    Map<String, FunctionDoc> methods,
-            @JsonProperty(value = JSON_PROPERTY_VERSION, required = true) BigDecimal version) {
+            @JsonProperty(JSON_PROPERTY_KIND) String kind,
+            @JsonProperty(JSON_PROPERTY_METHODS) Map<String, FunctionDoc> methods,
+            @JsonProperty(JSON_PROPERTY_VERSION) BigDecimal version) {
         this.kind = kind;
         this.methods = methods;
         this.version = version;
@@ -75,13 +74,13 @@ public class ContractDoc {
      * @return details
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDetails() {
         return details;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDetails(@jakarta.annotation.Nullable String details) {
         this.details = details;
@@ -98,13 +97,13 @@ public class ContractDoc {
      * @return events
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEvents() {
         return events;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEvents(@jakarta.annotation.Nullable String events) {
         this.events = events;
@@ -121,13 +120,13 @@ public class ContractDoc {
      * @return kind
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KIND)
+    @JsonProperty(value = JSON_PROPERTY_KIND, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKind() {
         return kind;
     }
 
-    @JsonProperty(JSON_PROPERTY_KIND)
+    @JsonProperty(value = JSON_PROPERTY_KIND, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKind(@jakarta.annotation.Nonnull String kind) {
         this.kind = kind;
@@ -152,13 +151,13 @@ public class ContractDoc {
      * @return methods
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METHODS)
+    @JsonProperty(value = JSON_PROPERTY_METHODS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Map<String, FunctionDoc> getMethods() {
         return methods;
     }
 
-    @JsonProperty(JSON_PROPERTY_METHODS)
+    @JsonProperty(value = JSON_PROPERTY_METHODS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMethods(@jakarta.annotation.Nonnull Map<String, FunctionDoc> methods) {
         this.methods = methods;
@@ -175,13 +174,13 @@ public class ContractDoc {
      * @return version
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVersion(@jakarta.annotation.Nonnull BigDecimal version) {
         this.version = version;
@@ -227,10 +226,7 @@ public class ContractDoc {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -269,6 +265,7 @@ public class ContractDoc {
         if (getDetails() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdetails%s=%s",
                             prefix,
                             suffix,
@@ -279,6 +276,7 @@ public class ContractDoc {
         if (getEvents() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sevents%s=%s",
                             prefix,
                             suffix,
@@ -289,6 +287,7 @@ public class ContractDoc {
         if (getKind() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skind%s=%s",
                             prefix,
                             suffix,
@@ -304,12 +303,14 @@ public class ContractDoc {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smethods%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,
@@ -322,6 +323,7 @@ public class ContractDoc {
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,

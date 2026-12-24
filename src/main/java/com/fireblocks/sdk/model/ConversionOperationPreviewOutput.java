@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationPreviewOutput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -49,12 +49,10 @@ public class ConversionOperationPreviewOutput {
 
     @JsonCreator
     public ConversionOperationPreviewOutput(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee,
-            @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
-                    String conversionRate,
-            @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
-                    BigDecimal timeSeconds) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee,
+            @JsonProperty(JSON_PROPERTY_CONVERSION_RATE) String conversionRate,
+            @JsonProperty(JSON_PROPERTY_TIME_SECONDS) BigDecimal timeSeconds) {
         this.amount = amount;
         this.fee = fee;
         this.conversionRate = conversionRate;
@@ -72,13 +70,13 @@ public class ConversionOperationPreviewOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -95,13 +93,13 @@ public class ConversionOperationPreviewOutput {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -119,13 +117,13 @@ public class ConversionOperationPreviewOutput {
      * @return conversionRate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONVERSION_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConversionRate() {
         return conversionRate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONVERSION_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConversionRate(@jakarta.annotation.Nonnull String conversionRate) {
         this.conversionRate = conversionRate;
@@ -143,13 +141,13 @@ public class ConversionOperationPreviewOutput {
      * @return timeSeconds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTimeSeconds() {
         return timeSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeSeconds(@jakarta.annotation.Nonnull BigDecimal timeSeconds) {
         this.timeSeconds = timeSeconds;
@@ -195,10 +193,7 @@ public class ConversionOperationPreviewOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -247,6 +242,7 @@ public class ConversionOperationPreviewOutput {
         if (getConversionRate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconversionRate%s=%s",
                             prefix,
                             suffix,
@@ -257,6 +253,7 @@ public class ConversionOperationPreviewOutput {
         if (getTimeSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimeSeconds%s=%s",
                             prefix,
                             suffix,

@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * A workflow&#39;s current definition, including its steps and each step&#39;s rule sets. A
@@ -41,13 +44,13 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetWorkflowResponse {
     public static final String JSON_PROPERTY_WORKFLOW_ID = "workflowId";
     @jakarta.annotation.Nonnull private String workflowId;
 
     public static final String JSON_PROPERTY_TEMPLATE_ID = "templateId";
-    @jakarta.annotation.Nullable private String templateId;
+    private JsonNullable<String> templateId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private WorkflowStatusEnum status;
@@ -56,7 +59,7 @@ public class GetWorkflowResponse {
     @jakarta.annotation.Nonnull private String title;
 
     public static final String JSON_PROPERTY_DESCRIPTION = "description";
-    @jakarta.annotation.Nullable private String description;
+    private JsonNullable<String> description = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
     @jakarta.annotation.Nonnull private String createdAt;
@@ -68,11 +71,11 @@ public class GetWorkflowResponse {
 
     @JsonCreator
     public GetWorkflowResponse(
-            @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true) String workflowId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) WorkflowStatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_TITLE, required = true) String title,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt,
-            @JsonProperty(value = JSON_PROPERTY_STEPS, required = true) List<StepConfig> steps) {
+            @JsonProperty(JSON_PROPERTY_WORKFLOW_ID) String workflowId,
+            @JsonProperty(JSON_PROPERTY_STATUS) WorkflowStatusEnum status,
+            @JsonProperty(JSON_PROPERTY_TITLE) String title,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt,
+            @JsonProperty(JSON_PROPERTY_STEPS) List<StepConfig> steps) {
         this.workflowId = workflowId;
         this.status = status;
         this.title = title;
@@ -91,20 +94,20 @@ public class GetWorkflowResponse {
      * @return workflowId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWorkflowId() {
         return workflowId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWorkflowId(@jakarta.annotation.Nonnull String workflowId) {
         this.workflowId = workflowId;
     }
 
     public GetWorkflowResponse templateId(@jakarta.annotation.Nullable String templateId) {
-        this.templateId = templateId;
+        this.templateId = JsonNullable.<String>of(templateId);
         return this;
     }
 
@@ -114,16 +117,24 @@ public class GetWorkflowResponse {
      * @return templateId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTemplateId() {
+        return templateId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTemplateId_JsonNullable() {
         return templateId;
     }
 
     @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTemplateId(@jakarta.annotation.Nullable String templateId) {
+    public void setTemplateId_JsonNullable(JsonNullable<String> templateId) {
         this.templateId = templateId;
+    }
+
+    public void setTemplateId(@jakarta.annotation.Nullable String templateId) {
+        this.templateId = JsonNullable.<String>of(templateId);
     }
 
     public GetWorkflowResponse status(@jakarta.annotation.Nonnull WorkflowStatusEnum status) {
@@ -137,13 +148,13 @@ public class GetWorkflowResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WorkflowStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull WorkflowStatusEnum status) {
         this.status = status;
@@ -160,20 +171,20 @@ public class GetWorkflowResponse {
      * @return title
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTitle() {
         return title;
     }
 
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTitle(@jakarta.annotation.Nonnull String title) {
         this.title = title;
     }
 
     public GetWorkflowResponse description(@jakarta.annotation.Nullable String description) {
-        this.description = description;
+        this.description = JsonNullable.<String>of(description);
         return this;
     }
 
@@ -183,16 +194,24 @@ public class GetWorkflowResponse {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDescription() {
+        return description.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDescription_JsonNullable() {
         return description;
     }
 
     @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDescription(@jakarta.annotation.Nullable String description) {
+    public void setDescription_JsonNullable(JsonNullable<String> description) {
         this.description = description;
+    }
+
+    public void setDescription(@jakarta.annotation.Nullable String description) {
+        this.description = JsonNullable.<String>of(description);
     }
 
     public GetWorkflowResponse createdAt(@jakarta.annotation.Nonnull String createdAt) {
@@ -206,13 +225,13 @@ public class GetWorkflowResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -237,13 +256,13 @@ public class GetWorkflowResponse {
      * @return steps
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<StepConfig> getSteps() {
         return steps;
     }
 
-    @JsonProperty(JSON_PROPERTY_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSteps(@jakarta.annotation.Nonnull List<StepConfig> steps) {
         this.steps = steps;
@@ -260,17 +279,40 @@ public class GetWorkflowResponse {
         }
         GetWorkflowResponse getWorkflowResponse = (GetWorkflowResponse) o;
         return Objects.equals(this.workflowId, getWorkflowResponse.workflowId)
-                && Objects.equals(this.templateId, getWorkflowResponse.templateId)
+                && equalsNullable(this.templateId, getWorkflowResponse.templateId)
                 && Objects.equals(this.status, getWorkflowResponse.status)
                 && Objects.equals(this.title, getWorkflowResponse.title)
-                && Objects.equals(this.description, getWorkflowResponse.description)
+                && equalsNullable(this.description, getWorkflowResponse.description)
                 && Objects.equals(this.createdAt, getWorkflowResponse.createdAt)
                 && Objects.equals(this.steps, getWorkflowResponse.steps);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(workflowId, templateId, status, title, description, createdAt, steps);
+        return Objects.hash(
+                workflowId,
+                hashCodeNullable(templateId),
+                status,
+                title,
+                hashCodeNullable(description),
+                createdAt,
+                steps);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -293,10 +335,7 @@ public class GetWorkflowResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -335,6 +374,7 @@ public class GetWorkflowResponse {
         if (getWorkflowId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sworkflowId%s=%s",
                             prefix,
                             suffix,
@@ -345,6 +385,7 @@ public class GetWorkflowResponse {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -355,6 +396,7 @@ public class GetWorkflowResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -365,6 +407,7 @@ public class GetWorkflowResponse {
         if (getTitle() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stitle%s=%s",
                             prefix,
                             suffix,
@@ -375,6 +418,7 @@ public class GetWorkflowResponse {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -385,6 +429,7 @@ public class GetWorkflowResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -400,12 +445,14 @@ public class GetWorkflowResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssteps%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

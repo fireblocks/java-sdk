@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(using = FiatDestination.FiatDestinationDeserializer.class)
 @JsonSerialize(using = FiatDestination.FiatDestinationSerializer.class)
 public class FiatDestination extends AbstractOpenApiSchema {
@@ -70,271 +73,51 @@ public class FiatDestination extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public FiatDestination deserialize(JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.traverse(jp.getCodec()).nextToken();
-            // deserialize AchDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (AchDestination.class.equals(Integer.class)
-                        || AchDestination.class.equals(Long.class)
-                        || AchDestination.class.equals(Float.class)
-                        || AchDestination.class.equals(Double.class)
-                        || AchDestination.class.equals(Boolean.class)
-                        || AchDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((AchDestination.class.equals(Integer.class)
-                                                || AchDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((AchDestination.class.equals(Float.class)
-                                                || AchDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (AchDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (AchDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(AchDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'AchDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'AchDestination'", e);
-            }
-
-            // deserialize ChapsDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (ChapsDestination.class.equals(Integer.class)
-                        || ChapsDestination.class.equals(Long.class)
-                        || ChapsDestination.class.equals(Float.class)
-                        || ChapsDestination.class.equals(Double.class)
-                        || ChapsDestination.class.equals(Boolean.class)
-                        || ChapsDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((ChapsDestination.class.equals(Integer.class)
-                                                || ChapsDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((ChapsDestination.class.equals(Float.class)
-                                                || ChapsDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (ChapsDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (ChapsDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(ChapsDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'ChapsDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'ChapsDestination'", e);
-            }
-
-            // deserialize CipsDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CipsDestination.class.equals(Integer.class)
-                        || CipsDestination.class.equals(Long.class)
-                        || CipsDestination.class.equals(Float.class)
-                        || CipsDestination.class.equals(Double.class)
-                        || CipsDestination.class.equals(Boolean.class)
-                        || CipsDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((CipsDestination.class.equals(Integer.class)
-                                                || CipsDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((CipsDestination.class.equals(Float.class)
-                                                || CipsDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (CipsDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (CipsDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(CipsDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'CipsDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'CipsDestination'", e);
-            }
-
-            // deserialize EuropeanSEPADestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (EuropeanSEPADestination.class.equals(Integer.class)
-                        || EuropeanSEPADestination.class.equals(Long.class)
-                        || EuropeanSEPADestination.class.equals(Float.class)
-                        || EuropeanSEPADestination.class.equals(Double.class)
-                        || EuropeanSEPADestination.class.equals(Boolean.class)
-                        || EuropeanSEPADestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((EuropeanSEPADestination.class.equals(Integer.class)
-                                                || EuropeanSEPADestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((EuropeanSEPADestination.class.equals(Float.class)
-                                                || EuropeanSEPADestination.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (EuropeanSEPADestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (EuropeanSEPADestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(EuropeanSEPADestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'EuropeanSEPADestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'EuropeanSEPADestination'",
-                        e);
-            }
-
-            // deserialize FpsHkDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (FpsHkDestination.class.equals(Integer.class)
-                        || FpsHkDestination.class.equals(Long.class)
-                        || FpsHkDestination.class.equals(Float.class)
-                        || FpsHkDestination.class.equals(Double.class)
-                        || FpsHkDestination.class.equals(Boolean.class)
-                        || FpsHkDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((FpsHkDestination.class.equals(Integer.class)
-                                                || FpsHkDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((FpsHkDestination.class.equals(Float.class)
-                                                || FpsHkDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (FpsHkDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (FpsHkDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(FpsHkDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'FpsHkDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'FpsHkDestination'", e);
-            }
-
-            // deserialize FpsUkDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (FpsUkDestination.class.equals(Integer.class)
-                        || FpsUkDestination.class.equals(Long.class)
-                        || FpsUkDestination.class.equals(Float.class)
-                        || FpsUkDestination.class.equals(Double.class)
-                        || FpsUkDestination.class.equals(Boolean.class)
-                        || FpsUkDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((FpsUkDestination.class.equals(Integer.class)
-                                                || FpsUkDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((FpsUkDestination.class.equals(Float.class)
-                                                || FpsUkDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (FpsUkDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (FpsUkDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(FpsUkDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'FpsUkDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'FpsUkDestination'", e);
-            }
-
             // deserialize IbanDestination
             try {
                 boolean attemptParsing = true;
@@ -365,7 +148,7 @@ public class FiatDestination extends AbstractOpenApiSchema {
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(IbanDestination.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, IbanDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -377,139 +160,257 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'IbanDestination'", e);
             }
 
-            // deserialize InstaPayDestination
+            // deserialize SwiftDestination
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (InstaPayDestination.class.equals(Integer.class)
-                        || InstaPayDestination.class.equals(Long.class)
-                        || InstaPayDestination.class.equals(Float.class)
-                        || InstaPayDestination.class.equals(Double.class)
-                        || InstaPayDestination.class.equals(Boolean.class)
-                        || InstaPayDestination.class.equals(String.class)) {
+                if (SwiftDestination.class.equals(Integer.class)
+                        || SwiftDestination.class.equals(Long.class)
+                        || SwiftDestination.class.equals(Float.class)
+                        || SwiftDestination.class.equals(Double.class)
+                        || SwiftDestination.class.equals(Boolean.class)
+                        || SwiftDestination.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((InstaPayDestination.class.equals(Integer.class)
-                                                || InstaPayDestination.class.equals(Long.class))
+                                ((SwiftDestination.class.equals(Integer.class)
+                                                || SwiftDestination.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((InstaPayDestination.class.equals(Float.class)
-                                                || InstaPayDestination.class.equals(Double.class))
+                                ((SwiftDestination.class.equals(Float.class)
+                                                || SwiftDestination.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (InstaPayDestination.class.equals(Boolean.class)
+                                (SwiftDestination.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (InstaPayDestination.class.equals(String.class)
+                                (SwiftDestination.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(InstaPayDestination.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, SwiftDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'InstaPayDestination'");
+                    log.log(Level.FINER, "Input data matches schema 'SwiftDestination'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'InstaPayDestination'", e);
+                log.log(Level.FINER, "Input data does not match schema 'SwiftDestination'", e);
             }
 
-            // deserialize InteracDestination
+            // deserialize AchDestination
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (InteracDestination.class.equals(Integer.class)
-                        || InteracDestination.class.equals(Long.class)
-                        || InteracDestination.class.equals(Float.class)
-                        || InteracDestination.class.equals(Double.class)
-                        || InteracDestination.class.equals(Boolean.class)
-                        || InteracDestination.class.equals(String.class)) {
+                if (AchDestination.class.equals(Integer.class)
+                        || AchDestination.class.equals(Long.class)
+                        || AchDestination.class.equals(Float.class)
+                        || AchDestination.class.equals(Double.class)
+                        || AchDestination.class.equals(Boolean.class)
+                        || AchDestination.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((InteracDestination.class.equals(Integer.class)
-                                                || InteracDestination.class.equals(Long.class))
+                                ((AchDestination.class.equals(Integer.class)
+                                                || AchDestination.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((InteracDestination.class.equals(Float.class)
-                                                || InteracDestination.class.equals(Double.class))
+                                ((AchDestination.class.equals(Float.class)
+                                                || AchDestination.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (InteracDestination.class.equals(Boolean.class)
+                                (AchDestination.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (InteracDestination.class.equals(String.class)
+                                (AchDestination.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(InteracDestination.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, AchDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'InteracDestination'");
+                    log.log(Level.FINER, "Input data matches schema 'AchDestination'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'InteracDestination'", e);
+                log.log(Level.FINER, "Input data does not match schema 'AchDestination'", e);
             }
 
-            // deserialize InternalTransferDestination
+            // deserialize USWireDestination
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (InternalTransferDestination.class.equals(Integer.class)
-                        || InternalTransferDestination.class.equals(Long.class)
-                        || InternalTransferDestination.class.equals(Float.class)
-                        || InternalTransferDestination.class.equals(Double.class)
-                        || InternalTransferDestination.class.equals(Boolean.class)
-                        || InternalTransferDestination.class.equals(String.class)) {
+                if (USWireDestination.class.equals(Integer.class)
+                        || USWireDestination.class.equals(Long.class)
+                        || USWireDestination.class.equals(Float.class)
+                        || USWireDestination.class.equals(Double.class)
+                        || USWireDestination.class.equals(Boolean.class)
+                        || USWireDestination.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((InternalTransferDestination.class.equals(Integer.class)
-                                                || InternalTransferDestination.class.equals(
-                                                        Long.class))
+                                ((USWireDestination.class.equals(Integer.class)
+                                                || USWireDestination.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((InternalTransferDestination.class.equals(Float.class)
-                                                || InternalTransferDestination.class.equals(
-                                                        Double.class))
+                                ((USWireDestination.class.equals(Float.class)
+                                                || USWireDestination.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (InternalTransferDestination.class.equals(Boolean.class)
+                                (USWireDestination.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (InternalTransferDestination.class.equals(String.class)
+                                (USWireDestination.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(InternalTransferDestination.class);
+                            readRequiringCreatorProperties(jp, tree, USWireDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'InternalTransferDestination'");
+                    log.log(Level.FINER, "Input data matches schema 'USWireDestination'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'InternalTransferDestination'",
-                        e);
+                log.log(Level.FINER, "Input data does not match schema 'USWireDestination'", e);
+            }
+
+            // deserialize SpeiDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (SpeiDestination.class.equals(Integer.class)
+                        || SpeiDestination.class.equals(Long.class)
+                        || SpeiDestination.class.equals(Float.class)
+                        || SpeiDestination.class.equals(Double.class)
+                        || SpeiDestination.class.equals(Boolean.class)
+                        || SpeiDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((SpeiDestination.class.equals(Integer.class)
+                                                || SpeiDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((SpeiDestination.class.equals(Float.class)
+                                                || SpeiDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (SpeiDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (SpeiDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, SpeiDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'SpeiDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'SpeiDestination'", e);
+            }
+
+            // deserialize SEPADestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (SEPADestination.class.equals(Integer.class)
+                        || SEPADestination.class.equals(Long.class)
+                        || SEPADestination.class.equals(Float.class)
+                        || SEPADestination.class.equals(Double.class)
+                        || SEPADestination.class.equals(Boolean.class)
+                        || SEPADestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((SEPADestination.class.equals(Integer.class)
+                                                || SEPADestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((SEPADestination.class.equals(Float.class)
+                                                || SEPADestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (SEPADestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (SEPADestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, SEPADestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'SEPADestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'SEPADestination'", e);
+            }
+
+            // deserialize PixDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (PixDestination.class.equals(Integer.class)
+                        || PixDestination.class.equals(Long.class)
+                        || PixDestination.class.equals(Float.class)
+                        || PixDestination.class.equals(Double.class)
+                        || PixDestination.class.equals(Boolean.class)
+                        || PixDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((PixDestination.class.equals(Integer.class)
+                                                || PixDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((PixDestination.class.equals(Float.class)
+                                                || PixDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (PixDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (PixDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, PixDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'PixDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'PixDestination'", e);
             }
 
             // deserialize LocalBankTransferAfricaDestination
@@ -545,8 +446,8 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(LocalBankTransferAfricaDestination.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, LocalBankTransferAfricaDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -595,7 +496,7 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(MobileMoneyDestination.class);
+                            readRequiringCreatorProperties(jp, tree, MobileMoneyDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -610,46 +511,136 @@ public class FiatDestination extends AbstractOpenApiSchema {
                         e);
             }
 
-            // deserialize NequiDestination
+            // deserialize EuropeanSEPADestination
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (NequiDestination.class.equals(Integer.class)
-                        || NequiDestination.class.equals(Long.class)
-                        || NequiDestination.class.equals(Float.class)
-                        || NequiDestination.class.equals(Double.class)
-                        || NequiDestination.class.equals(Boolean.class)
-                        || NequiDestination.class.equals(String.class)) {
+                if (EuropeanSEPADestination.class.equals(Integer.class)
+                        || EuropeanSEPADestination.class.equals(Long.class)
+                        || EuropeanSEPADestination.class.equals(Float.class)
+                        || EuropeanSEPADestination.class.equals(Double.class)
+                        || EuropeanSEPADestination.class.equals(Boolean.class)
+                        || EuropeanSEPADestination.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((NequiDestination.class.equals(Integer.class)
-                                                || NequiDestination.class.equals(Long.class))
+                                ((EuropeanSEPADestination.class.equals(Integer.class)
+                                                || EuropeanSEPADestination.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((NequiDestination.class.equals(Float.class)
-                                                || NequiDestination.class.equals(Double.class))
+                                ((EuropeanSEPADestination.class.equals(Float.class)
+                                                || EuropeanSEPADestination.class.equals(
+                                                        Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (NequiDestination.class.equals(Boolean.class)
+                                (EuropeanSEPADestination.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (NequiDestination.class.equals(String.class)
+                                (EuropeanSEPADestination.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(NequiDestination.class);
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, EuropeanSEPADestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'NequiDestination'");
+                    log.log(Level.FINER, "Input data matches schema 'EuropeanSEPADestination'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'NequiDestination'", e);
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'EuropeanSEPADestination'",
+                        e);
+            }
+
+            // deserialize ChapsDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (ChapsDestination.class.equals(Integer.class)
+                        || ChapsDestination.class.equals(Long.class)
+                        || ChapsDestination.class.equals(Float.class)
+                        || ChapsDestination.class.equals(Double.class)
+                        || ChapsDestination.class.equals(Boolean.class)
+                        || ChapsDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((ChapsDestination.class.equals(Integer.class)
+                                                || ChapsDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((ChapsDestination.class.equals(Float.class)
+                                                || ChapsDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (ChapsDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (ChapsDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, ChapsDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'ChapsDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'ChapsDestination'", e);
+            }
+
+            // deserialize InteracDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (InteracDestination.class.equals(Integer.class)
+                        || InteracDestination.class.equals(Long.class)
+                        || InteracDestination.class.equals(Float.class)
+                        || InteracDestination.class.equals(Double.class)
+                        || InteracDestination.class.equals(Boolean.class)
+                        || InteracDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((InteracDestination.class.equals(Integer.class)
+                                                || InteracDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((InteracDestination.class.equals(Float.class)
+                                                || InteracDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (InteracDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (InteracDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, InteracDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'InteracDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'InteracDestination'", e);
             }
 
             // deserialize PayidDestination
@@ -682,7 +673,7 @@ public class FiatDestination extends AbstractOpenApiSchema {
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(PayidDestination.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, PayidDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -692,6 +683,266 @@ public class FiatDestination extends AbstractOpenApiSchema {
             } catch (Exception e) {
                 // deserialization failed, continue
                 log.log(Level.FINER, "Input data does not match schema 'PayidDestination'", e);
+            }
+
+            // deserialize InternalTransferDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (InternalTransferDestination.class.equals(Integer.class)
+                        || InternalTransferDestination.class.equals(Long.class)
+                        || InternalTransferDestination.class.equals(Float.class)
+                        || InternalTransferDestination.class.equals(Double.class)
+                        || InternalTransferDestination.class.equals(Boolean.class)
+                        || InternalTransferDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((InternalTransferDestination.class.equals(Integer.class)
+                                                || InternalTransferDestination.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((InternalTransferDestination.class.equals(Float.class)
+                                                || InternalTransferDestination.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (InternalTransferDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (InternalTransferDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, InternalTransferDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'InternalTransferDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'InternalTransferDestination'",
+                        e);
+            }
+
+            // deserialize CipsDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CipsDestination.class.equals(Integer.class)
+                        || CipsDestination.class.equals(Long.class)
+                        || CipsDestination.class.equals(Float.class)
+                        || CipsDestination.class.equals(Double.class)
+                        || CipsDestination.class.equals(Boolean.class)
+                        || CipsDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CipsDestination.class.equals(Integer.class)
+                                                || CipsDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CipsDestination.class.equals(Float.class)
+                                                || CipsDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CipsDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CipsDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, CipsDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CipsDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'CipsDestination'", e);
+            }
+
+            // deserialize NequiDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (NequiDestination.class.equals(Integer.class)
+                        || NequiDestination.class.equals(Long.class)
+                        || NequiDestination.class.equals(Float.class)
+                        || NequiDestination.class.equals(Double.class)
+                        || NequiDestination.class.equals(Boolean.class)
+                        || NequiDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((NequiDestination.class.equals(Integer.class)
+                                                || NequiDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((NequiDestination.class.equals(Float.class)
+                                                || NequiDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (NequiDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (NequiDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, NequiDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'NequiDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'NequiDestination'", e);
+            }
+
+            // deserialize FpsUkDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (FpsUkDestination.class.equals(Integer.class)
+                        || FpsUkDestination.class.equals(Long.class)
+                        || FpsUkDestination.class.equals(Float.class)
+                        || FpsUkDestination.class.equals(Double.class)
+                        || FpsUkDestination.class.equals(Boolean.class)
+                        || FpsUkDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((FpsUkDestination.class.equals(Integer.class)
+                                                || FpsUkDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((FpsUkDestination.class.equals(Float.class)
+                                                || FpsUkDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (FpsUkDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (FpsUkDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, FpsUkDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'FpsUkDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'FpsUkDestination'", e);
+            }
+
+            // deserialize FpsHkDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (FpsHkDestination.class.equals(Integer.class)
+                        || FpsHkDestination.class.equals(Long.class)
+                        || FpsHkDestination.class.equals(Float.class)
+                        || FpsHkDestination.class.equals(Double.class)
+                        || FpsHkDestination.class.equals(Boolean.class)
+                        || FpsHkDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((FpsHkDestination.class.equals(Integer.class)
+                                                || FpsHkDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((FpsHkDestination.class.equals(Float.class)
+                                                || FpsHkDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (FpsHkDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (FpsHkDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, FpsHkDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'FpsHkDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'FpsHkDestination'", e);
+            }
+
+            // deserialize InstaPayDestination
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (InstaPayDestination.class.equals(Integer.class)
+                        || InstaPayDestination.class.equals(Long.class)
+                        || InstaPayDestination.class.equals(Float.class)
+                        || InstaPayDestination.class.equals(Double.class)
+                        || InstaPayDestination.class.equals(Boolean.class)
+                        || InstaPayDestination.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((InstaPayDestination.class.equals(Integer.class)
+                                                || InstaPayDestination.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((InstaPayDestination.class.equals(Float.class)
+                                                || InstaPayDestination.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (InstaPayDestination.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (InstaPayDestination.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, InstaPayDestination.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'InstaPayDestination'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'InstaPayDestination'", e);
             }
 
             // deserialize PesonetDestination
@@ -725,7 +976,7 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(PesonetDestination.class);
+                            readRequiringCreatorProperties(jp, tree, PesonetDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -737,215 +988,47 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'PesonetDestination'", e);
             }
 
-            // deserialize PixDestination
+            // deserialize FedwireDestination
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (PixDestination.class.equals(Integer.class)
-                        || PixDestination.class.equals(Long.class)
-                        || PixDestination.class.equals(Float.class)
-                        || PixDestination.class.equals(Double.class)
-                        || PixDestination.class.equals(Boolean.class)
-                        || PixDestination.class.equals(String.class)) {
+                if (FedwireDestination.class.equals(Integer.class)
+                        || FedwireDestination.class.equals(Long.class)
+                        || FedwireDestination.class.equals(Float.class)
+                        || FedwireDestination.class.equals(Double.class)
+                        || FedwireDestination.class.equals(Boolean.class)
+                        || FedwireDestination.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((PixDestination.class.equals(Integer.class)
-                                                || PixDestination.class.equals(Long.class))
+                                ((FedwireDestination.class.equals(Integer.class)
+                                                || FedwireDestination.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((PixDestination.class.equals(Float.class)
-                                                || PixDestination.class.equals(Double.class))
+                                ((FedwireDestination.class.equals(Float.class)
+                                                || FedwireDestination.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (PixDestination.class.equals(Boolean.class)
+                                (FedwireDestination.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (PixDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(PixDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'PixDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'PixDestination'", e);
-            }
-
-            // deserialize SEPADestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SEPADestination.class.equals(Integer.class)
-                        || SEPADestination.class.equals(Long.class)
-                        || SEPADestination.class.equals(Float.class)
-                        || SEPADestination.class.equals(Double.class)
-                        || SEPADestination.class.equals(Boolean.class)
-                        || SEPADestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((SEPADestination.class.equals(Integer.class)
-                                                || SEPADestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((SEPADestination.class.equals(Float.class)
-                                                || SEPADestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (SEPADestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (SEPADestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(SEPADestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'SEPADestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'SEPADestination'", e);
-            }
-
-            // deserialize SpeiDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SpeiDestination.class.equals(Integer.class)
-                        || SpeiDestination.class.equals(Long.class)
-                        || SpeiDestination.class.equals(Float.class)
-                        || SpeiDestination.class.equals(Double.class)
-                        || SpeiDestination.class.equals(Boolean.class)
-                        || SpeiDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((SpeiDestination.class.equals(Integer.class)
-                                                || SpeiDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((SpeiDestination.class.equals(Float.class)
-                                                || SpeiDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (SpeiDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (SpeiDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(SpeiDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'SpeiDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'SpeiDestination'", e);
-            }
-
-            // deserialize SwiftDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SwiftDestination.class.equals(Integer.class)
-                        || SwiftDestination.class.equals(Long.class)
-                        || SwiftDestination.class.equals(Float.class)
-                        || SwiftDestination.class.equals(Double.class)
-                        || SwiftDestination.class.equals(Boolean.class)
-                        || SwiftDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((SwiftDestination.class.equals(Integer.class)
-                                                || SwiftDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((SwiftDestination.class.equals(Float.class)
-                                                || SwiftDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (SwiftDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (SwiftDestination.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(SwiftDestination.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'SwiftDestination'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'SwiftDestination'", e);
-            }
-
-            // deserialize USWireDestination
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (USWireDestination.class.equals(Integer.class)
-                        || USWireDestination.class.equals(Long.class)
-                        || USWireDestination.class.equals(Float.class)
-                        || USWireDestination.class.equals(Double.class)
-                        || USWireDestination.class.equals(Boolean.class)
-                        || USWireDestination.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((USWireDestination.class.equals(Integer.class)
-                                                || USWireDestination.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((USWireDestination.class.equals(Float.class)
-                                                || USWireDestination.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (USWireDestination.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (USWireDestination.class.equals(String.class)
+                                (FedwireDestination.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(USWireDestination.class);
+                            readRequiringCreatorProperties(jp, tree, FedwireDestination.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'USWireDestination'");
+                    log.log(Level.FINER, "Input data matches schema 'FedwireDestination'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'USWireDestination'", e);
+                log.log(Level.FINER, "Input data does not match schema 'FedwireDestination'", e);
             }
 
             if (match == 1) {
@@ -955,9 +1038,19 @@ public class FiatDestination extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for FiatDestination: %d classes match result,"
                                     + " expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -974,128 +1067,193 @@ public class FiatDestination extends AbstractOpenApiSchema {
     public FiatDestination() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public FiatDestination(AchDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public FiatDestination putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public FiatDestination(ChapsDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
     }
 
-    public FiatDestination(CipsDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
-    public FiatDestination(EuropeanSEPADestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /** Return true if this FiatDestination object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties, ((FiatDestination) o).additionalProperties);
     }
 
-    public FiatDestination(FpsHkDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(FpsUkDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
     }
 
     public FiatDestination(IbanDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(InstaPayDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(InteracDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(InternalTransferDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(LocalBankTransferAfricaDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(MobileMoneyDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(NequiDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(PayidDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(PesonetDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(PixDestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(SEPADestination o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public FiatDestination(SpeiDestination o) {
-        super("oneOf", Boolean.FALSE);
+        this();
         setActualInstance(o);
     }
 
     public FiatDestination(SwiftDestination o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(AchDestination o) {
+        this();
         setActualInstance(o);
     }
 
     public FiatDestination(USWireDestination o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(SpeiDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(SEPADestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(PixDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(LocalBankTransferAfricaDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(MobileMoneyDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(EuropeanSEPADestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(ChapsDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(InteracDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(PayidDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(InternalTransferDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(CipsDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(NequiDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(FpsUkDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(FpsHkDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(InstaPayDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(PesonetDestination o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public FiatDestination(FedwireDestination o) {
+        this();
         setActualInstance(o);
     }
 
     static {
-        schemas.put("AchDestination", AchDestination.class);
-        schemas.put("ChapsDestination", ChapsDestination.class);
-        schemas.put("CipsDestination", CipsDestination.class);
-        schemas.put("EuropeanSEPADestination", EuropeanSEPADestination.class);
-        schemas.put("FpsHkDestination", FpsHkDestination.class);
-        schemas.put("FpsUkDestination", FpsUkDestination.class);
         schemas.put("IbanDestination", IbanDestination.class);
-        schemas.put("InstaPayDestination", InstaPayDestination.class);
-        schemas.put("InteracDestination", InteracDestination.class);
-        schemas.put("InternalTransferDestination", InternalTransferDestination.class);
+        schemas.put("SwiftDestination", SwiftDestination.class);
+        schemas.put("AchDestination", AchDestination.class);
+        schemas.put("USWireDestination", USWireDestination.class);
+        schemas.put("SpeiDestination", SpeiDestination.class);
+        schemas.put("SEPADestination", SEPADestination.class);
+        schemas.put("PixDestination", PixDestination.class);
         schemas.put("LocalBankTransferAfricaDestination", LocalBankTransferAfricaDestination.class);
         schemas.put("MobileMoneyDestination", MobileMoneyDestination.class);
-        schemas.put("NequiDestination", NequiDestination.class);
+        schemas.put("EuropeanSEPADestination", EuropeanSEPADestination.class);
+        schemas.put("ChapsDestination", ChapsDestination.class);
+        schemas.put("InteracDestination", InteracDestination.class);
         schemas.put("PayidDestination", PayidDestination.class);
+        schemas.put("InternalTransferDestination", InternalTransferDestination.class);
+        schemas.put("CipsDestination", CipsDestination.class);
+        schemas.put("NequiDestination", NequiDestination.class);
+        schemas.put("FpsUkDestination", FpsUkDestination.class);
+        schemas.put("FpsHkDestination", FpsHkDestination.class);
+        schemas.put("InstaPayDestination", InstaPayDestination.class);
         schemas.put("PesonetDestination", PesonetDestination.class);
-        schemas.put("PixDestination", PixDestination.class);
-        schemas.put("SEPADestination", SEPADestination.class);
-        schemas.put("SpeiDestination", SpeiDestination.class);
-        schemas.put("SwiftDestination", SwiftDestination.class);
-        schemas.put("USWireDestination", USWireDestination.class);
+        schemas.put("FedwireDestination", FedwireDestination.class);
         JSON.registerDescendants(FiatDestination.class, Collections.unmodifiableMap(schemas));
     }
 
@@ -1107,8 +1265,8 @@ public class FiatDestination extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check the instance parameter is valid
      * against the oneOf child schemas: AchDestination, ChapsDestination, CipsDestination,
-     * EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination,
-     * InstaPayDestination, InteracDestination, InternalTransferDestination,
+     * EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination,
+     * IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination,
      * LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination,
      * PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination,
      * SwiftDestination, USWireDestination
@@ -1118,53 +1276,37 @@ public class FiatDestination extends AbstractOpenApiSchema {
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(AchDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(ChapsDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(CipsDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(EuropeanSEPADestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(FpsHkDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(FpsUkDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
         if (JSON.isInstanceOf(IbanDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(InstaPayDestination.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(SwiftDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(InteracDestination.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(AchDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(
-                InternalTransferDestination.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(USWireDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(SpeiDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(SEPADestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(PixDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -1180,7 +1322,17 @@ public class FiatDestination extends AbstractOpenApiSchema {
             return;
         }
 
-        if (JSON.isInstanceOf(NequiDestination.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(EuropeanSEPADestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(ChapsDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(InteracDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -1190,57 +1342,68 @@ public class FiatDestination extends AbstractOpenApiSchema {
             return;
         }
 
+        if (JSON.isInstanceOf(
+                InternalTransferDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(CipsDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(NequiDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(FpsUkDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(FpsHkDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(InstaPayDestination.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (JSON.isInstanceOf(PesonetDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(PixDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(SEPADestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(SpeiDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(SwiftDestination.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(USWireDestination.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(FedwireDestination.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
         throw new RuntimeException(
                 "Invalid instance type. Must be AchDestination, ChapsDestination, CipsDestination,"
-                        + " EuropeanSEPADestination, FpsHkDestination, FpsUkDestination,"
-                        + " IbanDestination, InstaPayDestination, InteracDestination,"
-                        + " InternalTransferDestination, LocalBankTransferAfricaDestination,"
-                        + " MobileMoneyDestination, NequiDestination, PayidDestination,"
-                        + " PesonetDestination, PixDestination, SEPADestination, SpeiDestination,"
-                        + " SwiftDestination, USWireDestination");
+                    + " EuropeanSEPADestination, FedwireDestination, FpsHkDestination,"
+                    + " FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination,"
+                    + " InternalTransferDestination, LocalBankTransferAfricaDestination,"
+                    + " MobileMoneyDestination, NequiDestination, PayidDestination,"
+                    + " PesonetDestination, PixDestination, SEPADestination, SpeiDestination,"
+                    + " SwiftDestination, USWireDestination");
     }
 
     /**
      * Get the actual instance, which can be the following: AchDestination, ChapsDestination,
-     * CipsDestination, EuropeanSEPADestination, FpsHkDestination, FpsUkDestination,
-     * IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination,
-     * LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination,
-     * PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination,
-     * SwiftDestination, USWireDestination
+     * CipsDestination, EuropeanSEPADestination, FedwireDestination, FpsHkDestination,
+     * FpsUkDestination, IbanDestination, InstaPayDestination, InteracDestination,
+     * InternalTransferDestination, LocalBankTransferAfricaDestination, MobileMoneyDestination,
+     * NequiDestination, PayidDestination, PesonetDestination, PixDestination, SEPADestination,
+     * SpeiDestination, SwiftDestination, USWireDestination
      *
      * @return The actual instance (AchDestination, ChapsDestination, CipsDestination,
-     *     EuropeanSEPADestination, FpsHkDestination, FpsUkDestination, IbanDestination,
-     *     InstaPayDestination, InteracDestination, InternalTransferDestination,
+     *     EuropeanSEPADestination, FedwireDestination, FpsHkDestination, FpsUkDestination,
+     *     IbanDestination, InstaPayDestination, InteracDestination, InternalTransferDestination,
      *     LocalBankTransferAfricaDestination, MobileMoneyDestination, NequiDestination,
      *     PayidDestination, PesonetDestination, PixDestination, SEPADestination, SpeiDestination,
      *     SwiftDestination, USWireDestination)
@@ -1248,72 +1411,6 @@ public class FiatDestination extends AbstractOpenApiSchema {
     @Override
     public Object getActualInstance() {
         return super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `AchDestination`. If the actual instance is not `AchDestination`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `AchDestination`
-     * @throws ClassCastException if the instance is not `AchDestination`
-     */
-    public AchDestination getAchDestination() throws ClassCastException {
-        return (AchDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `ChapsDestination`. If the actual instance is not
-     * `ChapsDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `ChapsDestination`
-     * @throws ClassCastException if the instance is not `ChapsDestination`
-     */
-    public ChapsDestination getChapsDestination() throws ClassCastException {
-        return (ChapsDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CipsDestination`. If the actual instance is not
-     * `CipsDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CipsDestination`
-     * @throws ClassCastException if the instance is not `CipsDestination`
-     */
-    public CipsDestination getCipsDestination() throws ClassCastException {
-        return (CipsDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `EuropeanSEPADestination`. If the actual instance is not
-     * `EuropeanSEPADestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `EuropeanSEPADestination`
-     * @throws ClassCastException if the instance is not `EuropeanSEPADestination`
-     */
-    public EuropeanSEPADestination getEuropeanSEPADestination() throws ClassCastException {
-        return (EuropeanSEPADestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `FpsHkDestination`. If the actual instance is not
-     * `FpsHkDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `FpsHkDestination`
-     * @throws ClassCastException if the instance is not `FpsHkDestination`
-     */
-    public FpsHkDestination getFpsHkDestination() throws ClassCastException {
-        return (FpsHkDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `FpsUkDestination`. If the actual instance is not
-     * `FpsUkDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `FpsUkDestination`
-     * @throws ClassCastException if the instance is not `FpsUkDestination`
-     */
-    public FpsUkDestination getFpsUkDestination() throws ClassCastException {
-        return (FpsUkDestination) super.getActualInstance();
     }
 
     /**
@@ -1328,36 +1425,69 @@ public class FiatDestination extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `InstaPayDestination`. If the actual instance is not
-     * `InstaPayDestination`, the ClassCastException will be thrown.
+     * Get the actual instance of `SwiftDestination`. If the actual instance is not
+     * `SwiftDestination`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `InstaPayDestination`
-     * @throws ClassCastException if the instance is not `InstaPayDestination`
+     * @return The actual instance of `SwiftDestination`
+     * @throws ClassCastException if the instance is not `SwiftDestination`
      */
-    public InstaPayDestination getInstaPayDestination() throws ClassCastException {
-        return (InstaPayDestination) super.getActualInstance();
+    public SwiftDestination getSwiftDestination() throws ClassCastException {
+        return (SwiftDestination) super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `InteracDestination`. If the actual instance is not
-     * `InteracDestination`, the ClassCastException will be thrown.
+     * Get the actual instance of `AchDestination`. If the actual instance is not `AchDestination`,
+     * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `InteracDestination`
-     * @throws ClassCastException if the instance is not `InteracDestination`
+     * @return The actual instance of `AchDestination`
+     * @throws ClassCastException if the instance is not `AchDestination`
      */
-    public InteracDestination getInteracDestination() throws ClassCastException {
-        return (InteracDestination) super.getActualInstance();
+    public AchDestination getAchDestination() throws ClassCastException {
+        return (AchDestination) super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `InternalTransferDestination`. If the actual instance is not
-     * `InternalTransferDestination`, the ClassCastException will be thrown.
+     * Get the actual instance of `USWireDestination`. If the actual instance is not
+     * `USWireDestination`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `InternalTransferDestination`
-     * @throws ClassCastException if the instance is not `InternalTransferDestination`
+     * @return The actual instance of `USWireDestination`
+     * @throws ClassCastException if the instance is not `USWireDestination`
      */
-    public InternalTransferDestination getInternalTransferDestination() throws ClassCastException {
-        return (InternalTransferDestination) super.getActualInstance();
+    public USWireDestination getUSWireDestination() throws ClassCastException {
+        return (USWireDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SpeiDestination`. If the actual instance is not
+     * `SpeiDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SpeiDestination`
+     * @throws ClassCastException if the instance is not `SpeiDestination`
+     */
+    public SpeiDestination getSpeiDestination() throws ClassCastException {
+        return (SpeiDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SEPADestination`. If the actual instance is not
+     * `SEPADestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SEPADestination`
+     * @throws ClassCastException if the instance is not `SEPADestination`
+     */
+    public SEPADestination getSEPADestination() throws ClassCastException {
+        return (SEPADestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PixDestination`. If the actual instance is not `PixDestination`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PixDestination`
+     * @throws ClassCastException if the instance is not `PixDestination`
+     */
+    public PixDestination getPixDestination() throws ClassCastException {
+        return (PixDestination) super.getActualInstance();
     }
 
     /**
@@ -1384,14 +1514,36 @@ public class FiatDestination extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `NequiDestination`. If the actual instance is not
-     * `NequiDestination`, the ClassCastException will be thrown.
+     * Get the actual instance of `EuropeanSEPADestination`. If the actual instance is not
+     * `EuropeanSEPADestination`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `NequiDestination`
-     * @throws ClassCastException if the instance is not `NequiDestination`
+     * @return The actual instance of `EuropeanSEPADestination`
+     * @throws ClassCastException if the instance is not `EuropeanSEPADestination`
      */
-    public NequiDestination getNequiDestination() throws ClassCastException {
-        return (NequiDestination) super.getActualInstance();
+    public EuropeanSEPADestination getEuropeanSEPADestination() throws ClassCastException {
+        return (EuropeanSEPADestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChapsDestination`. If the actual instance is not
+     * `ChapsDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChapsDestination`
+     * @throws ClassCastException if the instance is not `ChapsDestination`
+     */
+    public ChapsDestination getChapsDestination() throws ClassCastException {
+        return (ChapsDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InteracDestination`. If the actual instance is not
+     * `InteracDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InteracDestination`
+     * @throws ClassCastException if the instance is not `InteracDestination`
+     */
+    public InteracDestination getInteracDestination() throws ClassCastException {
+        return (InteracDestination) super.getActualInstance();
     }
 
     /**
@@ -1406,6 +1558,72 @@ public class FiatDestination extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `InternalTransferDestination`. If the actual instance is not
+     * `InternalTransferDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InternalTransferDestination`
+     * @throws ClassCastException if the instance is not `InternalTransferDestination`
+     */
+    public InternalTransferDestination getInternalTransferDestination() throws ClassCastException {
+        return (InternalTransferDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CipsDestination`. If the actual instance is not
+     * `CipsDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CipsDestination`
+     * @throws ClassCastException if the instance is not `CipsDestination`
+     */
+    public CipsDestination getCipsDestination() throws ClassCastException {
+        return (CipsDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NequiDestination`. If the actual instance is not
+     * `NequiDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NequiDestination`
+     * @throws ClassCastException if the instance is not `NequiDestination`
+     */
+    public NequiDestination getNequiDestination() throws ClassCastException {
+        return (NequiDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FpsUkDestination`. If the actual instance is not
+     * `FpsUkDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FpsUkDestination`
+     * @throws ClassCastException if the instance is not `FpsUkDestination`
+     */
+    public FpsUkDestination getFpsUkDestination() throws ClassCastException {
+        return (FpsUkDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FpsHkDestination`. If the actual instance is not
+     * `FpsHkDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FpsHkDestination`
+     * @throws ClassCastException if the instance is not `FpsHkDestination`
+     */
+    public FpsHkDestination getFpsHkDestination() throws ClassCastException {
+        return (FpsHkDestination) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InstaPayDestination`. If the actual instance is not
+     * `InstaPayDestination`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InstaPayDestination`
+     * @throws ClassCastException if the instance is not `InstaPayDestination`
+     */
+    public InstaPayDestination getInstaPayDestination() throws ClassCastException {
+        return (InstaPayDestination) super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `PesonetDestination`. If the actual instance is not
      * `PesonetDestination`, the ClassCastException will be thrown.
      *
@@ -1417,58 +1635,14 @@ public class FiatDestination extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `PixDestination`. If the actual instance is not `PixDestination`,
-     * the ClassCastException will be thrown.
+     * Get the actual instance of `FedwireDestination`. If the actual instance is not
+     * `FedwireDestination`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `PixDestination`
-     * @throws ClassCastException if the instance is not `PixDestination`
+     * @return The actual instance of `FedwireDestination`
+     * @throws ClassCastException if the instance is not `FedwireDestination`
      */
-    public PixDestination getPixDestination() throws ClassCastException {
-        return (PixDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `SEPADestination`. If the actual instance is not
-     * `SEPADestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `SEPADestination`
-     * @throws ClassCastException if the instance is not `SEPADestination`
-     */
-    public SEPADestination getSEPADestination() throws ClassCastException {
-        return (SEPADestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `SpeiDestination`. If the actual instance is not
-     * `SpeiDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `SpeiDestination`
-     * @throws ClassCastException if the instance is not `SpeiDestination`
-     */
-    public SpeiDestination getSpeiDestination() throws ClassCastException {
-        return (SpeiDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `SwiftDestination`. If the actual instance is not
-     * `SwiftDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `SwiftDestination`
-     * @throws ClassCastException if the instance is not `SwiftDestination`
-     */
-    public SwiftDestination getSwiftDestination() throws ClassCastException {
-        return (SwiftDestination) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `USWireDestination`. If the actual instance is not
-     * `USWireDestination`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `USWireDestination`
-     * @throws ClassCastException if the instance is not `USWireDestination`
-     */
-    public USWireDestination getUSWireDestination() throws ClassCastException {
-        return (USWireDestination) super.getActualInstance();
+    public FedwireDestination getFedwireDestination() throws ClassCastException {
+        return (FedwireDestination) super.getActualInstance();
     }
 
     /**
@@ -1660,6 +1834,14 @@ public class FiatDestination extends AbstractOpenApiSchema {
                 joiner.add(
                         ((PesonetDestination) getActualInstance())
                                 .toUrlQueryString(prefix + "one_of_19" + suffix));
+            }
+            return joiner.toString();
+        }
+        if (getActualInstance() instanceof FedwireDestination) {
+            if (getActualInstance() != null) {
+                joiner.add(
+                        ((FedwireDestination) getActualInstance())
+                                .toUrlQueryString(prefix + "one_of_20" + suffix));
             }
             return joiner.toString();
         }

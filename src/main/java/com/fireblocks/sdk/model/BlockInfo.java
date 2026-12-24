@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The block hash and height of the block that this transaction was mined in. **Note**: If an
@@ -28,13 +31,13 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({BlockInfo.JSON_PROPERTY_BLOCK_HEIGHT, BlockInfo.JSON_PROPERTY_BLOCK_HASH})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockInfo {
     public static final String JSON_PROPERTY_BLOCK_HEIGHT = "blockHeight";
     @jakarta.annotation.Nullable private String blockHeight;
 
     public static final String JSON_PROPERTY_BLOCK_HASH = "blockHash";
-    @jakarta.annotation.Nullable private String blockHash;
+    private JsonNullable<String> blockHash = JsonNullable.<String>undefined();
 
     public BlockInfo() {}
 
@@ -49,20 +52,20 @@ public class BlockInfo {
      * @return blockHeight
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHeight() {
         return blockHeight;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHeight(@jakarta.annotation.Nullable String blockHeight) {
         this.blockHeight = blockHeight;
     }
 
     public BlockInfo blockHash(@jakarta.annotation.Nullable String blockHash) {
-        this.blockHash = blockHash;
+        this.blockHash = JsonNullable.<String>of(blockHash);
         return this;
     }
 
@@ -72,16 +75,24 @@ public class BlockInfo {
      * @return blockHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBlockHash() {
+        return blockHash.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBlockHash_JsonNullable() {
         return blockHash;
     }
 
     @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBlockHash(@jakarta.annotation.Nullable String blockHash) {
+    public void setBlockHash_JsonNullable(JsonNullable<String> blockHash) {
         this.blockHash = blockHash;
+    }
+
+    public void setBlockHash(@jakarta.annotation.Nullable String blockHash) {
+        this.blockHash = JsonNullable.<String>of(blockHash);
     }
 
     /** Return true if this BlockInfo object is equal to o. */
@@ -95,12 +106,28 @@ public class BlockInfo {
         }
         BlockInfo blockInfo = (BlockInfo) o;
         return Objects.equals(this.blockHeight, blockInfo.blockHeight)
-                && Objects.equals(this.blockHash, blockInfo.blockHash);
+                && equalsNullable(this.blockHash, blockInfo.blockHash);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(blockHeight, blockHash);
+        return Objects.hash(blockHeight, hashCodeNullable(blockHash));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -118,10 +145,7 @@ public class BlockInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -160,6 +184,7 @@ public class BlockInfo {
         if (getBlockHeight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHeight%s=%s",
                             prefix,
                             suffix,
@@ -170,6 +195,7 @@ public class BlockInfo {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,

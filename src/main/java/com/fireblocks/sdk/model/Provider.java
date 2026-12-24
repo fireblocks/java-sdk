@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Provider {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -67,14 +67,12 @@ public class Provider {
 
     @JsonCreator
     public Provider(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true) String providerName,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATORS, required = true)
-                    List<Validator> validators,
-            @JsonProperty(value = JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_NAME) String providerName,
+            @JsonProperty(JSON_PROPERTY_VALIDATORS) List<Validator> validators,
+            @JsonProperty(JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED)
                     Boolean isTermsOfServiceApproved,
-            @JsonProperty(value = JSON_PROPERTY_IS_LIQUID_STAKING, required = true)
-                    Boolean isLiquidStaking) {
+            @JsonProperty(JSON_PROPERTY_IS_LIQUID_STAKING) Boolean isLiquidStaking) {
         this.id = id;
         this.providerName = providerName;
         this.validators = validators;
@@ -93,13 +91,13 @@ public class Provider {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -116,13 +114,13 @@ public class Provider {
      * @return providerName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderName() {
         return providerName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderName(@jakarta.annotation.Nonnull String providerName) {
         this.providerName = providerName;
@@ -148,13 +146,13 @@ public class Provider {
      * @return validators
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATORS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Validator> getValidators() {
         return validators;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATORS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidators(@jakarta.annotation.Nonnull List<Validator> validators) {
         this.validators = validators;
@@ -171,13 +169,13 @@ public class Provider {
      * @return iconUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ICON_URL)
+    @JsonProperty(value = JSON_PROPERTY_ICON_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIconUrl() {
         return iconUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_ICON_URL)
+    @JsonProperty(value = JSON_PROPERTY_ICON_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIconUrl(@jakarta.annotation.Nullable String iconUrl) {
         this.iconUrl = iconUrl;
@@ -194,13 +192,13 @@ public class Provider {
      * @return termsOfServiceUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTermsOfServiceUrl() {
         return termsOfServiceUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTermsOfServiceUrl(@jakarta.annotation.Nullable String termsOfServiceUrl) {
         this.termsOfServiceUrl = termsOfServiceUrl;
@@ -218,13 +216,13 @@ public class Provider {
      * @return isTermsOfServiceApproved
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsTermsOfServiceApproved() {
         return isTermsOfServiceApproved;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsTermsOfServiceApproved(
             @jakarta.annotation.Nonnull Boolean isTermsOfServiceApproved) {
@@ -242,13 +240,13 @@ public class Provider {
      * @return isPrivate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
+    @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsPrivate() {
         return isPrivate;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
+    @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsPrivate(@jakarta.annotation.Nullable Boolean isPrivate) {
         this.isPrivate = isPrivate;
@@ -265,13 +263,13 @@ public class Provider {
      * @return isLiquidStaking
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_LIQUID_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_IS_LIQUID_STAKING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsLiquidStaking() {
         return isLiquidStaking;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_LIQUID_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_IS_LIQUID_STAKING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsLiquidStaking(@jakarta.annotation.Nonnull Boolean isLiquidStaking) {
         this.isLiquidStaking = isLiquidStaking;
@@ -335,10 +333,7 @@ public class Provider {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -377,14 +372,18 @@ public class Provider {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `providerName` to the URL query string
         if (getProviderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderName%s=%s",
                             prefix,
                             suffix,
@@ -400,12 +399,14 @@ public class Provider {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%svalidators%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -418,6 +419,7 @@ public class Provider {
         if (getIconUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siconUrl%s=%s",
                             prefix,
                             suffix,
@@ -428,6 +430,7 @@ public class Provider {
         if (getTermsOfServiceUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stermsOfServiceUrl%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +441,7 @@ public class Provider {
         if (getIsTermsOfServiceApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisTermsOfServiceApproved%s=%s",
                             prefix,
                             suffix,
@@ -449,6 +453,7 @@ public class Provider {
         if (getIsPrivate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPrivate%s=%s",
                             prefix,
                             suffix,
@@ -459,6 +464,7 @@ public class Provider {
         if (getIsLiquidStaking() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisLiquidStaking%s=%s",
                             prefix,
                             suffix,

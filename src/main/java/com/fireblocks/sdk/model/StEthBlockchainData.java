@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StEthBlockchainData {
     public static final String JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT = "totalWithdrawableAmount";
     @jakarta.annotation.Nonnull private String totalWithdrawableAmount;
@@ -43,10 +43,8 @@ public class StEthBlockchainData {
 
     @JsonCreator
     public StEthBlockchainData(
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT, required = true)
-                    String totalWithdrawableAmount,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT, required = true)
-                    String totalInactiveAmount) {
+            @JsonProperty(JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT) String totalWithdrawableAmount,
+            @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT) String totalInactiveAmount) {
         this.totalWithdrawableAmount = totalWithdrawableAmount;
         this.totalInactiveAmount = totalInactiveAmount;
     }
@@ -63,13 +61,13 @@ public class StEthBlockchainData {
      * @return totalWithdrawableAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalWithdrawableAmount() {
         return totalWithdrawableAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_WITHDRAWABLE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalWithdrawableAmount(
             @jakarta.annotation.Nonnull String totalWithdrawableAmount) {
@@ -88,13 +86,13 @@ public class StEthBlockchainData {
      * @return totalInactiveAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalInactiveAmount() {
         return totalInactiveAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalInactiveAmount(@jakarta.annotation.Nonnull String totalInactiveAmount) {
         this.totalInactiveAmount = totalInactiveAmount;
@@ -140,10 +138,7 @@ public class StEthBlockchainData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,6 +177,7 @@ public class StEthBlockchainData {
         if (getTotalWithdrawableAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalWithdrawableAmount%s=%s",
                             prefix,
                             suffix,
@@ -193,6 +189,7 @@ public class StEthBlockchainData {
         if (getTotalInactiveAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalInactiveAmount%s=%s",
                             prefix,
                             suffix,

@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolanaBlockchainData {
     public static final String JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS = "stakeAccountAddress";
     @jakarta.annotation.Nonnull private String stakeAccountAddress;
@@ -50,11 +50,8 @@ public class SolanaBlockchainData {
 
     @JsonCreator
     public SolanaBlockchainData(
-            @JsonProperty(value = JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS, required = true)
-                    String stakeAccountAddress,
-            @JsonProperty(
-                            value = JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE,
-                            required = true)
+            @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS) String stakeAccountAddress,
+            @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE)
                     BigDecimal stakeAccountDerivationChangeValue) {
         this.stakeAccountAddress = stakeAccountAddress;
         this.stakeAccountDerivationChangeValue = stakeAccountDerivationChangeValue;
@@ -72,13 +69,13 @@ public class SolanaBlockchainData {
      * @return stakeAccountAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStakeAccountAddress() {
         return stakeAccountAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStakeAccountAddress(@jakarta.annotation.Nonnull String stakeAccountAddress) {
         this.stakeAccountAddress = stakeAccountAddress;
@@ -97,13 +94,13 @@ public class SolanaBlockchainData {
      * @return stakeAccountDerivationChangeValue
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getStakeAccountDerivationChangeValue() {
         return stakeAccountDerivationChangeValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_ACCOUNT_DERIVATION_CHANGE_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStakeAccountDerivationChangeValue(
             @jakarta.annotation.Nonnull BigDecimal stakeAccountDerivationChangeValue) {
@@ -122,13 +119,13 @@ public class SolanaBlockchainData {
      * @return rewardsBreakdown
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARDS_BREAKDOWN)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_BREAKDOWN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SolanaRewardsBreakdown getRewardsBreakdown() {
         return rewardsBreakdown;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARDS_BREAKDOWN)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_BREAKDOWN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRewardsBreakdown(
             @jakarta.annotation.Nullable SolanaRewardsBreakdown rewardsBreakdown) {
@@ -178,10 +175,7 @@ public class SolanaBlockchainData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -220,6 +214,7 @@ public class SolanaBlockchainData {
         if (getStakeAccountAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstakeAccountAddress%s=%s",
                             prefix,
                             suffix,
@@ -231,6 +226,7 @@ public class SolanaBlockchainData {
         if (getStakeAccountDerivationChangeValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstakeAccountDerivationChangeValue%s=%s",
                             prefix,
                             suffix,

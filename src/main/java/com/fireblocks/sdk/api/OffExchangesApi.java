@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -29,6 +30,8 @@ import com.fireblocks.sdk.model.ExchangeSettlementTransactionsResponse;
 import com.fireblocks.sdk.model.RemoveCollateralRequestBody;
 import com.fireblocks.sdk.model.SettlementRequestBody;
 import com.fireblocks.sdk.model.SettlementResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -38,6 +41,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -48,19 +52,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OffExchangesApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public OffExchangesApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public OffExchangesApi(ApiClient apiClient) {
@@ -83,11 +108,22 @@ public class OffExchangesApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -123,6 +159,61 @@ public class OffExchangesApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Add Collateral Add collateral and create deposit request. Learn more about Fireblocks Off
      * Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -135,18 +226,41 @@ public class OffExchangesApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateTransactionResponse>> addOffExchange(
-            AddCollateralRequestBody addCollateralRequestBody, String idempotencyKey) {
+            @jakarta.annotation.Nullable AddCollateralRequestBody addCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return addOffExchange(addCollateralRequestBody, idempotencyKey, null);
+    }
+
+    /**
+     * Add Collateral Add collateral and create deposit request. Learn more about Fireblocks Off
+     * Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
+     * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param addCollateralRequestBody (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateTransactionResponse>> addOffExchange(
+            @jakarta.annotation.Nullable AddCollateralRequestBody addCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     addOffExchangeRequestBuilder(
-                                            addCollateralRequestBody, idempotencyKey))
+                                            addCollateralRequestBody, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return addOffExchangeRequestBuilder(
-                                                    addCollateralRequestBody, idempotencyKey);
+                                                    addCollateralRequestBody,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -157,7 +271,12 @@ public class OffExchangesApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -175,17 +294,39 @@ public class OffExchangesApi {
                                             getApiException("addOffExchange", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -206,7 +347,9 @@ public class OffExchangesApi {
     }
 
     private HttpRequest.Builder addOffExchangeRequestBuilder(
-            AddCollateralRequestBody addCollateralRequestBody, String idempotencyKey)
+            @jakarta.annotation.Nullable AddCollateralRequestBody addCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -232,11 +375,15 @@ public class OffExchangesApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Find a specific collateral exchange account Returns a collateral account by
      * mainExchangeAccountId. Learn more about Fireblocks Off Exchange in the following
@@ -249,18 +396,35 @@ public class OffExchangesApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ExchangeAccount>> getOffExchangeCollateralAccounts(
-            String mainExchangeAccountId) {
+            @jakarta.annotation.Nonnull String mainExchangeAccountId) {
+        return getOffExchangeCollateralAccounts(mainExchangeAccountId, null);
+    }
+
+    /**
+     * Find a specific collateral exchange account Returns a collateral account by
+     * mainExchangeAccountId. Learn more about Fireblocks Off Exchange in the following
+     * [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param mainExchangeAccountId The id of the main exchange account for which the requested
+     *     collateral account is associated with (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ExchangeAccount&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ExchangeAccount>> getOffExchangeCollateralAccounts(
+            @jakarta.annotation.Nonnull String mainExchangeAccountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getOffExchangeCollateralAccountsRequestBuilder(
-                                            mainExchangeAccountId))
+                                            mainExchangeAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getOffExchangeCollateralAccountsRequestBuilder(
-                                                    mainExchangeAccountId);
+                                                    mainExchangeAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -271,7 +435,12 @@ public class OffExchangesApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -291,17 +460,39 @@ public class OffExchangesApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ExchangeAccount>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ExchangeAccount>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ExchangeAccount>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ExchangeAccount responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ExchangeAccount>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ExchangeAccount>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -320,7 +511,8 @@ public class OffExchangesApi {
     }
 
     private HttpRequest.Builder getOffExchangeCollateralAccountsRequestBuilder(
-            String mainExchangeAccountId) throws ApiException {
+            @jakarta.annotation.Nonnull String mainExchangeAccountId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getOffExchangeCollateralAccounts", "mainExchangeAccountId", mainExchangeAccountId);
 
@@ -340,11 +532,15 @@ public class OffExchangesApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get Settlements Transactions Get settlements transactions from exchange. Learn more about
      * Fireblocks Off Exchange in the following
@@ -356,18 +552,37 @@ public class OffExchangesApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ExchangeSettlementTransactionsResponse>>
-            getOffExchangeSettlementTransactions(String mainExchangeAccountId) {
+            getOffExchangeSettlementTransactions(
+                    @jakarta.annotation.Nonnull String mainExchangeAccountId) {
+        return getOffExchangeSettlementTransactions(mainExchangeAccountId, null);
+    }
+
+    /**
+     * Get Settlements Transactions Get settlements transactions from exchange. Learn more about
+     * Fireblocks Off Exchange in the following
+     * [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param mainExchangeAccountId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ExchangeSettlementTransactionsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ExchangeSettlementTransactionsResponse>>
+            getOffExchangeSettlementTransactions(
+                    @jakarta.annotation.Nonnull String mainExchangeAccountId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getOffExchangeSettlementTransactionsRequestBuilder(
-                                            mainExchangeAccountId))
+                                            mainExchangeAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getOffExchangeSettlementTransactionsRequestBuilder(
-                                                    mainExchangeAccountId);
+                                                    mainExchangeAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -378,7 +593,12 @@ public class OffExchangesApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -398,17 +618,41 @@ public class OffExchangesApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ExchangeSettlementTransactionsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ExchangeSettlementTransactionsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ExchangeSettlementTransactionsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ExchangeSettlementTransactionsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ExchangeSettlementTransactionsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ExchangeSettlementTransactionsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -430,7 +674,8 @@ public class OffExchangesApi {
     }
 
     private HttpRequest.Builder getOffExchangeSettlementTransactionsRequestBuilder(
-            String mainExchangeAccountId) throws ApiException {
+            @jakarta.annotation.Nonnull String mainExchangeAccountId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getOffExchangeSettlementTransactions",
                 "mainExchangeAccountId",
@@ -465,11 +710,15 @@ public class OffExchangesApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove Collateral Remove collateral, create withdraw request. Learn more about Fireblocks Off
      * Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
@@ -483,18 +732,41 @@ public class OffExchangesApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateTransactionResponse>> removeOffExchange(
-            RemoveCollateralRequestBody removeCollateralRequestBody, String idempotencyKey) {
+            @jakarta.annotation.Nullable RemoveCollateralRequestBody removeCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return removeOffExchange(removeCollateralRequestBody, idempotencyKey, null);
+    }
+
+    /**
+     * Remove Collateral Remove collateral, create withdraw request. Learn more about Fireblocks Off
+     * Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
+     * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param removeCollateralRequestBody (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateTransactionResponse>> removeOffExchange(
+            @jakarta.annotation.Nullable RemoveCollateralRequestBody removeCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     removeOffExchangeRequestBuilder(
-                                            removeCollateralRequestBody, idempotencyKey))
+                                            removeCollateralRequestBody, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return removeOffExchangeRequestBuilder(
-                                                    removeCollateralRequestBody, idempotencyKey);
+                                                    removeCollateralRequestBody,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -505,7 +777,12 @@ public class OffExchangesApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -523,17 +800,39 @@ public class OffExchangesApi {
                                             getApiException("removeOffExchange", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -554,7 +853,9 @@ public class OffExchangesApi {
     }
 
     private HttpRequest.Builder removeOffExchangeRequestBuilder(
-            RemoveCollateralRequestBody removeCollateralRequestBody, String idempotencyKey)
+            @jakarta.annotation.Nullable RemoveCollateralRequestBody removeCollateralRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -580,11 +881,15 @@ public class OffExchangesApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create Settlement for a Trader Create settlement for a trader. Learn more about Fireblocks
      * Off Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
@@ -598,18 +903,39 @@ public class OffExchangesApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SettlementResponse>> settleOffExchangeTrades(
-            SettlementRequestBody settlementRequestBody, String idempotencyKey) {
+            @jakarta.annotation.Nullable SettlementRequestBody settlementRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return settleOffExchangeTrades(settlementRequestBody, idempotencyKey, null);
+    }
+
+    /**
+     * Create Settlement for a Trader Create settlement for a trader. Learn more about Fireblocks
+     * Off Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
+     * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param settlementRequestBody (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SettlementResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SettlementResponse>> settleOffExchangeTrades(
+            @jakarta.annotation.Nullable SettlementRequestBody settlementRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     settleOffExchangeTradesRequestBuilder(
-                                            settlementRequestBody, idempotencyKey))
+                                            settlementRequestBody, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return settleOffExchangeTradesRequestBuilder(
-                                                    settlementRequestBody, idempotencyKey);
+                                                    settlementRequestBody, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -620,7 +946,12 @@ public class OffExchangesApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -639,17 +970,39 @@ public class OffExchangesApi {
                                                     "settleOffExchangeTrades", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SettlementResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SettlementResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SettlementResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SettlementResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SettlementResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SettlementResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -668,7 +1021,9 @@ public class OffExchangesApi {
     }
 
     private HttpRequest.Builder settleOffExchangeTradesRequestBuilder(
-            SettlementRequestBody settlementRequestBody, String idempotencyKey)
+            @jakarta.annotation.Nullable SettlementRequestBody settlementRequestBody,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -694,6 +1049,9 @@ public class OffExchangesApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

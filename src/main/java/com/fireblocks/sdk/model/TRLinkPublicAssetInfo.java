@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Public asset information with limited properties for API consumption */
 @JsonPropertyOrder({
@@ -34,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkPublicAssetInfo {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -55,19 +58,18 @@ public class TRLinkPublicAssetInfo {
     @jakarta.annotation.Nonnull private BigDecimal decimals;
 
     public static final String JSON_PROPERTY_ISSUER_ADDRESS = "issuerAddress";
-    @jakarta.annotation.Nullable private String issuerAddress;
+    private JsonNullable<String> issuerAddress = JsonNullable.<String>undefined();
 
     public TRLinkPublicAssetInfo() {}
 
     @JsonCreator
     public TRLinkPublicAssetInfo(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET, required = true) String nativeAsset,
-            @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true) BigDecimal decimals) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_NATIVE_ASSET) String nativeAsset,
+            @JsonProperty(JSON_PROPERTY_DECIMALS) BigDecimal decimals) {
         this.id = id;
         this.name = name;
         this.type = type;
@@ -87,13 +89,13 @@ public class TRLinkPublicAssetInfo {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -110,13 +112,13 @@ public class TRLinkPublicAssetInfo {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -133,13 +135,13 @@ public class TRLinkPublicAssetInfo {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -157,13 +159,13 @@ public class TRLinkPublicAssetInfo {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -180,13 +182,13 @@ public class TRLinkPublicAssetInfo {
      * @return nativeAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNativeAsset() {
         return nativeAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNativeAsset(@jakarta.annotation.Nonnull String nativeAsset) {
         this.nativeAsset = nativeAsset;
@@ -203,20 +205,20 @@ public class TRLinkPublicAssetInfo {
      * @return decimals
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDecimals(@jakarta.annotation.Nonnull BigDecimal decimals) {
         this.decimals = decimals;
     }
 
     public TRLinkPublicAssetInfo issuerAddress(@jakarta.annotation.Nullable String issuerAddress) {
-        this.issuerAddress = issuerAddress;
+        this.issuerAddress = JsonNullable.<String>of(issuerAddress);
         return this;
     }
 
@@ -226,16 +228,24 @@ public class TRLinkPublicAssetInfo {
      * @return issuerAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getIssuerAddress() {
+        return issuerAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getIssuerAddress_JsonNullable() {
         return issuerAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setIssuerAddress(@jakarta.annotation.Nullable String issuerAddress) {
+    public void setIssuerAddress_JsonNullable(JsonNullable<String> issuerAddress) {
         this.issuerAddress = issuerAddress;
+    }
+
+    public void setIssuerAddress(@jakarta.annotation.Nullable String issuerAddress) {
+        this.issuerAddress = JsonNullable.<String>of(issuerAddress);
     }
 
     /** Return true if this TRLinkPublicAssetInfo object is equal to o. */
@@ -254,12 +264,35 @@ public class TRLinkPublicAssetInfo {
                 && Objects.equals(this.contractAddress, trLinkPublicAssetInfo.contractAddress)
                 && Objects.equals(this.nativeAsset, trLinkPublicAssetInfo.nativeAsset)
                 && Objects.equals(this.decimals, trLinkPublicAssetInfo.decimals)
-                && Objects.equals(this.issuerAddress, trLinkPublicAssetInfo.issuerAddress);
+                && equalsNullable(this.issuerAddress, trLinkPublicAssetInfo.issuerAddress);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, type, contractAddress, nativeAsset, decimals, issuerAddress);
+        return Objects.hash(
+                id,
+                name,
+                type,
+                contractAddress,
+                nativeAsset,
+                decimals,
+                hashCodeNullable(issuerAddress));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -282,10 +315,7 @@ public class TRLinkPublicAssetInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -324,14 +354,18 @@ public class TRLinkPublicAssetInfo {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -342,6 +376,7 @@ public class TRLinkPublicAssetInfo {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -352,6 +387,7 @@ public class TRLinkPublicAssetInfo {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -362,6 +398,7 @@ public class TRLinkPublicAssetInfo {
         if (getNativeAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snativeAsset%s=%s",
                             prefix,
                             suffix,
@@ -372,6 +409,7 @@ public class TRLinkPublicAssetInfo {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,
@@ -382,6 +420,7 @@ public class TRLinkPublicAssetInfo {
         if (getIssuerAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerAddress%s=%s",
                             prefix,
                             suffix,

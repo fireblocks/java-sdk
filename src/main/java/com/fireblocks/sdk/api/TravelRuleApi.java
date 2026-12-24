@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -32,6 +33,8 @@ import com.fireblocks.sdk.model.TravelRuleVaspForVault;
 import com.fireblocks.sdk.model.TrustProofOfAddressCreateResponse;
 import com.fireblocks.sdk.model.TrustProofOfAddressRequest;
 import com.fireblocks.sdk.model.TrustProofOfAddressResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -42,6 +45,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -53,19 +57,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TravelRuleApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TravelRuleApi(ApiClient apiClient) {
@@ -88,11 +113,22 @@ public class TravelRuleApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -128,6 +164,61 @@ public class TravelRuleApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create Trust Network Proof of Address Creates a cryptographic proof of address ownership for
      * TRUST network.
      *
@@ -140,18 +231,43 @@ public class TravelRuleApi {
      */
     public CompletableFuture<ApiResponse<TrustProofOfAddressCreateResponse>>
             createTrustProofOfAddress(
-                    TrustProofOfAddressRequest trustProofOfAddressRequest, String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TrustProofOfAddressRequest trustProofOfAddressRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTrustProofOfAddress(trustProofOfAddressRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create Trust Network Proof of Address Creates a cryptographic proof of address ownership for
+     * TRUST network.
+     *
+     * @param trustProofOfAddressRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TrustProofOfAddressCreateResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TrustProofOfAddressCreateResponse>>
+            createTrustProofOfAddress(
+                    @jakarta.annotation.Nonnull
+                            TrustProofOfAddressRequest trustProofOfAddressRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createTrustProofOfAddressRequestBuilder(
-                                            trustProofOfAddressRequest, idempotencyKey))
+                                            trustProofOfAddressRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTrustProofOfAddressRequestBuilder(
-                                                    trustProofOfAddressRequest, idempotencyKey);
+                                                    trustProofOfAddressRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -162,7 +278,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -181,17 +302,40 @@ public class TravelRuleApi {
                                                     "createTrustProofOfAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TrustProofOfAddressCreateResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TrustProofOfAddressCreateResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TrustProofOfAddressCreateResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TrustProofOfAddressCreateResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TrustProofOfAddressCreateResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TrustProofOfAddressCreateResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -213,7 +357,9 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder createTrustProofOfAddressRequestBuilder(
-            TrustProofOfAddressRequest trustProofOfAddressRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull TrustProofOfAddressRequest trustProofOfAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTrustProofOfAddress",
@@ -243,11 +389,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Retrieve Trust Network Proof of Address Signature Retrieves the TRUST-compatible encoded
      * signature for a proof of address transaction. Send this signature directly to TRUST for
@@ -258,17 +408,32 @@ public class TravelRuleApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TrustProofOfAddressResponse>> getTrustProofOfAddress(
-            UUID transactionId) {
+            @jakarta.annotation.Nonnull UUID transactionId) {
+        return getTrustProofOfAddress(transactionId, null);
+    }
+
+    /**
+     * Retrieve Trust Network Proof of Address Signature Retrieves the TRUST-compatible encoded
+     * signature for a proof of address transaction. Send this signature directly to TRUST for
+     * verification.
+     *
+     * @param transactionId Fireblocks transaction ID (UUID format) (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TrustProofOfAddressResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TrustProofOfAddressResponse>> getTrustProofOfAddress(
+            @jakarta.annotation.Nonnull UUID transactionId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTrustProofOfAddressRequestBuilder(transactionId))
+                                    getTrustProofOfAddressRequestBuilder(transactionId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTrustProofOfAddressRequestBuilder(
-                                                    transactionId);
+                                                    transactionId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -279,7 +444,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -298,17 +468,39 @@ public class TravelRuleApi {
                                                     "getTrustProofOfAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TrustProofOfAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TrustProofOfAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TrustProofOfAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TrustProofOfAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TrustProofOfAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TrustProofOfAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -328,7 +520,8 @@ public class TravelRuleApi {
         }
     }
 
-    private HttpRequest.Builder getTrustProofOfAddressRequestBuilder(UUID transactionId)
+    private HttpRequest.Builder getTrustProofOfAddressRequestBuilder(
+            @jakarta.annotation.Nonnull UUID transactionId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTrustProofOfAddress", "transactionId", transactionId.toString());
@@ -347,11 +540,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get VASP details Get VASP Details. Returns information about a VASP that has the specified
      * DID. The response may contain fields that are not documented in the schema below. Clients
@@ -363,21 +560,45 @@ public class TravelRuleApi {
      *     &#x60;all&#x60;. Most field names return exactly the requested field. A few behave
      *     differently: &#x60;documents&#x60; and &#x60;ddq&#x60; return a small default set of
      *     identifying fields instead of the requested one, and &#x60;travelRule_EMAIL&#x60; returns
-     *     an empty object. An unrecognised field name causes an error. (optional
+     *     an empty object. An unrecognised field name causes an error. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleVASP&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TravelRuleVASP>> getVASPByDID(
-            String did, List<String> fields) {
+            @jakarta.annotation.Nonnull String did,
+            @jakarta.annotation.Nullable List<String> fields) {
+        return getVASPByDID(did, fields, null);
+    }
+
+    /**
+     * Get VASP details Get VASP Details. Returns information about a VASP that has the specified
+     * DID. The response may contain fields that are not documented in the schema below. Clients
+     * must ignore unrecognised fields rather than failing to deserialize.
+     *
+     * @param did The Decentralized Identifier (DID) of the VASP. (required)
+     * @param fields The VASP fields to return. Optional. If omitted, or supplied with an empty
+     *     value, the complete VASP record is returned, which is the same as passing
+     *     &#x60;all&#x60;. Most field names return exactly the requested field. A few behave
+     *     differently: &#x60;documents&#x60; and &#x60;ddq&#x60; return a small default set of
+     *     identifying fields instead of the requested one, and &#x60;travelRule_EMAIL&#x60; returns
+     *     an empty object. An unrecognised field name causes an error. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleVASP&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleVASP>> getVASPByDID(
+            @jakarta.annotation.Nonnull String did,
+            @jakarta.annotation.Nullable List<String> fields,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getVASPByDIDRequestBuilder(did, fields))
+                                    getVASPByDIDRequestBuilder(did, fields, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getVASPByDIDRequestBuilder(did, fields);
+                                            return getVASPByDIDRequestBuilder(did, fields, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -388,7 +609,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -406,17 +632,39 @@ public class TravelRuleApi {
                                             getApiException("getVASPByDID", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleVASP>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleVASP>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TravelRuleVASP>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleVASP responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleVASP>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TravelRuleVASP>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -434,7 +682,10 @@ public class TravelRuleApi {
         }
     }
 
-    private HttpRequest.Builder getVASPByDIDRequestBuilder(String did, List<String> fields)
+    private HttpRequest.Builder getVASPByDIDRequestBuilder(
+            @jakarta.annotation.Nonnull String did,
+            @jakarta.annotation.Nullable List<String> fields,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getVASPByDID", "did", did);
 
@@ -468,11 +719,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get All VASPs Get All VASPs. Returns a list of VASPs. VASPs can be searched and sorted. Each
      * VASP in the response may contain fields that are not documented in the schema below. Clients
@@ -487,7 +742,7 @@ public class TravelRuleApi {
      *     exactly the requested field. A few behave differently: &#x60;documents&#x60; and
      *     &#x60;ddq&#x60; return a small default set of identifying fields instead of the requested
      *     one, and &#x60;travelRule_EMAIL&#x60; returns an empty object. An unrecognised field name
-     *     causes an error. (optional
+     *     causes an error. (optional)
      * @param search Search query (optional)
      * @param reviewValue Filter by the VASP&#39;s review status. Possible values include:
      *     \&quot;TRUSTED\&quot;, \&quot;BLOCKED\&quot;, \&quot;MANUAL\&quot;, or
@@ -499,12 +754,49 @@ public class TravelRuleApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TravelRuleGetAllVASPsResponse>> getVASPs(
-            String order,
-            BigDecimal pageSize,
-            List<String> fields,
-            String search,
-            String reviewValue,
-            String pageCursor) {
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> fields,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String reviewValue,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getVASPs(order, pageSize, fields, search, reviewValue, pageCursor, null);
+    }
+
+    /**
+     * Get All VASPs Get All VASPs. Returns a list of VASPs. VASPs can be searched and sorted. Each
+     * VASP in the response may contain fields that are not documented in the schema below. Clients
+     * must ignore unrecognised fields rather than failing to deserialize.
+     *
+     * @param order Field to order by (optional)
+     * @param pageSize Records per page (optional, default to 500)
+     * @param fields The VASP fields to return. Optional. If omitted, each VASP is returned with a
+     *     default subset of six fields: &#x60;did&#x60;, &#x60;name&#x60;, &#x60;website&#x60;,
+     *     &#x60;logo&#x60;, &#x60;incorporationCountry&#x60; and &#x60;jurisdictions&#x60;. Pass
+     *     &#x60;all&#x60; to return the complete record for each VASP. Most field names return
+     *     exactly the requested field. A few behave differently: &#x60;documents&#x60; and
+     *     &#x60;ddq&#x60; return a small default set of identifying fields instead of the requested
+     *     one, and &#x60;travelRule_EMAIL&#x60; returns an empty object. An unrecognised field name
+     *     causes an error. (optional)
+     * @param search Search query (optional)
+     * @param reviewValue Filter by the VASP&#39;s review status. Possible values include:
+     *     \&quot;TRUSTED\&quot;, \&quot;BLOCKED\&quot;, \&quot;MANUAL\&quot;, or
+     *     \&quot;NULL\&quot;. When provided, only VASPs that match the specified reviewValue will
+     *     be returned (i.e., VASPs that have already been reviewed to this status). (optional)
+     * @param pageCursor Cursor for pagination. When provided, the response will include the next
+     *     page of results. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleGetAllVASPsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleGetAllVASPsResponse>> getVASPs(
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> fields,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String reviewValue,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -515,7 +807,8 @@ public class TravelRuleApi {
                                             fields,
                                             search,
                                             reviewValue,
-                                            pageCursor))
+                                            pageCursor,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -525,7 +818,8 @@ public class TravelRuleApi {
                                                     fields,
                                                     search,
                                                     reviewValue,
-                                                    pageCursor);
+                                                    pageCursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -536,7 +830,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -554,17 +853,39 @@ public class TravelRuleApi {
                                             getApiException("getVASPs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleGetAllVASPsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleGetAllVASPsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TravelRuleGetAllVASPsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleGetAllVASPsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleGetAllVASPsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TravelRuleGetAllVASPsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -585,12 +906,13 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder getVASPsRequestBuilder(
-            String order,
-            BigDecimal pageSize,
-            List<String> fields,
-            String search,
-            String reviewValue,
-            String pageCursor)
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> fields,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String reviewValue,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -631,11 +953,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get assigned VASP to vault Get assigned VASP Did for a specific vault. Returns empty string
      * vaspDid value in response if none assigned.
@@ -645,16 +971,31 @@ public class TravelRuleApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TravelRuleVaspForVault>> getVaspForVault(
-            String vaultAccountId) {
+            @jakarta.annotation.Nonnull String vaultAccountId) {
+        return getVaspForVault(vaultAccountId, null);
+    }
+
+    /**
+     * Get assigned VASP to vault Get assigned VASP Did for a specific vault. Returns empty string
+     * vaspDid value in response if none assigned.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleVaspForVault&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleVaspForVault>> getVaspForVault(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getVaspForVaultRequestBuilder(vaultAccountId))
+                                    getVaspForVaultRequestBuilder(vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getVaspForVaultRequestBuilder(vaultAccountId);
+                                            return getVaspForVaultRequestBuilder(
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -665,7 +1006,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -683,17 +1029,39 @@ public class TravelRuleApi {
                                             getApiException("getVaspForVault", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleVaspForVault>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleVaspForVault>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TravelRuleVaspForVault>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleVaspForVault responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleVaspForVault>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TravelRuleVaspForVault>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -713,7 +1081,8 @@ public class TravelRuleApi {
         }
     }
 
-    private HttpRequest.Builder getVaspForVaultRequestBuilder(String vaultAccountId)
+    private HttpRequest.Builder getVaspForVaultRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaspForVault", "vaultAccountId", vaultAccountId);
@@ -733,11 +1102,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Assign VASP to vault Sets the VASP Did for a specific vault. Pass empty string to remove
      * existing one.
@@ -751,22 +1124,47 @@ public class TravelRuleApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TravelRuleVaspForVault>> setVaspForVault(
-            TravelRuleVaspForVault travelRuleVaspForVault,
-            String vaultAccountId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TravelRuleVaspForVault travelRuleVaspForVault,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setVaspForVault(travelRuleVaspForVault, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Assign VASP to vault Sets the VASP Did for a specific vault. Pass empty string to remove
+     * existing one.
+     *
+     * @param travelRuleVaspForVault (required)
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleVaspForVault&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleVaspForVault>> setVaspForVault(
+            @jakarta.annotation.Nonnull TravelRuleVaspForVault travelRuleVaspForVault,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setVaspForVaultRequestBuilder(
-                                            travelRuleVaspForVault, vaultAccountId, idempotencyKey))
+                                            travelRuleVaspForVault,
+                                            vaultAccountId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setVaspForVaultRequestBuilder(
                                                     travelRuleVaspForVault,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -777,7 +1175,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -795,17 +1198,39 @@ public class TravelRuleApi {
                                             getApiException("setVaspForVault", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleVaspForVault>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleVaspForVault>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TravelRuleVaspForVault>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleVaspForVault responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleVaspForVault>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TravelRuleVaspForVault>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -826,9 +1251,10 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder setVaspForVaultRequestBuilder(
-            TravelRuleVaspForVault travelRuleVaspForVault,
-            String vaultAccountId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TravelRuleVaspForVault travelRuleVaspForVault,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setVaspForVault", "travelRuleVaspForVault", travelRuleVaspForVault);
@@ -861,11 +1287,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Add jsonDidKey to VASP details Update VASP Details. Updates a VASP with the provided
      * parameters. Use this endpoint to add your public jsonDIDkey generated by Notabene.
@@ -878,18 +1308,40 @@ public class TravelRuleApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TravelRuleUpdateVASPDetails>> updateVasp(
-            TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails, String idempotencyKey) {
+            @jakarta.annotation.Nonnull TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateVasp(travelRuleUpdateVASPDetails, idempotencyKey, null);
+    }
+
+    /**
+     * Add jsonDidKey to VASP details Update VASP Details. Updates a VASP with the provided
+     * parameters. Use this endpoint to add your public jsonDIDkey generated by Notabene.
+     *
+     * @param travelRuleUpdateVASPDetails (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleUpdateVASPDetails&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleUpdateVASPDetails>> updateVasp(
+            @jakarta.annotation.Nonnull TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateVaspRequestBuilder(
-                                            travelRuleUpdateVASPDetails, idempotencyKey))
+                                            travelRuleUpdateVASPDetails, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateVaspRequestBuilder(
-                                                    travelRuleUpdateVASPDetails, idempotencyKey);
+                                                    travelRuleUpdateVASPDetails,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -900,7 +1352,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -918,17 +1375,39 @@ public class TravelRuleApi {
                                             getApiException("updateVasp", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleUpdateVASPDetails>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleUpdateVASPDetails>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TravelRuleUpdateVASPDetails>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleUpdateVASPDetails responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleUpdateVASPDetails>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TravelRuleUpdateVASPDetails>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -949,7 +1428,9 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder updateVaspRequestBuilder(
-            TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails, String idempotencyKey)
+            @jakarta.annotation.Nonnull TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateVasp", "travelRuleUpdateVASPDetails", travelRuleUpdateVASPDetails);
@@ -977,11 +1458,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Validate Full Travel Rule Transaction Validate Full Travel Rule transactions. Checks for all
      * required information on the originator and beneficiary VASPs.
@@ -993,7 +1478,7 @@ public class TravelRuleApi {
      *     tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for
      *     backward compatibility. **Note:** The default value for the &#x60;notation&#x60;
      *     parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your
-     *     integrations accordingly. (optional
+     *     integrations accordingly. (optional)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
      *     times with the same idempotency key, the server will return the same response as the
      *     first request. The idempotency key is valid for 24 hours. (optional)
@@ -1002,10 +1487,42 @@ public class TravelRuleApi {
      */
     public CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>>
             validateFullTravelRuleTransaction(
-                    TravelRuleValidateFullTransactionRequest
-                            travelRuleValidateFullTransactionRequest,
-                    List<String> notation,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TravelRuleValidateFullTransactionRequest
+                                    travelRuleValidateFullTransactionRequest,
+                    @jakarta.annotation.Nullable List<String> notation,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return validateFullTravelRuleTransaction(
+                travelRuleValidateFullTransactionRequest, notation, idempotencyKey, null);
+    }
+
+    /**
+     * Validate Full Travel Rule Transaction Validate Full Travel Rule transactions. Checks for all
+     * required information on the originator and beneficiary VASPs.
+     *
+     * @param travelRuleValidateFullTransactionRequest (required)
+     * @param notation Specifies the notation of the transaction. Possible values are: -
+     *     &#x60;notabene&#x60;: Uses Notabene notation (default behavior). -
+     *     &#x60;fireblocks&#x60;: Uses Fireblocks notation, with automatic translation of asset
+     *     tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for
+     *     backward compatibility. **Note:** The default value for the &#x60;notation&#x60;
+     *     parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your
+     *     integrations accordingly. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleValidateTransactionResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>>
+            validateFullTravelRuleTransaction(
+                    @jakarta.annotation.Nonnull
+                            TravelRuleValidateFullTransactionRequest
+                                    travelRuleValidateFullTransactionRequest,
+                    @jakarta.annotation.Nullable List<String> notation,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1013,14 +1530,16 @@ public class TravelRuleApi {
                                     validateFullTravelRuleTransactionRequestBuilder(
                                             travelRuleValidateFullTransactionRequest,
                                             notation,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return validateFullTravelRuleTransactionRequestBuilder(
                                                     travelRuleValidateFullTransactionRequest,
                                                     notation,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1031,7 +1550,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1051,17 +1575,41 @@ public class TravelRuleApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleValidateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleValidateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TravelRuleValidateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleValidateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleValidateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        TravelRuleValidateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1083,9 +1631,12 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder validateFullTravelRuleTransactionRequestBuilder(
-            TravelRuleValidateFullTransactionRequest travelRuleValidateFullTransactionRequest,
-            List<String> notation,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TravelRuleValidateFullTransactionRequest
+                            travelRuleValidateFullTransactionRequest,
+            @jakarta.annotation.Nullable List<String> notation,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "validateFullTravelRuleTransaction",
@@ -1132,11 +1683,15 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Validate Travel Rule Transaction Validate Travel Rule transactions. Checks what beneficiary
      * VASP details are required by your jurisdiction and the beneficiary&#39;s jurisdiction.
@@ -1157,7 +1712,7 @@ public class TravelRuleApi {
      *     tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for
      *     backward compatibility. **Note:** The default value for the &#x60;notation&#x60;
      *     parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your
-     *     integrations accordingly. (optional
+     *     integrations accordingly. (optional)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
      *     times with the same idempotency key, the server will return the same response as the
      *     first request. The idempotency key is valid for 24 hours. (optional)
@@ -1168,9 +1723,53 @@ public class TravelRuleApi {
     @Deprecated
     public CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>>
             validateTravelRuleTransaction(
-                    TravelRuleValidateTransactionRequest travelRuleValidateTransactionRequest,
-                    List<String> notation,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TravelRuleValidateTransactionRequest
+                                    travelRuleValidateTransactionRequest,
+                    @jakarta.annotation.Nullable List<String> notation,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return validateTravelRuleTransaction(
+                travelRuleValidateTransactionRequest, notation, idempotencyKey, null);
+    }
+
+    /**
+     * Validate Travel Rule Transaction Validate Travel Rule transactions. Checks what beneficiary
+     * VASP details are required by your jurisdiction and the beneficiary&#39;s jurisdiction.
+     * **Deprecation Notice** This endpoint will be deprecated soon in favor of the [validate
+     * full](https://developers.fireblocks.com/reference/validatefulltravelruletransaction)
+     * endpoint. Please update your integrations to use the [validate
+     * full](https://developers.fireblocks.com/reference/validatefulltravelruletransaction) endpoint
+     * to ensure compatibility with future releases. Checks what beneficiary VASP details are
+     * required by your jurisdiction and the beneficiary&#39;s jurisdiction. Learn more about
+     * Fireblocks Travel Rule management in the following
+     * [guide](https://developers.fireblocks.com/docs/define-travel-rule-policies). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param travelRuleValidateTransactionRequest (required)
+     * @param notation Specifies the notation of the transaction. Possible values are: -
+     *     &#x60;notabene&#x60;: Uses Notabene notation (default behavior). -
+     *     &#x60;fireblocks&#x60;: Uses Fireblocks notation, with automatic translation of asset
+     *     tickers and amounts. - &#x60;&lt;none&gt;&#x60;: Defaults to &#x60;notabene&#x60; for
+     *     backward compatibility. **Note:** The default value for the &#x60;notation&#x60;
+     *     parameter will change from &#x60;notabene&#x60; to &#x60;fireblocks&#x60; Update your
+     *     integrations accordingly. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TravelRuleValidateTransactionResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
+     */
+    @Deprecated
+    public CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>>
+            validateTravelRuleTransaction(
+                    @jakarta.annotation.Nonnull
+                            TravelRuleValidateTransactionRequest
+                                    travelRuleValidateTransactionRequest,
+                    @jakarta.annotation.Nullable List<String> notation,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1178,14 +1777,16 @@ public class TravelRuleApi {
                                     validateTravelRuleTransactionRequestBuilder(
                                             travelRuleValidateTransactionRequest,
                                             notation,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return validateTravelRuleTransactionRequestBuilder(
                                                     travelRuleValidateTransactionRequest,
                                                     notation,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1196,7 +1797,12 @@ public class TravelRuleApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1216,17 +1822,41 @@ public class TravelRuleApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TravelRuleValidateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TravelRuleValidateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TravelRuleValidateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TravelRuleValidateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TravelRuleValidateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        TravelRuleValidateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1248,9 +1878,11 @@ public class TravelRuleApi {
     }
 
     private HttpRequest.Builder validateTravelRuleTransactionRequestBuilder(
-            TravelRuleValidateTransactionRequest travelRuleValidateTransactionRequest,
-            List<String> notation,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TravelRuleValidateTransactionRequest travelRuleValidateTransactionRequest,
+            @jakarta.annotation.Nullable List<String> notation,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "validateTravelRuleTransaction",
@@ -1296,6 +1928,9 @@ public class TravelRuleApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

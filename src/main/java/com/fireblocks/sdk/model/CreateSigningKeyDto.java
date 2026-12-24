@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateSigningKeyDto {
     public static final String JSON_PROPERTY_SIGNING_DEVICE_KEY_ID = "signingDeviceKeyId";
     @jakarta.annotation.Nonnull private String signingDeviceKeyId;
@@ -48,12 +48,9 @@ public class CreateSigningKeyDto {
 
     @JsonCreator
     public CreateSigningKeyDto(
-            @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
-                    String signingDeviceKeyId,
-            @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT_PEM, required = true)
-                    String signedCertPem,
-            @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
-                    String agentUserId) {
+            @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID) String signingDeviceKeyId,
+            @JsonProperty(JSON_PROPERTY_SIGNED_CERT_PEM) String signedCertPem,
+            @JsonProperty(JSON_PROPERTY_AGENT_USER_ID) String agentUserId) {
         this.signingDeviceKeyId = signingDeviceKeyId;
         this.signedCertPem = signedCertPem;
         this.agentUserId = agentUserId;
@@ -71,13 +68,13 @@ public class CreateSigningKeyDto {
      * @return signingDeviceKeyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSigningDeviceKeyId() {
         return signingDeviceKeyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSigningDeviceKeyId(@jakarta.annotation.Nonnull String signingDeviceKeyId) {
         this.signingDeviceKeyId = signingDeviceKeyId;
@@ -95,13 +92,13 @@ public class CreateSigningKeyDto {
      * @return signedCertPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT_PEM)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSignedCertPem() {
         return signedCertPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT_PEM)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignedCertPem(@jakarta.annotation.Nonnull String signedCertPem) {
         this.signedCertPem = signedCertPem;
@@ -118,13 +115,13 @@ public class CreateSigningKeyDto {
      * @return agentUserId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAgentUserId() {
         return agentUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAgentUserId(@jakarta.annotation.Nonnull String agentUserId) {
         this.agentUserId = agentUserId;
@@ -142,13 +139,13 @@ public class CreateSigningKeyDto {
      * @return proofOfOwnership
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROOF_OF_OWNERSHIP)
+    @JsonProperty(value = JSON_PROPERTY_PROOF_OF_OWNERSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CreateSigningKeyDtoProofOfOwnership getProofOfOwnership() {
         return proofOfOwnership;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROOF_OF_OWNERSHIP)
+    @JsonProperty(value = JSON_PROPERTY_PROOF_OF_OWNERSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProofOfOwnership(
             @jakarta.annotation.Nullable CreateSigningKeyDtoProofOfOwnership proofOfOwnership) {
@@ -195,10 +192,7 @@ public class CreateSigningKeyDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -237,6 +231,7 @@ public class CreateSigningKeyDto {
         if (getSigningDeviceKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigningDeviceKeyId%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +242,7 @@ public class CreateSigningKeyDto {
         if (getSignedCertPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignedCertPem%s=%s",
                             prefix,
                             suffix,
@@ -257,6 +253,7 @@ public class CreateSigningKeyDto {
         if (getAgentUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sagentUserId%s=%s",
                             prefix,
                             suffix,

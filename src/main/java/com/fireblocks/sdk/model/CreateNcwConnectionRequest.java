@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateNcwConnectionRequest {
     public static final String JSON_PROPERTY_NCW_ID = "ncwId";
     @jakarta.annotation.Nonnull private String ncwId;
@@ -89,11 +89,10 @@ public class CreateNcwConnectionRequest {
 
     @JsonCreator
     public CreateNcwConnectionRequest(
-            @JsonProperty(value = JSON_PROPERTY_NCW_ID, required = true) String ncwId,
-            @JsonProperty(value = JSON_PROPERTY_NCW_ACCOUNT_ID, required = true)
-                    BigDecimal ncwAccountId,
-            @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true) FeeLevelEnum feeLevel,
-            @JsonProperty(value = JSON_PROPERTY_URI, required = true) String uri) {
+            @JsonProperty(JSON_PROPERTY_NCW_ID) String ncwId,
+            @JsonProperty(JSON_PROPERTY_NCW_ACCOUNT_ID) BigDecimal ncwAccountId,
+            @JsonProperty(JSON_PROPERTY_FEE_LEVEL) FeeLevelEnum feeLevel,
+            @JsonProperty(JSON_PROPERTY_URI) String uri) {
         this.ncwId = ncwId;
         this.ncwAccountId = ncwAccountId;
         this.feeLevel = feeLevel;
@@ -111,13 +110,13 @@ public class CreateNcwConnectionRequest {
      * @return ncwId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NCW_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNcwId() {
         return ncwId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NCW_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNcwId(@jakarta.annotation.Nonnull String ncwId) {
         this.ncwId = ncwId;
@@ -135,13 +134,13 @@ public class CreateNcwConnectionRequest {
      * @return ncwAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NCW_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getNcwAccountId() {
         return ncwAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NCW_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNcwAccountId(@jakarta.annotation.Nonnull BigDecimal ncwAccountId) {
         this.ncwAccountId = ncwAccountId;
@@ -158,13 +157,13 @@ public class CreateNcwConnectionRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeeLevel(@jakarta.annotation.Nonnull FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -181,13 +180,13 @@ public class CreateNcwConnectionRequest {
      * @return uri
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URI)
+    @JsonProperty(value = JSON_PROPERTY_URI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUri() {
         return uri;
     }
 
-    @JsonProperty(JSON_PROPERTY_URI)
+    @JsonProperty(value = JSON_PROPERTY_URI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUri(@jakarta.annotation.Nonnull String uri) {
         this.uri = uri;
@@ -213,13 +212,13 @@ public class CreateNcwConnectionRequest {
      * @return chainIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getChainIds() {
         return chainIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChainIds(@jakarta.annotation.Nullable List<String> chainIds) {
         this.chainIds = chainIds;
@@ -265,10 +264,7 @@ public class CreateNcwConnectionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -307,6 +303,7 @@ public class CreateNcwConnectionRequest {
         if (getNcwId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sncwId%s=%s",
                             prefix,
                             suffix,
@@ -317,6 +314,7 @@ public class CreateNcwConnectionRequest {
         if (getNcwAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sncwAccountId%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +325,7 @@ public class CreateNcwConnectionRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -337,6 +336,7 @@ public class CreateNcwConnectionRequest {
         if (getUri() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suri%s=%s",
                             prefix,
                             suffix,
@@ -348,13 +348,18 @@ public class CreateNcwConnectionRequest {
             for (int i = 0; i < getChainIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%schainIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getChainIds().get(i)))));
             }

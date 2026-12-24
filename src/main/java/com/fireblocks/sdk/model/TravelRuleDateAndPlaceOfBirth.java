@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleDateAndPlaceOfBirth {
     public static final String JSON_PROPERTY_DATE_OF_BIRTH = "dateOfBirth";
     @jakarta.annotation.Nullable private String dateOfBirth;
@@ -49,13 +49,13 @@ public class TravelRuleDateAndPlaceOfBirth {
      * @return dateOfBirth
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDateOfBirth() {
         return dateOfBirth;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDateOfBirth(@jakarta.annotation.Nullable String dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
@@ -73,13 +73,13 @@ public class TravelRuleDateAndPlaceOfBirth {
      * @return placeOfBirth
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PLACE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_PLACE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPlaceOfBirth() {
         return placeOfBirth;
     }
 
-    @JsonProperty(JSON_PROPERTY_PLACE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_PLACE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPlaceOfBirth(@jakarta.annotation.Nullable String placeOfBirth) {
         this.placeOfBirth = placeOfBirth;
@@ -120,10 +120,7 @@ public class TravelRuleDateAndPlaceOfBirth {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -162,6 +159,7 @@ public class TravelRuleDateAndPlaceOfBirth {
         if (getDateOfBirth() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateOfBirth%s=%s",
                             prefix,
                             suffix,
@@ -172,6 +170,7 @@ public class TravelRuleDateAndPlaceOfBirth {
         if (getPlaceOfBirth() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%splaceOfBirth%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SpeiBasicPaymentInfo {
     public static final String JSON_PROPERTY_SPEI_CLABE = "speiClabe";
     @jakarta.annotation.Nonnull private String speiClabe;
@@ -39,8 +39,7 @@ public class SpeiBasicPaymentInfo {
     public SpeiBasicPaymentInfo() {}
 
     @JsonCreator
-    public SpeiBasicPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_SPEI_CLABE, required = true) String speiClabe) {
+    public SpeiBasicPaymentInfo(@JsonProperty(JSON_PROPERTY_SPEI_CLABE) String speiClabe) {
         this.speiClabe = speiClabe;
     }
 
@@ -55,13 +54,13 @@ public class SpeiBasicPaymentInfo {
      * @return speiClabe
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SPEI_CLABE)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_CLABE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSpeiClabe() {
         return speiClabe;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPEI_CLABE)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_CLABE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSpeiClabe(@jakarta.annotation.Nonnull String speiClabe) {
         this.speiClabe = speiClabe;
@@ -78,13 +77,13 @@ public class SpeiBasicPaymentInfo {
      * @return speiName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPEI_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSpeiName() {
         return speiName;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPEI_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpeiName(@jakarta.annotation.Nullable String speiName) {
         this.speiName = speiName;
@@ -124,10 +123,7 @@ public class SpeiBasicPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +162,7 @@ public class SpeiBasicPaymentInfo {
         if (getSpeiClabe() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sspeiClabe%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +173,7 @@ public class SpeiBasicPaymentInfo {
         if (getSpeiName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sspeiName%s=%s",
                             prefix,
                             suffix,

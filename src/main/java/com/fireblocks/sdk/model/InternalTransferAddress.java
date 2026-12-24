@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class InternalTransferAddress {
     public static final String JSON_PROPERTY_EXTERNAL_ACCOUNT_ID = "externalAccountId";
     @jakarta.annotation.Nullable private String externalAccountId;
@@ -39,8 +39,7 @@ public class InternalTransferAddress {
     public InternalTransferAddress() {}
 
     @JsonCreator
-    public InternalTransferAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId) {
+    public InternalTransferAddress(@JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId) {
         this.accountId = accountId;
     }
 
@@ -57,13 +56,13 @@ public class InternalTransferAddress {
      * @return externalAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalAccountId() {
         return externalAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalAccountId(@jakarta.annotation.Nullable String externalAccountId) {
         this.externalAccountId = externalAccountId;
@@ -80,13 +79,13 @@ public class InternalTransferAddress {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -128,10 +127,7 @@ public class InternalTransferAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class InternalTransferAddress {
         if (getExternalAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalAccountId%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class InternalTransferAddress {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferOperationExecution {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nonnull private TransferOperationConfigParams input;
@@ -57,9 +57,8 @@ public class TransferOperationExecution {
 
     @JsonCreator
     public TransferOperationExecution(
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
-                    TransferOperationConfigParams input,
-            @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true) BigDecimal startedAt) {
+            @JsonProperty(JSON_PROPERTY_INPUT) TransferOperationConfigParams input,
+            @JsonProperty(JSON_PROPERTY_STARTED_AT) BigDecimal startedAt) {
         this.input = input;
         this.startedAt = startedAt;
     }
@@ -76,13 +75,13 @@ public class TransferOperationExecution {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationConfigParams getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull TransferOperationConfigParams input) {
         this.input = input;
@@ -100,13 +99,13 @@ public class TransferOperationExecution {
      * @return output
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferOperationExecutionOutput getOutput() {
         return output;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutput(@jakarta.annotation.Nullable TransferOperationExecutionOutput output) {
         this.output = output;
@@ -123,13 +122,13 @@ public class TransferOperationExecution {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxId(@jakarta.annotation.Nullable String txId) {
         this.txId = txId;
@@ -146,13 +145,13 @@ public class TransferOperationExecution {
      * @return startedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getStartedAt() {
         return startedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStartedAt(@jakarta.annotation.Nonnull BigDecimal startedAt) {
         this.startedAt = startedAt;
@@ -170,13 +169,13 @@ public class TransferOperationExecution {
      * @return finishedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getFinishedAt() {
         return finishedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFinishedAt(@jakarta.annotation.Nullable BigDecimal finishedAt) {
         this.finishedAt = finishedAt;
@@ -194,13 +193,13 @@ public class TransferOperationExecution {
      * @return failure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferOperationFailure getFailure() {
         return failure;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailure(@jakarta.annotation.Nullable TransferOperationFailure failure) {
         this.failure = failure;
@@ -248,10 +247,7 @@ public class TransferOperationExecution {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -300,6 +296,7 @@ public class TransferOperationExecution {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -310,6 +307,7 @@ public class TransferOperationExecution {
         if (getStartedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstartedAt%s=%s",
                             prefix,
                             suffix,
@@ -320,6 +318,7 @@ public class TransferOperationExecution {
         if (getFinishedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfinishedAt%s=%s",
                             prefix,
                             suffix,

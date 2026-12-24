@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAsset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -108,13 +108,13 @@ public class VaultAsset {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -132,13 +132,13 @@ public class VaultAsset {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable String total) {
         this.total = total;
@@ -157,13 +157,13 @@ public class VaultAsset {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalance(@jakarta.annotation.Nullable String balance) {
         this.balance = balance;
@@ -180,13 +180,13 @@ public class VaultAsset {
      * @return available
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAvailable() {
         return available;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailable(@jakarta.annotation.Nullable String available) {
         this.available = available;
@@ -203,13 +203,13 @@ public class VaultAsset {
      * @return pending
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPending() {
         return pending;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPending(@jakarta.annotation.Nullable String pending) {
         this.pending = pending;
@@ -226,13 +226,13 @@ public class VaultAsset {
      * @return frozen
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFrozen() {
         return frozen;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFrozen(@jakarta.annotation.Nullable String frozen) {
         this.frozen = frozen;
@@ -249,13 +249,13 @@ public class VaultAsset {
      * @return lockedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLockedAmount(@jakarta.annotation.Nullable String lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -272,13 +272,13 @@ public class VaultAsset {
      * @return staked
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_STAKED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStaked() {
         return staked;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_STAKED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStaked(@jakarta.annotation.Nullable String staked) {
         this.staked = staked;
@@ -295,13 +295,13 @@ public class VaultAsset {
      * @return totalStakedCPU
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalStakedCPU() {
         return totalStakedCPU;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalStakedCPU(@jakarta.annotation.Nullable String totalStakedCPU) {
         this.totalStakedCPU = totalStakedCPU;
@@ -318,13 +318,13 @@ public class VaultAsset {
      * @return totalStakedNetwork
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalStakedNetwork() {
         return totalStakedNetwork;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalStakedNetwork(@jakarta.annotation.Nullable String totalStakedNetwork) {
         this.totalStakedNetwork = totalStakedNetwork;
@@ -341,13 +341,13 @@ public class VaultAsset {
      * @return selfStakedCPU
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SELF_STAKED_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_SELF_STAKED_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSelfStakedCPU() {
         return selfStakedCPU;
     }
 
-    @JsonProperty(JSON_PROPERTY_SELF_STAKED_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_SELF_STAKED_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSelfStakedCPU(@jakarta.annotation.Nullable String selfStakedCPU) {
         this.selfStakedCPU = selfStakedCPU;
@@ -364,13 +364,13 @@ public class VaultAsset {
      * @return selfStakedNetwork
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SELF_STAKED_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_SELF_STAKED_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSelfStakedNetwork() {
         return selfStakedNetwork;
     }
 
-    @JsonProperty(JSON_PROPERTY_SELF_STAKED_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_SELF_STAKED_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSelfStakedNetwork(@jakarta.annotation.Nullable String selfStakedNetwork) {
         this.selfStakedNetwork = selfStakedNetwork;
@@ -387,13 +387,13 @@ public class VaultAsset {
      * @return pendingRefundCPU
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_REFUND_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REFUND_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPendingRefundCPU() {
         return pendingRefundCPU;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_REFUND_C_P_U)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REFUND_C_P_U, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPendingRefundCPU(@jakarta.annotation.Nullable String pendingRefundCPU) {
         this.pendingRefundCPU = pendingRefundCPU;
@@ -411,13 +411,13 @@ public class VaultAsset {
      * @return pendingRefundNetwork
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_REFUND_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REFUND_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPendingRefundNetwork() {
         return pendingRefundNetwork;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_REFUND_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REFUND_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPendingRefundNetwork(@jakarta.annotation.Nullable String pendingRefundNetwork) {
         this.pendingRefundNetwork = pendingRefundNetwork;
@@ -434,13 +434,13 @@ public class VaultAsset {
      * @return blockHeight
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHeight() {
         return blockHeight;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHeight(@jakarta.annotation.Nullable String blockHeight) {
         this.blockHeight = blockHeight;
@@ -457,13 +457,13 @@ public class VaultAsset {
      * @return blockHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHash(@jakarta.annotation.Nullable String blockHash) {
         this.blockHash = blockHash;
@@ -480,13 +480,13 @@ public class VaultAsset {
      * @return rewardsInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARDS_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RewardsInfo getRewardsInfo() {
         return rewardsInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARDS_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRewardsInfo(@jakarta.annotation.Nullable RewardsInfo rewardsInfo) {
         this.rewardsInfo = rewardsInfo;
@@ -579,10 +579,7 @@ public class VaultAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -621,14 +618,18 @@ public class VaultAsset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `total` to the URL query string
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -639,6 +640,7 @@ public class VaultAsset {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -649,6 +651,7 @@ public class VaultAsset {
         if (getAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailable%s=%s",
                             prefix,
                             suffix,
@@ -659,6 +662,7 @@ public class VaultAsset {
         if (getPending() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spending%s=%s",
                             prefix,
                             suffix,
@@ -669,6 +673,7 @@ public class VaultAsset {
         if (getFrozen() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfrozen%s=%s",
                             prefix,
                             suffix,
@@ -679,6 +684,7 @@ public class VaultAsset {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -689,6 +695,7 @@ public class VaultAsset {
         if (getStaked() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstaked%s=%s",
                             prefix,
                             suffix,
@@ -699,6 +706,7 @@ public class VaultAsset {
         if (getTotalStakedCPU() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalStakedCPU%s=%s",
                             prefix,
                             suffix,
@@ -709,6 +717,7 @@ public class VaultAsset {
         if (getTotalStakedNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalStakedNetwork%s=%s",
                             prefix,
                             suffix,
@@ -719,6 +728,7 @@ public class VaultAsset {
         if (getSelfStakedCPU() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sselfStakedCPU%s=%s",
                             prefix,
                             suffix,
@@ -729,6 +739,7 @@ public class VaultAsset {
         if (getSelfStakedNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sselfStakedNetwork%s=%s",
                             prefix,
                             suffix,
@@ -739,6 +750,7 @@ public class VaultAsset {
         if (getPendingRefundCPU() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spendingRefundCPU%s=%s",
                             prefix,
                             suffix,
@@ -749,6 +761,7 @@ public class VaultAsset {
         if (getPendingRefundNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spendingRefundNetwork%s=%s",
                             prefix,
                             suffix,
@@ -760,6 +773,7 @@ public class VaultAsset {
         if (getBlockHeight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHeight%s=%s",
                             prefix,
                             suffix,
@@ -770,6 +784,7 @@ public class VaultAsset {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,

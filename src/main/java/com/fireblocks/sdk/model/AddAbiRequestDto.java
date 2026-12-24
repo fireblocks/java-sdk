@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddAbiRequestDto {
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
     @jakarta.annotation.Nonnull private String contractAddress;
@@ -50,10 +50,9 @@ public class AddAbiRequestDto {
 
     @JsonCreator
     public AddAbiRequestDto(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_ABI, required = true) List<AbiFunction> abi) {
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_ABI) List<AbiFunction> abi) {
         this.contractAddress = contractAddress;
         this.baseAssetId = baseAssetId;
         this.abi = abi;
@@ -70,13 +69,13 @@ public class AddAbiRequestDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -93,13 +92,13 @@ public class AddAbiRequestDto {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -124,13 +123,13 @@ public class AddAbiRequestDto {
      * @return abi
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AbiFunction> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbi(@jakarta.annotation.Nonnull List<AbiFunction> abi) {
         this.abi = abi;
@@ -147,13 +146,13 @@ public class AddAbiRequestDto {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -197,10 +196,7 @@ public class AddAbiRequestDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -239,6 +235,7 @@ public class AddAbiRequestDto {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -249,6 +246,7 @@ public class AddAbiRequestDto {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -263,12 +261,14 @@ public class AddAbiRequestDto {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -281,6 +281,7 @@ public class AddAbiRequestDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

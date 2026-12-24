@@ -26,7 +26,7 @@ import java.util.UUID;
 @JsonPropertyOrder({TransactionTag.JSON_PROPERTY_ID, TransactionTag.JSON_PROPERTY_LABEL})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionTag {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -38,8 +38,8 @@ public class TransactionTag {
 
     @JsonCreator
     public TransactionTag(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_LABEL, required = true) String label) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_LABEL) String label) {
         this.id = id;
         this.label = label;
     }
@@ -55,13 +55,13 @@ public class TransactionTag {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -78,13 +78,13 @@ public class TransactionTag {
      * @return label
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLabel() {
         return label;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLabel(@jakarta.annotation.Nonnull String label) {
         this.label = label;
@@ -124,10 +124,7 @@ public class TransactionTag {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,14 +163,18 @@ public class TransactionTag {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `label` to the URL query string
         if (getLabel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slabel%s=%s",
                             prefix,
                             suffix,

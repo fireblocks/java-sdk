@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SignedMessage {
     public static final String JSON_PROPERTY_CONTENT = "content";
     @jakarta.annotation.Nullable private String content;
@@ -98,13 +98,13 @@ public class SignedMessage {
      * @return content
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTENT)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContent() {
         return content;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTENT)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContent(@jakarta.annotation.Nullable String content) {
         this.content = content;
@@ -121,13 +121,13 @@ public class SignedMessage {
      * @return algorithm
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AlgorithmEnum getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAlgorithm(@jakarta.annotation.Nullable AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
@@ -153,13 +153,13 @@ public class SignedMessage {
      * @return derivationPath
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DERIVATION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_DERIVATION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<BigDecimal> getDerivationPath() {
         return derivationPath;
     }
 
-    @JsonProperty(JSON_PROPERTY_DERIVATION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_DERIVATION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDerivationPath(@jakarta.annotation.Nullable List<BigDecimal> derivationPath) {
         this.derivationPath = derivationPath;
@@ -176,13 +176,13 @@ public class SignedMessage {
      * @return signature
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SignedMessageSignature getSignature() {
         return signature;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSignature(@jakarta.annotation.Nullable SignedMessageSignature signature) {
         this.signature = signature;
@@ -199,13 +199,13 @@ public class SignedMessage {
      * @return publicKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPublicKey(@jakarta.annotation.Nullable String publicKey) {
         this.publicKey = publicKey;
@@ -251,10 +251,7 @@ public class SignedMessage {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -293,6 +290,7 @@ public class SignedMessage {
         if (getContent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontent%s=%s",
                             prefix,
                             suffix,
@@ -303,6 +301,7 @@ public class SignedMessage {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,
@@ -315,13 +314,18 @@ public class SignedMessage {
                 if (getDerivationPath().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sderivationPath%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getDerivationPath().get(i)))));
                 }
@@ -337,6 +341,7 @@ public class SignedMessage {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,

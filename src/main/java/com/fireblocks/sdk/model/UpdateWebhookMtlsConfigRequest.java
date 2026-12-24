@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** At least one property must be provided. */
 @JsonPropertyOrder({
@@ -27,10 +30,10 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateWebhookMtlsConfigRequest {
     public static final String JSON_PROPERTY_NAME = "name";
-    @jakarta.annotation.Nullable private String name;
+    private JsonNullable<String> name = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SIGNED_CERT = "signedCert";
     @jakarta.annotation.Nullable private String signedCert;
@@ -38,7 +41,7 @@ public class UpdateWebhookMtlsConfigRequest {
     public UpdateWebhookMtlsConfigRequest() {}
 
     public UpdateWebhookMtlsConfigRequest name(@jakarta.annotation.Nullable String name) {
-        this.name = name;
+        this.name = JsonNullable.<String>of(name);
         return this;
     }
 
@@ -49,16 +52,24 @@ public class UpdateWebhookMtlsConfigRequest {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getName() {
+        return name.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getName_JsonNullable() {
         return name;
     }
 
     @JsonProperty(JSON_PROPERTY_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setName(@jakarta.annotation.Nullable String name) {
+    public void setName_JsonNullable(JsonNullable<String> name) {
         this.name = name;
+    }
+
+    public void setName(@jakarta.annotation.Nullable String name) {
+        this.name = JsonNullable.<String>of(name);
     }
 
     public UpdateWebhookMtlsConfigRequest signedCert(
@@ -75,13 +86,13 @@ public class UpdateWebhookMtlsConfigRequest {
      * @return signedCert
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSignedCert() {
         return signedCert;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSignedCert(@jakarta.annotation.Nullable String signedCert) {
         this.signedCert = signedCert;
@@ -98,13 +109,29 @@ public class UpdateWebhookMtlsConfigRequest {
         }
         UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest =
                 (UpdateWebhookMtlsConfigRequest) o;
-        return Objects.equals(this.name, updateWebhookMtlsConfigRequest.name)
+        return equalsNullable(this.name, updateWebhookMtlsConfigRequest.name)
                 && Objects.equals(this.signedCert, updateWebhookMtlsConfigRequest.signedCert);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, signedCert);
+        return Objects.hash(hashCodeNullable(name), signedCert);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -122,10 +149,7 @@ public class UpdateWebhookMtlsConfigRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -164,6 +188,7 @@ public class UpdateWebhookMtlsConfigRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -174,6 +199,7 @@ public class UpdateWebhookMtlsConfigRequest {
         if (getSignedCert() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignedCert%s=%s",
                             prefix,
                             suffix,

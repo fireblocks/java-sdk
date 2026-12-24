@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyRuleError {
     public static final String JSON_PROPERTY_ERROR_MESSAGE = "errorMessage";
     @jakarta.annotation.Nonnull private String errorMessage;
@@ -104,12 +104,10 @@ public class PolicyRuleError {
 
     @JsonCreator
     public PolicyRuleError(
-            @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = true) String errorMessage,
-            @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true) BigDecimal errorCode,
-            @JsonProperty(value = JSON_PROPERTY_ERROR_CODE_NAME, required = true)
-                    String errorCodeName,
-            @JsonProperty(value = JSON_PROPERTY_ERROR_FIELD, required = true)
-                    ErrorFieldEnum errorField) {
+            @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE) String errorMessage,
+            @JsonProperty(JSON_PROPERTY_ERROR_CODE) BigDecimal errorCode,
+            @JsonProperty(JSON_PROPERTY_ERROR_CODE_NAME) String errorCodeName,
+            @JsonProperty(JSON_PROPERTY_ERROR_FIELD) ErrorFieldEnum errorField) {
         this.errorMessage = errorMessage;
         this.errorCode = errorCode;
         this.errorCodeName = errorCodeName;
@@ -127,13 +125,13 @@ public class PolicyRuleError {
      * @return errorMessage
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getErrorMessage() {
         return errorMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrorMessage(@jakarta.annotation.Nonnull String errorMessage) {
         this.errorMessage = errorMessage;
@@ -150,13 +148,13 @@ public class PolicyRuleError {
      * @return errorCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getErrorCode() {
         return errorCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrorCode(@jakarta.annotation.Nonnull BigDecimal errorCode) {
         this.errorCode = errorCode;
@@ -173,13 +171,13 @@ public class PolicyRuleError {
      * @return errorCodeName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getErrorCodeName() {
         return errorCodeName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrorCodeName(@jakarta.annotation.Nonnull String errorCodeName) {
         this.errorCodeName = errorCodeName;
@@ -201,13 +199,13 @@ public class PolicyRuleError {
      * @return errorField
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR_FIELD)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_FIELD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ErrorFieldEnum getErrorField() {
         return errorField;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_FIELD)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_FIELD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrorField(@jakarta.annotation.Nonnull ErrorFieldEnum errorField) {
         this.errorField = errorField;
@@ -251,10 +249,7 @@ public class PolicyRuleError {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -293,6 +288,7 @@ public class PolicyRuleError {
         if (getErrorMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorMessage%s=%s",
                             prefix,
                             suffix,
@@ -303,6 +299,7 @@ public class PolicyRuleError {
         if (getErrorCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorCode%s=%s",
                             prefix,
                             suffix,
@@ -313,6 +310,7 @@ public class PolicyRuleError {
         if (getErrorCodeName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorCodeName%s=%s",
                             prefix,
                             suffix,
@@ -323,6 +321,7 @@ public class PolicyRuleError {
         if (getErrorField() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorField%s=%s",
                             prefix,
                             suffix,

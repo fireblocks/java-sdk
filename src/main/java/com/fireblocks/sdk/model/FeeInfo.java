@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FeeInfo {
     public static final String JSON_PROPERTY_NETWORK_FEE = "networkFee";
     @jakarta.annotation.Nullable private String networkFee;
@@ -123,13 +123,13 @@ public class FeeInfo {
      * @return networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkFee() {
         return networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkFee(@jakarta.annotation.Nullable String networkFee) {
         this.networkFee = networkFee;
@@ -147,13 +147,13 @@ public class FeeInfo {
      * @return serviceFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SERVICE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_SERVICE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getServiceFee() {
         return serviceFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_SERVICE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_SERVICE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setServiceFee(@jakarta.annotation.Nullable String serviceFee) {
         this.serviceFee = serviceFee;
@@ -170,13 +170,13 @@ public class FeeInfo {
      * @return gasPrice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasPrice() {
         return gasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasPrice(@jakarta.annotation.Nullable String gasPrice) {
         this.gasPrice = gasPrice;
@@ -193,13 +193,13 @@ public class FeeInfo {
      * @return l1networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_L1NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L1NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getL1networkFee() {
         return l1networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_L1NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L1NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setL1networkFee(@jakarta.annotation.Nullable String l1networkFee) {
         this.l1networkFee = l1networkFee;
@@ -216,13 +216,13 @@ public class FeeInfo {
      * @return l2networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_L2NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L2NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getL2networkFee() {
         return l2networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_L2NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L2NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setL2networkFee(@jakarta.annotation.Nullable String l2networkFee) {
         this.l2networkFee = l2networkFee;
@@ -239,13 +239,13 @@ public class FeeInfo {
      * @return paidByRelay
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAID_BY_RELAY)
+    @JsonProperty(value = JSON_PROPERTY_PAID_BY_RELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getPaidByRelay() {
         return paidByRelay;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAID_BY_RELAY)
+    @JsonProperty(value = JSON_PROPERTY_PAID_BY_RELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaidByRelay(@jakarta.annotation.Nullable Boolean paidByRelay) {
         this.paidByRelay = paidByRelay;
@@ -262,13 +262,13 @@ public class FeeInfo {
      * @return relayType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RelayTypeEnum getRelayType() {
         return relayType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayType(@jakarta.annotation.Nullable RelayTypeEnum relayType) {
         this.relayType = relayType;
@@ -285,13 +285,13 @@ public class FeeInfo {
      * @return relayId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRelayId() {
         return relayId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayId(@jakarta.annotation.Nullable String relayId) {
         this.relayId = relayId;
@@ -308,13 +308,13 @@ public class FeeInfo {
      * @return relayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRelayName() {
         return relayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayName(@jakarta.annotation.Nullable String relayName) {
         this.relayName = relayName;
@@ -331,13 +331,13 @@ public class FeeInfo {
      * @return feeUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_FEE_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeeUSD() {
         return feeUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_FEE_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeUSD(@jakarta.annotation.Nullable String feeUSD) {
         this.feeUSD = feeUSD;
@@ -354,13 +354,13 @@ public class FeeInfo {
      * @return sender
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SENDER)
+    @JsonProperty(value = JSON_PROPERTY_SENDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RoleFeeInfo getSender() {
         return sender;
     }
 
-    @JsonProperty(JSON_PROPERTY_SENDER)
+    @JsonProperty(value = JSON_PROPERTY_SENDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSender(@jakarta.annotation.Nullable RoleFeeInfo sender) {
         this.sender = sender;
@@ -377,13 +377,13 @@ public class FeeInfo {
      * @return recipient
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RECIPIENT)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RoleFeeInfo getRecipient() {
         return recipient;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECIPIENT)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRecipient(@jakarta.annotation.Nullable RoleFeeInfo recipient) {
         this.recipient = recipient;
@@ -455,10 +455,7 @@ public class FeeInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -497,6 +494,7 @@ public class FeeInfo {
         if (getNetworkFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkFee%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +505,7 @@ public class FeeInfo {
         if (getServiceFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sserviceFee%s=%s",
                             prefix,
                             suffix,
@@ -517,6 +516,7 @@ public class FeeInfo {
         if (getGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasPrice%s=%s",
                             prefix,
                             suffix,
@@ -527,6 +527,7 @@ public class FeeInfo {
         if (getL1networkFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sL1networkFee%s=%s",
                             prefix,
                             suffix,
@@ -537,6 +538,7 @@ public class FeeInfo {
         if (getL2networkFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sL2networkFee%s=%s",
                             prefix,
                             suffix,
@@ -547,6 +549,7 @@ public class FeeInfo {
         if (getPaidByRelay() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spaidByRelay%s=%s",
                             prefix,
                             suffix,
@@ -557,6 +560,7 @@ public class FeeInfo {
         if (getRelayType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayType%s=%s",
                             prefix,
                             suffix,
@@ -567,6 +571,7 @@ public class FeeInfo {
         if (getRelayId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayId%s=%s",
                             prefix,
                             suffix,
@@ -577,6 +582,7 @@ public class FeeInfo {
         if (getRelayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayName%s=%s",
                             prefix,
                             suffix,
@@ -587,6 +593,7 @@ public class FeeInfo {
         if (getFeeUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeUSD%s=%s",
                             prefix,
                             suffix,

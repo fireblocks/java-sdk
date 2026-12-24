@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionResponseContractCallDecodedData {
     public static final String JSON_PROPERTY_CONTRACT_NAME = "contractName";
     @jakarta.annotation.Nullable private String contractName;
@@ -55,13 +55,13 @@ public class TransactionResponseContractCallDecodedData {
      * @return contractName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractName() {
         return contractName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractName(@jakarta.annotation.Nullable String contractName) {
         this.contractName = contractName;
@@ -88,13 +88,13 @@ public class TransactionResponseContractCallDecodedData {
      * @return functionCalls
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FUNCTION_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_FUNCTION_CALLS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Object> getFunctionCalls() {
         return functionCalls;
     }
 
-    @JsonProperty(JSON_PROPERTY_FUNCTION_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_FUNCTION_CALLS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFunctionCalls(@jakarta.annotation.Nullable List<Object> functionCalls) {
         this.functionCalls = functionCalls;
@@ -138,10 +138,7 @@ public class TransactionResponseContractCallDecodedData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -180,6 +177,7 @@ public class TransactionResponseContractCallDecodedData {
         if (getContractName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractName%s=%s",
                             prefix,
                             suffix,
@@ -191,13 +189,18 @@ public class TransactionResponseContractCallDecodedData {
             for (int i = 0; i < getFunctionCalls().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sfunctionCalls%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getFunctionCalls().get(i)))));
             }

@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkCancelTrmRequest */
 @JsonPropertyOrder({
@@ -27,18 +30,18 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkCancelTrmRequest {
     public static final String JSON_PROPERTY_REASON = "reason";
-    @jakarta.annotation.Nullable private String reason;
+    private JsonNullable<String> reason = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CANCELLED_BY = "cancelledBy";
-    @jakarta.annotation.Nullable private String cancelledBy;
+    private JsonNullable<String> cancelledBy = JsonNullable.<String>undefined();
 
     public TRLinkCancelTrmRequest() {}
 
     public TRLinkCancelTrmRequest reason(@jakarta.annotation.Nullable String reason) {
-        this.reason = reason;
+        this.reason = JsonNullable.<String>of(reason);
         return this;
     }
 
@@ -48,20 +51,28 @@ public class TRLinkCancelTrmRequest {
      * @return reason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getReason() {
+        return reason.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getReason_JsonNullable() {
         return reason;
     }
 
     @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setReason(@jakarta.annotation.Nullable String reason) {
+    public void setReason_JsonNullable(JsonNullable<String> reason) {
         this.reason = reason;
     }
 
+    public void setReason(@jakarta.annotation.Nullable String reason) {
+        this.reason = JsonNullable.<String>of(reason);
+    }
+
     public TRLinkCancelTrmRequest cancelledBy(@jakarta.annotation.Nullable String cancelledBy) {
-        this.cancelledBy = cancelledBy;
+        this.cancelledBy = JsonNullable.<String>of(cancelledBy);
         return this;
     }
 
@@ -71,16 +82,24 @@ public class TRLinkCancelTrmRequest {
      * @return cancelledBy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CANCELLED_BY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCancelledBy() {
+        return cancelledBy.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CANCELLED_BY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCancelledBy_JsonNullable() {
         return cancelledBy;
     }
 
     @JsonProperty(JSON_PROPERTY_CANCELLED_BY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCancelledBy(@jakarta.annotation.Nullable String cancelledBy) {
+    public void setCancelledBy_JsonNullable(JsonNullable<String> cancelledBy) {
         this.cancelledBy = cancelledBy;
+    }
+
+    public void setCancelledBy(@jakarta.annotation.Nullable String cancelledBy) {
+        this.cancelledBy = JsonNullable.<String>of(cancelledBy);
     }
 
     /** Return true if this TRLinkCancelTrmRequest object is equal to o. */
@@ -93,13 +112,29 @@ public class TRLinkCancelTrmRequest {
             return false;
         }
         TRLinkCancelTrmRequest trLinkCancelTrmRequest = (TRLinkCancelTrmRequest) o;
-        return Objects.equals(this.reason, trLinkCancelTrmRequest.reason)
-                && Objects.equals(this.cancelledBy, trLinkCancelTrmRequest.cancelledBy);
+        return equalsNullable(this.reason, trLinkCancelTrmRequest.reason)
+                && equalsNullable(this.cancelledBy, trLinkCancelTrmRequest.cancelledBy);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(reason, cancelledBy);
+        return Objects.hash(hashCodeNullable(reason), hashCodeNullable(cancelledBy));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -117,10 +152,7 @@ public class TRLinkCancelTrmRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -159,6 +191,7 @@ public class TRLinkCancelTrmRequest {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -169,6 +202,7 @@ public class TRLinkCancelTrmRequest {
         if (getCancelledBy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scancelledBy%s=%s",
                             prefix,
                             suffix,

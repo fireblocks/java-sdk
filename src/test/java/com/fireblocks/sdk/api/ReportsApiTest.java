@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateReportRequest;
 import com.fireblocks.sdk.model.CreateReportResponse;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.ReportStatus;
 import com.fireblocks.sdk.model.ReportType;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ReportsApi */
-@Ignore
+@Disabled
 public class ReportsApiTest {
 
     private final ReportsApi api = new ReportsApi();
@@ -38,13 +39,17 @@ public class ReportsApiTest {
      * &#x60;GET /v1/reports/{reportId}&#x60; to check status. When &#x60;status&#x60; is
      * &#x60;COMPLETED&#x60;, the poll response includes a fresh pre-signed download URL in
      * &#x60;links.downloadUrl&#x60;. Endpoint Permission: Viewer and above.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createReportTest() {
+    public void createReportTest() throws ApiException {
         CreateReportRequest createReportRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateReportResponse>> response =
                 api.createReport(createReportRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -56,11 +61,15 @@ public class ReportsApiTest {
      * Re-poll this endpoint to obtain a new URL after expiry. When &#x60;status&#x60; is
      * &#x60;FAILED&#x60;, the &#x60;failedAt&#x60; timestamp indicates when the failure occurred.
      * Endpoint Permission: Viewer and above.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getReportTest() {
+    public void getReportTest() throws ApiException {
         String reportId = null;
         CompletableFuture<ApiResponse<ReportJobResponse>> response = api.getReport(reportId);
+
+        // TODO: test validations
     }
 
     /**
@@ -70,9 +79,11 @@ public class ReportsApiTest {
      * URLs are not included in list responses. Call &#x60;GET /v1/reports/{reportId}&#x60; to
      * obtain a fresh signed download URL for a specific completed report. Endpoint Permission:
      * Viewer and above.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listReportsTest() {
+    public void listReportsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         String sortBy = null;
@@ -81,5 +92,7 @@ public class ReportsApiTest {
         List<ReportType> reportType = null;
         CompletableFuture<ApiResponse<ReportListResponse>> response =
                 api.listReports(pageCursor, pageSize, sortBy, order, status, reportType);
+
+        // TODO: test validations
     }
 }

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AttachDetachUtxoLabelsResponse.JSON_PROPERTY_UTXOS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AttachDetachUtxoLabelsResponse {
     public static final String JSON_PROPERTY_UTXOS = "utxos";
     @jakarta.annotation.Nullable private List<UtxoOutput> utxos;
@@ -52,13 +52,13 @@ public class AttachDetachUtxoLabelsResponse {
      * @return utxos
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UTXOS)
+    @JsonProperty(value = JSON_PROPERTY_UTXOS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UtxoOutput> getUtxos() {
         return utxos;
     }
 
-    @JsonProperty(JSON_PROPERTY_UTXOS)
+    @JsonProperty(value = JSON_PROPERTY_UTXOS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUtxos(@jakarta.annotation.Nullable List<UtxoOutput> utxos) {
         this.utxos = utxos;
@@ -97,10 +97,7 @@ public class AttachDetachUtxoLabelsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -144,12 +141,14 @@ public class AttachDetachUtxoLabelsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sutxos%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

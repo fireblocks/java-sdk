@@ -13,15 +13,18 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * A partial update. Every field is optional and an omitted field is left as it is, so &#x60;{
@@ -50,7 +53,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateWebhookOauthRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -59,7 +62,7 @@ public class UpdateWebhookOauthRequest {
     @jakarta.annotation.Nullable private String clientId;
 
     public static final String JSON_PROPERTY_CLIENT_SECRET = "clientSecret";
-    @jakarta.annotation.Nullable private String clientSecret;
+    private JsonNullable<String> clientSecret = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_URL = "url";
     @jakarta.annotation.Nullable private String url;
@@ -68,19 +71,22 @@ public class UpdateWebhookOauthRequest {
     @jakarta.annotation.Nullable private String authMethod;
 
     public static final String JSON_PROPERTY_SIGNING_ALG = "signingAlg";
-    @jakarta.annotation.Nullable private WebhookOauthSigningAlg signingAlg;
+    private JsonNullable<WebhookOauthSigningAlg> signingAlg =
+            JsonNullable.<WebhookOauthSigningAlg>undefined();
 
     public static final String JSON_PROPERTY_CUSTOM_JWT_CLAIMS = "customJwtClaims";
-    @jakarta.annotation.Nullable private Map<String, Object> customJwtClaims;
+    private JsonNullable<Map<String, Object>> customJwtClaims =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public static final String JSON_PROPERTY_CUSTOM_BODY_PARAMS = "customBodyParams";
-    @jakarta.annotation.Nullable private Map<String, String> customBodyParams;
+    private JsonNullable<Map<String, String>> customBodyParams =
+            JsonNullable.<Map<String, String>>undefined();
 
     public static final String JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID = "webhookCustomHeadersId";
-    @jakarta.annotation.Nullable private UUID webhookCustomHeadersId;
+    private JsonNullable<UUID> webhookCustomHeadersId = JsonNullable.<UUID>undefined();
 
     public static final String JSON_PROPERTY_WEBHOOK_MTLS_ID = "webhookMtlsId";
-    @jakarta.annotation.Nullable private UUID webhookMtlsId;
+    private JsonNullable<UUID> webhookMtlsId = JsonNullable.<UUID>undefined();
 
     public UpdateWebhookOauthRequest() {}
 
@@ -95,13 +101,13 @@ public class UpdateWebhookOauthRequest {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -118,13 +124,13 @@ public class UpdateWebhookOauthRequest {
      * @return clientId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CLIENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getClientId() {
         return clientId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CLIENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setClientId(@jakarta.annotation.Nullable String clientId) {
         this.clientId = clientId;
@@ -132,7 +138,7 @@ public class UpdateWebhookOauthRequest {
 
     public UpdateWebhookOauthRequest clientSecret(
             @jakarta.annotation.Nullable String clientSecret) {
-        this.clientSecret = clientSecret;
+        this.clientSecret = JsonNullable.<String>of(clientSecret);
         return this;
     }
 
@@ -149,16 +155,24 @@ public class UpdateWebhookOauthRequest {
      * @return clientSecret
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CLIENT_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getClientSecret() {
+        return clientSecret.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_SECRET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getClientSecret_JsonNullable() {
         return clientSecret;
     }
 
     @JsonProperty(JSON_PROPERTY_CLIENT_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setClientSecret(@jakarta.annotation.Nullable String clientSecret) {
+    public void setClientSecret_JsonNullable(JsonNullable<String> clientSecret) {
         this.clientSecret = clientSecret;
+    }
+
+    public void setClientSecret(@jakarta.annotation.Nullable String clientSecret) {
+        this.clientSecret = JsonNullable.<String>of(clientSecret);
     }
 
     public UpdateWebhookOauthRequest url(@jakarta.annotation.Nullable String url) {
@@ -173,13 +187,13 @@ public class UpdateWebhookOauthRequest {
      * @return url
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUrl(@jakarta.annotation.Nullable String url) {
         this.url = url;
@@ -203,13 +217,13 @@ public class UpdateWebhookOauthRequest {
      * @return authMethod
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTH_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_AUTH_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAuthMethod() {
         return authMethod;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTH_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_AUTH_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAuthMethod(@jakarta.annotation.Nullable String authMethod) {
         this.authMethod = authMethod;
@@ -217,7 +231,7 @@ public class UpdateWebhookOauthRequest {
 
     public UpdateWebhookOauthRequest signingAlg(
             @jakarta.annotation.Nullable WebhookOauthSigningAlg signingAlg) {
-        this.signingAlg = signingAlg;
+        this.signingAlg = JsonNullable.<WebhookOauthSigningAlg>of(signingAlg);
         return this;
     }
 
@@ -235,30 +249,44 @@ public class UpdateWebhookOauthRequest {
      * @return signingAlg
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIGNING_ALG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public WebhookOauthSigningAlg getSigningAlg() {
+        return signingAlg.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_ALG, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<WebhookOauthSigningAlg> getSigningAlg_JsonNullable() {
         return signingAlg;
     }
 
     @JsonProperty(JSON_PROPERTY_SIGNING_ALG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSigningAlg(@jakarta.annotation.Nullable WebhookOauthSigningAlg signingAlg) {
+    public void setSigningAlg_JsonNullable(JsonNullable<WebhookOauthSigningAlg> signingAlg) {
         this.signingAlg = signingAlg;
+    }
+
+    public void setSigningAlg(@jakarta.annotation.Nullable WebhookOauthSigningAlg signingAlg) {
+        this.signingAlg = JsonNullable.<WebhookOauthSigningAlg>of(signingAlg);
     }
 
     public UpdateWebhookOauthRequest customJwtClaims(
             @jakarta.annotation.Nullable Map<String, Object> customJwtClaims) {
-        this.customJwtClaims = customJwtClaims;
+        this.customJwtClaims = JsonNullable.<Map<String, Object>>of(customJwtClaims);
         return this;
     }
 
     public UpdateWebhookOauthRequest putCustomJwtClaimsItem(
             String key, Object customJwtClaimsItem) {
-        if (this.customJwtClaims == null) {
-            this.customJwtClaims = new HashMap<>();
+        if (this.customJwtClaims == null
+                || !this.customJwtClaims.isPresent()
+                || this.customJwtClaims.get() == null) {
+            this.customJwtClaims = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.customJwtClaims.put(key, customJwtClaimsItem);
+        try {
+            this.customJwtClaims.get().put(key, customJwtClaimsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -276,31 +304,45 @@ public class UpdateWebhookOauthRequest {
      * @return customJwtClaims
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOM_JWT_CLAIMS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getCustomJwtClaims() {
+        return customJwtClaims.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_JWT_CLAIMS, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getCustomJwtClaims_JsonNullable() {
         return customJwtClaims;
     }
 
     @JsonProperty(JSON_PROPERTY_CUSTOM_JWT_CLAIMS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public void setCustomJwtClaims_JsonNullable(JsonNullable<Map<String, Object>> customJwtClaims) {
+        this.customJwtClaims = customJwtClaims;
+    }
+
     public void setCustomJwtClaims(
             @jakarta.annotation.Nullable Map<String, Object> customJwtClaims) {
-        this.customJwtClaims = customJwtClaims;
+        this.customJwtClaims = JsonNullable.<Map<String, Object>>of(customJwtClaims);
     }
 
     public UpdateWebhookOauthRequest customBodyParams(
             @jakarta.annotation.Nullable Map<String, String> customBodyParams) {
-        this.customBodyParams = customBodyParams;
+        this.customBodyParams = JsonNullable.<Map<String, String>>of(customBodyParams);
         return this;
     }
 
     public UpdateWebhookOauthRequest putCustomBodyParamsItem(
             String key, String customBodyParamsItem) {
-        if (this.customBodyParams == null) {
-            this.customBodyParams = new HashMap<>();
+        if (this.customBodyParams == null
+                || !this.customBodyParams.isPresent()
+                || this.customBodyParams.get() == null) {
+            this.customBodyParams = JsonNullable.<Map<String, String>>of(new HashMap<>());
         }
-        this.customBodyParams.put(key, customBodyParamsItem);
+        try {
+            this.customBodyParams.get().put(key, customBodyParamsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -319,22 +361,31 @@ public class UpdateWebhookOauthRequest {
      * @return customBodyParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOM_BODY_PARAMS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, String> getCustomBodyParams() {
+        return customBodyParams.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_BODY_PARAMS, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, String>> getCustomBodyParams_JsonNullable() {
         return customBodyParams;
     }
 
     @JsonProperty(JSON_PROPERTY_CUSTOM_BODY_PARAMS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public void setCustomBodyParams_JsonNullable(
+            JsonNullable<Map<String, String>> customBodyParams) {
+        this.customBodyParams = customBodyParams;
+    }
+
     public void setCustomBodyParams(
             @jakarta.annotation.Nullable Map<String, String> customBodyParams) {
-        this.customBodyParams = customBodyParams;
+        this.customBodyParams = JsonNullable.<Map<String, String>>of(customBodyParams);
     }
 
     public UpdateWebhookOauthRequest webhookCustomHeadersId(
             @jakarta.annotation.Nullable UUID webhookCustomHeadersId) {
-        this.webhookCustomHeadersId = webhookCustomHeadersId;
+        this.webhookCustomHeadersId = JsonNullable.<UUID>of(webhookCustomHeadersId);
         return this;
     }
 
@@ -351,22 +402,30 @@ public class UpdateWebhookOauthRequest {
      * @return webhookCustomHeadersId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public UUID getWebhookCustomHeadersId() {
+        return webhookCustomHeadersId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<UUID> getWebhookCustomHeadersId_JsonNullable() {
         return webhookCustomHeadersId;
     }
 
     @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setWebhookCustomHeadersId_JsonNullable(JsonNullable<UUID> webhookCustomHeadersId) {
+        this.webhookCustomHeadersId = webhookCustomHeadersId;
+    }
+
     public void setWebhookCustomHeadersId(
             @jakarta.annotation.Nullable UUID webhookCustomHeadersId) {
-        this.webhookCustomHeadersId = webhookCustomHeadersId;
+        this.webhookCustomHeadersId = JsonNullable.<UUID>of(webhookCustomHeadersId);
     }
 
     public UpdateWebhookOauthRequest webhookMtlsId(
             @jakarta.annotation.Nullable UUID webhookMtlsId) {
-        this.webhookMtlsId = webhookMtlsId;
+        this.webhookMtlsId = JsonNullable.<UUID>of(webhookMtlsId);
         return this;
     }
 
@@ -379,16 +438,24 @@ public class UpdateWebhookOauthRequest {
      * @return webhookMtlsId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public UUID getWebhookMtlsId() {
+        return webhookMtlsId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_MTLS_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<UUID> getWebhookMtlsId_JsonNullable() {
         return webhookMtlsId;
     }
 
     @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setWebhookMtlsId(@jakarta.annotation.Nullable UUID webhookMtlsId) {
+    public void setWebhookMtlsId_JsonNullable(JsonNullable<UUID> webhookMtlsId) {
         this.webhookMtlsId = webhookMtlsId;
+    }
+
+    public void setWebhookMtlsId(@jakarta.annotation.Nullable UUID webhookMtlsId) {
+        this.webhookMtlsId = JsonNullable.<UUID>of(webhookMtlsId);
     }
 
     /** Return true if this UpdateWebhookOauthRequest object is equal to o. */
@@ -403,16 +470,25 @@ public class UpdateWebhookOauthRequest {
         UpdateWebhookOauthRequest updateWebhookOauthRequest = (UpdateWebhookOauthRequest) o;
         return Objects.equals(this.name, updateWebhookOauthRequest.name)
                 && Objects.equals(this.clientId, updateWebhookOauthRequest.clientId)
-                && Objects.equals(this.clientSecret, updateWebhookOauthRequest.clientSecret)
+                && equalsNullable(this.clientSecret, updateWebhookOauthRequest.clientSecret)
                 && Objects.equals(this.url, updateWebhookOauthRequest.url)
                 && Objects.equals(this.authMethod, updateWebhookOauthRequest.authMethod)
-                && Objects.equals(this.signingAlg, updateWebhookOauthRequest.signingAlg)
-                && Objects.equals(this.customJwtClaims, updateWebhookOauthRequest.customJwtClaims)
-                && Objects.equals(this.customBodyParams, updateWebhookOauthRequest.customBodyParams)
-                && Objects.equals(
+                && equalsNullable(this.signingAlg, updateWebhookOauthRequest.signingAlg)
+                && equalsNullable(this.customJwtClaims, updateWebhookOauthRequest.customJwtClaims)
+                && equalsNullable(this.customBodyParams, updateWebhookOauthRequest.customBodyParams)
+                && equalsNullable(
                         this.webhookCustomHeadersId,
                         updateWebhookOauthRequest.webhookCustomHeadersId)
-                && Objects.equals(this.webhookMtlsId, updateWebhookOauthRequest.webhookMtlsId);
+                && equalsNullable(this.webhookMtlsId, updateWebhookOauthRequest.webhookMtlsId);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -420,14 +496,21 @@ public class UpdateWebhookOauthRequest {
         return Objects.hash(
                 name,
                 clientId,
-                clientSecret,
+                hashCodeNullable(clientSecret),
                 url,
                 authMethod,
-                signingAlg,
-                customJwtClaims,
-                customBodyParams,
-                webhookCustomHeadersId,
-                webhookMtlsId);
+                hashCodeNullable(signingAlg),
+                hashCodeNullable(customJwtClaims),
+                hashCodeNullable(customBodyParams),
+                hashCodeNullable(webhookCustomHeadersId),
+                hashCodeNullable(webhookMtlsId));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -455,10 +538,7 @@ public class UpdateWebhookOauthRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -497,6 +577,7 @@ public class UpdateWebhookOauthRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +588,7 @@ public class UpdateWebhookOauthRequest {
         if (getClientId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sclientId%s=%s",
                             prefix,
                             suffix,
@@ -517,6 +599,7 @@ public class UpdateWebhookOauthRequest {
         if (getClientSecret() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sclientSecret%s=%s",
                             prefix,
                             suffix,
@@ -527,6 +610,7 @@ public class UpdateWebhookOauthRequest {
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -537,6 +621,7 @@ public class UpdateWebhookOauthRequest {
         if (getAuthMethod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sauthMethod%s=%s",
                             prefix,
                             suffix,
@@ -547,6 +632,7 @@ public class UpdateWebhookOauthRequest {
         if (getSigningAlg() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigningAlg%s=%s",
                             prefix,
                             suffix,
@@ -558,13 +644,18 @@ public class UpdateWebhookOauthRequest {
             for (String _key : getCustomJwtClaims().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scustomJwtClaims%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getCustomJwtClaims().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCustomJwtClaims().get(_key)))));
@@ -576,13 +667,18 @@ public class UpdateWebhookOauthRequest {
             for (String _key : getCustomBodyParams().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scustomBodyParams%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getCustomBodyParams().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCustomBodyParams().get(_key)))));
@@ -593,6 +689,7 @@ public class UpdateWebhookOauthRequest {
         if (getWebhookCustomHeadersId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookCustomHeadersId%s=%s",
                             prefix,
                             suffix,
@@ -604,6 +701,7 @@ public class UpdateWebhookOauthRequest {
         if (getWebhookMtlsId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookMtlsId%s=%s",
                             prefix,
                             suffix,

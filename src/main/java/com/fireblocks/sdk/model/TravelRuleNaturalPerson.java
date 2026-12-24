@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleNaturalPerson {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private List<TravelRuleNaturalPersonNameIdentifier> name;
@@ -80,13 +80,13 @@ public class TravelRuleNaturalPerson {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleNaturalPersonNameIdentifier> getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(
             @jakarta.annotation.Nullable List<TravelRuleNaturalPersonNameIdentifier> name) {
@@ -115,13 +115,13 @@ public class TravelRuleNaturalPerson {
      * @return geographicAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_GEOGRAPHIC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleGeographicAddress> getGeographicAddress() {
         return geographicAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_GEOGRAPHIC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGeographicAddress(
             @jakarta.annotation.Nullable List<TravelRuleGeographicAddress> geographicAddress) {
@@ -140,13 +140,13 @@ public class TravelRuleNaturalPerson {
      * @return nationalIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleNationalIdentification getNationalIdentification() {
         return nationalIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNationalIdentification(
             @jakarta.annotation.Nullable TravelRuleNationalIdentification nationalIdentification) {
@@ -165,13 +165,13 @@ public class TravelRuleNaturalPerson {
      * @return dateAndPlaceOfBirth
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATE_AND_PLACE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_AND_PLACE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleDateAndPlaceOfBirth getDateAndPlaceOfBirth() {
         return dateAndPlaceOfBirth;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_AND_PLACE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_AND_PLACE_OF_BIRTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDateAndPlaceOfBirth(
             @jakarta.annotation.Nullable TravelRuleDateAndPlaceOfBirth dateAndPlaceOfBirth) {
@@ -191,13 +191,13 @@ public class TravelRuleNaturalPerson {
      * @return customerIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerIdentification() {
         return customerIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerIdentification(
             @jakarta.annotation.Nullable String customerIdentification) {
@@ -217,13 +217,13 @@ public class TravelRuleNaturalPerson {
      * @return countryOfResidence
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_RESIDENCE)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_RESIDENCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCountryOfResidence() {
         return countryOfResidence;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_RESIDENCE)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_RESIDENCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCountryOfResidence(@jakarta.annotation.Nullable String countryOfResidence) {
         this.countryOfResidence = countryOfResidence;
@@ -242,13 +242,13 @@ public class TravelRuleNaturalPerson {
      * @return customerNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerNumber() {
         return customerNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerNumber(@jakarta.annotation.Nullable String customerNumber) {
         this.customerNumber = customerNumber;
@@ -319,10 +319,7 @@ public class TravelRuleNaturalPerson {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -366,12 +363,14 @@ public class TravelRuleNaturalPerson {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sname%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -389,12 +388,14 @@ public class TravelRuleNaturalPerson {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgeographicAddress%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -421,6 +422,7 @@ public class TravelRuleNaturalPerson {
         if (getCustomerIdentification() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerIdentification%s=%s",
                             prefix,
                             suffix,
@@ -432,6 +434,7 @@ public class TravelRuleNaturalPerson {
         if (getCountryOfResidence() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountryOfResidence%s=%s",
                             prefix,
                             suffix,
@@ -442,6 +445,7 @@ public class TravelRuleNaturalPerson {
         if (getCustomerNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerNumber%s=%s",
                             prefix,
                             suffix,

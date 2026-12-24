@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmlAlert {
     public static final String JSON_PROPERTY_ALERT_LEVEL = "alertLevel";
     @jakarta.annotation.Nonnull private AlertLevelEnum alertLevel;
@@ -69,13 +69,10 @@ public class AmlAlert {
 
     @JsonCreator
     public AmlAlert(
-            @JsonProperty(value = JSON_PROPERTY_ALERT_LEVEL, required = true)
-                    AlertLevelEnum alertLevel,
-            @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true) String externalId,
-            @JsonProperty(value = JSON_PROPERTY_ALERT_AMOUNT, required = true)
-                    BigDecimal alertAmount,
-            @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = true)
-                    AlertExposureTypeEnum exposureType) {
+            @JsonProperty(JSON_PROPERTY_ALERT_LEVEL) AlertLevelEnum alertLevel,
+            @JsonProperty(JSON_PROPERTY_EXTERNAL_ID) String externalId,
+            @JsonProperty(JSON_PROPERTY_ALERT_AMOUNT) BigDecimal alertAmount,
+            @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE) AlertExposureTypeEnum exposureType) {
         this.alertLevel = alertLevel;
         this.externalId = externalId;
         this.alertAmount = alertAmount;
@@ -93,13 +90,13 @@ public class AmlAlert {
      * @return alertLevel
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALERT_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AlertLevelEnum getAlertLevel() {
         return alertLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALERT_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlertLevel(@jakarta.annotation.Nonnull AlertLevelEnum alertLevel) {
         this.alertLevel = alertLevel;
@@ -116,13 +113,13 @@ public class AmlAlert {
      * @return alertName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALERT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAlertName() {
         return alertName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALERT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAlertName(@jakarta.annotation.Nullable String alertName) {
         this.alertName = alertName;
@@ -139,13 +136,13 @@ public class AmlAlert {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable String category) {
         this.category = category;
@@ -162,13 +159,13 @@ public class AmlAlert {
      * @return service
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_SERVICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getService() {
         return service;
     }
 
-    @JsonProperty(JSON_PROPERTY_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_SERVICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setService(@jakarta.annotation.Nullable String service) {
         this.service = service;
@@ -185,13 +182,13 @@ public class AmlAlert {
      * @return externalId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExternalId(@jakarta.annotation.Nonnull String externalId) {
         this.externalId = externalId;
@@ -208,13 +205,13 @@ public class AmlAlert {
      * @return alertAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALERT_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAlertAmount() {
         return alertAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALERT_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ALERT_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlertAmount(@jakarta.annotation.Nonnull BigDecimal alertAmount) {
         this.alertAmount = alertAmount;
@@ -231,13 +228,13 @@ public class AmlAlert {
      * @return exposureType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AlertExposureTypeEnum getExposureType() {
         return exposureType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExposureType(@jakarta.annotation.Nonnull AlertExposureTypeEnum exposureType) {
         this.exposureType = exposureType;
@@ -254,13 +251,13 @@ public class AmlAlert {
      * @return policyAction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POLICY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPolicyAction() {
         return policyAction;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPolicyAction(@jakarta.annotation.Nullable String policyAction) {
         this.policyAction = policyAction;
@@ -277,13 +274,13 @@ public class AmlAlert {
      * @return categoryId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getCategoryId() {
         return categoryId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategoryId(@jakarta.annotation.Nullable BigDecimal categoryId) {
         this.categoryId = categoryId;
@@ -346,10 +343,7 @@ public class AmlAlert {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -388,6 +382,7 @@ public class AmlAlert {
         if (getAlertLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salertLevel%s=%s",
                             prefix,
                             suffix,
@@ -398,6 +393,7 @@ public class AmlAlert {
         if (getAlertName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salertName%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +404,7 @@ public class AmlAlert {
         if (getCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategory%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +415,7 @@ public class AmlAlert {
         if (getService() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sservice%s=%s",
                             prefix,
                             suffix,
@@ -428,6 +426,7 @@ public class AmlAlert {
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +437,7 @@ public class AmlAlert {
         if (getAlertAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salertAmount%s=%s",
                             prefix,
                             suffix,
@@ -448,6 +448,7 @@ public class AmlAlert {
         if (getExposureType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexposureType%s=%s",
                             prefix,
                             suffix,
@@ -458,6 +459,7 @@ public class AmlAlert {
         if (getPolicyAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spolicyAction%s=%s",
                             prefix,
                             suffix,
@@ -468,6 +470,7 @@ public class AmlAlert {
         if (getCategoryId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategoryId%s=%s",
                             prefix,
                             suffix,

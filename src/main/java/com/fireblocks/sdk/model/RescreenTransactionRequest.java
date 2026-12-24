@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RescreenTransactionRequest.JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RescreenTransactionRequest {
     public static final String JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE = "resetTravelRuleMessage";
     @jakarta.annotation.Nullable private Boolean resetTravelRuleMessage = false;
@@ -43,13 +43,13 @@ public class RescreenTransactionRequest {
      * @return resetTravelRuleMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getResetTravelRuleMessage() {
         return resetTravelRuleMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_RESET_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResetTravelRuleMessage(
             @jakarta.annotation.Nullable Boolean resetTravelRuleMessage) {
@@ -91,10 +91,7 @@ public class RescreenTransactionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -133,6 +130,7 @@ public class RescreenTransactionRequest {
         if (getResetTravelRuleMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresetTravelRuleMessage%s=%s",
                             prefix,
                             suffix,

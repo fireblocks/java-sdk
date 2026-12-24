@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningUpdateConfigurations {
     public static final String JSON_PROPERTY_DISABLE_BYPASS = "disableBypass";
     @jakarta.annotation.Nullable private Boolean disableBypass;
@@ -49,13 +49,13 @@ public class ScreeningUpdateConfigurations {
      * @return disableBypass
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISABLE_BYPASS)
+    @JsonProperty(value = JSON_PROPERTY_DISABLE_BYPASS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getDisableBypass() {
         return disableBypass;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISABLE_BYPASS)
+    @JsonProperty(value = JSON_PROPERTY_DISABLE_BYPASS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisableBypass(@jakarta.annotation.Nullable Boolean disableBypass) {
         this.disableBypass = disableBypass;
@@ -74,13 +74,13 @@ public class ScreeningUpdateConfigurations {
      * @return disableUnfreeze
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISABLE_UNFREEZE)
+    @JsonProperty(value = JSON_PROPERTY_DISABLE_UNFREEZE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getDisableUnfreeze() {
         return disableUnfreeze;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISABLE_UNFREEZE)
+    @JsonProperty(value = JSON_PROPERTY_DISABLE_UNFREEZE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisableUnfreeze(@jakarta.annotation.Nullable Boolean disableUnfreeze) {
         this.disableUnfreeze = disableUnfreeze;
@@ -122,10 +122,7 @@ public class ScreeningUpdateConfigurations {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -164,6 +161,7 @@ public class ScreeningUpdateConfigurations {
         if (getDisableBypass() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisableBypass%s=%s",
                             prefix,
                             suffix,
@@ -174,6 +172,7 @@ public class ScreeningUpdateConfigurations {
         if (getDisableUnfreeze() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisableUnfreeze%s=%s",
                             prefix,
                             suffix,

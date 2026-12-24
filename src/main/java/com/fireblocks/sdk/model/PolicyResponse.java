@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({PolicyResponse.JSON_PROPERTY_RULES, PolicyResponse.JSON_PROPERTY_METADATA})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyResponse {
     public static final String JSON_PROPERTY_RULES = "rules";
     @jakarta.annotation.Nonnull private List<PolicyRule> rules;
@@ -40,9 +40,8 @@ public class PolicyResponse {
 
     @JsonCreator
     public PolicyResponse(
-            @JsonProperty(value = JSON_PROPERTY_RULES, required = true) List<PolicyRule> rules,
-            @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
-                    Map<String, PolicyMetadataEntry> metadata) {
+            @JsonProperty(JSON_PROPERTY_RULES) List<PolicyRule> rules,
+            @JsonProperty(JSON_PROPERTY_METADATA) Map<String, PolicyMetadataEntry> metadata) {
         this.rules = rules;
         this.metadata = metadata;
     }
@@ -66,13 +65,13 @@ public class PolicyResponse {
      * @return rules
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyRule> getRules() {
         return rules;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRules(@jakarta.annotation.Nonnull List<PolicyRule> rules) {
         this.rules = rules;
@@ -98,13 +97,13 @@ public class PolicyResponse {
      * @return metadata
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Map<String, PolicyMetadataEntry> getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMetadata(@jakarta.annotation.Nonnull Map<String, PolicyMetadataEntry> metadata) {
         this.metadata = metadata;
@@ -144,10 +143,7 @@ public class PolicyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,12 +187,14 @@ public class PolicyResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -214,12 +212,14 @@ public class PolicyResponse {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smetadata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

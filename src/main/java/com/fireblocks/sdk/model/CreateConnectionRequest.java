@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(using = CreateConnectionRequest.CreateConnectionRequestDeserializer.class)
 @JsonSerialize(using = CreateConnectionRequest.CreateConnectionRequestSerializer.class)
 public class CreateConnectionRequest extends AbstractOpenApiSchema {
@@ -72,63 +75,51 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public CreateConnectionRequest deserialize(JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.traverse(jp.getCodec()).nextToken();
-            // deserialize CreateNcwConnectionRequest
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CreateNcwConnectionRequest.class.equals(Integer.class)
-                        || CreateNcwConnectionRequest.class.equals(Long.class)
-                        || CreateNcwConnectionRequest.class.equals(Float.class)
-                        || CreateNcwConnectionRequest.class.equals(Double.class)
-                        || CreateNcwConnectionRequest.class.equals(Boolean.class)
-                        || CreateNcwConnectionRequest.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((CreateNcwConnectionRequest.class.equals(Integer.class)
-                                                || CreateNcwConnectionRequest.class.equals(
-                                                        Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((CreateNcwConnectionRequest.class.equals(Float.class)
-                                                || CreateNcwConnectionRequest.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (CreateNcwConnectionRequest.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (CreateNcwConnectionRequest.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CreateNcwConnectionRequest.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'CreateNcwConnectionRequest'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'CreateNcwConnectionRequest'",
-                        e);
-            }
-
             // deserialize CreateVaultAccountConnectionRequest
             try {
                 boolean attemptParsing = true;
@@ -162,8 +153,8 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CreateVaultAccountConnectionRequest.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, CreateVaultAccountConnectionRequest.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -180,6 +171,55 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
                         e);
             }
 
+            // deserialize CreateNcwConnectionRequest
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CreateNcwConnectionRequest.class.equals(Integer.class)
+                        || CreateNcwConnectionRequest.class.equals(Long.class)
+                        || CreateNcwConnectionRequest.class.equals(Float.class)
+                        || CreateNcwConnectionRequest.class.equals(Double.class)
+                        || CreateNcwConnectionRequest.class.equals(Boolean.class)
+                        || CreateNcwConnectionRequest.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CreateNcwConnectionRequest.class.equals(Integer.class)
+                                                || CreateNcwConnectionRequest.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CreateNcwConnectionRequest.class.equals(Float.class)
+                                                || CreateNcwConnectionRequest.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CreateNcwConnectionRequest.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CreateNcwConnectionRequest.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, CreateNcwConnectionRequest.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CreateNcwConnectionRequest'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'CreateNcwConnectionRequest'",
+                        e);
+            }
+
             if (match == 1) {
                 CreateConnectionRequest ret = new CreateConnectionRequest();
                 ret.setActualInstance(deserialized);
@@ -187,9 +227,19 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for CreateConnectionRequest: %d classes match"
                                     + " result, expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -207,21 +257,81 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
     public CreateConnectionRequest() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public CreateConnectionRequest(CreateNcwConnectionRequest o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public CreateConnectionRequest putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
+    /** Return true if this CreateConnectionRequest object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties,
+                        ((CreateConnectionRequest) o).additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
     }
 
     public CreateConnectionRequest(CreateVaultAccountConnectionRequest o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public CreateConnectionRequest(CreateNcwConnectionRequest o) {
+        this();
         setActualInstance(o);
     }
 
     static {
-        schemas.put("CreateNcwConnectionRequest", CreateNcwConnectionRequest.class);
         schemas.put(
                 "CreateVaultAccountConnectionRequest", CreateVaultAccountConnectionRequest.class);
+        schemas.put("CreateNcwConnectionRequest", CreateNcwConnectionRequest.class);
         JSON.registerDescendants(
                 CreateConnectionRequest.class, Collections.unmodifiableMap(schemas));
     }
@@ -242,13 +352,13 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
     @Override
     public void setActualInstance(Object instance) {
         if (JSON.isInstanceOf(
-                CreateNcwConnectionRequest.class, instance, new HashSet<Class<?>>())) {
+                CreateVaultAccountConnectionRequest.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
         if (JSON.isInstanceOf(
-                CreateVaultAccountConnectionRequest.class, instance, new HashSet<Class<?>>())) {
+                CreateNcwConnectionRequest.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -270,17 +380,6 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `CreateNcwConnectionRequest`. If the actual instance is not
-     * `CreateNcwConnectionRequest`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CreateNcwConnectionRequest`
-     * @throws ClassCastException if the instance is not `CreateNcwConnectionRequest`
-     */
-    public CreateNcwConnectionRequest getCreateNcwConnectionRequest() throws ClassCastException {
-        return (CreateNcwConnectionRequest) super.getActualInstance();
-    }
-
-    /**
      * Get the actual instance of `CreateVaultAccountConnectionRequest`. If the actual instance is
      * not `CreateVaultAccountConnectionRequest`, the ClassCastException will be thrown.
      *
@@ -290,6 +389,17 @@ public class CreateConnectionRequest extends AbstractOpenApiSchema {
     public CreateVaultAccountConnectionRequest getCreateVaultAccountConnectionRequest()
             throws ClassCastException {
         return (CreateVaultAccountConnectionRequest) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CreateNcwConnectionRequest`. If the actual instance is not
+     * `CreateNcwConnectionRequest`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CreateNcwConnectionRequest`
+     * @throws ClassCastException if the instance is not `CreateNcwConnectionRequest`
+     */
+    public CreateNcwConnectionRequest getCreateNcwConnectionRequest() throws ClassCastException {
+        return (CreateNcwConnectionRequest) super.getActualInstance();
     }
 
     /**

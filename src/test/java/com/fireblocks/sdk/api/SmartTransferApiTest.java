@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.SmartTransferApproveTerm;
 import com.fireblocks.sdk.model.SmartTransferCreateTicket;
@@ -34,11 +35,11 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for SmartTransferApi */
-@Ignore
+@Disabled
 public class SmartTransferApiTest {
 
     private final SmartTransferApi api = new SmartTransferApi();
@@ -48,9 +49,11 @@ public class SmartTransferApiTest {
      *
      * <p>Set funding source for ticket term and creating approving transaction for contract to
      * transfer asset
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void approveDvPTicketTermTest() {
+    public void approveDvPTicketTermTest() throws ApiException {
         SmartTransferApproveTerm smartTransferApproveTerm = null;
         String ticketId = null;
         String termId = null;
@@ -58,6 +61,8 @@ public class SmartTransferApiTest {
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.approveDvPTicketTerm(
                         smartTransferApproveTerm, ticketId, termId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -65,13 +70,17 @@ public class SmartTransferApiTest {
      *
      * <p>Cancel Smart Transfer ticket. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void cancelTicketTest() {
+    public void cancelTicketTest() throws ApiException {
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.cancelTicket(ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -82,13 +91,17 @@ public class SmartTransferApiTest {
      * &#x60;DVP&#x60; value is in Early Access and should only be used if Fireblocks has enabled it
      * in your workspace. Contact your Customer Success Manager for more information. **Endpoint
      * Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTicketTest() {
+    public void createTicketTest() throws ApiException {
         SmartTransferCreateTicket smartTransferCreateTicket = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.createTicket(smartTransferCreateTicket, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -98,14 +111,18 @@ public class SmartTransferApiTest {
      * Fireblocks Smart Transfers in the following
      * [guide](https://developers.fireblocks.com/docs/execute-smart-transfers). Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTicketTermTest() {
+    public void createTicketTermTest() throws ApiException {
         SmartTransferCreateTicketTerm smartTransferCreateTicketTerm = null;
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.createTicketTerm(smartTransferCreateTicketTerm, ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -113,12 +130,16 @@ public class SmartTransferApiTest {
      *
      * <p>Find Smart Transfer ticket by id. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void findTicketByIdTest() {
+    public void findTicketByIdTest() throws ApiException {
         String ticketId = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.findTicketById(ticketId);
+
+        // TODO: test validations
     }
 
     /**
@@ -126,13 +147,17 @@ public class SmartTransferApiTest {
      *
      * <p>Find a specific term of a specific Smart Transfer ticket. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void findTicketTermByIdTest() {
+    public void findTicketTermByIdTest() throws ApiException {
         String ticketId = null;
         String termId = null;
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.findTicketTermById(ticketId, termId);
+
+        // TODO: test validations
     }
 
     /**
@@ -140,27 +165,35 @@ public class SmartTransferApiTest {
      *
      * <p>Manually fulfill ticket, in case when all terms (legs) are funded manually. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fulfillTicketTest() {
+    public void fulfillTicketTest() throws ApiException {
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.fulfillTicket(ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Fund dvp ticket
      *
      * <p>Create or fulfill dvp ticket order
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fundDvpTicketTest() {
+    public void fundDvpTicketTest() throws ApiException {
         SmartTransferFundDvpTicket smartTransferFundDvpTicket = null;
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.fundDvpTicket(smartTransferFundDvpTicket, ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -168,26 +201,34 @@ public class SmartTransferApiTest {
      *
      * <p>Set funding source for ticket term (in case of ASYNC tickets, this will execute transfer
      * immediately). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fundTicketTermTest() {
+    public void fundTicketTermTest() throws ApiException {
         SmartTransferFundTerm smartTransferFundTerm = null;
         String ticketId = null;
         String termId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.fundTicketTerm(smartTransferFundTerm, ticketId, termId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get smart transfers statistic
      *
      * <p>Get smart transfer statistic
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSmartTransferStatisticTest() {
+    public void getSmartTransferStatisticTest() throws ApiException {
         CompletableFuture<ApiResponse<SmartTransferStatistic>> response =
                 api.getSmartTransferStatistic();
+
+        // TODO: test validations
     }
 
     /**
@@ -195,11 +236,15 @@ public class SmartTransferApiTest {
      *
      * <p>Get Smart Transfer user groups. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSmartTransferUserGroupsTest() {
+    public void getSmartTransferUserGroupsTest() throws ApiException {
         CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> response =
                 api.getSmartTransferUserGroups();
+
+        // TODO: test validations
     }
 
     /**
@@ -207,9 +252,11 @@ public class SmartTransferApiTest {
      *
      * <p>Manually set ticket term transaction. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void manuallyFundTicketTermTest() {
+    public void manuallyFundTicketTermTest() throws ApiException {
         SmartTransferManuallyFundTerm smartTransferManuallyFundTerm = null;
         String ticketId = null;
         String termId = null;
@@ -217,19 +264,25 @@ public class SmartTransferApiTest {
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.manuallyFundTicketTerm(
                         smartTransferManuallyFundTerm, ticketId, termId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Delete ticket leg (term)
      *
      * <p>Delete ticket term when ticket is in DRAFT status
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeTicketTermTest() {
+    public void removeTicketTermTest() throws ApiException {
         String ticketId = null;
         String termId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.removeTicketTerm(ticketId, termId);
+
+        // TODO: test validations
     }
 
     /**
@@ -238,9 +291,11 @@ public class SmartTransferApiTest {
      * <p>Find tickets by their title or ticker. You can also query all tickets without filters by
      * not providing any input parameters. **Endpoint Permissions:** Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void searchTicketsTest() {
+    public void searchTicketsTest() throws ApiException {
         String q = null;
         List<String> statuses = null;
         String networkId = null;
@@ -267,6 +322,8 @@ public class SmartTransferApiTest {
                         limit,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 
     /**
@@ -274,14 +331,18 @@ public class SmartTransferApiTest {
      *
      * <p>Set external id Smart Transfer ticket. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setExternalRefIdTest() {
+    public void setExternalRefIdTest() throws ApiException {
         SmartTransferSetTicketExternalId smartTransferSetTicketExternalId = null;
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.setExternalRefId(smartTransferSetTicketExternalId, ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -289,14 +350,18 @@ public class SmartTransferApiTest {
      *
      * <p>Set expiration date on Smart Transfer ticket. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setTicketExpirationTest() {
+    public void setTicketExpirationTest() throws ApiException {
         SmartTransferSetTicketExpiration smartTransferSetTicketExpiration = null;
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.setTicketExpiration(smartTransferSetTicketExpiration, ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -304,13 +369,17 @@ public class SmartTransferApiTest {
      *
      * <p>Set Smart Transfers user group to receive email notifications for Smart Transfers.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setUserGroupsTest() {
+    public void setUserGroupsTest() throws ApiException {
         SmartTransferSetUserGroups smartTransferSetUserGroups = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> response =
                 api.setUserGroups(smartTransferSetUserGroups, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -319,23 +388,29 @@ public class SmartTransferApiTest {
      * <p>Submit Smart Transfer ticket - change status into ready for approval if auto approval is
      * not turned on, or OPEN if auto approval is on. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void submitTicketTest() {
+    public void submitTicketTest() throws ApiException {
         SmartTransferSubmitTicket smartTransferSubmitTicket = null;
         String ticketId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SmartTransferTicketResponse>> response =
                 api.submitTicket(smartTransferSubmitTicket, ticketId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update ticket leg (term)
      *
      * <p>Update ticket term (when ticket status is DRAFT)
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateTicketTermTest() {
+    public void updateTicketTermTest() throws ApiException {
         SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm = null;
         String ticketId = null;
         String termId = null;
@@ -343,5 +418,7 @@ public class SmartTransferApiTest {
         CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> response =
                 api.updateTicketTerm(
                         smartTransferUpdateTicketTerm, ticketId, termId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({Failure.JSON_PROPERTY_REASON})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Failure {
     public static final String JSON_PROPERTY_REASON = "reason";
     @jakarta.annotation.Nonnull private FailureReason reason;
@@ -33,8 +33,7 @@ public class Failure {
     public Failure() {}
 
     @JsonCreator
-    public Failure(
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) FailureReason reason) {
+    public Failure(@JsonProperty(JSON_PROPERTY_REASON) FailureReason reason) {
         this.reason = reason;
     }
 
@@ -49,13 +48,13 @@ public class Failure {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FailureReason getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull FailureReason reason) {
         this.reason = reason;
@@ -93,10 +92,7 @@ public class Failure {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class Failure {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,

@@ -29,11 +29,12 @@ import java.util.StringJoiner;
     CollectionMintRequestDto.JSON_PROPERTY_AMOUNT,
     CollectionMintRequestDto.JSON_PROPERTY_METADATA_U_R_I,
     CollectionMintRequestDto.JSON_PROPERTY_METADATA,
+    CollectionMintRequestDto.JSON_PROPERTY_EXTERNAL_TX_ID,
     CollectionMintRequestDto.JSON_PROPERTY_EXTERNAL_ID
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionMintRequestDto {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -53,6 +54,9 @@ public class CollectionMintRequestDto {
     public static final String JSON_PROPERTY_METADATA = "metadata";
     @jakarta.annotation.Nullable private CollectionTokenMetadataDto metadata;
 
+    public static final String JSON_PROPERTY_EXTERNAL_TX_ID = "externalTxId";
+    @jakarta.annotation.Nullable private String externalTxId;
+
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
     @jakarta.annotation.Nullable private String externalId;
 
@@ -60,10 +64,9 @@ public class CollectionMintRequestDto {
 
     @JsonCreator
     public CollectionMintRequestDto(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_TO, required = true) String to,
-            @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true) String tokenId) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_TO) String to,
+            @JsonProperty(JSON_PROPERTY_TOKEN_ID) String tokenId) {
         this.vaultAccountId = vaultAccountId;
         this.to = to;
         this.tokenId = tokenId;
@@ -81,13 +84,13 @@ public class CollectionMintRequestDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -104,13 +107,13 @@ public class CollectionMintRequestDto {
      * @return to
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TO)
+    @JsonProperty(value = JSON_PROPERTY_TO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTo() {
         return to;
     }
 
-    @JsonProperty(JSON_PROPERTY_TO)
+    @JsonProperty(value = JSON_PROPERTY_TO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTo(@jakarta.annotation.Nonnull String to) {
         this.to = to;
@@ -127,13 +130,13 @@ public class CollectionMintRequestDto {
      * @return tokenId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTokenId() {
         return tokenId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTokenId(@jakarta.annotation.Nonnull String tokenId) {
         this.tokenId = tokenId;
@@ -151,13 +154,13 @@ public class CollectionMintRequestDto {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -174,13 +177,13 @@ public class CollectionMintRequestDto {
      * @return metadataURI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMetadataURI() {
         return metadataURI;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadataURI(@jakarta.annotation.Nullable String metadataURI) {
         this.metadataURI = metadataURI;
@@ -198,16 +201,40 @@ public class CollectionMintRequestDto {
      * @return metadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CollectionTokenMetadataDto getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadata(@jakarta.annotation.Nullable CollectionTokenMetadataDto metadata) {
         this.metadata = metadata;
+    }
+
+    public CollectionMintRequestDto externalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
+        return this;
+    }
+
+    /**
+     * External id that can be used to identify the transaction in your system. The unique
+     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     *
+     * @return externalTxId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getExternalTxId() {
+        return externalTxId;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
     }
 
     public CollectionMintRequestDto externalId(@jakarta.annotation.Nullable String externalId) {
@@ -216,19 +243,21 @@ public class CollectionMintRequestDto {
     }
 
     /**
-     * External id that can be used to identify the transaction in your system. The unique
-     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     * Deprecated - Replaced by &#x60;externalTxId&#x60;. If both are sent, &#x60;externalTxId&#x60;
+     * is used.
      *
      * @return externalId
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalId(@jakarta.annotation.Nullable String externalId) {
         this.externalId = externalId;
@@ -250,12 +279,21 @@ public class CollectionMintRequestDto {
                 && Objects.equals(this.amount, collectionMintRequestDto.amount)
                 && Objects.equals(this.metadataURI, collectionMintRequestDto.metadataURI)
                 && Objects.equals(this.metadata, collectionMintRequestDto.metadata)
+                && Objects.equals(this.externalTxId, collectionMintRequestDto.externalTxId)
                 && Objects.equals(this.externalId, collectionMintRequestDto.externalId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(vaultAccountId, to, tokenId, amount, metadataURI, metadata, externalId);
+        return Objects.hash(
+                vaultAccountId,
+                to,
+                tokenId,
+                amount,
+                metadataURI,
+                metadata,
+                externalTxId,
+                externalId);
     }
 
     @Override
@@ -268,6 +306,7 @@ public class CollectionMintRequestDto {
         sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
         sb.append("    metadataURI: ").append(toIndentedString(metadataURI)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+        sb.append("    externalTxId: ").append(toIndentedString(externalTxId)).append("\n");
         sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -278,10 +317,7 @@ public class CollectionMintRequestDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -320,6 +356,7 @@ public class CollectionMintRequestDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -330,14 +367,18 @@ public class CollectionMintRequestDto {
         if (getTo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sto%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTo()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getTo()))));
         }
 
         // add `tokenId` to the URL query string
         if (getTokenId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stokenId%s=%s",
                             prefix,
                             suffix,
@@ -348,6 +389,7 @@ public class CollectionMintRequestDto {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -358,6 +400,7 @@ public class CollectionMintRequestDto {
         if (getMetadataURI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smetadataURI%s=%s",
                             prefix,
                             suffix,
@@ -369,10 +412,22 @@ public class CollectionMintRequestDto {
             joiner.add(getMetadata().toUrlQueryString(prefix + "metadata" + suffix));
         }
 
+        // add `externalTxId` to the URL query string
+        if (getExternalTxId() != null) {
+            joiner.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "%sexternalTxId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getExternalTxId()))));
+        }
+
         // add `externalId` to the URL query string
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CallAccepted.JSON_PROPERTY_TRANSACTION_ID, CallAccepted.JSON_PROPERTY_STATUS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CallAccepted {
     public static final String JSON_PROPERTY_TRANSACTION_ID = "transactionId";
     @jakarta.annotation.Nonnull private String transactionId;
@@ -37,9 +37,8 @@ public class CallAccepted {
 
     @JsonCreator
     public CallAccepted(
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
-                    String transactionId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status) {
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_ID) String transactionId,
+            @JsonProperty(JSON_PROPERTY_STATUS) String status) {
         this.transactionId = transactionId;
         this.status = status;
     }
@@ -55,13 +54,13 @@ public class CallAccepted {
      * @return transactionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionId() {
         return transactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionId(@jakarta.annotation.Nonnull String transactionId) {
         this.transactionId = transactionId;
@@ -78,13 +77,13 @@ public class CallAccepted {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -124,10 +123,7 @@ public class CallAccepted {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +162,7 @@ public class CallAccepted {
         if (getTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionId%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +173,7 @@ public class CallAccepted {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

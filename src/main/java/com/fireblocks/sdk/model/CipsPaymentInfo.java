@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CipsPaymentInfo {
     /** The payment rail type for CIPS transfers */
     public enum RailEnum {
@@ -131,16 +131,13 @@ public class CipsPaymentInfo {
 
     @JsonCreator
     public CipsPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true) String bankName,
-            @JsonProperty(value = JSON_PROPERTY_BANK_COUNTRY, required = true) String bankCountry,
-            @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true) String swiftCode,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_BANK_NAME) String bankName,
+            @JsonProperty(JSON_PROPERTY_BANK_COUNTRY) String bankCountry,
+            @JsonProperty(JSON_PROPERTY_SWIFT_CODE) String swiftCode,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -161,13 +158,13 @@ public class CipsPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -185,13 +182,13 @@ public class CipsPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -210,13 +207,13 @@ public class CipsPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -235,13 +232,13 @@ public class CipsPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderSurname(@jakarta.annotation.Nullable String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -258,13 +255,13 @@ public class CipsPaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankName(@jakarta.annotation.Nonnull String bankName) {
         this.bankName = bankName;
@@ -281,13 +278,13 @@ public class CipsPaymentInfo {
      * @return bankCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankCountry() {
         return bankCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankCountry(@jakarta.annotation.Nonnull String bankCountry) {
         this.bankCountry = bankCountry;
@@ -304,13 +301,13 @@ public class CipsPaymentInfo {
      * @return swiftCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSwiftCode() {
         return swiftCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSwiftCode(@jakarta.annotation.Nonnull String swiftCode) {
         this.swiftCode = swiftCode;
@@ -327,13 +324,13 @@ public class CipsPaymentInfo {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -350,13 +347,13 @@ public class CipsPaymentInfo {
      * @return referenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReferenceId() {
         return referenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReferenceId(@jakarta.annotation.Nullable String referenceId) {
         this.referenceId = referenceId;
@@ -424,10 +421,7 @@ public class CipsPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -466,6 +460,7 @@ public class CipsPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -476,6 +471,7 @@ public class CipsPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -486,6 +482,7 @@ public class CipsPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -497,6 +494,7 @@ public class CipsPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -508,6 +506,7 @@ public class CipsPaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -518,6 +517,7 @@ public class CipsPaymentInfo {
         if (getBankCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankCountry%s=%s",
                             prefix,
                             suffix,
@@ -528,6 +528,7 @@ public class CipsPaymentInfo {
         if (getSwiftCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sswiftCode%s=%s",
                             prefix,
                             suffix,
@@ -538,6 +539,7 @@ public class CipsPaymentInfo {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -548,6 +550,7 @@ public class CipsPaymentInfo {
         if (getReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreferenceId%s=%s",
                             prefix,
                             suffix,

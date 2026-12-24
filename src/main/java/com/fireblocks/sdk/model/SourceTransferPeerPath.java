@@ -33,7 +33,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SourceTransferPeerPath {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private TransferPeerPathType type;
@@ -56,8 +56,7 @@ public class SourceTransferPeerPath {
     public SourceTransferPeerPath() {}
 
     @JsonCreator
-    public SourceTransferPeerPath(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TransferPeerPathType type) {
+    public SourceTransferPeerPath(@JsonProperty(JSON_PROPERTY_TYPE) TransferPeerPathType type) {
         this.type = type;
     }
 
@@ -72,13 +71,13 @@ public class SourceTransferPeerPath {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferPeerPathType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TransferPeerPathType type) {
         this.type = type;
@@ -96,13 +95,13 @@ public class SourceTransferPeerPath {
      * @return subType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerPathSubType getSubType() {
         return subType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubType(@jakarta.annotation.Nullable TransferPeerPathSubType subType) {
         this.subType = subType;
@@ -119,13 +118,13 @@ public class SourceTransferPeerPath {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -142,13 +141,13 @@ public class SourceTransferPeerPath {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -165,13 +164,13 @@ public class SourceTransferPeerPath {
      * @return walletId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWalletId() {
         return walletId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWalletId(@jakarta.annotation.Nullable UUID walletId) {
         this.walletId = walletId;
@@ -188,13 +187,13 @@ public class SourceTransferPeerPath {
      * @return isCollateral
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_IS_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsCollateral() {
         return isCollateral;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_IS_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsCollateral(@jakarta.annotation.Nullable Boolean isCollateral) {
         this.isCollateral = isCollateral;
@@ -242,10 +241,7 @@ public class SourceTransferPeerPath {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -284,6 +280,7 @@ public class SourceTransferPeerPath {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -294,6 +291,7 @@ public class SourceTransferPeerPath {
         if (getSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubType%s=%s",
                             prefix,
                             suffix,
@@ -304,14 +302,18 @@ public class SourceTransferPeerPath {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -322,6 +324,7 @@ public class SourceTransferPeerPath {
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,
@@ -332,6 +335,7 @@ public class SourceTransferPeerPath {
         if (getIsCollateral() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisCollateral%s=%s",
                             prefix,
                             suffix,

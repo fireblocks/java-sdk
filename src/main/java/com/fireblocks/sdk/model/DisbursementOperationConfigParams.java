@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationConfigParams {
     public static final String JSON_PROPERTY_PAYMENT_ACCOUNT = "paymentAccount";
     @jakarta.annotation.Nullable private Account paymentAccount;
@@ -41,7 +41,7 @@ public class DisbursementOperationConfigParams {
 
     @JsonCreator
     public DisbursementOperationConfigParams(
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
                     List<DisbursementInstruction> instructionSet) {
         this.instructionSet = instructionSet;
     }
@@ -58,13 +58,13 @@ public class DisbursementOperationConfigParams {
      * @return paymentAccount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Account getPaymentAccount() {
         return paymentAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentAccount(@jakarta.annotation.Nullable Account paymentAccount) {
         this.paymentAccount = paymentAccount;
@@ -91,13 +91,13 @@ public class DisbursementOperationConfigParams {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<DisbursementInstruction> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull List<DisbursementInstruction> instructionSet) {
@@ -140,10 +140,7 @@ public class DisbursementOperationConfigParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -192,12 +189,14 @@ public class DisbursementOperationConfigParams {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

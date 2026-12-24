@@ -44,7 +44,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## burnCollectionToken
 
-> CompletableFuture<ApiResponse<CollectionBurnResponseDto>> burnCollectionToken burnCollectionToken(collectionBurnRequestDto, id, idempotencyKey)
+> CompletableFuture<ApiResponse<CollectionBurnResponseDto>> burnCollectionToken(collectionBurnRequestDto, id, idempotencyKey)
 
 Burn tokens
 
@@ -125,7 +125,7 @@ No authorization required
 
 ## createNewCollection
 
-> CompletableFuture<ApiResponse<CollectionLinkDto>> createNewCollection createNewCollection(collectionDeployRequestDto, idempotencyKey)
+> CompletableFuture<ApiResponse<CollectionLinkDto>> createNewCollection(collectionDeployRequestDto, idempotencyKey)
 
 Create a new collection
 
@@ -204,7 +204,7 @@ No authorization required
 
 ## deactivateAndUnlinkAdapters
 
-> CompletableFuture<ApiResponse<RemoveLayerZeroAdaptersResponse>> deactivateAndUnlinkAdapters deactivateAndUnlinkAdapters(removeLayerZeroAdaptersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<RemoveLayerZeroAdaptersResponse>> deactivateAndUnlinkAdapters(removeLayerZeroAdaptersRequest, idempotencyKey)
 
 Remove LayerZero adapters
 
@@ -286,7 +286,7 @@ No authorization required
 
 ## deployAndLinkAdapters
 
-> CompletableFuture<ApiResponse<List<AdapterProcessingResult>>> deployAndLinkAdapters deployAndLinkAdapters(deployLayerZeroAdaptersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<List<AdapterProcessingResult>>> deployAndLinkAdapters(deployLayerZeroAdaptersRequest, idempotencyKey)
 
 Deploy LayerZero adapters
 
@@ -369,7 +369,7 @@ No authorization required
 
 ## fetchCollectionTokenDetails
 
-> CompletableFuture<ApiResponse<CollectionLinkDto>> fetchCollectionTokenDetails fetchCollectionTokenDetails(id, tokenId)
+> CompletableFuture<ApiResponse<CollectionLinkDto>> fetchCollectionTokenDetails(id, tokenId)
 
 Get collection token details
 
@@ -448,7 +448,7 @@ No authorization required
 
 ## getCollectionById
 
-> CompletableFuture<ApiResponse<CollectionLinkDto>> getCollectionById getCollectionById(id)
+> CompletableFuture<ApiResponse<CollectionLinkDto>> getCollectionById(id)
 
 Get a collection by id
 
@@ -525,7 +525,7 @@ No authorization required
 
 ## getDeployableAddress
 
-> CompletableFuture<ApiResponse<DeployableAddressResponse>> getDeployableAddress getDeployableAddress(getDeployableAddressRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<DeployableAddressResponse>> getDeployableAddress(getDeployableAddressRequest, idempotencyKey)
 
 Get deterministic address for contract deployment
 
@@ -606,7 +606,7 @@ No authorization required
 
 ## getLayerZeroDvnConfig
 
-> CompletableFuture<ApiResponse<GetLayerZeroDvnConfigResponse>> getLayerZeroDvnConfig getLayerZeroDvnConfig(adapterTokenLinkId, peerAdapterTokenLinkId)
+> CompletableFuture<ApiResponse<GetLayerZeroDvnConfigResponse>> getLayerZeroDvnConfig(adapterTokenLinkId, peerAdapterTokenLinkId)
 
 Get LayerZero DVN configuration
 
@@ -687,7 +687,7 @@ No authorization required
 
 ## getLayerZeroPeers
 
-> CompletableFuture<ApiResponse<GetLayerZeroPeersResponse>> getLayerZeroPeers getLayerZeroPeers(adapterTokenLinkId)
+> CompletableFuture<ApiResponse<GetLayerZeroPeersResponse>> getLayerZeroPeers(adapterTokenLinkId)
 
 Get LayerZero peers
 
@@ -766,7 +766,7 @@ No authorization required
 
 ## getLinkedCollections
 
-> CompletableFuture<ApiResponse<GetLinkedCollectionsPaginatedResponse>> getLinkedCollections getLinkedCollections(pageCursor, pageSize, status)
+> CompletableFuture<ApiResponse<GetLinkedCollectionsPaginatedResponse>> getLinkedCollections(pageCursor, pageSize, status)
 
 Get collections
 
@@ -847,7 +847,7 @@ No authorization required
 
 ## getLinkedToken
 
-> CompletableFuture<ApiResponse<TokenLinkDto>> getLinkedToken getLinkedToken(id)
+> CompletableFuture<ApiResponse<TokenLinkDto>> getLinkedToken(id)
 
 Return a linked token
 
@@ -924,7 +924,7 @@ No authorization required
 
 ## getLinkedTokens
 
-> CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search)
+> CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search)
 
 List all linked tokens
 
@@ -1009,7 +1009,7 @@ No authorization required
 
 ## getLinkedTokensCount
 
-> CompletableFuture<ApiResponse<LinkedTokensCount>> getLinkedTokensCount getLinkedTokensCount()
+> CompletableFuture<ApiResponse<LinkedTokensCount>> getLinkedTokensCount()
 
 Get the total count of linked tokens
 
@@ -1082,7 +1082,7 @@ No authorization required
 
 ## getTokenAccessRegistryAddresses
 
-> CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse>> getTokenAccessRegistryAddresses getTokenAccessRegistryAddresses(id, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse>> getTokenAccessRegistryAddresses(id, pageCursor, pageSize, sortBy, order)
 
 Get current state of addresses in an access registry
 
@@ -1167,7 +1167,7 @@ No authorization required
 
 ## getTokenAccessRegistrySummary
 
-> CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getTokenAccessRegistrySummary getTokenAccessRegistrySummary(id)
+> CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getTokenAccessRegistrySummary(id)
 
 Get summary of an access registry
 
@@ -1244,7 +1244,7 @@ No authorization required
 
 ## getTokenBalanceForAccount
 
-> CompletableFuture<ApiResponse<AddressBalanceItemDto>> getTokenBalanceForAccount getTokenBalanceForAccount(id, accountAddress)
+> CompletableFuture<ApiResponse<AddressBalanceItemDto>> getTokenBalanceForAccount(id, accountAddress)
 
 Get the latest balance for a specific account
 
@@ -1324,7 +1324,7 @@ No authorization required
 
 ## getTokenBalanceHistory
 
-> CompletableFuture<ApiResponse<BalanceHistoryPagedResponse>> getTokenBalanceHistory getTokenBalanceHistory(id, accountAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<BalanceHistoryPagedResponse>> getTokenBalanceHistory(id, accountAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
 
 Get balance history for a specific account
 
@@ -1418,7 +1418,7 @@ No authorization required
 
 ## getTokenBalances
 
-> CompletableFuture<ApiResponse<AddressBalancePagedResponse>> getTokenBalances getTokenBalances(id, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<AddressBalancePagedResponse>> getTokenBalances(id, pageCursor, pageSize, sortBy, order)
 
 Get latest balances for all holders of a token
 
@@ -1504,7 +1504,7 @@ No authorization required
 
 ## getTokenContractSummary
 
-> CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getTokenContractSummary getTokenContractSummary(id)
+> CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getTokenContractSummary(id)
 
 Get onchain summary for a token
 
@@ -1582,7 +1582,7 @@ No authorization required
 
 ## getTokenEvents
 
-> CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order)
 
 Get onchain events for a token
 
@@ -1672,7 +1672,7 @@ No authorization required
 
 ## getTokenRbac
 
-> CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac getTokenRbac(id)
+> CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac(id)
 
 Get active RBAC roles for a token
 
@@ -1750,7 +1750,7 @@ No authorization required
 
 ## getTokenTotalSupply
 
-> CompletableFuture<ApiResponse<TotalSupplyPagedResponse>> getTokenTotalSupply getTokenTotalSupply(id, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<TotalSupplyPagedResponse>> getTokenTotalSupply(id, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
 
 Get historical total supply for a token
 
@@ -1842,7 +1842,7 @@ No authorization required
 
 ## getTokenTransactions
 
-> CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse>> getTokenTransactions getTokenTransactions(id, startDate, endDate, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse>> getTokenTransactions(id, startDate, endDate, pageCursor, pageSize, sortBy, order)
 
 Get onchain transactions for a token
 
@@ -1932,7 +1932,7 @@ No authorization required
 
 ## getTokenTransfers
 
-> CompletableFuture<ApiResponse<OnchainTransfersPagedResponse>> getTokenTransfers getTokenTransfers(id, startDate, endDate, pageCursor, pageSize, sortBy, order, sender, receiver)
+> CompletableFuture<ApiResponse<OnchainTransfersPagedResponse>> getTokenTransfers(id, startDate, endDate, pageCursor, pageSize, sortBy, order, sender, receiver)
 
 Get onchain transfers for a token
 
@@ -2026,7 +2026,7 @@ No authorization required
 
 ## issueNewToken
 
-> CompletableFuture<ApiResponse<TokenLinkDto>> issueNewToken issueNewToken(createTokenRequestDto, idempotencyKey)
+> CompletableFuture<ApiResponse<TokenLinkDto>> issueNewToken(createTokenRequestDto, idempotencyKey)
 
 Issue a new token
 
@@ -2105,7 +2105,7 @@ No authorization required
 
 ## issueTokenMultiChain
 
-> CompletableFuture<ApiResponse<List<TokenLinkDto>>> issueTokenMultiChain issueTokenMultiChain(createMultichainTokenRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<List<TokenLinkDto>>> issueTokenMultiChain(createMultichainTokenRequest, idempotencyKey)
 
 Issue a token on one or more blockchains
 
@@ -2185,7 +2185,7 @@ No authorization required
 
 ## link
 
-> CompletableFuture<ApiResponse<TokenLinkDto>> link link(tokenLinkRequestDto, idempotencyKey)
+> CompletableFuture<ApiResponse<TokenLinkDto>> link(tokenLinkRequestDto, idempotencyKey)
 
 Link a contract
 
@@ -2267,7 +2267,7 @@ No authorization required
 
 ## mintCollectionToken
 
-> CompletableFuture<ApiResponse<CollectionMintResponseDto>> mintCollectionToken mintCollectionToken(collectionMintRequestDto, id, idempotencyKey)
+> CompletableFuture<ApiResponse<CollectionMintResponseDto>> mintCollectionToken(collectionMintRequestDto, id, idempotencyKey)
 
 Mint tokens
 
@@ -2348,7 +2348,7 @@ No authorization required
 
 ## reIssueTokenMultiChain
 
-> CompletableFuture<ApiResponse<List<TokenLinkDto>>> reIssueTokenMultiChain reIssueTokenMultiChain(reissueMultichainTokenRequest, tokenLinkId, idempotencyKey)
+> CompletableFuture<ApiResponse<List<TokenLinkDto>>> reIssueTokenMultiChain(reissueMultichainTokenRequest, tokenLinkId, idempotencyKey)
 
 Reissue a multichain token
 
@@ -2432,7 +2432,7 @@ No authorization required
 
 ## removeLayerZeroPeers
 
-> CompletableFuture<ApiResponse<RemoveLayerZeroPeersResponse>> removeLayerZeroPeers removeLayerZeroPeers(removeLayerZeroPeersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<RemoveLayerZeroPeersResponse>> removeLayerZeroPeers(removeLayerZeroPeersRequest, idempotencyKey)
 
 Remove LayerZero peers
 
@@ -2514,7 +2514,7 @@ No authorization required
 
 ## setLayerZeroDvnConfig
 
-> CompletableFuture<ApiResponse<SetLayerZeroDvnConfigResponse>> setLayerZeroDvnConfig setLayerZeroDvnConfig(setLayerZeroDvnConfigRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<SetLayerZeroDvnConfigResponse>> setLayerZeroDvnConfig(setLayerZeroDvnConfigRequest, idempotencyKey)
 
 Set LayerZero DVN configuration
 
@@ -2597,7 +2597,7 @@ No authorization required
 
 ## setLayerZeroPeers
 
-> CompletableFuture<ApiResponse<SetLayerZeroPeersResponse>> setLayerZeroPeers setLayerZeroPeers(setLayerZeroPeersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<SetLayerZeroPeersResponse>> setLayerZeroPeers(setLayerZeroPeersRequest, idempotencyKey)
 
 Set LayerZero peers
 
@@ -2680,7 +2680,7 @@ No authorization required
 
 ## unlink
 
-> CompletableFuture<ApiResponse<Void>> unlink unlink(id)
+> CompletableFuture<ApiResponse<Void>> unlink(id)
 
 Unlink a token
 
@@ -2758,7 +2758,7 @@ No authorization required
 
 ## unlinkCollection
 
-> CompletableFuture<ApiResponse<Void>> unlinkCollection unlinkCollection(id)
+> CompletableFuture<ApiResponse<Void>> unlinkCollection(id)
 
 Delete a collection link
 
@@ -2835,7 +2835,7 @@ No authorization required
 
 ## validateLayerZeroChannelConfig
 
-> CompletableFuture<ApiResponse<ValidateLayerZeroChannelResponse>> validateLayerZeroChannelConfig validateLayerZeroChannelConfig(adapterTokenLinkId, peerAdapterTokenLinkId)
+> CompletableFuture<ApiResponse<ValidateLayerZeroChannelResponse>> validateLayerZeroChannelConfig(adapterTokenLinkId, peerAdapterTokenLinkId)
 
 Validate LayerZero channel configuration
 

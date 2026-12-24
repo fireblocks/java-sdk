@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ScreeningInput.JSON_PROPERTY_OPERATION, ScreeningInput.JSON_PROPERTY_PAYLOAD})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningInput {
     public static final String JSON_PROPERTY_OPERATION = "operation";
     @jakarta.annotation.Nonnull private ScreeningOperationEnum operation;
@@ -39,10 +39,8 @@ public class ScreeningInput {
 
     @JsonCreator
     public ScreeningInput(
-            @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
-                    ScreeningOperationEnum operation,
-            @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
-                    List<ScreeningPayload> payload) {
+            @JsonProperty(JSON_PROPERTY_OPERATION) ScreeningOperationEnum operation,
+            @JsonProperty(JSON_PROPERTY_PAYLOAD) List<ScreeningPayload> payload) {
         this.operation = operation;
         this.payload = payload;
     }
@@ -58,13 +56,13 @@ public class ScreeningInput {
      * @return operation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperation(@jakarta.annotation.Nonnull ScreeningOperationEnum operation) {
         this.operation = operation;
@@ -90,13 +88,13 @@ public class ScreeningInput {
      * @return payload
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ScreeningPayload> getPayload() {
         return payload;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayload(@jakarta.annotation.Nonnull List<ScreeningPayload> payload) {
         this.payload = payload;
@@ -136,10 +134,7 @@ public class ScreeningInput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -178,6 +173,7 @@ public class ScreeningInput {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -193,12 +189,14 @@ public class ScreeningInput {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%spayload%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

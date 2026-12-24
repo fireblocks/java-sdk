@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ActiveContractsRequest;
 import com.fireblocks.sdk.model.ActiveContractsResponse;
@@ -21,11 +22,11 @@ import com.fireblocks.sdk.model.CantonCall;
 import com.fireblocks.sdk.model.OfferResponse;
 import com.fireblocks.sdk.model.OfferResponseAccepted;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for CantonApi */
-@Ignore
+@Disabled
 public class CantonApiTest {
 
     private final CantonApi api = new CantonApi();
@@ -60,13 +61,17 @@ public class CantonApiTest {
      * usually much longer than a few seconds. Use a new &#x60;commandId&#x60; and a new key for
      * each new call. - &#x60;201&#x60; means the call was accepted for approval and signing, not
      * that it is on the ledger.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createCantonCallTest() {
+    public void createCantonCallTest() throws ApiException {
         CantonCall cantonCall = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CallAccepted>> response =
                 api.createCantonCall(cantonCall, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -86,13 +91,17 @@ public class CantonApiTest {
      * is 400: narrow the filter. - A filter that names a template or interface id the ledger does
      * not know is a 400: check the ids. - &#x60;createArgument&#x60; is free-form and depends on
      * the template.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCantonActiveContractsTest() {
+    public void getCantonActiveContractsTest() throws ApiException {
         ActiveContractsRequest activeContractsRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ActiveContractsResponse>> response =
                 api.getCantonActiveContracts(activeContractsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -100,13 +109,17 @@ public class CantonApiTest {
      *
      * <p>Responds to an incoming Canton offer. Set &#x60;responseType&#x60; to one of the values in
      * the offer transaction&#39;s &#x60;cantonDetails.offerResponse.availableResponses&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void respondToCantonOfferTest() {
+    public void respondToCantonOfferTest() throws ApiException {
         OfferResponse offerResponse = null;
         String offerId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<OfferResponseAccepted>> response =
                 api.respondToCantonOffer(offerResponse, offerId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

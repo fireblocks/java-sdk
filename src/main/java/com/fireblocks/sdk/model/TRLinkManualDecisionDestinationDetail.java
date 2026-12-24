@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Per-destination result of the manual decision */
 @JsonPropertyOrder({
@@ -29,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkManualDecisionDestinationDetail {
     public static final String JSON_PROPERTY_DESTINATION_SCREENING_ID = "destinationScreeningId";
     @jakarta.annotation.Nonnull private String destinationScreeningId;
@@ -38,15 +41,14 @@ public class TRLinkManualDecisionDestinationDetail {
     @jakarta.annotation.Nonnull private Boolean applied;
 
     public static final String JSON_PROPERTY_SKIP_REASON = "skipReason";
-    @jakarta.annotation.Nullable private String skipReason;
+    private JsonNullable<String> skipReason = JsonNullable.<String>undefined();
 
     public TRLinkManualDecisionDestinationDetail() {}
 
     @JsonCreator
     public TRLinkManualDecisionDestinationDetail(
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_SCREENING_ID, required = true)
-                    String destinationScreeningId,
-            @JsonProperty(value = JSON_PROPERTY_APPLIED, required = true) Boolean applied) {
+            @JsonProperty(JSON_PROPERTY_DESTINATION_SCREENING_ID) String destinationScreeningId,
+            @JsonProperty(JSON_PROPERTY_APPLIED) Boolean applied) {
         this.destinationScreeningId = destinationScreeningId;
         this.applied = applied;
     }
@@ -63,13 +65,13 @@ public class TRLinkManualDecisionDestinationDetail {
      * @return destinationScreeningId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDestinationScreeningId() {
         return destinationScreeningId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationScreeningId(
             @jakarta.annotation.Nonnull String destinationScreeningId) {
@@ -88,13 +90,13 @@ public class TRLinkManualDecisionDestinationDetail {
      * @return applied
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APPLIED)
+    @JsonProperty(value = JSON_PROPERTY_APPLIED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getApplied() {
         return applied;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPLIED)
+    @JsonProperty(value = JSON_PROPERTY_APPLIED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApplied(@jakarta.annotation.Nonnull Boolean applied) {
         this.applied = applied;
@@ -102,7 +104,7 @@ public class TRLinkManualDecisionDestinationDetail {
 
     public TRLinkManualDecisionDestinationDetail skipReason(
             @jakarta.annotation.Nullable String skipReason) {
-        this.skipReason = skipReason;
+        this.skipReason = JsonNullable.<String>of(skipReason);
         return this;
     }
 
@@ -113,16 +115,24 @@ public class TRLinkManualDecisionDestinationDetail {
      * @return skipReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SKIP_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSkipReason() {
+        return skipReason.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SKIP_REASON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSkipReason_JsonNullable() {
         return skipReason;
     }
 
     @JsonProperty(JSON_PROPERTY_SKIP_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSkipReason(@jakarta.annotation.Nullable String skipReason) {
+    public void setSkipReason_JsonNullable(JsonNullable<String> skipReason) {
         this.skipReason = skipReason;
+    }
+
+    public void setSkipReason(@jakarta.annotation.Nullable String skipReason) {
+        this.skipReason = JsonNullable.<String>of(skipReason);
     }
 
     /** Return true if this TRLinkManualDecisionDestinationDetail object is equal to o. */
@@ -140,13 +150,29 @@ public class TRLinkManualDecisionDestinationDetail {
                         this.destinationScreeningId,
                         trLinkManualDecisionDestinationDetail.destinationScreeningId)
                 && Objects.equals(this.applied, trLinkManualDecisionDestinationDetail.applied)
-                && Objects.equals(
+                && equalsNullable(
                         this.skipReason, trLinkManualDecisionDestinationDetail.skipReason);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(destinationScreeningId, applied, skipReason);
+        return Objects.hash(destinationScreeningId, applied, hashCodeNullable(skipReason));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -167,10 +193,7 @@ public class TRLinkManualDecisionDestinationDetail {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -209,6 +232,7 @@ public class TRLinkManualDecisionDestinationDetail {
         if (getDestinationScreeningId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationScreeningId%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +244,7 @@ public class TRLinkManualDecisionDestinationDetail {
         if (getApplied() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapplied%s=%s",
                             prefix,
                             suffix,
@@ -230,6 +255,7 @@ public class TRLinkManualDecisionDestinationDetail {
         if (getSkipReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sskipReason%s=%s",
                             prefix,
                             suffix,

@@ -48,7 +48,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Position2 {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -276,30 +276,22 @@ public class Position2 {
 
     @JsonCreator
     public Position2(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_IN_FLIGHT, required = true) Boolean inFlight,
-            @JsonProperty(value = JSON_PROPERTY_POSITION_TYPE, required = true)
-                    PositionTypeEnum positionType,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
-                    String opportunityId,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true) String chainId,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
-                    ProviderIdEnum providerId,
-            @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = true) OriginEnum origin,
-            @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_ASSET_ID, required = true)
-                    String principalAssetId,
-            @JsonProperty(value = JSON_PROPERTY_POSITION_ASSET_ID, required = true)
-                    String positionAssetId,
-            @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_BALANCE, required = true)
-                    String principalBalance,
-            @JsonProperty(value = JSON_PROPERTY_POSITION_BALANCE, required = true)
-                    String positionBalance,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) String updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_IN_FLIGHT) Boolean inFlight,
+            @JsonProperty(JSON_PROPERTY_POSITION_TYPE) PositionTypeEnum positionType,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID) String opportunityId,
+            @JsonProperty(JSON_PROPERTY_CHAIN_ID) String chainId,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) ProviderIdEnum providerId,
+            @JsonProperty(JSON_PROPERTY_ORIGIN) OriginEnum origin,
+            @JsonProperty(JSON_PROPERTY_PRINCIPAL_ASSET_ID) String principalAssetId,
+            @JsonProperty(JSON_PROPERTY_POSITION_ASSET_ID) String positionAssetId,
+            @JsonProperty(JSON_PROPERTY_PRINCIPAL_BALANCE) String principalBalance,
+            @JsonProperty(JSON_PROPERTY_POSITION_BALANCE) String positionBalance,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) String updatedAt,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
                     List<AvailableActionsEnum> availableActions) {
         this.id = id;
         this.status = status;
@@ -330,13 +322,13 @@ public class Position2 {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -353,13 +345,13 @@ public class Position2 {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -376,13 +368,13 @@ public class Position2 {
      * @return inFlight
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IN_FLIGHT)
+    @JsonProperty(value = JSON_PROPERTY_IN_FLIGHT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getInFlight() {
         return inFlight;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_FLIGHT)
+    @JsonProperty(value = JSON_PROPERTY_IN_FLIGHT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInFlight(@jakarta.annotation.Nonnull Boolean inFlight) {
         this.inFlight = inFlight;
@@ -399,13 +391,13 @@ public class Position2 {
      * @return positionType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSITION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PositionTypeEnum getPositionType() {
         return positionType;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSITION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPositionType(@jakarta.annotation.Nonnull PositionTypeEnum positionType) {
         this.positionType = positionType;
@@ -422,13 +414,13 @@ public class Position2 {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -445,13 +437,13 @@ public class Position2 {
      * @return opportunityId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOpportunityId() {
         return opportunityId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOpportunityId(@jakarta.annotation.Nonnull String opportunityId) {
         this.opportunityId = opportunityId;
@@ -468,13 +460,13 @@ public class Position2 {
      * @return chainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainId(@jakarta.annotation.Nonnull String chainId) {
         this.chainId = chainId;
@@ -491,13 +483,13 @@ public class Position2 {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ProviderIdEnum getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull ProviderIdEnum providerId) {
         this.providerId = providerId;
@@ -514,13 +506,13 @@ public class Position2 {
      * @return origin
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORIGIN)
+    @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OriginEnum getOrigin() {
         return origin;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGIN)
+    @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOrigin(@jakarta.annotation.Nonnull OriginEnum origin) {
         this.origin = origin;
@@ -537,13 +529,13 @@ public class Position2 {
      * @return principalAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPrincipalAssetId() {
         return principalAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrincipalAssetId(@jakarta.annotation.Nonnull String principalAssetId) {
         this.principalAssetId = principalAssetId;
@@ -560,13 +552,13 @@ public class Position2 {
      * @return positionAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSITION_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPositionAssetId() {
         return positionAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSITION_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPositionAssetId(@jakarta.annotation.Nonnull String positionAssetId) {
         this.positionAssetId = positionAssetId;
@@ -583,13 +575,13 @@ public class Position2 {
      * @return principalBalance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPrincipalBalance() {
         return principalBalance;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrincipalBalance(@jakarta.annotation.Nonnull String principalBalance) {
         this.principalBalance = principalBalance;
@@ -606,13 +598,13 @@ public class Position2 {
      * @return positionBalance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSITION_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPositionBalance() {
         return positionBalance;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSITION_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPositionBalance(@jakarta.annotation.Nonnull String positionBalance) {
         this.positionBalance = positionBalance;
@@ -629,13 +621,13 @@ public class Position2 {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -652,13 +644,13 @@ public class Position2 {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull String updatedAt) {
         this.updatedAt = updatedAt;
@@ -675,13 +667,13 @@ public class Position2 {
      * @return lastSyncedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SYNCED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLastSyncedAt() {
         return lastSyncedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SYNCED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastSyncedAt(@jakarta.annotation.Nullable String lastSyncedAt) {
         this.lastSyncedAt = lastSyncedAt;
@@ -699,13 +691,13 @@ public class Position2 {
      * @return lastModifiedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_MODIFIED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_MODIFIED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLastModifiedAt() {
         return lastModifiedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_MODIFIED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_MODIFIED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastModifiedAt(@jakarta.annotation.Nullable String lastModifiedAt) {
         this.lastModifiedAt = lastModifiedAt;
@@ -731,13 +723,13 @@ public class Position2 {
      * @return availableActions
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AvailableActionsEnum> getAvailableActions() {
         return availableActions;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailableActions(
             @jakarta.annotation.Nonnull List<AvailableActionsEnum> availableActions) {
@@ -755,13 +747,13 @@ public class Position2 {
      * @return yield
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_YIELD)
+    @JsonProperty(value = JSON_PROPERTY_YIELD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getYield() {
         return yield;
     }
 
-    @JsonProperty(JSON_PROPERTY_YIELD)
+    @JsonProperty(value = JSON_PROPERTY_YIELD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setYield(@jakarta.annotation.Nullable String yield) {
         this.yield = yield;
@@ -854,10 +846,7 @@ public class Position2 {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -896,14 +885,18 @@ public class Position2 {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -914,6 +907,7 @@ public class Position2 {
         if (getInFlight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinFlight%s=%s",
                             prefix,
                             suffix,
@@ -924,6 +918,7 @@ public class Position2 {
         if (getPositionType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spositionType%s=%s",
                             prefix,
                             suffix,
@@ -934,6 +929,7 @@ public class Position2 {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -944,6 +940,7 @@ public class Position2 {
         if (getOpportunityId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sopportunityId%s=%s",
                             prefix,
                             suffix,
@@ -954,6 +951,7 @@ public class Position2 {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -964,6 +962,7 @@ public class Position2 {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -974,6 +973,7 @@ public class Position2 {
         if (getOrigin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sorigin%s=%s",
                             prefix,
                             suffix,
@@ -984,6 +984,7 @@ public class Position2 {
         if (getPrincipalAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprincipalAssetId%s=%s",
                             prefix,
                             suffix,
@@ -994,6 +995,7 @@ public class Position2 {
         if (getPositionAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spositionAssetId%s=%s",
                             prefix,
                             suffix,
@@ -1004,6 +1006,7 @@ public class Position2 {
         if (getPrincipalBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprincipalBalance%s=%s",
                             prefix,
                             suffix,
@@ -1014,6 +1017,7 @@ public class Position2 {
         if (getPositionBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spositionBalance%s=%s",
                             prefix,
                             suffix,
@@ -1024,6 +1028,7 @@ public class Position2 {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -1034,6 +1039,7 @@ public class Position2 {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -1044,6 +1050,7 @@ public class Position2 {
         if (getLastSyncedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastSyncedAt%s=%s",
                             prefix,
                             suffix,
@@ -1054,6 +1061,7 @@ public class Position2 {
         if (getLastModifiedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastModifiedAt%s=%s",
                             prefix,
                             suffix,
@@ -1065,13 +1073,18 @@ public class Position2 {
             for (int i = 0; i < getAvailableActions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%savailableActions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAvailableActions().get(i)))));
             }
@@ -1081,6 +1094,7 @@ public class Position2 {
         if (getYield() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%syield%s=%s",
                             prefix,
                             suffix,

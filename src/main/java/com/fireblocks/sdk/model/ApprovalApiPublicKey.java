@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApprovalApiPublicKey {
     /** The signature algorithm of the public key. */
     public enum AlgorithmEnum {
@@ -78,9 +78,8 @@ public class ApprovalApiPublicKey {
 
     @JsonCreator
     public ApprovalApiPublicKey(
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true) AlgorithmEnum algorithm,
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
-                    String publicKeyPem) {
+            @JsonProperty(JSON_PROPERTY_ALGORITHM) AlgorithmEnum algorithm,
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM) String publicKeyPem) {
         this.algorithm = algorithm;
         this.publicKeyPem = publicKeyPem;
     }
@@ -96,13 +95,13 @@ public class ApprovalApiPublicKey {
      * @return algorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AlgorithmEnum getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithm(@jakarta.annotation.Nonnull AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
@@ -119,13 +118,13 @@ public class ApprovalApiPublicKey {
      * @return publicKeyPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKeyPem() {
         return publicKeyPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKeyPem(@jakarta.annotation.Nonnull String publicKeyPem) {
         this.publicKeyPem = publicKeyPem;
@@ -165,10 +164,7 @@ public class ApprovalApiPublicKey {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -207,6 +203,7 @@ public class ApprovalApiPublicKey {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,
@@ -217,6 +214,7 @@ public class ApprovalApiPublicKey {
         if (getPublicKeyPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKeyPem%s=%s",
                             prefix,
                             suffix,

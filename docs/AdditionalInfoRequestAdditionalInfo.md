@@ -9,6 +9,7 @@ Additional payment information based on the payment rail type
 * [AchPaymentInfo](AchPaymentInfo.md)
 * [ChapsPaymentInfo](ChapsPaymentInfo.md)
 * [CipsPaymentInfo](CipsPaymentInfo.md)
+* [FedwirePaymentInfo](FedwirePaymentInfo.md)
 * [FpsHkPaymentInfo](FpsHkPaymentInfo.md)
 * [FpsUkPaymentInfo](FpsUkPaymentInfo.md)
 * [IbanPaymentInfo](IbanPaymentInfo.md)
@@ -33,6 +34,7 @@ import com.fireblocks.sdk.model.AbaPaymentInfo;
 import com.fireblocks.sdk.model.AchPaymentInfo;
 import com.fireblocks.sdk.model.ChapsPaymentInfo;
 import com.fireblocks.sdk.model.CipsPaymentInfo;
+import com.fireblocks.sdk.model.FedwirePaymentInfo;
 import com.fireblocks.sdk.model.FpsHkPaymentInfo;
 import com.fireblocks.sdk.model.FpsUkPaymentInfo;
 import com.fireblocks.sdk.model.IbanPaymentInfo;
@@ -80,6 +82,13 @@ public class Example {
         exampleAdditionalInfoRequestAdditionalInfo.setActualInstance(exampleCipsPaymentInfo);
         // to get back the CipsPaymentInfo set earlier
         CipsPaymentInfo testCipsPaymentInfo = (CipsPaymentInfo) exampleAdditionalInfoRequestAdditionalInfo.getActualInstance();
+
+        // create a new FedwirePaymentInfo
+        FedwirePaymentInfo exampleFedwirePaymentInfo = new FedwirePaymentInfo();
+        // set AdditionalInfoRequestAdditionalInfo to FedwirePaymentInfo
+        exampleAdditionalInfoRequestAdditionalInfo.setActualInstance(exampleFedwirePaymentInfo);
+        // to get back the FedwirePaymentInfo set earlier
+        FedwirePaymentInfo testFedwirePaymentInfo = (FedwirePaymentInfo) exampleAdditionalInfoRequestAdditionalInfo.getActualInstance();
 
         // create a new FpsHkPaymentInfo
         FpsHkPaymentInfo exampleFpsHkPaymentInfo = new FpsHkPaymentInfo();

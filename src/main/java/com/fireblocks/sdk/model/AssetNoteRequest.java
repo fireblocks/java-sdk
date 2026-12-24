@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AssetNoteRequest.JSON_PROPERTY_TEXT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetNoteRequest {
     public static final String JSON_PROPERTY_TEXT = "text";
     @jakarta.annotation.Nullable private String text;
@@ -42,13 +42,13 @@ public class AssetNoteRequest {
      * @return text
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TEXT)
+    @JsonProperty(value = JSON_PROPERTY_TEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getText() {
         return text;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEXT)
+    @JsonProperty(value = JSON_PROPERTY_TEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setText(@jakarta.annotation.Nullable String text) {
         this.text = text;
@@ -86,10 +86,7 @@ public class AssetNoteRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class AssetNoteRequest {
         if (getText() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stext%s=%s",
                             prefix,
                             suffix,

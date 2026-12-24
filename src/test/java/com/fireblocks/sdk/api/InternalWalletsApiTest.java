@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateInternalWalletAssetRequest;
 import com.fireblocks.sdk.model.CreateWalletRequest;
@@ -23,11 +24,11 @@ import com.fireblocks.sdk.model.WalletAsset;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for InternalWalletsApi */
-@Ignore
+@Disabled
 public class InternalWalletsApiTest {
 
     private final InternalWalletsApi api = new InternalWalletsApi();
@@ -38,22 +39,28 @@ public class InternalWalletsApiTest {
      * <p>Creates a new internal wallet with the requested name. Learn more about Whitelisted
      * Internal Addresses
      * [here](https://developers.fireblocks.com/docs/whitelist-addresses#internal-wallets)
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createInternalWalletTest() {
+    public void createInternalWalletTest() throws ApiException {
         CreateWalletRequest createWalletRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response =
                 api.createInternalWallet(createWalletRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Add an asset to an internal wallet
      *
      * <p>Adds an asset to an existing internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createInternalWalletAssetTest() {
+    public void createInternalWalletAssetTest() throws ApiException {
         String walletId = null;
         String assetId = null;
         CreateInternalWalletAssetRequest createInternalWalletAssetRequest = null;
@@ -61,89 +68,117 @@ public class InternalWalletsApiTest {
         CompletableFuture<ApiResponse<WalletAsset>> response =
                 api.createInternalWalletAsset(
                         walletId, assetId, createInternalWalletAssetRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Delete an internal wallet
      *
      * <p>Deletes an internal wallet by ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteInternalWalletTest() {
+    public void deleteInternalWalletTest() throws ApiException {
         String walletId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteInternalWallet(walletId);
+
+        // TODO: test validations
     }
 
     /**
      * Delete a whitelisted address
      *
      * <p>Deletes a whitelisted address (for an asset) from an internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteInternalWalletAssetTest() {
+    public void deleteInternalWalletAssetTest() throws ApiException {
         String walletId = null;
         String assetId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.deleteInternalWalletAsset(walletId, assetId);
+
+        // TODO: test validations
     }
 
     /**
      * Get assets for internal wallet
      *
      * <p>Returns information for an internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getInternalWalletTest() {
+    public void getInternalWalletTest() throws ApiException {
         String walletId = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response = api.getInternalWallet(walletId);
+
+        // TODO: test validations
     }
 
     /**
      * Get an asset from an internal wallet
      *
      * <p>Returns information for an asset in an internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getInternalWalletAssetTest() {
+    public void getInternalWalletAssetTest() throws ApiException {
         String walletId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<WalletAsset>> response =
                 api.getInternalWalletAsset(walletId, assetId);
+
+        // TODO: test validations
     }
 
     /**
      * List assets in an internal wallet (Paginated)
      *
      * <p>Returns a paginated response of assets in an internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getInternalWalletAssetsPaginatedTest() {
+    public void getInternalWalletAssetsPaginatedTest() throws ApiException {
         String walletId = null;
         BigDecimal pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<PaginatedAssetsResponse>> response =
                 api.getInternalWalletAssetsPaginated(walletId, pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
      * List internal wallets
      *
      * <p>Gets a list of internal wallets.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getInternalWalletsTest() {
+    public void getInternalWalletsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<UnmanagedWallet>>> response = api.getInternalWallets();
+
+        // TODO: test validations
     }
 
     /**
      * Set an AML/KYT customer reference ID for internal wallet
      *
      * <p>Sets an AML/KYT customer reference ID for the specific internal wallet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setCustomerRefIdForInternalWalletTest() {
+    public void setCustomerRefIdForInternalWalletTest() throws ApiException {
         SetCustomerRefIdRequest setCustomerRefIdRequest = null;
         String walletId = null;
         String idempotencyKey = null;
@@ -151,5 +186,7 @@ public class InternalWalletsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.setCustomerRefIdForInternalWallet(
                         setCustomerRefIdRequest, walletId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -56,6 +57,7 @@ import java.nio.channels.Pipe;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -68,19 +70,40 @@ import org.apache.http.entity.mime.MultipartEntityBuilder;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TradingApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TradingApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TradingApi(ApiClient apiClient) {
@@ -103,11 +126,22 @@ public class TradingApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -143,6 +177,61 @@ public class TradingApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create an order Create an order to buy or sell an asset. If no source is given, an external
      * source will be use. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Editor. For
      * detailed information about error codes and troubleshooting, please refer to our [API Error
@@ -156,17 +245,40 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OrderDetails>> createOrder(
-            CreateOrderRequest createOrderRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateOrderRequest createOrderRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createOrder(createOrderRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create an order Create an order to buy or sell an asset. If no source is given, an external
+     * source will be use. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Editor. For
+     * detailed information about error codes and troubleshooting, please refer to our [API Error
+     * Codes documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param createOrderRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OrderDetails&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OrderDetails>> createOrder(
+            @jakarta.annotation.Nonnull CreateOrderRequest createOrderRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    createOrderRequestBuilder(createOrderRequest, idempotencyKey))
+                                    createOrderRequestBuilder(
+                                            createOrderRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createOrderRequestBuilder(
-                                                    createOrderRequest, idempotencyKey);
+                                                    createOrderRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -177,7 +289,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -195,17 +312,39 @@ public class TradingApi {
                                             getApiException("createOrder", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OrderDetails>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OrderDetails>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OrderDetails>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OrderDetails responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OrderDetails>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OrderDetails>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -224,7 +363,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder createOrderRequestBuilder(
-            CreateOrderRequest createOrderRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateOrderRequest createOrderRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("createOrder", "createOrderRequest", createOrderRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -249,11 +391,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a quote Generate a time-limited quote for asset conversion, providing exchange rate
      * and amount calculations. If &#x60;side&#x60; is omitted it defaults to &#x60;SELL&#x60;. Use
@@ -272,17 +418,43 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<QuotesResponse>> createQuote(
-            CreateQuote createQuote, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateQuote createQuote,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createQuote(createQuote, idempotencyKey, null);
+    }
+
+    /**
+     * Create a quote Generate a time-limited quote for asset conversion, providing exchange rate
+     * and amount calculations. If &#x60;side&#x60; is omitted it defaults to &#x60;SELL&#x60;. Use
+     * &#x60;side: BOTH&#x60; to get quotes for each side the provider supports in a single call;
+     * providers that support only one side return that side only. Every returned quote carries a
+     * concrete &#x60;BUY&#x60; or &#x60;SELL&#x60; side, never &#x60;BOTH&#x60;. Endpoint
+     * Permission: Owner, Admin, Non-Signing Admin, Signer, Editor. For detailed information about
+     * error codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param createQuote (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;QuotesResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<QuotesResponse>> createQuote(
+            @jakarta.annotation.Nonnull CreateQuote createQuote,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    createQuoteRequestBuilder(createQuote, idempotencyKey))
+                                    createQuoteRequestBuilder(createQuote, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createQuoteRequestBuilder(
-                                                    createQuote, idempotencyKey);
+                                                    createQuote, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -293,7 +465,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -311,17 +488,39 @@ public class TradingApi {
                                             getApiException("createQuote", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<QuotesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            QuotesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<QuotesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        QuotesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        QuotesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<QuotesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -340,7 +539,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder createQuoteRequestBuilder(
-            CreateQuote createQuote, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateQuote createQuote,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("createQuote", "createQuote", createQuote);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -365,11 +567,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all offers Retrieve all available offers across the workspace for a given asset pair.
      * Always operates in open scope — no provider or account selection required. Returns a mix of
@@ -391,18 +597,47 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OffersResponse>> fetchAllOffers(
-            CreateOffersRequest createOffersRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateOffersRequest createOffersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return fetchAllOffers(createOffersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Get all offers Retrieve all available offers across the workspace for a given asset pair.
+     * Always operates in open scope — no provider or account selection required. Returns a mix of
+     * indicative rates and committed quotes as applicable per provider. If &#x60;side&#x60; is
+     * omitted it defaults to &#x60;SELL&#x60;. Use &#x60;side: BOTH&#x60; to get offers for each
+     * side the provider supports in a single call; providers that support only one side return that
+     * side only. Every returned offer carries a concrete &#x60;BUY&#x60; or &#x60;SELL&#x60; side,
+     * never &#x60;BOTH&#x60;. If no slippageBps is provided, it defaults to 50 bps (0.5%). Slippage
+     * and settlement configuration do not affect the returned rate. Endpoint Permission: Owner,
+     * Admin, Non-Signing Admin, Signer, Editor. For detailed information about error codes and
+     * troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param createOffersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OffersResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OffersResponse>> fetchAllOffers(
+            @jakarta.annotation.Nonnull CreateOffersRequest createOffersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     fetchAllOffersRequestBuilder(
-                                            createOffersRequest, idempotencyKey))
+                                            createOffersRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return fetchAllOffersRequestBuilder(
-                                                    createOffersRequest, idempotencyKey);
+                                                    createOffersRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -413,7 +648,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -431,17 +671,39 @@ public class TradingApi {
                                             getApiException("fetchAllOffers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OffersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OffersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OffersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OffersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OffersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OffersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -460,7 +722,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder fetchAllOffersRequestBuilder(
-            CreateOffersRequest createOffersRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateOffersRequest createOffersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "fetchAllOffers", "createOffersRequest", createOffersRequest);
 
@@ -486,11 +751,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get rates Retrieve indicative exchange rate from specified providers for a given asset pair.
      * Rates are non-executable price signals intended for discovery and display purposes. If
@@ -510,17 +779,44 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RatesResponse>> fetchRates(
-            RatesRequest ratesRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull RatesRequest ratesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return fetchRates(ratesRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Get rates Retrieve indicative exchange rate from specified providers for a given asset pair.
+     * Rates are non-executable price signals intended for discovery and display purposes. If
+     * &#x60;side&#x60; is omitted it defaults to &#x60;SELL&#x60;. Use &#x60;side: BOTH&#x60; to
+     * get rates for each side the provider supports in a single call; providers that support only
+     * one side return that side only. Every returned rate carries a concrete &#x60;BUY&#x60; or
+     * &#x60;SELL&#x60; side, never &#x60;BOTH&#x60;. Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin, Signer, Approver, Editor, Viewer. For detailed information about error codes and
+     * troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param ratesRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RatesResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RatesResponse>> fetchRates(
+            @jakarta.annotation.Nonnull RatesRequest ratesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    fetchRatesRequestBuilder(ratesRequest, idempotencyKey))
+                                    fetchRatesRequestBuilder(ratesRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return fetchRatesRequestBuilder(
-                                                    ratesRequest, idempotencyKey);
+                                                    ratesRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -531,7 +827,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -549,17 +850,39 @@ public class TradingApi {
                                             getApiException("fetchRates", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RatesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RatesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RatesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RatesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RatesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RatesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -578,7 +901,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder fetchRatesRequestBuilder(
-            RatesRequest ratesRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull RatesRequest ratesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("fetchRates", "ratesRequest", ratesRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -603,11 +929,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get order details Retrieve detailed information about a specific order by its ID. Endpoint
      * Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed
@@ -618,15 +948,33 @@ public class TradingApi {
      * @return CompletableFuture&lt;ApiResponse&lt;OrderDetails&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<OrderDetails>> getOrder(String orderId) {
+    public CompletableFuture<ApiResponse<OrderDetails>> getOrder(
+            @jakarta.annotation.Nonnull String orderId) {
+        return getOrder(orderId, null);
+    }
+
+    /**
+     * Get order details Retrieve detailed information about a specific order by its ID. Endpoint
+     * Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed
+     * information about error codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param orderId The ID of the order to fetch. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OrderDetails&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OrderDetails>> getOrder(
+            @jakarta.annotation.Nonnull String orderId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getOrderRequestBuilder(orderId))
+                            ? CompletableFuture.completedFuture(
+                                    getOrderRequestBuilder(orderId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getOrderRequestBuilder(orderId);
+                                            return getOrderRequestBuilder(orderId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -637,7 +985,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -655,17 +1008,39 @@ public class TradingApi {
                                             getApiException("getOrder", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OrderDetails>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OrderDetails>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OrderDetails>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OrderDetails responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OrderDetails>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OrderDetails>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -683,7 +1058,9 @@ public class TradingApi {
         }
     }
 
-    private HttpRequest.Builder getOrderRequestBuilder(String orderId) throws ApiException {
+    private HttpRequest.Builder getOrderRequestBuilder(
+            @jakarta.annotation.Nonnull String orderId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getOrder", "orderId", orderId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -700,11 +1077,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get order requirement details for an order Fetch order requirement details for an order that
      * is in &#x60;AWAITING_INFORMATION&#x60; status. The response includes
@@ -722,16 +1103,39 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OrderRequirementDetails>> getOrderRequirements(
-            String orderId) {
+            @jakarta.annotation.Nonnull String orderId) {
+        return getOrderRequirements(orderId, null);
+    }
+
+    /**
+     * Get order requirement details for an order Fetch order requirement details for an order that
+     * is in &#x60;AWAITING_INFORMATION&#x60; status. The response includes
+     * &#x60;requirementId&#x60; and &#x60;dueBy&#x60; metadata, a &#x60;requiredData&#x60; JSON
+     * Schema (Draft-7) describing the shape of the &#x60;data&#x60; object expected on &#x60;POST
+     * /trading/orders/{orderId}/requirement/data&#x60;, and &#x60;requiredFiles&#x60; descriptors
+     * for any files the provider requires (uploaded via &#x60;POST
+     * /trading/orders/{orderId}/requirement/file&#x60;). Endpoint Permission: Owner, Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information about error
+     * codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param orderId The ID of the order for which the order requirement is issued. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OrderRequirementDetails&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OrderRequirementDetails>> getOrderRequirements(
+            @jakarta.annotation.Nonnull String orderId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getOrderRequirementsRequestBuilder(orderId))
+                                    getOrderRequirementsRequestBuilder(orderId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getOrderRequirementsRequestBuilder(orderId);
+                                            return getOrderRequirementsRequestBuilder(
+                                                    orderId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -742,7 +1146,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -761,17 +1170,39 @@ public class TradingApi {
                                                     "getOrderRequirements", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OrderRequirementDetails>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OrderRequirementDetails>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OrderRequirementDetails>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OrderRequirementDetails responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OrderRequirementDetails>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OrderRequirementDetails>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -791,7 +1222,8 @@ public class TradingApi {
         }
     }
 
-    private HttpRequest.Builder getOrderRequirementsRequestBuilder(String orderId)
+    private HttpRequest.Builder getOrderRequirementsRequestBuilder(
+            @jakarta.annotation.Nonnull String orderId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getOrderRequirements", "orderId", orderId);
 
@@ -809,11 +1241,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get orders Retrieve a paginated list of orders with optional filtering by account, provider,
      * status, and time range. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
@@ -824,9 +1260,9 @@ public class TradingApi {
      * @param pageSize pageSize for pagination. (required)
      * @param pageCursor (optional)
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
-     * @param accountId Filter by accountId. (optional
-     * @param providerId Filter by providerId. (optional
-     * @param statuses Filter by order status. (optional
+     * @param accountId Filter by accountId. (optional)
+     * @param providerId Filter by providerId. (optional)
+     * @param statuses Filter by order status. (optional)
      * @param startTime (optional)
      * @param endTime (optional)
      * @param assetConversionType (optional)
@@ -834,15 +1270,59 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetOrdersResponse>> getOrders(
-            Integer pageSize,
-            String pageCursor,
-            String order,
-            List<String> accountId,
-            List<String> providerId,
-            List<OrderStatus> statuses,
-            Integer startTime,
-            Integer endTime,
-            String assetConversionType) {
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<OrderStatus> statuses,
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String assetConversionType) {
+        return getOrders(
+                pageSize,
+                pageCursor,
+                order,
+                accountId,
+                providerId,
+                statuses,
+                startTime,
+                endTime,
+                assetConversionType,
+                null);
+    }
+
+    /**
+     * Get orders Retrieve a paginated list of orders with optional filtering by account, provider,
+     * status, and time range. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
+     * Approver, Editor, Viewer. For detailed information about error codes and troubleshooting,
+     * please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param pageSize pageSize for pagination. (required)
+     * @param pageCursor (optional)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param accountId Filter by accountId. (optional)
+     * @param providerId Filter by providerId. (optional)
+     * @param statuses Filter by order status. (optional)
+     * @param startTime (optional)
+     * @param endTime (optional)
+     * @param assetConversionType (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetOrdersResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetOrdersResponse>> getOrders(
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<OrderStatus> statuses,
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String assetConversionType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -856,7 +1336,8 @@ public class TradingApi {
                                             statuses,
                                             startTime,
                                             endTime,
-                                            assetConversionType))
+                                            assetConversionType,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -869,7 +1350,8 @@ public class TradingApi {
                                                     statuses,
                                                     startTime,
                                                     endTime,
-                                                    assetConversionType);
+                                                    assetConversionType,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -880,7 +1362,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -898,17 +1385,39 @@ public class TradingApi {
                                             getApiException("getOrders", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetOrdersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetOrdersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetOrdersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetOrdersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetOrdersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetOrdersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -927,15 +1436,16 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder getOrdersRequestBuilder(
-            Integer pageSize,
-            String pageCursor,
-            String order,
-            List<String> accountId,
-            List<String> providerId,
-            List<OrderStatus> statuses,
-            Integer startTime,
-            Integer endTime,
-            String assetConversionType)
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<OrderStatus> statuses,
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String assetConversionType,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("getOrders", "pageSize", pageSize);
 
@@ -984,11 +1494,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get trading pairs Retrieve the base/quote trading pairs supported by the tenant&#39;s trading
      * providers. All filters are optional and combined with AND. A provider can return several rows
@@ -1034,9 +1548,9 @@ public class TradingApi {
      *     whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side. (optional)
      * @param tradeClass Filter by trade class. (optional)
      * @param providerId Filter by provider ID. Repeat the parameter to match any of several
-     *     providers, up to 50. (optional
+     *     providers, up to 50. (optional)
      * @param accountId Filter by connected account ID. Repeat the parameter to match any of several
-     *     accounts, up to 50. (optional
+     *     accounts, up to 50. (optional)
      * @param prefunded Filter by whether the pair requires prefunding. (optional)
      * @param min An order-size filter, not a bound on the result. Only returns pairs whose own
      *     &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this
@@ -1049,31 +1563,140 @@ public class TradingApi {
      * @param aggregateBy Collapse results into one entry per distinct pair along the given
      *     dimensions. Repeat the parameter to combine dimensions. See
      *     &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode;
-     *     a cursor used with a different &#x60;aggregateBy&#x60; is rejected. (optional
+     *     a cursor used with a different &#x60;aggregateBy&#x60; is rejected. (optional)
      * @param pageSize Page size for pagination. (optional, default to 100)
      * @param pageCursor Page cursor for pagination. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;TradingPairsListPage&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TradingPairsListPage>> getTradingPairs(
-            String baseAsset,
-            String quoteAsset,
-            String baseChain,
-            String quoteChain,
-            String baseSymbol,
-            String quoteSymbol,
-            TransferRail baseRail,
-            TransferRail quoteRail,
-            TradingPairSide side,
-            TradeClass tradeClass,
-            List<String> providerId,
-            List<String> accountId,
-            Boolean prefunded,
-            String min,
-            String max,
-            List<TradingPairAggregation> aggregateBy,
-            Integer pageSize,
-            String pageCursor) {
+            @jakarta.annotation.Nullable String baseAsset,
+            @jakarta.annotation.Nullable String quoteAsset,
+            @jakarta.annotation.Nullable String baseChain,
+            @jakarta.annotation.Nullable String quoteChain,
+            @jakarta.annotation.Nullable String baseSymbol,
+            @jakarta.annotation.Nullable String quoteSymbol,
+            @jakarta.annotation.Nullable TransferRail baseRail,
+            @jakarta.annotation.Nullable TransferRail quoteRail,
+            @jakarta.annotation.Nullable TradingPairSide side,
+            @jakarta.annotation.Nullable TradeClass tradeClass,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable Boolean prefunded,
+            @jakarta.annotation.Nullable String min,
+            @jakarta.annotation.Nullable String max,
+            @jakarta.annotation.Nullable List<TradingPairAggregation> aggregateBy,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getTradingPairs(
+                baseAsset,
+                quoteAsset,
+                baseChain,
+                quoteChain,
+                baseSymbol,
+                quoteSymbol,
+                baseRail,
+                quoteRail,
+                side,
+                tradeClass,
+                providerId,
+                accountId,
+                prefunded,
+                min,
+                max,
+                aggregateBy,
+                pageSize,
+                pageCursor,
+                null);
+    }
+
+    /**
+     * Get trading pairs Retrieve the base/quote trading pairs supported by the tenant&#39;s trading
+     * providers. All filters are optional and combined with AND. A provider can return several rows
+     * for one pair, one per side and per connected account, each with its own
+     * &#x60;tradeClass&#x60;. Rows may use the wildcard &#x60;*&#x60; asset ID or the
+     * &#x60;BOTH&#x60; side and are returned unexpanded (see the &#x60;baseAsset&#x60;,
+     * &#x60;side&#x60; and &#x60;baseChain&#x60; filters for how they match). **Examples** - Which
+     * providers support ETH/USDC: &#x60;?baseAsset&#x3D;ETH&amp;quoteAsset&#x3D;USDC&#x60;. Add
+     * &#x60;providerId&#x60; to check one provider; an empty &#x60;data&#x60; array means it does
+     * not support the pair. - All pairs of one account:
+     * &#x60;?providerId&#x3D;ACME&amp;accountId&#x3D;&lt;ACCOUNT_ID&gt;&#x60;. Page through large
+     * results with &#x60;pageSize&#x60; and &#x60;pageCursor&#x60;. - Everything you can buy with
+     * euro: &#x60;?baseAsset&#x3D;EUR&amp;tradeClass&#x3D;ON_RAMP&#x60;. - Symbol pairs for OTC
+     * across all accounts:
+     * &#x60;?tradeClass&#x3D;OTC&amp;aggregateBy&#x3D;PROVIDER&amp;aggregateBy&#x3D;BASE_ASSET&amp;aggregateBy&#x3D;QUOTE_ASSET&#x60;.
+     * - Accounts supporting a symbol pair:
+     * &#x60;?tradeClass&#x3D;OTC&amp;baseSymbol&#x3D;BTC&amp;quoteSymbol&#x3D;USD&#x60;.
+     * **Aggregation:** &#x60;aggregateBy&#x60; collapses rows into one entry per distinct pair. On
+     * an aggregated field the response value is &#x60;~&#x60; (\&quot;some\&quot;) when the group
+     * spans more than one distinct value, and the real value when it spans exactly one.
+     * &#x60;~&#x60; is output-only and is never a valid filter value. **Endpoint Permission:**
+     * Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information
+     * about error codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param baseAsset Filter by base asset ID. Also matches &#x60;*&#x60; rows on the chain of
+     *     this asset. (optional)
+     * @param quoteAsset Filter by quote asset ID. Also matches &#x60;*&#x60; rows on the chain of
+     *     this asset. (optional)
+     * @param baseChain Filter by base asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;,
+     *     &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and
+     *     &#x60;*&#x60; rows on that chain. (optional)
+     * @param quoteChain Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g.
+     *     &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset
+     *     rows and &#x60;*&#x60; rows on that chain. (optional)
+     * @param baseSymbol Filter by base asset display symbol (exact match, case-sensitive).
+     *     &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. (optional)
+     * @param quoteSymbol Filter by quote asset display symbol (exact match, case-sensitive).
+     *     &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. (optional)
+     * @param baseRail Filter by base asset transfer rail. (optional)
+     * @param quoteRail Filter by quote asset transfer rail. (optional)
+     * @param side Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows
+     *     whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side. (optional)
+     * @param tradeClass Filter by trade class. (optional)
+     * @param providerId Filter by provider ID. Repeat the parameter to match any of several
+     *     providers, up to 50. (optional)
+     * @param accountId Filter by connected account ID. Repeat the parameter to match any of several
+     *     accounts, up to 50. (optional)
+     * @param prefunded Filter by whether the pair requires prefunding. (optional)
+     * @param min An order-size filter, not a bound on the result. Only returns pairs whose own
+     *     &#x60;min&#x60; field (the smallest base-asset amount the pair accepts) is at most this
+     *     value, i.e. pairs that can serve an order of this size. For example,
+     *     &#x60;min&#x3D;10&#x60; returns pairs with a &#x60;min&#x60; of 10 or less. (optional)
+     * @param max An order-size filter, not a bound on the result. Only returns pairs whose own
+     *     &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this
+     *     value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of
+     *     1000 or more. (optional)
+     * @param aggregateBy Collapse results into one entry per distinct pair along the given
+     *     dimensions. Repeat the parameter to combine dimensions. See
+     *     &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode;
+     *     a cursor used with a different &#x60;aggregateBy&#x60; is rejected. (optional)
+     * @param pageSize Page size for pagination. (optional, default to 100)
+     * @param pageCursor Page cursor for pagination. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TradingPairsListPage&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TradingPairsListPage>> getTradingPairs(
+            @jakarta.annotation.Nullable String baseAsset,
+            @jakarta.annotation.Nullable String quoteAsset,
+            @jakarta.annotation.Nullable String baseChain,
+            @jakarta.annotation.Nullable String quoteChain,
+            @jakarta.annotation.Nullable String baseSymbol,
+            @jakarta.annotation.Nullable String quoteSymbol,
+            @jakarta.annotation.Nullable TransferRail baseRail,
+            @jakarta.annotation.Nullable TransferRail quoteRail,
+            @jakarta.annotation.Nullable TradingPairSide side,
+            @jakarta.annotation.Nullable TradeClass tradeClass,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable Boolean prefunded,
+            @jakarta.annotation.Nullable String min,
+            @jakarta.annotation.Nullable String max,
+            @jakarta.annotation.Nullable List<TradingPairAggregation> aggregateBy,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1096,7 +1719,8 @@ public class TradingApi {
                                             max,
                                             aggregateBy,
                                             pageSize,
-                                            pageCursor))
+                                            pageCursor,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1118,7 +1742,8 @@ public class TradingApi {
                                                     max,
                                                     aggregateBy,
                                                     pageSize,
-                                                    pageCursor);
+                                                    pageCursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1129,7 +1754,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1147,17 +1777,39 @@ public class TradingApi {
                                             getApiException("getTradingPairs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TradingPairsListPage>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TradingPairsListPage>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TradingPairsListPage>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TradingPairsListPage responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TradingPairsListPage>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TradingPairsListPage>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1178,24 +1830,25 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder getTradingPairsRequestBuilder(
-            String baseAsset,
-            String quoteAsset,
-            String baseChain,
-            String quoteChain,
-            String baseSymbol,
-            String quoteSymbol,
-            TransferRail baseRail,
-            TransferRail quoteRail,
-            TradingPairSide side,
-            TradeClass tradeClass,
-            List<String> providerId,
-            List<String> accountId,
-            Boolean prefunded,
-            String min,
-            String max,
-            List<TradingPairAggregation> aggregateBy,
-            Integer pageSize,
-            String pageCursor)
+            @jakarta.annotation.Nullable String baseAsset,
+            @jakarta.annotation.Nullable String quoteAsset,
+            @jakarta.annotation.Nullable String baseChain,
+            @jakarta.annotation.Nullable String quoteChain,
+            @jakarta.annotation.Nullable String baseSymbol,
+            @jakarta.annotation.Nullable String quoteSymbol,
+            @jakarta.annotation.Nullable TransferRail baseRail,
+            @jakarta.annotation.Nullable TransferRail quoteRail,
+            @jakarta.annotation.Nullable TradingPairSide side,
+            @jakarta.annotation.Nullable TradeClass tradeClass,
+            @jakarta.annotation.Nullable List<String> providerId,
+            @jakarta.annotation.Nullable List<String> accountId,
+            @jakarta.annotation.Nullable Boolean prefunded,
+            @jakarta.annotation.Nullable String min,
+            @jakarta.annotation.Nullable String max,
+            @jakarta.annotation.Nullable List<TradingPairAggregation> aggregateBy,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1260,11 +1913,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get trading provider by ID Retrieve a single provider by ID. **Endpoint Permission:** Owner,
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information about
@@ -1276,16 +1933,33 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TradingProvider>> getTradingProviderById(
-            String providerId) {
+            @jakarta.annotation.Nonnull String providerId) {
+        return getTradingProviderById(providerId, null);
+    }
+
+    /**
+     * Get trading provider by ID Retrieve a single provider by ID. **Endpoint Permission:** Owner,
+     * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information about
+     * error codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param providerId The unique identifier of the provider. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TradingProvider&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TradingProvider>> getTradingProviderById(
+            @jakarta.annotation.Nonnull String providerId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTradingProviderByIdRequestBuilder(providerId))
+                                    getTradingProviderByIdRequestBuilder(providerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTradingProviderByIdRequestBuilder(providerId);
+                                            return getTradingProviderByIdRequestBuilder(
+                                                    providerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1296,7 +1970,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1315,17 +1994,39 @@ public class TradingApi {
                                                     "getTradingProviderById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TradingProvider>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TradingProvider>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TradingProvider>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TradingProvider responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TradingProvider>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TradingProvider>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1343,7 +2044,8 @@ public class TradingApi {
         }
     }
 
-    private HttpRequest.Builder getTradingProviderByIdRequestBuilder(String providerId)
+    private HttpRequest.Builder getTradingProviderByIdRequestBuilder(
+            @jakarta.annotation.Nonnull String providerId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTradingProviderById", "providerId", providerId);
@@ -1362,11 +2064,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get providers Retrieve a list of all available external providers supporting trading
      * activities through the platform. **Endpoint Permission:** Owner, Admin, Non-Signing Admin,
@@ -1380,17 +2086,39 @@ public class TradingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ProvidersListResponse>> getTradingProviders(
-            Integer pageSize, String pageCursor) {
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getTradingProviders(pageSize, pageCursor, null);
+    }
+
+    /**
+     * Get providers Retrieve a list of all available external providers supporting trading
+     * activities through the platform. **Endpoint Permission:** Owner, Admin, Non-Signing Admin,
+     * Signer, Approver, Editor, Viewer. For detailed information about error codes and
+     * troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param pageSize Page size for pagination. (optional, default to 20)
+     * @param pageCursor Page cursor for pagination. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ProvidersListResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ProvidersListResponse>> getTradingProviders(
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTradingProvidersRequestBuilder(pageSize, pageCursor))
+                                    getTradingProvidersRequestBuilder(
+                                            pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTradingProvidersRequestBuilder(
-                                                    pageSize, pageCursor);
+                                                    pageSize, pageCursor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1401,7 +2129,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1420,17 +2153,39 @@ public class TradingApi {
                                                     "getTradingProviders", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ProvidersListResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ProvidersListResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ProvidersListResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ProvidersListResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ProvidersListResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ProvidersListResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1451,7 +2206,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder getTradingProvidersRequestBuilder(
-            Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1483,11 +2241,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Submit a response to an order requirement Submit the user&#39;s textual response to an order
      * requirement on an order that is in &#x60;AWAITING_INFORMATION&#x60; status. The request body
@@ -1507,22 +2269,54 @@ public class TradingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> submitOrderRequirements(
-            SubmitOrderRequirementRequest submitOrderRequirementRequest,
-            String orderId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SubmitOrderRequirementRequest submitOrderRequirementRequest,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return submitOrderRequirements(
+                submitOrderRequirementRequest, orderId, idempotencyKey, null);
+    }
+
+    /**
+     * Submit a response to an order requirement Submit the user&#39;s textual response to an order
+     * requirement on an order that is in &#x60;AWAITING_INFORMATION&#x60; status. The request body
+     * carries &#x60;data&#x60; — a free-form object conforming to the &#x60;requiredData&#x60; JSON
+     * Schema returned by the GET endpoint. Any required files are uploaded separately via
+     * &#x60;POST /trading/orders/{orderId}/requirement/file&#x60;. Endpoint Permission: Owner,
+     * Admin, Non-Signing Admin, Signer, Editor. For detailed information about error codes and
+     * troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param submitOrderRequirementRequest (required)
+     * @param orderId The ID of the order to submit the order requirement response for. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> submitOrderRequirements(
+            @jakarta.annotation.Nonnull SubmitOrderRequirementRequest submitOrderRequirementRequest,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     submitOrderRequirementsRequestBuilder(
-                                            submitOrderRequirementRequest, orderId, idempotencyKey))
+                                            submitOrderRequirementRequest,
+                                            orderId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return submitOrderRequirementsRequestBuilder(
                                                     submitOrderRequirementRequest,
                                                     orderId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1533,7 +2327,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1551,11 +2350,26 @@ public class TradingApi {
                                             getApiException(
                                                     "submitOrderRequirements", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1570,9 +2384,10 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder submitOrderRequirementsRequestBuilder(
-            SubmitOrderRequirementRequest submitOrderRequirementRequest,
-            String orderId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SubmitOrderRequirementRequest submitOrderRequirementRequest,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "submitOrderRequirements",
@@ -1605,11 +2420,15 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Upload a file for an order requirement Upload a single file (multipart/form-data) in response
      * to an order requirement on an order that is in &#x60;AWAITING_INFORMATION&#x60; status. Call
@@ -1635,18 +2454,59 @@ public class TradingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> uploadOrderRequirementFile(
-            String fileKey, File _file, String orderId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String fileKey,
+            @jakarta.annotation.Nonnull File _file,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return uploadOrderRequirementFile(fileKey, _file, orderId, idempotencyKey, null);
+    }
+
+    /**
+     * Upload a file for an order requirement Upload a single file (multipart/form-data) in response
+     * to an order requirement on an order that is in &#x60;AWAITING_INFORMATION&#x60; status. Call
+     * this endpoint once per required file. Send &#x60;fileKey&#x60; (matching a
+     * &#x60;fileKey&#x60; from &#x60;requiredFiles&#x60; on the GET response) and the binary
+     * &#x60;file&#x60;. Its type must be one of the supported file formats. Fireblocks encrypts
+     * each file and uploads it individually to the underlying provider. The textual response is
+     * submitted separately via &#x60;POST /trading/orders/{orderId}/requirement/data&#x60;.
+     * Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Editor. For detailed
+     * information about error codes and troubleshooting, please refer to our [API Error Codes
+     * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @param fileKey Identifier of the required file this upload satisfies. Must match a
+     *     &#x60;fileKey&#x60; from &#x60;requiredFiles&#x60; on the GET response. (required)
+     * @param _file The binary file content. The file&#39;s type must be one of the supported
+     *     OrderRequirementAllowedFileType values; the file name and type are derived from the
+     *     uploaded part. (required)
+     * @param orderId The ID of the order to upload the order requirement file for. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> uploadOrderRequirementFile(
+            @jakarta.annotation.Nonnull String fileKey,
+            @jakarta.annotation.Nonnull File _file,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     uploadOrderRequirementFileRequestBuilder(
-                                            fileKey, _file, orderId, idempotencyKey))
+                                            fileKey, _file, orderId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return uploadOrderRequirementFileRequestBuilder(
-                                                    fileKey, _file, orderId, idempotencyKey);
+                                                    fileKey,
+                                                    _file,
+                                                    orderId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1657,7 +2517,12 @@ public class TradingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1676,11 +2541,26 @@ public class TradingApi {
                                                     "uploadOrderRequirementFile",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1695,7 +2575,12 @@ public class TradingApi {
     }
 
     private HttpRequest.Builder uploadOrderRequirementFileRequestBuilder(
-            String fileKey, File _file, String orderId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String fileKey,
+            @jakarta.annotation.Nonnull File _file,
+            @jakarta.annotation.Nonnull String orderId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "uploadOrderRequirementFile", "fileKey", fileKey);
         ValidationUtils.assertParamExists("uploadOrderRequirementFile", "_file", _file);
@@ -1717,7 +2602,9 @@ public class TradingApi {
 
         MultipartEntityBuilder multiPartBuilder = MultipartEntityBuilder.create();
         boolean hasFiles = false;
-        multiPartBuilder.addTextBody("fileKey", fileKey.toString());
+        if (fileKey != null) {
+            multiPartBuilder.addTextBody("fileKey", fileKey.toString());
+        }
         multiPartBuilder.addBinaryBody("file", _file);
         hasFiles = true;
         HttpEntity entity = multiPartBuilder.build();
@@ -1749,9 +2636,10 @@ public class TradingApi {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+            byte[] formBytes = formOutputStream.toByteArray();
             formDataPublisher =
                     HttpRequest.BodyPublishers.ofInputStream(
-                            () -> new ByteArrayInputStream(formOutputStream.toByteArray()));
+                            () -> new ByteArrayInputStream(formBytes));
         }
         localVarRequestBuilder
                 .header("Content-Type", entity.getContentType().getValue())
@@ -1759,6 +2647,9 @@ public class TradingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

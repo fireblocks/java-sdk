@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The VASP&#39;s entity data as held by an external registry. These fields mirror a subset of the
@@ -50,75 +53,75 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleVASPExternalEntity {
     public static final String JSON_PROPERTY_LEGAL_NAME = "legalName";
-    @jakarta.annotation.Nullable private String legalName;
+    private JsonNullable<String> legalName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_OTHER_LEGAL_NAME = "otherLegalName";
-    @jakarta.annotation.Nullable private String otherLegalName;
+    private JsonNullable<String> otherLegalName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_LEGAL_FORM = "legalForm";
-    @jakarta.annotation.Nullable private String legalForm;
+    private JsonNullable<String> legalForm = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_LEGAL_STRUCTURE = "legalStructure";
-    @jakarta.annotation.Nullable private String legalStructure;
+    private JsonNullable<String> legalStructure = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ENTITY_CATEGORY = "entityCategory";
-    @jakarta.annotation.Nullable private String entityCategory;
+    private JsonNullable<String> entityCategory = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ENTITY_STATUS = "entityStatus";
-    @jakarta.annotation.Nullable private String entityStatus;
+    private JsonNullable<String> entityStatus = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BUSINESS_NUMBER = "businessNumber";
-    @jakarta.annotation.Nullable private String businessNumber;
+    private JsonNullable<String> businessNumber = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_YEAR_FOUNDED = "yearFounded";
-    @jakarta.annotation.Nullable private String yearFounded;
+    private JsonNullable<String> yearFounded = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_JURISDICTIONS = "jurisdictions";
-    @jakarta.annotation.Nullable private String jurisdictions;
+    private JsonNullable<String> jurisdictions = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ADDRESS_LINE1 = "addressLine1";
-    @jakarta.annotation.Nullable private String addressLine1;
+    private JsonNullable<String> addressLine1 = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NUMBER = "number";
-    @jakarta.annotation.Nullable private String number;
+    private JsonNullable<String> number = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_POST_CODE = "postCode";
-    @jakarta.annotation.Nullable private String postCode;
+    private JsonNullable<String> postCode = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CITY = "city";
-    @jakarta.annotation.Nullable private String city;
+    private JsonNullable<String> city = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STATE = "state";
-    @jakarta.annotation.Nullable private String state;
+    private JsonNullable<String> state = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_COUNTRY = "country";
-    @jakarta.annotation.Nullable private String country;
+    private JsonNullable<String> country = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_STREET = "hqStreet";
-    @jakarta.annotation.Nullable private String hqStreet;
+    private JsonNullable<String> hqStreet = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_NUMBER = "hqNumber";
-    @jakarta.annotation.Nullable private String hqNumber;
+    private JsonNullable<String> hqNumber = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_POSTCODE = "hqPostcode";
-    @jakarta.annotation.Nullable private String hqPostcode;
+    private JsonNullable<String> hqPostcode = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_CITY = "hqCity";
-    @jakarta.annotation.Nullable private String hqCity;
+    private JsonNullable<String> hqCity = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_REGION = "hqRegion";
-    @jakarta.annotation.Nullable private String hqRegion;
+    private JsonNullable<String> hqRegion = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_HQ_COUNTRY = "hqCountry";
-    @jakarta.annotation.Nullable private String hqCountry;
+    private JsonNullable<String> hqCountry = JsonNullable.<String>undefined();
 
     public TravelRuleVASPExternalEntity() {}
 
     public TravelRuleVASPExternalEntity legalName(@jakarta.annotation.Nullable String legalName) {
-        this.legalName = legalName;
+        this.legalName = JsonNullable.<String>of(legalName);
         return this;
     }
 
@@ -128,21 +131,29 @@ public class TravelRuleVASPExternalEntity {
      * @return legalName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getLegalName() {
+        return legalName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getLegalName_JsonNullable() {
         return legalName;
     }
 
     @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLegalName(@jakarta.annotation.Nullable String legalName) {
+    public void setLegalName_JsonNullable(JsonNullable<String> legalName) {
         this.legalName = legalName;
+    }
+
+    public void setLegalName(@jakarta.annotation.Nullable String legalName) {
+        this.legalName = JsonNullable.<String>of(legalName);
     }
 
     public TravelRuleVASPExternalEntity otherLegalName(
             @jakarta.annotation.Nullable String otherLegalName) {
-        this.otherLegalName = otherLegalName;
+        this.otherLegalName = JsonNullable.<String>of(otherLegalName);
         return this;
     }
 
@@ -152,20 +163,28 @@ public class TravelRuleVASPExternalEntity {
      * @return otherLegalName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OTHER_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getOtherLegalName() {
+        return otherLegalName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_OTHER_LEGAL_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getOtherLegalName_JsonNullable() {
         return otherLegalName;
     }
 
     @JsonProperty(JSON_PROPERTY_OTHER_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOtherLegalName(@jakarta.annotation.Nullable String otherLegalName) {
+    public void setOtherLegalName_JsonNullable(JsonNullable<String> otherLegalName) {
         this.otherLegalName = otherLegalName;
     }
 
+    public void setOtherLegalName(@jakarta.annotation.Nullable String otherLegalName) {
+        this.otherLegalName = JsonNullable.<String>of(otherLegalName);
+    }
+
     public TravelRuleVASPExternalEntity legalForm(@jakarta.annotation.Nullable String legalForm) {
-        this.legalForm = legalForm;
+        this.legalForm = JsonNullable.<String>of(legalForm);
         return this;
     }
 
@@ -175,21 +194,29 @@ public class TravelRuleVASPExternalEntity {
      * @return legalForm
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_FORM)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getLegalForm() {
+        return legalForm.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_FORM, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getLegalForm_JsonNullable() {
         return legalForm;
     }
 
     @JsonProperty(JSON_PROPERTY_LEGAL_FORM)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLegalForm(@jakarta.annotation.Nullable String legalForm) {
+    public void setLegalForm_JsonNullable(JsonNullable<String> legalForm) {
         this.legalForm = legalForm;
+    }
+
+    public void setLegalForm(@jakarta.annotation.Nullable String legalForm) {
+        this.legalForm = JsonNullable.<String>of(legalForm);
     }
 
     public TravelRuleVASPExternalEntity legalStructure(
             @jakarta.annotation.Nullable String legalStructure) {
-        this.legalStructure = legalStructure;
+        this.legalStructure = JsonNullable.<String>of(legalStructure);
         return this;
     }
 
@@ -200,21 +227,29 @@ public class TravelRuleVASPExternalEntity {
      * @return legalStructure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_STRUCTURE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getLegalStructure() {
+        return legalStructure.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_STRUCTURE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getLegalStructure_JsonNullable() {
         return legalStructure;
     }
 
     @JsonProperty(JSON_PROPERTY_LEGAL_STRUCTURE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLegalStructure(@jakarta.annotation.Nullable String legalStructure) {
+    public void setLegalStructure_JsonNullable(JsonNullable<String> legalStructure) {
         this.legalStructure = legalStructure;
+    }
+
+    public void setLegalStructure(@jakarta.annotation.Nullable String legalStructure) {
+        this.legalStructure = JsonNullable.<String>of(legalStructure);
     }
 
     public TravelRuleVASPExternalEntity entityCategory(
             @jakarta.annotation.Nullable String entityCategory) {
-        this.entityCategory = entityCategory;
+        this.entityCategory = JsonNullable.<String>of(entityCategory);
         return this;
     }
 
@@ -224,21 +259,29 @@ public class TravelRuleVASPExternalEntity {
      * @return entityCategory
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTITY_CATEGORY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getEntityCategory() {
+        return entityCategory.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_CATEGORY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getEntityCategory_JsonNullable() {
         return entityCategory;
     }
 
     @JsonProperty(JSON_PROPERTY_ENTITY_CATEGORY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setEntityCategory(@jakarta.annotation.Nullable String entityCategory) {
+    public void setEntityCategory_JsonNullable(JsonNullable<String> entityCategory) {
         this.entityCategory = entityCategory;
+    }
+
+    public void setEntityCategory(@jakarta.annotation.Nullable String entityCategory) {
+        this.entityCategory = JsonNullable.<String>of(entityCategory);
     }
 
     public TravelRuleVASPExternalEntity entityStatus(
             @jakarta.annotation.Nullable String entityStatus) {
-        this.entityStatus = entityStatus;
+        this.entityStatus = JsonNullable.<String>of(entityStatus);
         return this;
     }
 
@@ -248,21 +291,29 @@ public class TravelRuleVASPExternalEntity {
      * @return entityStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTITY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getEntityStatus() {
+        return entityStatus.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getEntityStatus_JsonNullable() {
         return entityStatus;
     }
 
     @JsonProperty(JSON_PROPERTY_ENTITY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setEntityStatus(@jakarta.annotation.Nullable String entityStatus) {
+    public void setEntityStatus_JsonNullable(JsonNullable<String> entityStatus) {
         this.entityStatus = entityStatus;
+    }
+
+    public void setEntityStatus(@jakarta.annotation.Nullable String entityStatus) {
+        this.entityStatus = JsonNullable.<String>of(entityStatus);
     }
 
     public TravelRuleVASPExternalEntity businessNumber(
             @jakarta.annotation.Nullable String businessNumber) {
-        this.businessNumber = businessNumber;
+        this.businessNumber = JsonNullable.<String>of(businessNumber);
         return this;
     }
 
@@ -272,21 +323,29 @@ public class TravelRuleVASPExternalEntity {
      * @return businessNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BUSINESS_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBusinessNumber() {
+        return businessNumber.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BUSINESS_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBusinessNumber_JsonNullable() {
         return businessNumber;
     }
 
     @JsonProperty(JSON_PROPERTY_BUSINESS_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBusinessNumber(@jakarta.annotation.Nullable String businessNumber) {
+    public void setBusinessNumber_JsonNullable(JsonNullable<String> businessNumber) {
         this.businessNumber = businessNumber;
+    }
+
+    public void setBusinessNumber(@jakarta.annotation.Nullable String businessNumber) {
+        this.businessNumber = JsonNullable.<String>of(businessNumber);
     }
 
     public TravelRuleVASPExternalEntity yearFounded(
             @jakarta.annotation.Nullable String yearFounded) {
-        this.yearFounded = yearFounded;
+        this.yearFounded = JsonNullable.<String>of(yearFounded);
         return this;
     }
 
@@ -296,21 +355,29 @@ public class TravelRuleVASPExternalEntity {
      * @return yearFounded
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_YEAR_FOUNDED)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getYearFounded() {
+        return yearFounded.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_YEAR_FOUNDED, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getYearFounded_JsonNullable() {
         return yearFounded;
     }
 
     @JsonProperty(JSON_PROPERTY_YEAR_FOUNDED)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setYearFounded(@jakarta.annotation.Nullable String yearFounded) {
+    public void setYearFounded_JsonNullable(JsonNullable<String> yearFounded) {
         this.yearFounded = yearFounded;
+    }
+
+    public void setYearFounded(@jakarta.annotation.Nullable String yearFounded) {
+        this.yearFounded = JsonNullable.<String>of(yearFounded);
     }
 
     public TravelRuleVASPExternalEntity jurisdictions(
             @jakarta.annotation.Nullable String jurisdictions) {
-        this.jurisdictions = jurisdictions;
+        this.jurisdictions = JsonNullable.<String>of(jurisdictions);
         return this;
     }
 
@@ -320,21 +387,29 @@ public class TravelRuleVASPExternalEntity {
      * @return jurisdictions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_JURISDICTIONS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getJurisdictions() {
+        return jurisdictions.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTIONS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getJurisdictions_JsonNullable() {
         return jurisdictions;
     }
 
     @JsonProperty(JSON_PROPERTY_JURISDICTIONS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setJurisdictions(@jakarta.annotation.Nullable String jurisdictions) {
+    public void setJurisdictions_JsonNullable(JsonNullable<String> jurisdictions) {
         this.jurisdictions = jurisdictions;
+    }
+
+    public void setJurisdictions(@jakarta.annotation.Nullable String jurisdictions) {
+        this.jurisdictions = JsonNullable.<String>of(jurisdictions);
     }
 
     public TravelRuleVASPExternalEntity addressLine1(
             @jakarta.annotation.Nullable String addressLine1) {
-        this.addressLine1 = addressLine1;
+        this.addressLine1 = JsonNullable.<String>of(addressLine1);
         return this;
     }
 
@@ -344,20 +419,28 @@ public class TravelRuleVASPExternalEntity {
      * @return addressLine1
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE1)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAddressLine1() {
+        return addressLine1.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE1, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAddressLine1_JsonNullable() {
         return addressLine1;
     }
 
     @JsonProperty(JSON_PROPERTY_ADDRESS_LINE1)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAddressLine1(@jakarta.annotation.Nullable String addressLine1) {
+    public void setAddressLine1_JsonNullable(JsonNullable<String> addressLine1) {
         this.addressLine1 = addressLine1;
     }
 
+    public void setAddressLine1(@jakarta.annotation.Nullable String addressLine1) {
+        this.addressLine1 = JsonNullable.<String>of(addressLine1);
+    }
+
     public TravelRuleVASPExternalEntity number(@jakarta.annotation.Nullable String number) {
-        this.number = number;
+        this.number = JsonNullable.<String>of(number);
         return this;
     }
 
@@ -368,20 +451,28 @@ public class TravelRuleVASPExternalEntity {
      * @return number
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNumber() {
+        return number.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNumber_JsonNullable() {
         return number;
     }
 
     @JsonProperty(JSON_PROPERTY_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNumber(@jakarta.annotation.Nullable String number) {
+    public void setNumber_JsonNullable(JsonNullable<String> number) {
         this.number = number;
     }
 
+    public void setNumber(@jakarta.annotation.Nullable String number) {
+        this.number = JsonNullable.<String>of(number);
+    }
+
     public TravelRuleVASPExternalEntity postCode(@jakarta.annotation.Nullable String postCode) {
-        this.postCode = postCode;
+        this.postCode = JsonNullable.<String>of(postCode);
         return this;
     }
 
@@ -391,20 +482,28 @@ public class TravelRuleVASPExternalEntity {
      * @return postCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POST_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPostCode() {
+        return postCode.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_POST_CODE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPostCode_JsonNullable() {
         return postCode;
     }
 
     @JsonProperty(JSON_PROPERTY_POST_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPostCode(@jakarta.annotation.Nullable String postCode) {
+    public void setPostCode_JsonNullable(JsonNullable<String> postCode) {
         this.postCode = postCode;
     }
 
+    public void setPostCode(@jakarta.annotation.Nullable String postCode) {
+        this.postCode = JsonNullable.<String>of(postCode);
+    }
+
     public TravelRuleVASPExternalEntity city(@jakarta.annotation.Nullable String city) {
-        this.city = city;
+        this.city = JsonNullable.<String>of(city);
         return this;
     }
 
@@ -414,20 +513,28 @@ public class TravelRuleVASPExternalEntity {
      * @return city
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCity() {
+        return city.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCity_JsonNullable() {
         return city;
     }
 
     @JsonProperty(JSON_PROPERTY_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCity(@jakarta.annotation.Nullable String city) {
+    public void setCity_JsonNullable(JsonNullable<String> city) {
         this.city = city;
     }
 
+    public void setCity(@jakarta.annotation.Nullable String city) {
+        this.city = JsonNullable.<String>of(city);
+    }
+
     public TravelRuleVASPExternalEntity state(@jakarta.annotation.Nullable String state) {
-        this.state = state;
+        this.state = JsonNullable.<String>of(state);
         return this;
     }
 
@@ -438,20 +545,28 @@ public class TravelRuleVASPExternalEntity {
      * @return state
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getState() {
+        return state.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getState_JsonNullable() {
         return state;
     }
 
     @JsonProperty(JSON_PROPERTY_STATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setState(@jakarta.annotation.Nullable String state) {
+    public void setState_JsonNullable(JsonNullable<String> state) {
         this.state = state;
     }
 
+    public void setState(@jakarta.annotation.Nullable String state) {
+        this.state = JsonNullable.<String>of(state);
+    }
+
     public TravelRuleVASPExternalEntity country(@jakarta.annotation.Nullable String country) {
-        this.country = country;
+        this.country = JsonNullable.<String>of(country);
         return this;
     }
 
@@ -461,20 +576,28 @@ public class TravelRuleVASPExternalEntity {
      * @return country
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCountry() {
+        return country.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCountry_JsonNullable() {
         return country;
     }
 
     @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCountry(@jakarta.annotation.Nullable String country) {
+    public void setCountry_JsonNullable(JsonNullable<String> country) {
         this.country = country;
     }
 
+    public void setCountry(@jakarta.annotation.Nullable String country) {
+        this.country = JsonNullable.<String>of(country);
+    }
+
     public TravelRuleVASPExternalEntity hqStreet(@jakarta.annotation.Nullable String hqStreet) {
-        this.hqStreet = hqStreet;
+        this.hqStreet = JsonNullable.<String>of(hqStreet);
         return this;
     }
 
@@ -484,20 +607,28 @@ public class TravelRuleVASPExternalEntity {
      * @return hqStreet
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_STREET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqStreet() {
+        return hqStreet.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_STREET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqStreet_JsonNullable() {
         return hqStreet;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_STREET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqStreet(@jakarta.annotation.Nullable String hqStreet) {
+    public void setHqStreet_JsonNullable(JsonNullable<String> hqStreet) {
         this.hqStreet = hqStreet;
     }
 
+    public void setHqStreet(@jakarta.annotation.Nullable String hqStreet) {
+        this.hqStreet = JsonNullable.<String>of(hqStreet);
+    }
+
     public TravelRuleVASPExternalEntity hqNumber(@jakarta.annotation.Nullable String hqNumber) {
-        this.hqNumber = hqNumber;
+        this.hqNumber = JsonNullable.<String>of(hqNumber);
         return this;
     }
 
@@ -508,20 +639,28 @@ public class TravelRuleVASPExternalEntity {
      * @return hqNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqNumber() {
+        return hqNumber.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqNumber_JsonNullable() {
         return hqNumber;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqNumber(@jakarta.annotation.Nullable String hqNumber) {
+    public void setHqNumber_JsonNullable(JsonNullable<String> hqNumber) {
         this.hqNumber = hqNumber;
     }
 
+    public void setHqNumber(@jakarta.annotation.Nullable String hqNumber) {
+        this.hqNumber = JsonNullable.<String>of(hqNumber);
+    }
+
     public TravelRuleVASPExternalEntity hqPostcode(@jakarta.annotation.Nullable String hqPostcode) {
-        this.hqPostcode = hqPostcode;
+        this.hqPostcode = JsonNullable.<String>of(hqPostcode);
         return this;
     }
 
@@ -531,20 +670,28 @@ public class TravelRuleVASPExternalEntity {
      * @return hqPostcode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_POSTCODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqPostcode() {
+        return hqPostcode.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_POSTCODE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqPostcode_JsonNullable() {
         return hqPostcode;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_POSTCODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqPostcode(@jakarta.annotation.Nullable String hqPostcode) {
+    public void setHqPostcode_JsonNullable(JsonNullable<String> hqPostcode) {
         this.hqPostcode = hqPostcode;
     }
 
+    public void setHqPostcode(@jakarta.annotation.Nullable String hqPostcode) {
+        this.hqPostcode = JsonNullable.<String>of(hqPostcode);
+    }
+
     public TravelRuleVASPExternalEntity hqCity(@jakarta.annotation.Nullable String hqCity) {
-        this.hqCity = hqCity;
+        this.hqCity = JsonNullable.<String>of(hqCity);
         return this;
     }
 
@@ -554,20 +701,28 @@ public class TravelRuleVASPExternalEntity {
      * @return hqCity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqCity() {
+        return hqCity.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_CITY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqCity_JsonNullable() {
         return hqCity;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_CITY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqCity(@jakarta.annotation.Nullable String hqCity) {
+    public void setHqCity_JsonNullable(JsonNullable<String> hqCity) {
         this.hqCity = hqCity;
     }
 
+    public void setHqCity(@jakarta.annotation.Nullable String hqCity) {
+        this.hqCity = JsonNullable.<String>of(hqCity);
+    }
+
     public TravelRuleVASPExternalEntity hqRegion(@jakarta.annotation.Nullable String hqRegion) {
-        this.hqRegion = hqRegion;
+        this.hqRegion = JsonNullable.<String>of(hqRegion);
         return this;
     }
 
@@ -577,20 +732,28 @@ public class TravelRuleVASPExternalEntity {
      * @return hqRegion
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_REGION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqRegion() {
+        return hqRegion.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_REGION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqRegion_JsonNullable() {
         return hqRegion;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_REGION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqRegion(@jakarta.annotation.Nullable String hqRegion) {
+    public void setHqRegion_JsonNullable(JsonNullable<String> hqRegion) {
         this.hqRegion = hqRegion;
     }
 
+    public void setHqRegion(@jakarta.annotation.Nullable String hqRegion) {
+        this.hqRegion = JsonNullable.<String>of(hqRegion);
+    }
+
     public TravelRuleVASPExternalEntity hqCountry(@jakarta.annotation.Nullable String hqCountry) {
-        this.hqCountry = hqCountry;
+        this.hqCountry = JsonNullable.<String>of(hqCountry);
         return this;
     }
 
@@ -600,16 +763,24 @@ public class TravelRuleVASPExternalEntity {
      * @return hqCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HQ_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getHqCountry() {
+        return hqCountry.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_HQ_COUNTRY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getHqCountry_JsonNullable() {
         return hqCountry;
     }
 
     @JsonProperty(JSON_PROPERTY_HQ_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setHqCountry(@jakarta.annotation.Nullable String hqCountry) {
+    public void setHqCountry_JsonNullable(JsonNullable<String> hqCountry) {
         this.hqCountry = hqCountry;
+    }
+
+    public void setHqCountry(@jakarta.annotation.Nullable String hqCountry) {
+        this.hqCountry = JsonNullable.<String>of(hqCountry);
     }
 
     /** Return true if this TravelRuleVASPExternalEntity object is equal to o. */
@@ -623,53 +794,69 @@ public class TravelRuleVASPExternalEntity {
         }
         TravelRuleVASPExternalEntity travelRuleVASPExternalEntity =
                 (TravelRuleVASPExternalEntity) o;
-        return Objects.equals(this.legalName, travelRuleVASPExternalEntity.legalName)
-                && Objects.equals(this.otherLegalName, travelRuleVASPExternalEntity.otherLegalName)
-                && Objects.equals(this.legalForm, travelRuleVASPExternalEntity.legalForm)
-                && Objects.equals(this.legalStructure, travelRuleVASPExternalEntity.legalStructure)
-                && Objects.equals(this.entityCategory, travelRuleVASPExternalEntity.entityCategory)
-                && Objects.equals(this.entityStatus, travelRuleVASPExternalEntity.entityStatus)
-                && Objects.equals(this.businessNumber, travelRuleVASPExternalEntity.businessNumber)
-                && Objects.equals(this.yearFounded, travelRuleVASPExternalEntity.yearFounded)
-                && Objects.equals(this.jurisdictions, travelRuleVASPExternalEntity.jurisdictions)
-                && Objects.equals(this.addressLine1, travelRuleVASPExternalEntity.addressLine1)
-                && Objects.equals(this.number, travelRuleVASPExternalEntity.number)
-                && Objects.equals(this.postCode, travelRuleVASPExternalEntity.postCode)
-                && Objects.equals(this.city, travelRuleVASPExternalEntity.city)
-                && Objects.equals(this.state, travelRuleVASPExternalEntity.state)
-                && Objects.equals(this.country, travelRuleVASPExternalEntity.country)
-                && Objects.equals(this.hqStreet, travelRuleVASPExternalEntity.hqStreet)
-                && Objects.equals(this.hqNumber, travelRuleVASPExternalEntity.hqNumber)
-                && Objects.equals(this.hqPostcode, travelRuleVASPExternalEntity.hqPostcode)
-                && Objects.equals(this.hqCity, travelRuleVASPExternalEntity.hqCity)
-                && Objects.equals(this.hqRegion, travelRuleVASPExternalEntity.hqRegion)
-                && Objects.equals(this.hqCountry, travelRuleVASPExternalEntity.hqCountry);
+        return equalsNullable(this.legalName, travelRuleVASPExternalEntity.legalName)
+                && equalsNullable(this.otherLegalName, travelRuleVASPExternalEntity.otherLegalName)
+                && equalsNullable(this.legalForm, travelRuleVASPExternalEntity.legalForm)
+                && equalsNullable(this.legalStructure, travelRuleVASPExternalEntity.legalStructure)
+                && equalsNullable(this.entityCategory, travelRuleVASPExternalEntity.entityCategory)
+                && equalsNullable(this.entityStatus, travelRuleVASPExternalEntity.entityStatus)
+                && equalsNullable(this.businessNumber, travelRuleVASPExternalEntity.businessNumber)
+                && equalsNullable(this.yearFounded, travelRuleVASPExternalEntity.yearFounded)
+                && equalsNullable(this.jurisdictions, travelRuleVASPExternalEntity.jurisdictions)
+                && equalsNullable(this.addressLine1, travelRuleVASPExternalEntity.addressLine1)
+                && equalsNullable(this.number, travelRuleVASPExternalEntity.number)
+                && equalsNullable(this.postCode, travelRuleVASPExternalEntity.postCode)
+                && equalsNullable(this.city, travelRuleVASPExternalEntity.city)
+                && equalsNullable(this.state, travelRuleVASPExternalEntity.state)
+                && equalsNullable(this.country, travelRuleVASPExternalEntity.country)
+                && equalsNullable(this.hqStreet, travelRuleVASPExternalEntity.hqStreet)
+                && equalsNullable(this.hqNumber, travelRuleVASPExternalEntity.hqNumber)
+                && equalsNullable(this.hqPostcode, travelRuleVASPExternalEntity.hqPostcode)
+                && equalsNullable(this.hqCity, travelRuleVASPExternalEntity.hqCity)
+                && equalsNullable(this.hqRegion, travelRuleVASPExternalEntity.hqRegion)
+                && equalsNullable(this.hqCountry, travelRuleVASPExternalEntity.hqCountry);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                legalName,
-                otherLegalName,
-                legalForm,
-                legalStructure,
-                entityCategory,
-                entityStatus,
-                businessNumber,
-                yearFounded,
-                jurisdictions,
-                addressLine1,
-                number,
-                postCode,
-                city,
-                state,
-                country,
-                hqStreet,
-                hqNumber,
-                hqPostcode,
-                hqCity,
-                hqRegion,
-                hqCountry);
+                hashCodeNullable(legalName),
+                hashCodeNullable(otherLegalName),
+                hashCodeNullable(legalForm),
+                hashCodeNullable(legalStructure),
+                hashCodeNullable(entityCategory),
+                hashCodeNullable(entityStatus),
+                hashCodeNullable(businessNumber),
+                hashCodeNullable(yearFounded),
+                hashCodeNullable(jurisdictions),
+                hashCodeNullable(addressLine1),
+                hashCodeNullable(number),
+                hashCodeNullable(postCode),
+                hashCodeNullable(city),
+                hashCodeNullable(state),
+                hashCodeNullable(country),
+                hashCodeNullable(hqStreet),
+                hashCodeNullable(hqNumber),
+                hashCodeNullable(hqPostcode),
+                hashCodeNullable(hqCity),
+                hashCodeNullable(hqRegion),
+                hashCodeNullable(hqCountry));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -706,10 +893,7 @@ public class TravelRuleVASPExternalEntity {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -748,6 +932,7 @@ public class TravelRuleVASPExternalEntity {
         if (getLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalName%s=%s",
                             prefix,
                             suffix,
@@ -758,6 +943,7 @@ public class TravelRuleVASPExternalEntity {
         if (getOtherLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sotherLegalName%s=%s",
                             prefix,
                             suffix,
@@ -768,6 +954,7 @@ public class TravelRuleVASPExternalEntity {
         if (getLegalForm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalForm%s=%s",
                             prefix,
                             suffix,
@@ -778,6 +965,7 @@ public class TravelRuleVASPExternalEntity {
         if (getLegalStructure() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalStructure%s=%s",
                             prefix,
                             suffix,
@@ -788,6 +976,7 @@ public class TravelRuleVASPExternalEntity {
         if (getEntityCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sentityCategory%s=%s",
                             prefix,
                             suffix,
@@ -798,6 +987,7 @@ public class TravelRuleVASPExternalEntity {
         if (getEntityStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sentityStatus%s=%s",
                             prefix,
                             suffix,
@@ -808,6 +998,7 @@ public class TravelRuleVASPExternalEntity {
         if (getBusinessNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbusinessNumber%s=%s",
                             prefix,
                             suffix,
@@ -818,6 +1009,7 @@ public class TravelRuleVASPExternalEntity {
         if (getYearFounded() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%syearFounded%s=%s",
                             prefix,
                             suffix,
@@ -828,6 +1020,7 @@ public class TravelRuleVASPExternalEntity {
         if (getJurisdictions() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjurisdictions%s=%s",
                             prefix,
                             suffix,
@@ -838,6 +1031,7 @@ public class TravelRuleVASPExternalEntity {
         if (getAddressLine1() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressLine1%s=%s",
                             prefix,
                             suffix,
@@ -848,6 +1042,7 @@ public class TravelRuleVASPExternalEntity {
         if (getNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snumber%s=%s",
                             prefix,
                             suffix,
@@ -858,6 +1053,7 @@ public class TravelRuleVASPExternalEntity {
         if (getPostCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostCode%s=%s",
                             prefix,
                             suffix,
@@ -868,6 +1064,7 @@ public class TravelRuleVASPExternalEntity {
         if (getCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scity%s=%s",
                             prefix,
                             suffix,
@@ -878,6 +1075,7 @@ public class TravelRuleVASPExternalEntity {
         if (getState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstate%s=%s",
                             prefix,
                             suffix,
@@ -888,6 +1086,7 @@ public class TravelRuleVASPExternalEntity {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -898,6 +1097,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqStreet() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqStreet%s=%s",
                             prefix,
                             suffix,
@@ -908,6 +1108,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqNumber%s=%s",
                             prefix,
                             suffix,
@@ -918,6 +1119,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqPostcode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqPostcode%s=%s",
                             prefix,
                             suffix,
@@ -928,6 +1130,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqCity%s=%s",
                             prefix,
                             suffix,
@@ -938,6 +1141,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqRegion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqRegion%s=%s",
                             prefix,
                             suffix,
@@ -948,6 +1152,7 @@ public class TravelRuleVASPExternalEntity {
         if (getHqCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shqCountry%s=%s",
                             prefix,
                             suffix,

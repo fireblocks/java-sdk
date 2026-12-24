@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ModifySigningKeyAgentIdDto.JSON_PROPERTY_AGENT_USER_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ModifySigningKeyAgentIdDto {
     public static final String JSON_PROPERTY_AGENT_USER_ID = "agentUserId";
     @jakarta.annotation.Nonnull private String agentUserId;
@@ -34,8 +34,7 @@ public class ModifySigningKeyAgentIdDto {
 
     @JsonCreator
     public ModifySigningKeyAgentIdDto(
-            @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
-                    String agentUserId) {
+            @JsonProperty(JSON_PROPERTY_AGENT_USER_ID) String agentUserId) {
         this.agentUserId = agentUserId;
     }
 
@@ -50,13 +49,13 @@ public class ModifySigningKeyAgentIdDto {
      * @return agentUserId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAgentUserId() {
         return agentUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAgentUserId(@jakarta.annotation.Nonnull String agentUserId) {
         this.agentUserId = agentUserId;
@@ -94,10 +93,7 @@ public class ModifySigningKeyAgentIdDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +132,7 @@ public class ModifySigningKeyAgentIdDto {
         if (getAgentUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sagentUserId%s=%s",
                             prefix,
                             suffix,

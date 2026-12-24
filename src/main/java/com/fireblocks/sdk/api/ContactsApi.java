@@ -18,10 +18,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.model.ContactsPagedResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -31,6 +34,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -42,19 +46,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContactsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ContactsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ContactsApi(ApiClient apiClient) {
@@ -77,11 +102,22 @@ public class ContactsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -117,6 +153,61 @@ public class ContactsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * List contacts Returns a paginated list of the workspace&#39;s address book contacts. Live
      * contacts are returned by default; pass &#x60;archived&#x3D;true&#x60; to return only the
      * archived ones. Results are sorted by &#x60;name&#x60; ascending unless
@@ -132,33 +223,94 @@ public class ContactsApi {
      *     is opt-in because it costs an extra pass over the filtered set; &#x60;total&#x60; is
      *     omitted from the response unless this is &#x60;true&#x60;. (optional, default to false)
      * @param name Filter by a case-insensitive substring of the contact name (optional)
-     * @param types Filter by one or more contact types (optional
+     * @param types Filter by one or more contact types (optional)
      * @param containerId Filter by the container holding the contact (optional)
      * @param archived Return only archived contacts instead of live ones (optional, default to
      *     false)
      * @param accessControl Filter by the access control applied to the contact (optional)
      * @param includeTagIds List of tag IDs to include. Contacts with any of these tags will be
-     *     included (optional
+     *     included (optional)
      * @param excludeTagIds List of tag IDs to exclude. Contacts with any of these tags will be
-     *     filtered out (optional
+     *     filtered out (optional)
      * @param sortBy The field to sort by (optional, default to name)
      * @param order The sort direction (optional, default to ASC)
      * @return CompletableFuture&lt;ApiResponse&lt;ContactsPagedResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ContactsPagedResponse>> getContacts(
-            String pageCursor,
-            Integer pageSize,
-            Boolean includeTotal,
-            String name,
-            List<String> types,
-            UUID containerId,
-            Boolean archived,
-            String accessControl,
-            List<UUID> includeTagIds,
-            List<UUID> excludeTagIds,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable Boolean includeTotal,
+            @jakarta.annotation.Nullable String name,
+            @jakarta.annotation.Nullable List<String> types,
+            @jakarta.annotation.Nullable UUID containerId,
+            @jakarta.annotation.Nullable Boolean archived,
+            @jakarta.annotation.Nullable String accessControl,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getContacts(
+                pageCursor,
+                pageSize,
+                includeTotal,
+                name,
+                types,
+                containerId,
+                archived,
+                accessControl,
+                includeTagIds,
+                excludeTagIds,
+                sortBy,
+                order,
+                null);
+    }
+
+    /**
+     * List contacts Returns a paginated list of the workspace&#39;s address book contacts. Live
+     * contacts are returned by default; pass &#x60;archived&#x3D;true&#x60; to return only the
+     * archived ones. Results are sorted by &#x60;name&#x60; ascending unless
+     * &#x60;sortBy&#x60;/&#x60;order&#x60; say otherwise. Because the sort column is the page
+     * cursor&#39;s leading key, a &#x60;pageCursor&#x60; must be replayed with the same sort it was
+     * minted under, or the request is rejected. Endpoint Permissions: any workspace role may read
+     * the address book. Writes are role-gated.
+     *
+     * @param pageCursor Cursor indicating the page position. Omit to fetch the first page.
+     *     (optional)
+     * @param pageSize Number of results per page (optional, default to 100)
+     * @param includeTotal Return the total count of matching contacts alongside the page. Counting
+     *     is opt-in because it costs an extra pass over the filtered set; &#x60;total&#x60; is
+     *     omitted from the response unless this is &#x60;true&#x60;. (optional, default to false)
+     * @param name Filter by a case-insensitive substring of the contact name (optional)
+     * @param types Filter by one or more contact types (optional)
+     * @param containerId Filter by the container holding the contact (optional)
+     * @param archived Return only archived contacts instead of live ones (optional, default to
+     *     false)
+     * @param accessControl Filter by the access control applied to the contact (optional)
+     * @param includeTagIds List of tag IDs to include. Contacts with any of these tags will be
+     *     included (optional)
+     * @param excludeTagIds List of tag IDs to exclude. Contacts with any of these tags will be
+     *     filtered out (optional)
+     * @param sortBy The field to sort by (optional, default to name)
+     * @param order The sort direction (optional, default to ASC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ContactsPagedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ContactsPagedResponse>> getContacts(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable Boolean includeTotal,
+            @jakarta.annotation.Nullable String name,
+            @jakarta.annotation.Nullable List<String> types,
+            @jakarta.annotation.Nullable UUID containerId,
+            @jakarta.annotation.Nullable Boolean archived,
+            @jakarta.annotation.Nullable String accessControl,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -175,7 +327,8 @@ public class ContactsApi {
                                             includeTagIds,
                                             excludeTagIds,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -191,7 +344,8 @@ public class ContactsApi {
                                                     includeTagIds,
                                                     excludeTagIds,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -202,7 +356,12 @@ public class ContactsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -220,17 +379,39 @@ public class ContactsApi {
                                             getApiException("getContacts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ContactsPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ContactsPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ContactsPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ContactsPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ContactsPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ContactsPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -251,18 +432,19 @@ public class ContactsApi {
     }
 
     private HttpRequest.Builder getContactsRequestBuilder(
-            String pageCursor,
-            Integer pageSize,
-            Boolean includeTotal,
-            String name,
-            List<String> types,
-            UUID containerId,
-            Boolean archived,
-            String accessControl,
-            List<UUID> includeTagIds,
-            List<UUID> excludeTagIds,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable Boolean includeTotal,
+            @jakarta.annotation.Nullable String name,
+            @jakarta.annotation.Nullable List<String> types,
+            @jakarta.annotation.Nullable UUID containerId,
+            @jakarta.annotation.Nullable Boolean archived,
+            @jakarta.annotation.Nullable String accessControl,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -317,6 +499,9 @@ public class ContactsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

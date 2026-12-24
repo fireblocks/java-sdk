@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ApprovalRequestItem;
 import com.fireblocks.sdk.model.ApproveApprovalRequest;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.ListApprovalsResponse;
 import com.fireblocks.sdk.model.RegisterApprovalApiKeyRequest;
 import com.fireblocks.sdk.model.RegisterApprovalApiKeyResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ApprovalsApi */
-@Ignore
+@Disabled
 public class ApprovalsApiTest {
 
     private final ApprovalsApi api = new ApprovalsApi();
@@ -41,15 +42,19 @@ public class ApprovalsApiTest {
      * of the user&#39;s registered keys when the key ID is omitted — and advances the approval
      * quorum. Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void approveApprovalTest() {
+    public void approveApprovalTest() throws ApiException {
         ApproveApprovalRequest approveApprovalRequest = null;
         String requestId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.approveApproval(approveApprovalRequest, requestId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -63,14 +68,18 @@ public class ApprovalsApiTest {
      * &#x60;APPROVAL_API_KEY_STATUS_PENDING_REGISTRATION&#x60; and cannot sign until the request is
      * approved. A rejected request removes the key. Endpoint Permission: Owner, Admin, Non-Signing
      * Admin, Approver, Signer, Security Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createApprovalKeyTest() {
+    public void createApprovalKeyTest() throws ApiException {
         RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest = null;
         String userId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RegisterApprovalApiKeyResponse>> response =
                 api.createApprovalKey(registerApprovalApiKeyRequest, userId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -82,14 +91,18 @@ public class ApprovalsApiTest {
      * &#x60;APPROVAL_API_KEY_STATUS_PENDING_DELETION&#x60; and stays active until the request is
      * approved. A rejected request leaves the key enabled. Endpoint Permission: Owner, Admin,
      * Non-Signing Admin, Approver, Signer, Security Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteApprovalKeyTest() {
+    public void deleteApprovalKeyTest() throws ApiException {
         String userId = null;
         String keyId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DeleteApprovalApiKeyResponse>> response =
                 api.deleteApprovalKey(userId, keyId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -102,14 +115,18 @@ public class ApprovalsApiTest {
      * the authenticated user by default. Pass &#x60;userId&#x60; to report it for another user
      * instead. Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security
      * Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getApprovalByIdTest() {
+    public void getApprovalByIdTest() throws ApiException {
         String requestId = null;
         String userId = null;
         String quorumStatusMode = null;
         CompletableFuture<ApiResponse<ApprovalRequestItem>> response =
                 api.getApprovalById(requestId, userId, quorumStatusMode);
+
+        // TODO: test validations
     }
 
     /**
@@ -118,14 +135,18 @@ public class ApprovalsApiTest {
      * <p>List the approval public keys registered for the specified API user. Endpoint Permission:
      * Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor,
      * Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getApprovalKeysTest() {
+    public void getApprovalKeysTest() throws ApiException {
         String userId = null;
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<ListApprovalApiKeysResponse>> response =
                 api.getApprovalKeys(userId, pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -141,9 +162,11 @@ public class ApprovalsApiTest {
      * available only when fetching a single request — see &#x60;GET /approvals/{requestId}&#x60;.
      * Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin,
      * Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getApprovalsTest() {
+    public void getApprovalsTest() throws ApiException {
         Boolean includeUserApproved = null;
         String userId = null;
         Boolean includeAllUsers = null;
@@ -158,6 +181,8 @@ public class ApprovalsApiTest {
                         quorumStatusMode,
                         pageSize,
                         pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -167,13 +192,17 @@ public class ApprovalsApiTest {
      * (unlike approve). The caller must be eligible to act on the request; rejecting finalizes the
      * request as rejected per the approval policy. Endpoint Permission: Owner, Admin, Non-Signing
      * Admin, Approver, Signer, Security Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void rejectApprovalTest() {
+    public void rejectApprovalTest() throws ApiException {
         String requestId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.rejectApproval(requestId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

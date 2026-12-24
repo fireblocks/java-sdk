@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ConsoleUser;
 import com.fireblocks.sdk.model.CreateConsoleUser;
 import com.fireblocks.sdk.model.GetConsoleUsersResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ConsoleUserApi */
-@Ignore
+@Disabled
 public class ConsoleUserApiTest {
 
     private final ConsoleUserApi api = new ConsoleUserApi();
@@ -34,14 +35,18 @@ public class ConsoleUserApiTest {
      * for API keys with Admin/Non Signing Admin permissions. Learn more about Fireblocks Users
      * management in the following [guide](https://developers.fireblocks.com/docs/manage-users).
      * Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createConsoleUserTest() {
+    public void createConsoleUserTest() throws ApiException {
         CreateConsoleUser createConsoleUser = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.createConsoleUser(createConsoleUser, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -59,12 +64,16 @@ public class ConsoleUserApiTest {
      * Admin/Non Signing Admin/Security Admin permissions. Endpoint Permission: Admin, Non-Signing
      * Admin, Security Admin. **Note:** This endpoint is in Early Availability (EA) and may change
      * or break before it reaches GA.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteConsoleUserTest() {
+    public void deleteConsoleUserTest() throws ApiException {
         String id = null;
         Boolean force = null;
         CompletableFuture<ApiResponse<ConsoleUser>> response = api.deleteConsoleUser(id, force);
+
+        // TODO: test validations
     }
 
     /**
@@ -73,9 +82,13 @@ public class ConsoleUserApiTest {
      * <p>Get console users for your workspace. - Please note that this endpoint is available only
      * for API keys with Admin/Non Signing Admin permissions. Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConsoleUsersTest() {
+    public void getConsoleUsersTest() throws ApiException {
         CompletableFuture<ApiResponse<GetConsoleUsersResponse>> response = api.getConsoleUsers();
+
+        // TODO: test validations
     }
 }

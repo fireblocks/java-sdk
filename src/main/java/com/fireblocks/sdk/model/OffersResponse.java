@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({OffersResponse.JSON_PROPERTY_OFFERS, OffersResponse.JSON_PROPERTY_ERRORS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OffersResponse {
     public static final String JSON_PROPERTY_OFFERS = "offers";
     @jakarta.annotation.Nonnull private List<Offer> offers;
@@ -38,9 +38,8 @@ public class OffersResponse {
 
     @JsonCreator
     public OffersResponse(
-            @JsonProperty(value = JSON_PROPERTY_OFFERS, required = true) List<Offer> offers,
-            @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
-                    List<ScopeItemFailure> errors) {
+            @JsonProperty(JSON_PROPERTY_OFFERS) List<Offer> offers,
+            @JsonProperty(JSON_PROPERTY_ERRORS) List<ScopeItemFailure> errors) {
         this.offers = offers;
         this.errors = errors;
     }
@@ -64,13 +63,13 @@ public class OffersResponse {
      * @return offers
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OFFERS)
+    @JsonProperty(value = JSON_PROPERTY_OFFERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Offer> getOffers() {
         return offers;
     }
 
-    @JsonProperty(JSON_PROPERTY_OFFERS)
+    @JsonProperty(value = JSON_PROPERTY_OFFERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOffers(@jakarta.annotation.Nonnull List<Offer> offers) {
         this.offers = offers;
@@ -95,13 +94,13 @@ public class OffersResponse {
      * @return errors
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ScopeItemFailure> getErrors() {
         return errors;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrors(@jakarta.annotation.Nonnull List<ScopeItemFailure> errors) {
         this.errors = errors;
@@ -141,10 +140,7 @@ public class OffersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,12 +184,14 @@ public class OffersResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soffers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -211,12 +209,14 @@ public class OffersResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%serrors%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

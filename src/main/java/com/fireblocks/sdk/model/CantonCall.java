@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(using = CantonCall.CantonCallDeserializer.class)
 @JsonSerialize(using = CantonCall.CantonCallSerializer.class)
 public class CantonCall extends AbstractOpenApiSchema {
@@ -69,107 +72,99 @@ public class CantonCall extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public CantonCall deserialize(JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.traverse(jp.getCodec()).nextToken();
-            // deserialize CantonCallAllowListAdd
+            // deserialize CantonCallParticipantOnboarding
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CantonCallAllowListAdd.class.equals(Integer.class)
-                        || CantonCallAllowListAdd.class.equals(Long.class)
-                        || CantonCallAllowListAdd.class.equals(Float.class)
-                        || CantonCallAllowListAdd.class.equals(Double.class)
-                        || CantonCallAllowListAdd.class.equals(Boolean.class)
-                        || CantonCallAllowListAdd.class.equals(String.class)) {
+                if (CantonCallParticipantOnboarding.class.equals(Integer.class)
+                        || CantonCallParticipantOnboarding.class.equals(Long.class)
+                        || CantonCallParticipantOnboarding.class.equals(Float.class)
+                        || CantonCallParticipantOnboarding.class.equals(Double.class)
+                        || CantonCallParticipantOnboarding.class.equals(Boolean.class)
+                        || CantonCallParticipantOnboarding.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((CantonCallAllowListAdd.class.equals(Integer.class)
-                                                || CantonCallAllowListAdd.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((CantonCallAllowListAdd.class.equals(Float.class)
-                                                || CantonCallAllowListAdd.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (CantonCallAllowListAdd.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (CantonCallAllowListAdd.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(CantonCallAllowListAdd.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'CantonCallAllowListAdd'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'CantonCallAllowListAdd'",
-                        e);
-            }
-
-            // deserialize CantonCallAllowListRemove
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CantonCallAllowListRemove.class.equals(Integer.class)
-                        || CantonCallAllowListRemove.class.equals(Long.class)
-                        || CantonCallAllowListRemove.class.equals(Float.class)
-                        || CantonCallAllowListRemove.class.equals(Double.class)
-                        || CantonCallAllowListRemove.class.equals(Boolean.class)
-                        || CantonCallAllowListRemove.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((CantonCallAllowListRemove.class.equals(Integer.class)
-                                                || CantonCallAllowListRemove.class.equals(
+                                ((CantonCallParticipantOnboarding.class.equals(Integer.class)
+                                                || CantonCallParticipantOnboarding.class.equals(
                                                         Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((CantonCallAllowListRemove.class.equals(Float.class)
-                                                || CantonCallAllowListRemove.class.equals(
+                                ((CantonCallParticipantOnboarding.class.equals(Float.class)
+                                                || CantonCallParticipantOnboarding.class.equals(
                                                         Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (CantonCallAllowListRemove.class.equals(Boolean.class)
+                                (CantonCallParticipantOnboarding.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (CantonCallAllowListRemove.class.equals(String.class)
+                                (CantonCallParticipantOnboarding.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CantonCallAllowListRemove.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, CantonCallParticipantOnboarding.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'CantonCallAllowListRemove'");
+                    log.log(
+                            Level.FINER,
+                            "Input data matches schema 'CantonCallParticipantOnboarding'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
                 log.log(
                         Level.FINER,
-                        "Input data does not match schema 'CantonCallAllowListRemove'",
+                        "Input data does not match schema 'CantonCallParticipantOnboarding'",
                         e);
             }
 
@@ -206,8 +201,8 @@ public class CantonCall extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CantonCallEndInvestorInvite.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, CantonCallEndInvestorInvite.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -255,8 +250,8 @@ public class CantonCall extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CantonCallEndInvestorInviteCancel.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, CantonCallEndInvestorInviteCancel.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -306,8 +301,8 @@ public class CantonCall extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CantonCallEndInvestorOffboard.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, CantonCallEndInvestorOffboard.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -321,6 +316,102 @@ public class CantonCall extends AbstractOpenApiSchema {
                 log.log(
                         Level.FINER,
                         "Input data does not match schema 'CantonCallEndInvestorOffboard'",
+                        e);
+            }
+
+            // deserialize CantonCallAllowListAdd
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CantonCallAllowListAdd.class.equals(Integer.class)
+                        || CantonCallAllowListAdd.class.equals(Long.class)
+                        || CantonCallAllowListAdd.class.equals(Float.class)
+                        || CantonCallAllowListAdd.class.equals(Double.class)
+                        || CantonCallAllowListAdd.class.equals(Boolean.class)
+                        || CantonCallAllowListAdd.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CantonCallAllowListAdd.class.equals(Integer.class)
+                                                || CantonCallAllowListAdd.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CantonCallAllowListAdd.class.equals(Float.class)
+                                                || CantonCallAllowListAdd.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CantonCallAllowListAdd.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CantonCallAllowListAdd.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, CantonCallAllowListAdd.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CantonCallAllowListAdd'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'CantonCallAllowListAdd'",
+                        e);
+            }
+
+            // deserialize CantonCallAllowListRemove
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CantonCallAllowListRemove.class.equals(Integer.class)
+                        || CantonCallAllowListRemove.class.equals(Long.class)
+                        || CantonCallAllowListRemove.class.equals(Float.class)
+                        || CantonCallAllowListRemove.class.equals(Double.class)
+                        || CantonCallAllowListRemove.class.equals(Boolean.class)
+                        || CantonCallAllowListRemove.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CantonCallAllowListRemove.class.equals(Integer.class)
+                                                || CantonCallAllowListRemove.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CantonCallAllowListRemove.class.equals(Float.class)
+                                                || CantonCallAllowListRemove.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CantonCallAllowListRemove.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CantonCallAllowListRemove.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, CantonCallAllowListRemove.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CantonCallAllowListRemove'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'CantonCallAllowListRemove'",
                         e);
             }
 
@@ -355,7 +446,7 @@ public class CantonCall extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(CantonCallGeneric.class);
+                            readRequiringCreatorProperties(jp, tree, CantonCallGeneric.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -367,57 +458,6 @@ public class CantonCall extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'CantonCallGeneric'", e);
             }
 
-            // deserialize CantonCallParticipantOnboarding
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CantonCallParticipantOnboarding.class.equals(Integer.class)
-                        || CantonCallParticipantOnboarding.class.equals(Long.class)
-                        || CantonCallParticipantOnboarding.class.equals(Float.class)
-                        || CantonCallParticipantOnboarding.class.equals(Double.class)
-                        || CantonCallParticipantOnboarding.class.equals(Boolean.class)
-                        || CantonCallParticipantOnboarding.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((CantonCallParticipantOnboarding.class.equals(Integer.class)
-                                                || CantonCallParticipantOnboarding.class.equals(
-                                                        Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((CantonCallParticipantOnboarding.class.equals(Float.class)
-                                                || CantonCallParticipantOnboarding.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (CantonCallParticipantOnboarding.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (CantonCallParticipantOnboarding.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(CantonCallParticipantOnboarding.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(
-                            Level.FINER,
-                            "Input data matches schema 'CantonCallParticipantOnboarding'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'CantonCallParticipantOnboarding'",
-                        e);
-            }
-
             if (match == 1) {
                 CantonCall ret = new CantonCall();
                 ret.setActualInstance(deserialized);
@@ -425,9 +465,19 @@ public class CantonCall extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for CantonCall: %d classes match result,"
                                     + " expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -443,50 +493,108 @@ public class CantonCall extends AbstractOpenApiSchema {
     public CantonCall() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public CantonCall(CantonCallAllowListAdd o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public CantonCall putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public CantonCall(CantonCallAllowListRemove o) {
-        super("oneOf", Boolean.FALSE);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
+    /** Return true if this CantonCall object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(this.additionalProperties, ((CantonCall) o).additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
+    }
+
+    public CantonCall(CantonCallParticipantOnboarding o) {
+        this();
         setActualInstance(o);
     }
 
     public CantonCall(CantonCallEndInvestorInvite o) {
-        super("oneOf", Boolean.FALSE);
+        this();
         setActualInstance(o);
     }
 
     public CantonCall(CantonCallEndInvestorInviteCancel o) {
-        super("oneOf", Boolean.FALSE);
+        this();
         setActualInstance(o);
     }
 
     public CantonCall(CantonCallEndInvestorOffboard o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public CantonCall(CantonCallAllowListAdd o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public CantonCall(CantonCallAllowListRemove o) {
+        this();
         setActualInstance(o);
     }
 
     public CantonCall(CantonCallGeneric o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public CantonCall(CantonCallParticipantOnboarding o) {
-        super("oneOf", Boolean.FALSE);
+        this();
         setActualInstance(o);
     }
 
     static {
-        schemas.put("CantonCallAllowListAdd", CantonCallAllowListAdd.class);
-        schemas.put("CantonCallAllowListRemove", CantonCallAllowListRemove.class);
+        schemas.put("CantonCallParticipantOnboarding", CantonCallParticipantOnboarding.class);
         schemas.put("CantonCallEndInvestorInvite", CantonCallEndInvestorInvite.class);
         schemas.put("CantonCallEndInvestorInviteCancel", CantonCallEndInvestorInviteCancel.class);
         schemas.put("CantonCallEndInvestorOffboard", CantonCallEndInvestorOffboard.class);
+        schemas.put("CantonCallAllowListAdd", CantonCallAllowListAdd.class);
+        schemas.put("CantonCallAllowListRemove", CantonCallAllowListRemove.class);
         schemas.put("CantonCallGeneric", CantonCallGeneric.class);
-        schemas.put("CantonCallParticipantOnboarding", CantonCallParticipantOnboarding.class);
         JSON.registerDescendants(CantonCall.class, Collections.unmodifiableMap(schemas));
         // Initialize and register the discriminator mappings.
         Map<String, Class<?>> mappings = new HashMap<String, Class<?>>();
@@ -497,13 +605,6 @@ public class CantonCall extends AbstractOpenApiSchema {
         mappings.put("DTCC_END_INVESTOR_OFFBOARD", CantonCallEndInvestorOffboard.class);
         mappings.put("DTCC_PARTICIPANT_ONBOARDING", CantonCallParticipantOnboarding.class);
         mappings.put("GENERIC_CANTON_CALL", CantonCallGeneric.class);
-        mappings.put("CantonCallAllowListAdd", CantonCallAllowListAdd.class);
-        mappings.put("CantonCallAllowListRemove", CantonCallAllowListRemove.class);
-        mappings.put("CantonCallEndInvestorInvite", CantonCallEndInvestorInvite.class);
-        mappings.put("CantonCallEndInvestorInviteCancel", CantonCallEndInvestorInviteCancel.class);
-        mappings.put("CantonCallEndInvestorOffboard", CantonCallEndInvestorOffboard.class);
-        mappings.put("CantonCallGeneric", CantonCallGeneric.class);
-        mappings.put("CantonCallParticipantOnboarding", CantonCallParticipantOnboarding.class);
         mappings.put("CantonCall", CantonCall.class);
         JSON.registerDiscriminator(CantonCall.class, "type", mappings);
     }
@@ -524,12 +625,8 @@ public class CantonCall extends AbstractOpenApiSchema {
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(CantonCallAllowListAdd.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(CantonCallAllowListRemove.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(
+                CantonCallParticipantOnboarding.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -552,13 +649,17 @@ public class CantonCall extends AbstractOpenApiSchema {
             return;
         }
 
-        if (JSON.isInstanceOf(CantonCallGeneric.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(CantonCallAllowListAdd.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(
-                CantonCallParticipantOnboarding.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(CantonCallAllowListRemove.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(CantonCallGeneric.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -585,25 +686,15 @@ public class CantonCall extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `CantonCallAllowListAdd`. If the actual instance is not
-     * `CantonCallAllowListAdd`, the ClassCastException will be thrown.
+     * Get the actual instance of `CantonCallParticipantOnboarding`. If the actual instance is not
+     * `CantonCallParticipantOnboarding`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `CantonCallAllowListAdd`
-     * @throws ClassCastException if the instance is not `CantonCallAllowListAdd`
+     * @return The actual instance of `CantonCallParticipantOnboarding`
+     * @throws ClassCastException if the instance is not `CantonCallParticipantOnboarding`
      */
-    public CantonCallAllowListAdd getCantonCallAllowListAdd() throws ClassCastException {
-        return (CantonCallAllowListAdd) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CantonCallAllowListRemove`. If the actual instance is not
-     * `CantonCallAllowListRemove`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CantonCallAllowListRemove`
-     * @throws ClassCastException if the instance is not `CantonCallAllowListRemove`
-     */
-    public CantonCallAllowListRemove getCantonCallAllowListRemove() throws ClassCastException {
-        return (CantonCallAllowListRemove) super.getActualInstance();
+    public CantonCallParticipantOnboarding getCantonCallParticipantOnboarding()
+            throws ClassCastException {
+        return (CantonCallParticipantOnboarding) super.getActualInstance();
     }
 
     /**
@@ -642,6 +733,28 @@ public class CantonCall extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `CantonCallAllowListAdd`. If the actual instance is not
+     * `CantonCallAllowListAdd`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CantonCallAllowListAdd`
+     * @throws ClassCastException if the instance is not `CantonCallAllowListAdd`
+     */
+    public CantonCallAllowListAdd getCantonCallAllowListAdd() throws ClassCastException {
+        return (CantonCallAllowListAdd) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CantonCallAllowListRemove`. If the actual instance is not
+     * `CantonCallAllowListRemove`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CantonCallAllowListRemove`
+     * @throws ClassCastException if the instance is not `CantonCallAllowListRemove`
+     */
+    public CantonCallAllowListRemove getCantonCallAllowListRemove() throws ClassCastException {
+        return (CantonCallAllowListRemove) super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `CantonCallGeneric`. If the actual instance is not
      * `CantonCallGeneric`, the ClassCastException will be thrown.
      *
@@ -650,18 +763,6 @@ public class CantonCall extends AbstractOpenApiSchema {
      */
     public CantonCallGeneric getCantonCallGeneric() throws ClassCastException {
         return (CantonCallGeneric) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CantonCallParticipantOnboarding`. If the actual instance is not
-     * `CantonCallParticipantOnboarding`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CantonCallParticipantOnboarding`
-     * @throws ClassCastException if the instance is not `CantonCallParticipantOnboarding`
-     */
-    public CantonCallParticipantOnboarding getCantonCallParticipantOnboarding()
-            throws ClassCastException {
-        return (CantonCallParticipantOnboarding) super.getActualInstance();
     }
 
     /**

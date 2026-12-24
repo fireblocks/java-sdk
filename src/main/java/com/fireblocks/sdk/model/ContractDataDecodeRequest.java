@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDataDecodeRequest {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private ContractDataDecodeRequestData data;
@@ -46,10 +46,8 @@ public class ContractDataDecodeRequest {
 
     @JsonCreator
     public ContractDataDecodeRequest(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    ContractDataDecodeRequestData data,
-            @JsonProperty(value = JSON_PROPERTY_DATA_TYPE, required = true)
-                    ContractDataDecodeDataType dataType) {
+            @JsonProperty(JSON_PROPERTY_DATA) ContractDataDecodeRequestData data,
+            @JsonProperty(JSON_PROPERTY_DATA_TYPE) ContractDataDecodeDataType dataType) {
         this.data = data;
         this.dataType = dataType;
     }
@@ -66,13 +64,13 @@ public class ContractDataDecodeRequest {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContractDataDecodeRequestData getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull ContractDataDecodeRequestData data) {
         this.data = data;
@@ -90,13 +88,13 @@ public class ContractDataDecodeRequest {
      * @return dataType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DATA_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContractDataDecodeDataType getDataType() {
         return dataType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DATA_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDataType(@jakarta.annotation.Nonnull ContractDataDecodeDataType dataType) {
         this.dataType = dataType;
@@ -121,13 +119,13 @@ public class ContractDataDecodeRequest {
      * @return abi
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AbiFunction> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAbi(@jakarta.annotation.Nullable List<AbiFunction> abi) {
         this.abi = abi;
@@ -169,10 +167,7 @@ public class ContractDataDecodeRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -216,6 +211,7 @@ public class ContractDataDecodeRequest {
         if (getDataType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdataType%s=%s",
                             prefix,
                             suffix,
@@ -230,12 +226,14 @@ public class ContractDataDecodeRequest {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

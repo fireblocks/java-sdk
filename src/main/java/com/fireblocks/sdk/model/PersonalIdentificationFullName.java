@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PersonalIdentificationFullName {
     public static final String JSON_PROPERTY_FIRST_NAME = "firstName";
     @jakarta.annotation.Nonnull private String firstName;
@@ -40,8 +40,8 @@ public class PersonalIdentificationFullName {
 
     @JsonCreator
     public PersonalIdentificationFullName(
-            @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true) String firstName,
-            @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true) String lastName) {
+            @JsonProperty(JSON_PROPERTY_FIRST_NAME) String firstName,
+            @JsonProperty(JSON_PROPERTY_LAST_NAME) String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
     }
@@ -57,13 +57,13 @@ public class PersonalIdentificationFullName {
      * @return firstName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFirstName() {
         return firstName;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFirstName(@jakarta.annotation.Nonnull String firstName) {
         this.firstName = firstName;
@@ -80,13 +80,13 @@ public class PersonalIdentificationFullName {
      * @return lastName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLastName() {
         return lastName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastName(@jakarta.annotation.Nonnull String lastName) {
         this.lastName = lastName;
@@ -127,10 +127,7 @@ public class PersonalIdentificationFullName {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +166,7 @@ public class PersonalIdentificationFullName {
         if (getFirstName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfirstName%s=%s",
                             prefix,
                             suffix,
@@ -179,6 +177,7 @@ public class PersonalIdentificationFullName {
         if (getLastName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastName%s=%s",
                             prefix,
                             suffix,

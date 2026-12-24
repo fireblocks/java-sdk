@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetConnectionsResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<SessionDTO> data;
@@ -40,8 +40,7 @@ public class GetConnectionsResponse {
     public GetConnectionsResponse() {}
 
     @JsonCreator
-    public GetConnectionsResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) List<SessionDTO> data) {
+    public GetConnectionsResponse(@JsonProperty(JSON_PROPERTY_DATA) List<SessionDTO> data) {
         this.data = data;
     }
 
@@ -64,13 +63,13 @@ public class GetConnectionsResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<SessionDTO> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<SessionDTO> data) {
         this.data = data;
@@ -87,13 +86,13 @@ public class GetConnectionsResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Paging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable Paging paging) {
         this.paging = paging;
@@ -133,10 +132,7 @@ public class GetConnectionsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -180,12 +176,14 @@ public class GetConnectionsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

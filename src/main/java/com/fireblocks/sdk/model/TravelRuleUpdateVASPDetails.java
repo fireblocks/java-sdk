@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleUpdateVASPDetails {
     public static final String JSON_PROPERTY_DID = "did";
     @jakarta.annotation.Nonnull private String did;
@@ -40,8 +40,8 @@ public class TravelRuleUpdateVASPDetails {
 
     @JsonCreator
     public TravelRuleUpdateVASPDetails(
-            @JsonProperty(value = JSON_PROPERTY_DID, required = true) String did,
-            @JsonProperty(value = JSON_PROPERTY_PII_DIDKEY, required = true) String piiDidkey) {
+            @JsonProperty(JSON_PROPERTY_DID) String did,
+            @JsonProperty(JSON_PROPERTY_PII_DIDKEY) String piiDidkey) {
         this.did = did;
         this.piiDidkey = piiDidkey;
     }
@@ -57,13 +57,13 @@ public class TravelRuleUpdateVASPDetails {
      * @return did
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DID)
+    @JsonProperty(value = JSON_PROPERTY_DID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDid() {
         return did;
     }
 
-    @JsonProperty(JSON_PROPERTY_DID)
+    @JsonProperty(value = JSON_PROPERTY_DID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDid(@jakarta.annotation.Nonnull String did) {
         this.did = did;
@@ -80,13 +80,13 @@ public class TravelRuleUpdateVASPDetails {
      * @return piiDidkey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PII_DIDKEY)
+    @JsonProperty(value = JSON_PROPERTY_PII_DIDKEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPiiDidkey() {
         return piiDidkey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PII_DIDKEY)
+    @JsonProperty(value = JSON_PROPERTY_PII_DIDKEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPiiDidkey(@jakarta.annotation.Nonnull String piiDidkey) {
         this.piiDidkey = piiDidkey;
@@ -126,10 +126,7 @@ public class TravelRuleUpdateVASPDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class TravelRuleUpdateVASPDetails {
         if (getDid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdid%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class TravelRuleUpdateVASPDetails {
         if (getPiiDidkey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spii_didkey%s=%s",
                             prefix,
                             suffix,

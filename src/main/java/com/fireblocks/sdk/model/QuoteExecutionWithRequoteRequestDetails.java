@@ -13,11 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -29,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuoteExecutionWithRequoteRequestDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private QuoteExecutionTypeEnum type;
@@ -44,8 +48,8 @@ public class QuoteExecutionWithRequoteRequestDetails {
 
     @JsonCreator
     public QuoteExecutionWithRequoteRequestDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) QuoteExecutionTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true) String quoteId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) QuoteExecutionTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ID) String quoteId) {
         this.type = type;
         this.quoteId = quoteId;
     }
@@ -62,13 +66,13 @@ public class QuoteExecutionWithRequoteRequestDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuoteExecutionTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull QuoteExecutionTypeEnum type) {
         this.type = type;
@@ -86,13 +90,13 @@ public class QuoteExecutionWithRequoteRequestDetails {
      * @return quoteId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteId() {
         return quoteId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteId(@jakarta.annotation.Nonnull String quoteId) {
         this.quoteId = quoteId;
@@ -110,16 +114,62 @@ public class QuoteExecutionWithRequoteRequestDetails {
      * @return reQuote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RE_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_RE_QUOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ReQuoteDetailsReQuote getReQuote() {
         return reQuote;
     }
 
-    @JsonProperty(JSON_PROPERTY_RE_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_RE_QUOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReQuote(@jakarta.annotation.Nullable ReQuoteDetailsReQuote reQuote) {
         this.reQuote = reQuote;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public QuoteExecutionWithRequoteRequestDetails putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this QuoteExecutionWithRequoteRequestDetails object is equal to o. */
@@ -135,12 +185,15 @@ public class QuoteExecutionWithRequoteRequestDetails {
                 (QuoteExecutionWithRequoteRequestDetails) o;
         return Objects.equals(this.type, quoteExecutionWithRequoteRequestDetails.type)
                 && Objects.equals(this.quoteId, quoteExecutionWithRequoteRequestDetails.quoteId)
-                && Objects.equals(this.reQuote, quoteExecutionWithRequoteRequestDetails.reQuote);
+                && Objects.equals(this.reQuote, quoteExecutionWithRequoteRequestDetails.reQuote)
+                && Objects.equals(
+                        this.additionalProperties,
+                        quoteExecutionWithRequoteRequestDetails.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, quoteId, reQuote);
+        return Objects.hash(type, quoteId, reQuote, additionalProperties);
     }
 
     @Override
@@ -150,6 +203,9 @@ public class QuoteExecutionWithRequoteRequestDetails {
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
         sb.append("    quoteId: ").append(toIndentedString(quoteId)).append("\n");
         sb.append("    reQuote: ").append(toIndentedString(reQuote)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -159,10 +215,7 @@ public class QuoteExecutionWithRequoteRequestDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -201,6 +254,7 @@ public class QuoteExecutionWithRequoteRequestDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +265,7 @@ public class QuoteExecutionWithRequoteRequestDetails {
         if (getQuoteId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteId%s=%s",
                             prefix,
                             suffix,

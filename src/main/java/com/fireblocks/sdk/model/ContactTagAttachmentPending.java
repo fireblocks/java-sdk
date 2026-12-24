@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContactTagAttachmentPending {
     /**
      * The operation awaiting approval. ATTACH means the tag is not yet attached; DETACH means it is
@@ -82,8 +82,7 @@ public class ContactTagAttachmentPending {
     public ContactTagAttachmentPending() {}
 
     @JsonCreator
-    public ContactTagAttachmentPending(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true) ActionEnum action) {
+    public ContactTagAttachmentPending(@JsonProperty(JSON_PROPERTY_ACTION) ActionEnum action) {
         this.action = action;
     }
 
@@ -99,13 +98,13 @@ public class ContactTagAttachmentPending {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull ActionEnum action) {
         this.action = action;
@@ -123,13 +122,13 @@ public class ContactTagAttachmentPending {
      * @return approvalRequestId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getApprovalRequestId() {
         return approvalRequestId;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovalRequestId(@jakarta.annotation.Nullable String approvalRequestId) {
         this.approvalRequestId = approvalRequestId;
@@ -172,10 +171,7 @@ public class ContactTagAttachmentPending {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -214,6 +210,7 @@ public class ContactTagAttachmentPending {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -224,6 +221,7 @@ public class ContactTagAttachmentPending {
         if (getApprovalRequestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprovalRequestId%s=%s",
                             prefix,
                             suffix,

@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({FiatPaymentMetadata.JSON_PROPERTY_REFERENCE_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FiatPaymentMetadata {
     public static final String JSON_PROPERTY_REFERENCE_ID = "referenceId";
     @jakarta.annotation.Nullable private String referenceId;
@@ -42,13 +42,13 @@ public class FiatPaymentMetadata {
      * @return referenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReferenceId() {
         return referenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReferenceId(@jakarta.annotation.Nullable String referenceId) {
         this.referenceId = referenceId;
@@ -86,10 +86,7 @@ public class FiatPaymentMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class FiatPaymentMetadata {
         if (getReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreferenceId%s=%s",
                             prefix,
                             suffix,

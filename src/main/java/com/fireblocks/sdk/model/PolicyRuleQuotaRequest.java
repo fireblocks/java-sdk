@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyRuleQuotaRequest {
     public static final String JSON_PROPERTY_RULE_ID = "ruleId";
     @jakarta.annotation.Nonnull private String ruleId;
@@ -47,8 +47,7 @@ public class PolicyRuleQuotaRequest {
     public PolicyRuleQuotaRequest() {}
 
     @JsonCreator
-    public PolicyRuleQuotaRequest(
-            @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = true) String ruleId) {
+    public PolicyRuleQuotaRequest(@JsonProperty(JSON_PROPERTY_RULE_ID) String ruleId) {
         this.ruleId = ruleId;
     }
 
@@ -63,13 +62,13 @@ public class PolicyRuleQuotaRequest {
      * @return ruleId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRuleId() {
         return ruleId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRuleId(@jakarta.annotation.Nonnull String ruleId) {
         this.ruleId = ruleId;
@@ -86,13 +85,13 @@ public class PolicyRuleQuotaRequest {
      * @return initiator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInitiator() {
         return initiator;
     }
 
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInitiator(@jakarta.annotation.Nullable String initiator) {
         this.initiator = initiator;
@@ -110,13 +109,13 @@ public class PolicyRuleQuotaRequest {
      * @return source
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyRuleQuotaParticipant getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSource(@jakarta.annotation.Nullable PolicyRuleQuotaParticipant source) {
         this.source = source;
@@ -134,13 +133,13 @@ public class PolicyRuleQuotaRequest {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyRuleQuotaParticipant getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(
             @jakarta.annotation.Nullable PolicyRuleQuotaParticipant destination) {
@@ -185,10 +184,7 @@ public class PolicyRuleQuotaRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -227,6 +223,7 @@ public class PolicyRuleQuotaRequest {
         if (getRuleId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sruleId%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +234,7 @@ public class PolicyRuleQuotaRequest {
         if (getInitiator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinitiator%s=%s",
                             prefix,
                             suffix,

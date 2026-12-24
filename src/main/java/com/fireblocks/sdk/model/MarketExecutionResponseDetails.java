@@ -13,11 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -33,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MarketExecutionResponseDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private MarketTypeEnum type;
@@ -60,12 +64,11 @@ public class MarketExecutionResponseDetails {
 
     @JsonCreator
     public MarketExecutionResponseDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) MarketTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_SIDE, required = true) Side side,
-            @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true) String baseAmount,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) MarketTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_SIDE) Side side,
+            @JsonProperty(JSON_PROPERTY_BASE_AMOUNT) String baseAmount,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId) {
         this.type = type;
         this.side = side;
         this.baseAmount = baseAmount;
@@ -84,13 +87,13 @@ public class MarketExecutionResponseDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public MarketTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull MarketTypeEnum type) {
         this.type = type;
@@ -107,13 +110,13 @@ public class MarketExecutionResponseDetails {
      * @return side
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Side getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSide(@jakarta.annotation.Nonnull Side side) {
         this.side = side;
@@ -131,13 +134,13 @@ public class MarketExecutionResponseDetails {
      * @return baseAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAmount(@jakarta.annotation.Nonnull String baseAmount) {
         this.baseAmount = baseAmount;
@@ -155,13 +158,13 @@ public class MarketExecutionResponseDetails {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -179,13 +182,13 @@ public class MarketExecutionResponseDetails {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -203,13 +206,13 @@ public class MarketExecutionResponseDetails {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -227,16 +230,62 @@ public class MarketExecutionResponseDetails {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public MarketExecutionResponseDetails putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this MarketExecutionResponseDetails object is equal to o. */
@@ -257,13 +306,23 @@ public class MarketExecutionResponseDetails {
                 && Objects.equals(this.baseAssetRail, marketExecutionResponseDetails.baseAssetRail)
                 && Objects.equals(this.quoteAssetId, marketExecutionResponseDetails.quoteAssetId)
                 && Objects.equals(
-                        this.quoteAssetRail, marketExecutionResponseDetails.quoteAssetRail);
+                        this.quoteAssetRail, marketExecutionResponseDetails.quoteAssetRail)
+                && Objects.equals(
+                        this.additionalProperties,
+                        marketExecutionResponseDetails.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                type, side, baseAmount, baseAssetId, baseAssetRail, quoteAssetId, quoteAssetRail);
+                type,
+                side,
+                baseAmount,
+                baseAssetId,
+                baseAssetRail,
+                quoteAssetId,
+                quoteAssetRail,
+                additionalProperties);
     }
 
     @Override
@@ -277,6 +336,9 @@ public class MarketExecutionResponseDetails {
         sb.append("    baseAssetRail: ").append(toIndentedString(baseAssetRail)).append("\n");
         sb.append("    quoteAssetId: ").append(toIndentedString(quoteAssetId)).append("\n");
         sb.append("    quoteAssetRail: ").append(toIndentedString(quoteAssetRail)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -286,10 +348,7 @@ public class MarketExecutionResponseDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -328,6 +387,7 @@ public class MarketExecutionResponseDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -338,6 +398,7 @@ public class MarketExecutionResponseDetails {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -348,6 +409,7 @@ public class MarketExecutionResponseDetails {
         if (getBaseAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAmount%s=%s",
                             prefix,
                             suffix,
@@ -358,6 +420,7 @@ public class MarketExecutionResponseDetails {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -368,6 +431,7 @@ public class MarketExecutionResponseDetails {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -378,6 +442,7 @@ public class MarketExecutionResponseDetails {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -388,6 +453,7 @@ public class MarketExecutionResponseDetails {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,

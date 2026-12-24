@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsCumulativeFilter.JSON_PROPERTY_IDENTIFIER_FILTER})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsCumulativeFilter {
     public static final String JSON_PROPERTY_IDENTIFIER_FILTER = "identifierFilter";
 
@@ -35,7 +35,7 @@ public class ActiveContractsCumulativeFilter {
 
     @JsonCreator
     public ActiveContractsCumulativeFilter(
-            @JsonProperty(value = JSON_PROPERTY_IDENTIFIER_FILTER, required = true)
+            @JsonProperty(JSON_PROPERTY_IDENTIFIER_FILTER)
                     ActiveContractsCumulativeFilterIdentifierFilter identifierFilter) {
         this.identifierFilter = identifierFilter;
     }
@@ -53,13 +53,13 @@ public class ActiveContractsCumulativeFilter {
      * @return identifierFilter
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IDENTIFIER_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFIER_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsCumulativeFilterIdentifierFilter getIdentifierFilter() {
         return identifierFilter;
     }
 
-    @JsonProperty(JSON_PROPERTY_IDENTIFIER_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFIER_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIdentifierFilter(
             @jakarta.annotation.Nonnull
@@ -101,10 +101,7 @@ public class ActiveContractsCumulativeFilter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

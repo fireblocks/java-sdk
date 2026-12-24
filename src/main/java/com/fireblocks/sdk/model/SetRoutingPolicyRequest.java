@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetRoutingPolicyRequest.JSON_PROPERTY_ROUTING_POLICY})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetRoutingPolicyRequest {
     public static final String JSON_PROPERTY_ROUTING_POLICY = "routingPolicy";
 
@@ -37,7 +37,7 @@ public class SetRoutingPolicyRequest {
 
     @JsonCreator
     public SetRoutingPolicyRequest(
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
+            @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
                     Map<String, NetworkConnectionRoutingPolicyValue> routingPolicy) {
         this.routingPolicy = routingPolicy;
     }
@@ -64,13 +64,13 @@ public class SetRoutingPolicyRequest {
      * @return routingPolicy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Map<String, NetworkConnectionRoutingPolicyValue> getRoutingPolicy() {
         return routingPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingPolicy(
             @jakarta.annotation.Nonnull
@@ -110,10 +110,7 @@ public class SetRoutingPolicyRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -157,12 +154,14 @@ public class SetRoutingPolicyRequest {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sroutingPolicy%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

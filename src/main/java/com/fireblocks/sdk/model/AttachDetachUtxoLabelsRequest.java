@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AttachDetachUtxoLabelsRequest {
     public static final String JSON_PROPERTY_UTXO_IDENTIFIERS = "utxoIdentifiers";
     @jakarta.annotation.Nonnull private List<UtxoIdentifier> utxoIdentifiers;
@@ -46,8 +46,7 @@ public class AttachDetachUtxoLabelsRequest {
 
     @JsonCreator
     public AttachDetachUtxoLabelsRequest(
-            @JsonProperty(value = JSON_PROPERTY_UTXO_IDENTIFIERS, required = true)
-                    List<UtxoIdentifier> utxoIdentifiers) {
+            @JsonProperty(JSON_PROPERTY_UTXO_IDENTIFIERS) List<UtxoIdentifier> utxoIdentifiers) {
         this.utxoIdentifiers = utxoIdentifiers;
     }
 
@@ -72,13 +71,13 @@ public class AttachDetachUtxoLabelsRequest {
      * @return utxoIdentifiers
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UTXO_IDENTIFIERS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_IDENTIFIERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UtxoIdentifier> getUtxoIdentifiers() {
         return utxoIdentifiers;
     }
 
-    @JsonProperty(JSON_PROPERTY_UTXO_IDENTIFIERS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_IDENTIFIERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUtxoIdentifiers(
             @jakarta.annotation.Nonnull List<UtxoIdentifier> utxoIdentifiers) {
@@ -106,13 +105,13 @@ public class AttachDetachUtxoLabelsRequest {
      * @return labelsToAttach
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LABELS_TO_ATTACH)
+    @JsonProperty(value = JSON_PROPERTY_LABELS_TO_ATTACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getLabelsToAttach() {
         return labelsToAttach;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABELS_TO_ATTACH)
+    @JsonProperty(value = JSON_PROPERTY_LABELS_TO_ATTACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLabelsToAttach(@jakarta.annotation.Nullable List<String> labelsToAttach) {
         this.labelsToAttach = labelsToAttach;
@@ -139,13 +138,13 @@ public class AttachDetachUtxoLabelsRequest {
      * @return labelsToDetach
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LABELS_TO_DETACH)
+    @JsonProperty(value = JSON_PROPERTY_LABELS_TO_DETACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getLabelsToDetach() {
         return labelsToDetach;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABELS_TO_DETACH)
+    @JsonProperty(value = JSON_PROPERTY_LABELS_TO_DETACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLabelsToDetach(@jakarta.annotation.Nullable List<String> labelsToDetach) {
         this.labelsToDetach = labelsToDetach;
@@ -189,10 +188,7 @@ public class AttachDetachUtxoLabelsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -236,12 +232,14 @@ public class AttachDetachUtxoLabelsRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sutxoIdentifiers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -255,13 +253,18 @@ public class AttachDetachUtxoLabelsRequest {
             for (int i = 0; i < getLabelsToAttach().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%slabelsToAttach%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getLabelsToAttach().get(i)))));
             }
@@ -272,13 +275,18 @@ public class AttachDetachUtxoLabelsRequest {
             for (int i = 0; i < getLabelsToDetach().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%slabelsToDetach%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getLabelsToDetach().get(i)))));
             }

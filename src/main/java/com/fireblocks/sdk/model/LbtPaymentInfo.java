@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LbtPaymentInfo {
     /** The payment rail type for Lebanese bank transfers */
     public enum RailEnum {
@@ -127,18 +127,14 @@ public class LbtPaymentInfo {
 
     @JsonCreator
     public LbtPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true) String bankName,
-            @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true) String bankCode) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_BANK_NAME) String bankName,
+            @JsonProperty(JSON_PROPERTY_BANK_CODE) String bankCode) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -160,13 +156,13 @@ public class LbtPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -184,13 +180,13 @@ public class LbtPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -209,13 +205,13 @@ public class LbtPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -234,13 +230,13 @@ public class LbtPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -257,13 +253,13 @@ public class LbtPaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -280,13 +276,13 @@ public class LbtPaymentInfo {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -303,13 +299,13 @@ public class LbtPaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankName(@jakarta.annotation.Nonnull String bankName) {
         this.bankName = bankName;
@@ -326,13 +322,13 @@ public class LbtPaymentInfo {
      * @return bankCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankCode() {
         return bankCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankCode(@jakarta.annotation.Nonnull String bankCode) {
         this.bankCode = bankCode;
@@ -397,10 +393,7 @@ public class LbtPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -439,6 +432,7 @@ public class LbtPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -449,6 +443,7 @@ public class LbtPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -459,6 +454,7 @@ public class LbtPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -470,6 +466,7 @@ public class LbtPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -481,6 +478,7 @@ public class LbtPaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -491,6 +489,7 @@ public class LbtPaymentInfo {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -501,6 +500,7 @@ public class LbtPaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -511,6 +511,7 @@ public class LbtPaymentInfo {
         if (getBankCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankCode%s=%s",
                             prefix,
                             suffix,

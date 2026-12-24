@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningAmlResult {
     public static final String JSON_PROPERTY_ALERTS = "alerts";
     @jakarta.annotation.Nullable private List<ScreeningAmlAlert> alerts;
@@ -75,13 +75,13 @@ public class ScreeningAmlResult {
      * @return alerts
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALERTS)
+    @JsonProperty(value = JSON_PROPERTY_ALERTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ScreeningAmlAlert> getAlerts() {
         return alerts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALERTS)
+    @JsonProperty(value = JSON_PROPERTY_ALERTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAlerts(@jakarta.annotation.Nullable List<ScreeningAmlAlert> alerts) {
         this.alerts = alerts;
@@ -113,13 +113,13 @@ public class ScreeningAmlResult {
      * @return providerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getProviderResponse() {
         return providerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderResponse(
             @jakarta.annotation.Nullable Map<String, Object> providerResponse) {
@@ -138,13 +138,13 @@ public class ScreeningAmlResult {
      * @return matchedRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningAmlMatchedRule getMatchedRule() {
         return matchedRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedRule(@jakarta.annotation.Nullable ScreeningAmlMatchedRule matchedRule) {
         this.matchedRule = matchedRule;
@@ -162,13 +162,13 @@ public class ScreeningAmlResult {
      * @return matchedAlert
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_ALERT)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_ALERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningAmlAlert getMatchedAlert() {
         return matchedAlert;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_ALERT)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_ALERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedAlert(@jakarta.annotation.Nullable ScreeningAmlAlert matchedAlert) {
         this.matchedAlert = matchedAlert;
@@ -212,10 +212,7 @@ public class ScreeningAmlResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -259,12 +256,14 @@ public class ScreeningAmlResult {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%salerts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -278,13 +277,18 @@ public class ScreeningAmlResult {
             for (String _key : getProviderResponse().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sproviderResponse%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getProviderResponse().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getProviderResponse().get(_key)))));

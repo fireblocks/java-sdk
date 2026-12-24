@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RoleDetails {
     public static final String JSON_PROPERTY_ROLE_HASH = "roleHash";
     @jakarta.annotation.Nonnull private String roleHash;
@@ -46,10 +46,9 @@ public class RoleDetails {
 
     @JsonCreator
     public RoleDetails(
-            @JsonProperty(value = JSON_PROPERTY_ROLE_HASH, required = true) String roleHash,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
-                    List<RoleGrantee> accounts) {
+            @JsonProperty(JSON_PROPERTY_ROLE_HASH) String roleHash,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description,
+            @JsonProperty(JSON_PROPERTY_ACCOUNTS) List<RoleGrantee> accounts) {
         this.roleHash = roleHash;
         this.description = description;
         this.accounts = accounts;
@@ -66,13 +65,13 @@ public class RoleDetails {
      * @return roleHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROLE_HASH)
+    @JsonProperty(value = JSON_PROPERTY_ROLE_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRoleHash() {
         return roleHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE_HASH)
+    @JsonProperty(value = JSON_PROPERTY_ROLE_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoleHash(@jakarta.annotation.Nonnull String roleHash) {
         this.roleHash = roleHash;
@@ -89,13 +88,13 @@ public class RoleDetails {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -120,13 +119,13 @@ public class RoleDetails {
      * @return accounts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<RoleGrantee> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccounts(@jakarta.annotation.Nonnull List<RoleGrantee> accounts) {
         this.accounts = accounts;
@@ -168,10 +167,7 @@ public class RoleDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -210,6 +206,7 @@ public class RoleDetails {
         if (getRoleHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroleHash%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +217,7 @@ public class RoleDetails {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -235,12 +233,14 @@ public class RoleDetails {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

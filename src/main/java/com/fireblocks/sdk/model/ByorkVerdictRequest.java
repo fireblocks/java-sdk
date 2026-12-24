@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ByorkVerdictRequest {
     public static final String JSON_PROPERTY_TX_ID = "txId";
     @jakarta.annotation.Nonnull private String txId;
@@ -40,9 +40,8 @@ public class ByorkVerdictRequest {
 
     @JsonCreator
     public ByorkVerdictRequest(
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId,
-            @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
-                    ByorkSetVerdictEnum verdict) {
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId,
+            @JsonProperty(JSON_PROPERTY_VERDICT) ByorkSetVerdictEnum verdict) {
         this.txId = txId;
         this.verdict = verdict;
     }
@@ -58,13 +57,13 @@ public class ByorkVerdictRequest {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -81,13 +80,13 @@ public class ByorkVerdictRequest {
      * @return verdict
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ByorkSetVerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerdict(@jakarta.annotation.Nonnull ByorkSetVerdictEnum verdict) {
         this.verdict = verdict;
@@ -127,10 +126,7 @@ public class ByorkVerdictRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +165,7 @@ public class ByorkVerdictRequest {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -179,6 +176,7 @@ public class ByorkVerdictRequest {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,

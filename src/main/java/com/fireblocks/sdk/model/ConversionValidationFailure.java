@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionValidationFailure {
     /** Gets or Sets reason */
     public enum ReasonEnum {
@@ -106,8 +106,7 @@ public class ConversionValidationFailure {
     public ConversionValidationFailure() {}
 
     @JsonCreator
-    public ConversionValidationFailure(
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) ReasonEnum reason) {
+    public ConversionValidationFailure(@JsonProperty(JSON_PROPERTY_REASON) ReasonEnum reason) {
         this.reason = reason;
     }
 
@@ -122,13 +121,13 @@ public class ConversionValidationFailure {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReasonEnum getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull ReasonEnum reason) {
         this.reason = reason;
@@ -153,13 +152,13 @@ public class ConversionValidationFailure {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setData(@jakarta.annotation.Nullable Map<String, Object> data) {
         this.data = data;
@@ -199,10 +198,7 @@ public class ConversionValidationFailure {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -241,6 +237,7 @@ public class ConversionValidationFailure {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -252,13 +249,18 @@ public class ConversionValidationFailure {
             for (String _key : getData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdata%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getData().get(_key),
                                 ApiClient.urlEncode(ApiClient.valueToString(getData().get(_key)))));
             }

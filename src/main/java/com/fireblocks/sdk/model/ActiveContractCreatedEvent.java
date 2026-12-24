@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractCreatedEvent {
     public static final String JSON_PROPERTY_CONTRACT_ID = "contractId";
     @jakarta.annotation.Nonnull private String contractId;
@@ -76,17 +76,14 @@ public class ActiveContractCreatedEvent {
 
     @JsonCreator
     public ActiveContractCreatedEvent(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true) String contractId,
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) String templateId,
-            @JsonProperty(value = JSON_PROPERTY_PACKAGE_NAME, required = true) String packageName,
-            @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENT, required = true)
-                    Map<String, Object> createArgument,
-            @JsonProperty(value = JSON_PROPERTY_SIGNATORIES, required = true)
-                    List<String> signatories,
-            @JsonProperty(value = JSON_PROPERTY_OBSERVERS, required = true) List<String> observers,
-            @JsonProperty(value = JSON_PROPERTY_WITNESS_PARTIES, required = true)
-                    List<String> witnessParties,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt) {
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ID) String contractId,
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) String templateId,
+            @JsonProperty(JSON_PROPERTY_PACKAGE_NAME) String packageName,
+            @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENT) Map<String, Object> createArgument,
+            @JsonProperty(JSON_PROPERTY_SIGNATORIES) List<String> signatories,
+            @JsonProperty(JSON_PROPERTY_OBSERVERS) List<String> observers,
+            @JsonProperty(JSON_PROPERTY_WITNESS_PARTIES) List<String> witnessParties,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt) {
         this.contractId = contractId;
         this.templateId = templateId;
         this.packageName = packageName;
@@ -108,13 +105,13 @@ public class ActiveContractCreatedEvent {
      * @return contractId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractId() {
         return contractId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractId(@jakarta.annotation.Nonnull String contractId) {
         this.contractId = contractId;
@@ -131,13 +128,13 @@ public class ActiveContractCreatedEvent {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -154,13 +151,13 @@ public class ActiveContractCreatedEvent {
      * @return packageName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PACKAGE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PACKAGE_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPackageName() {
         return packageName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PACKAGE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PACKAGE_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPackageName(@jakarta.annotation.Nonnull String packageName) {
         this.packageName = packageName;
@@ -186,13 +183,13 @@ public class ActiveContractCreatedEvent {
      * @return createArgument
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENT)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENT, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getCreateArgument() {
         return createArgument;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENT)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENT, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setCreateArgument(@jakarta.annotation.Nonnull Map<String, Object> createArgument) {
         this.createArgument = createArgument;
@@ -218,13 +215,13 @@ public class ActiveContractCreatedEvent {
      * @return signatories
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNATORIES)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATORIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getSignatories() {
         return signatories;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNATORIES)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATORIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignatories(@jakarta.annotation.Nonnull List<String> signatories) {
         this.signatories = signatories;
@@ -250,13 +247,13 @@ public class ActiveContractCreatedEvent {
      * @return observers
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OBSERVERS)
+    @JsonProperty(value = JSON_PROPERTY_OBSERVERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getObservers() {
         return observers;
     }
 
-    @JsonProperty(JSON_PROPERTY_OBSERVERS)
+    @JsonProperty(value = JSON_PROPERTY_OBSERVERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setObservers(@jakarta.annotation.Nonnull List<String> observers) {
         this.observers = observers;
@@ -282,13 +279,13 @@ public class ActiveContractCreatedEvent {
      * @return witnessParties
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WITNESS_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_WITNESS_PARTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getWitnessParties() {
         return witnessParties;
     }
 
-    @JsonProperty(JSON_PROPERTY_WITNESS_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_WITNESS_PARTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWitnessParties(@jakarta.annotation.Nonnull List<String> witnessParties) {
         this.witnessParties = witnessParties;
@@ -305,13 +302,13 @@ public class ActiveContractCreatedEvent {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -330,13 +327,13 @@ public class ActiveContractCreatedEvent {
      * @return createdEventBlob
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCreatedEventBlob() {
         return createdEventBlob;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedEventBlob(@jakarta.annotation.Nullable String createdEventBlob) {
         this.createdEventBlob = createdEventBlob;
@@ -364,13 +361,13 @@ public class ActiveContractCreatedEvent {
      * @return interfaceViews
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INTERFACE_VIEWS)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_VIEWS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Map<String, Object>> getInterfaceViews() {
         return interfaceViews;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERFACE_VIEWS)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_VIEWS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInterfaceViews(
             @jakarta.annotation.Nullable List<Map<String, Object>> interfaceViews) {
@@ -438,10 +435,7 @@ public class ActiveContractCreatedEvent {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -480,6 +474,7 @@ public class ActiveContractCreatedEvent {
         if (getContractId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractId%s=%s",
                             prefix,
                             suffix,
@@ -490,6 +485,7 @@ public class ActiveContractCreatedEvent {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -500,6 +496,7 @@ public class ActiveContractCreatedEvent {
         if (getPackageName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spackageName%s=%s",
                             prefix,
                             suffix,
@@ -511,13 +508,18 @@ public class ActiveContractCreatedEvent {
             for (String _key : getCreateArgument().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%screateArgument%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getCreateArgument().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCreateArgument().get(_key)))));
@@ -529,13 +531,18 @@ public class ActiveContractCreatedEvent {
             for (int i = 0; i < getSignatories().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%ssignatories%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSignatories().get(i)))));
             }
@@ -546,13 +553,18 @@ public class ActiveContractCreatedEvent {
             for (int i = 0; i < getObservers().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sobservers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getObservers().get(i)))));
             }
@@ -563,13 +575,18 @@ public class ActiveContractCreatedEvent {
             for (int i = 0; i < getWitnessParties().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%switnessParties%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getWitnessParties().get(i)))));
             }
@@ -579,6 +596,7 @@ public class ActiveContractCreatedEvent {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -589,6 +607,7 @@ public class ActiveContractCreatedEvent {
         if (getCreatedEventBlob() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedEventBlob%s=%s",
                             prefix,
                             suffix,
@@ -600,13 +619,18 @@ public class ActiveContractCreatedEvent {
             for (int i = 0; i < getInterfaceViews().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sinterfaceViews%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getInterfaceViews().get(i)))));
             }

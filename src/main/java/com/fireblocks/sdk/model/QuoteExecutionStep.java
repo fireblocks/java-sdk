@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({QuoteExecutionStep.JSON_PROPERTY_TYPE, QuoteExecutionStep.JSON_PROPERTY_FEE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuoteExecutionStep {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private ExecutionStepType type;
@@ -36,8 +36,7 @@ public class QuoteExecutionStep {
     public QuoteExecutionStep() {}
 
     @JsonCreator
-    public QuoteExecutionStep(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) ExecutionStepType type) {
+    public QuoteExecutionStep(@JsonProperty(JSON_PROPERTY_TYPE) ExecutionStepType type) {
         this.type = type;
     }
 
@@ -52,13 +51,13 @@ public class QuoteExecutionStep {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionStepType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull ExecutionStepType type) {
         this.type = type;
@@ -75,13 +74,13 @@ public class QuoteExecutionStep {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Fee getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable Fee fee) {
         this.fee = fee;
@@ -121,10 +120,7 @@ public class QuoteExecutionStep {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -163,6 +159,7 @@ public class QuoteExecutionStep {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

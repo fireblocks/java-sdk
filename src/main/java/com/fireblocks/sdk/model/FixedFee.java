@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({FixedFee.JSON_PROPERTY_AMOUNT_TYPE, FixedFee.JSON_PROPERTY_AMOUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FixedFee {
     public static final String JSON_PROPERTY_AMOUNT_TYPE = "amountType";
     @jakarta.annotation.Nonnull private FixedAmountTypeEnum amountType;
@@ -37,9 +37,8 @@ public class FixedFee {
 
     @JsonCreator
     public FixedFee(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
-                    FixedAmountTypeEnum amountType,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE) FixedAmountTypeEnum amountType,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.amountType = amountType;
         this.amount = amount;
     }
@@ -55,13 +54,13 @@ public class FixedFee {
      * @return amountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FixedAmountTypeEnum getAmountType() {
         return amountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmountType(@jakarta.annotation.Nonnull FixedAmountTypeEnum amountType) {
         this.amountType = amountType;
@@ -78,13 +77,13 @@ public class FixedFee {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -124,10 +123,7 @@ public class FixedFee {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +162,7 @@ public class FixedFee {
         if (getAmountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountType%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +173,7 @@ public class FixedFee {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

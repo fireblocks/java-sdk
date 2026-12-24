@@ -14,7 +14,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addContractABI
 
-> CompletableFuture<ApiResponse<ContractWithAbiDto>> addContractABI addContractABI(addAbiRequestDto, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractWithAbiDto>> addContractABI(addAbiRequestDto, idempotencyKey)
 
 Save contract ABI
 
@@ -94,7 +94,7 @@ No authorization required
 
 ## fetchContractAbi
 
-> CompletableFuture<ApiResponse<ContractWithAbiDto>> fetchContractAbi fetchContractAbi(fetchAbiRequestDto, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractWithAbiDto>> fetchContractAbi(fetchAbiRequestDto, idempotencyKey)
 
 Fetch the contract ABI
 
@@ -174,7 +174,7 @@ No authorization required
 
 ## getDeployedContractByAddress
 
-> CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractByAddress getDeployedContractByAddress(contractAddress, assetId)
+> CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractByAddress(contractAddress, assetId)
 
 Return deployed contract data
 
@@ -253,7 +253,7 @@ No authorization required
 
 ## getDeployedContractById
 
-> CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractById getDeployedContractById(id)
+> CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractById(id)
 
 Return deployed contract data by id
 
@@ -330,7 +330,7 @@ No authorization required
 
 ## getDeployedContracts
 
-> CompletableFuture<ApiResponse<DeployedContractsPaginatedResponse>> getDeployedContracts getDeployedContracts(pageCursor, pageSize, contractAddress, baseAssetId, contractTemplateId)
+> CompletableFuture<ApiResponse<DeployedContractsPaginatedResponse>> getDeployedContracts(pageCursor, pageSize, contractAddress, baseAssetId, contractTemplateId)
 
 List deployed contracts data
 

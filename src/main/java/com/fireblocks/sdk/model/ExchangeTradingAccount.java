@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExchangeTradingAccount {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nullable private String type;
@@ -54,13 +54,13 @@ public class ExchangeTradingAccount {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -77,13 +77,13 @@ public class ExchangeTradingAccount {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -108,13 +108,13 @@ public class ExchangeTradingAccount {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ExchangeAsset> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<ExchangeAsset> assets) {
         this.assets = assets;
@@ -156,10 +156,7 @@ public class ExchangeTradingAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -198,6 +195,7 @@ public class ExchangeTradingAccount {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -208,6 +206,7 @@ public class ExchangeTradingAccount {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -223,12 +222,14 @@ public class ExchangeTradingAccount {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -39,6 +40,8 @@ import com.fireblocks.sdk.model.StakingPositionsPaginatedResponse;
 import com.fireblocks.sdk.model.StakingProvider;
 import com.fireblocks.sdk.model.UnstakeRequest;
 import com.fireblocks.sdk.model.WithdrawRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -59,19 +62,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StakingApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public StakingApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public StakingApi(ApiClient apiClient) {
@@ -94,11 +118,22 @@ public class StakingApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -134,6 +169,61 @@ public class StakingApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Approve provider terms of service Approves the provider&#39;s terms of service. Must be
      * called once before performing any staking operation with this provider.
      *
@@ -145,18 +235,38 @@ public class StakingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> approveTermsOfServiceByProviderId(
-            StakingProvider providerId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull StakingProvider providerId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return approveTermsOfServiceByProviderId(providerId, idempotencyKey, null);
+    }
+
+    /**
+     * Approve provider terms of service Approves the provider&#39;s terms of service. Must be
+     * called once before performing any staking operation with this provider.
+     *
+     * @param providerId Unique identifier of the staking provider. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> approveTermsOfServiceByProviderId(
+            @jakarta.annotation.Nonnull StakingProvider providerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     approveTermsOfServiceByProviderIdRequestBuilder(
-                                            providerId, idempotencyKey))
+                                            providerId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return approveTermsOfServiceByProviderIdRequestBuilder(
-                                                    providerId, idempotencyKey);
+                                                    providerId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -167,7 +277,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -186,11 +301,26 @@ public class StakingApi {
                                                     "approveTermsOfServiceByProviderId",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -205,7 +335,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder approveTermsOfServiceByProviderIdRequestBuilder(
-            StakingProvider providerId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull StakingProvider providerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "approveTermsOfServiceByProviderId", "providerId", providerId);
 
@@ -226,11 +359,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Claim accrued rewards Claims available staking rewards for the specified chain and vault.
      * Supported chains: Solana, Polygon (POL/Matic) and Celestia. Behavior depends on protocol
@@ -246,22 +383,49 @@ public class StakingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> claimRewards(
-            ClaimRewardsRequest claimRewardsRequest,
-            String chainDescriptor,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull ClaimRewardsRequest claimRewardsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return claimRewards(claimRewardsRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Claim accrued rewards Claims available staking rewards for the specified chain and vault.
+     * Supported chains: Solana, Polygon (POL/Matic) and Celestia. Behavior depends on protocol
+     * reward distribution.
+     *
+     * @param claimRewardsRequest (required)
+     * @param chainDescriptor Protocol identifier for the claim rewards staking operation (e.g.,
+     *     POL/MATIC/SOL/CELESTIA). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> claimRewards(
+            @jakarta.annotation.Nonnull ClaimRewardsRequest claimRewardsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     claimRewardsRequestBuilder(
-                                            claimRewardsRequest, chainDescriptor, idempotencyKey))
+                                            claimRewardsRequest,
+                                            chainDescriptor,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return claimRewardsRequestBuilder(
                                                     claimRewardsRequest,
                                                     chainDescriptor,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -272,7 +436,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -289,11 +458,26 @@ public class StakingApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("claimRewards", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -308,7 +492,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder claimRewardsRequestBuilder(
-            ClaimRewardsRequest claimRewardsRequest, String chainDescriptor, String idempotencyKey)
+            @jakarta.annotation.Nonnull ClaimRewardsRequest claimRewardsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "claimRewards", "claimRewardsRequest", claimRewardsRequest);
@@ -341,11 +528,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Consolidate staking positions (ETH validator consolidation) Consolidates the source staking
      * position into the destination, merging the balance into the destination and closing the
@@ -364,9 +555,35 @@ public class StakingApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> consolidate(
-            MergeStakeAccountsRequest mergeStakeAccountsRequest,
-            String chainDescriptor,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return consolidate(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Consolidate staking positions (ETH validator consolidation) Consolidates the source staking
+     * position into the destination, merging the balance into the destination and closing the
+     * source position once complete. Both positions must be from the same vault account (i.e. same
+     * withdrawal credentials). On chain, this translates into a consolidation transaction, where
+     * the source validator is consolidated into the destination validator. Supported chains:
+     * Ethereum (ETH) only. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Approver,
+     * Editor.
+     *
+     * @param mergeStakeAccountsRequest (required)
+     * @param chainDescriptor Protocol identifier for the staking operation (e.g., ETH). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;MergeStakeAccountsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> consolidate(
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -374,14 +591,16 @@ public class StakingApi {
                                     consolidateRequestBuilder(
                                             mergeStakeAccountsRequest,
                                             chainDescriptor,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return consolidateRequestBuilder(
                                                     mergeStakeAccountsRequest,
                                                     chainDescriptor,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -392,7 +611,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -410,17 +634,39 @@ public class StakingApi {
                                             getApiException("consolidate", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<MergeStakeAccountsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            MergeStakeAccountsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<MergeStakeAccountsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        MergeStakeAccountsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        MergeStakeAccountsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<MergeStakeAccountsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -441,9 +687,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder consolidateRequestBuilder(
-            MergeStakeAccountsRequest mergeStakeAccountsRequest,
-            String chainDescriptor,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "consolidate", "mergeStakeAccountsRequest", mergeStakeAccountsRequest);
@@ -477,11 +724,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List staking positions Returns all staking positions with core details: amounts, rewards,
      * status, chain, and vault. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
@@ -494,18 +745,38 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<Delegation>>> getAllDelegations(
-            ChainDescriptor chainDescriptor, String vaultAccountId) {
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId) {
+        return getAllDelegations(chainDescriptor, vaultAccountId, null);
+    }
+
+    /**
+     * List staking positions Returns all staking positions with core details: amounts, rewards,
+     * status, chain, and vault. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
+     * Approver, Editor, Viewer.
+     *
+     * @param chainDescriptor Protocol identifier to filter positions (e.g., ATOM_COS/AXL/CELESTIA).
+     *     If omitted, positions across all supported chains are returned. (optional)
+     * @param vaultAccountId Filter positions by vault account ID. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;Delegation&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<Delegation>>> getAllDelegations(
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getAllDelegationsRequestBuilder(
-                                            chainDescriptor, vaultAccountId))
+                                            chainDescriptor, vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getAllDelegationsRequestBuilder(
-                                                    chainDescriptor, vaultAccountId);
+                                                    chainDescriptor, vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -516,7 +787,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -534,18 +810,39 @@ public class StakingApi {
                                             getApiException("getAllDelegations", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<Delegation>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    Delegation>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<Delegation>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<Delegation> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<Delegation>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<Delegation>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -564,7 +861,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder getAllDelegationsRequestBuilder(
-            ChainDescriptor chainDescriptor, String vaultAccountId) throws ApiException {
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -596,11 +896,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get chain-level staking parameters Returns chain-specific staking information such as
      * epoch/slot cadence, lockup or unbonding periods, fee/reward mechanics, and other operational
@@ -612,16 +916,34 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ChainInfoResponse>> getChainInfo(
-            ChainDescriptor chainDescriptor) {
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor) {
+        return getChainInfo(chainDescriptor, null);
+    }
+
+    /**
+     * Get chain-level staking parameters Returns chain-specific staking information such as
+     * epoch/slot cadence, lockup or unbonding periods, fee/reward mechanics, and other operational
+     * constraints.
+     *
+     * @param chainDescriptor Protocol identifier for the chain info staking operation (e.g.,
+     *     ETH/MATIC/SOL). (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ChainInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ChainInfoResponse>> getChainInfo(
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getChainInfoRequestBuilder(chainDescriptor))
+                                    getChainInfoRequestBuilder(chainDescriptor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getChainInfoRequestBuilder(chainDescriptor);
+                                            return getChainInfoRequestBuilder(
+                                                    chainDescriptor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -632,7 +954,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -650,17 +977,39 @@ public class StakingApi {
                                             getApiException("getChainInfo", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ChainInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ChainInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ChainInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ChainInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ChainInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ChainInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -678,7 +1027,9 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getChainInfoRequestBuilder(ChainDescriptor chainDescriptor)
+    private HttpRequest.Builder getChainInfoRequestBuilder(
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("getChainInfo", "chainDescriptor", chainDescriptor);
 
@@ -698,11 +1049,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List supported staking chains Returns an alphabetical list of blockchains supported for
      * staking by the current workspace context. Endpoint Permission: Admin, Non-Signing Admin,
@@ -712,14 +1067,28 @@ public class StakingApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<ChainDescriptor>>> getChains() {
+        return getChains(null);
+    }
+
+    /**
+     * List supported staking chains Returns an alphabetical list of blockchains supported for
+     * staking by the current workspace context. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;ChainDescriptor&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<ChainDescriptor>>> getChains(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getChainsRequestBuilder())
+                            ? CompletableFuture.completedFuture(getChainsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getChainsRequestBuilder();
+                                            return getChainsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -730,7 +1099,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -748,18 +1122,40 @@ public class StakingApi {
                                             getApiException("getChains", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<ChainDescriptor>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    ChainDescriptor>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<ChainDescriptor>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<ChainDescriptor> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                ChainDescriptor>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<ChainDescriptor>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -779,7 +1175,8 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getChainsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getChainsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -793,11 +1190,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get position details Returns full details for a single staking position: amounts, rewards,
      * status, chain, and vault.
@@ -806,15 +1207,31 @@ public class StakingApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Delegation&gt;&gt;, which completes exceptionally
      *     with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Delegation>> getDelegationById(String id) {
+    public CompletableFuture<ApiResponse<Delegation>> getDelegationById(
+            @jakarta.annotation.Nonnull String id) {
+        return getDelegationById(id, null);
+    }
+
+    /**
+     * Get position details Returns full details for a single staking position: amounts, rewards,
+     * status, chain, and vault.
+     *
+     * @param id Unique identifier of the staking position. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Delegation&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Delegation>> getDelegationById(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getDelegationByIdRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    getDelegationByIdRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getDelegationByIdRequestBuilder(id);
+                                            return getDelegationByIdRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -825,7 +1242,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -843,17 +1265,38 @@ public class StakingApi {
                                             getApiException("getDelegationById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Delegation>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Delegation>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Delegation>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Delegation responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Delegation>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Delegation>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -871,7 +1314,9 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getDelegationByIdRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getDelegationByIdRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getDelegationById", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -887,11 +1332,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List related transactions for a position Returns enriched transaction history for a staking
      * position with cursor-based pagination. Includes in-flight transactions with status pending.
@@ -910,18 +1359,48 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<StakingPositionRelatedTransactionsPaginatedResponse>>
             getPositionRelatedTransactions(
-                    String id, Integer pageSize, String pageCursor, String order) {
+                    @jakarta.annotation.Nonnull String id,
+                    @jakarta.annotation.Nonnull Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable String order) {
+        return getPositionRelatedTransactions(id, pageSize, pageCursor, order, null);
+    }
+
+    /**
+     * List related transactions for a position Returns enriched transaction history for a staking
+     * position with cursor-based pagination. Includes in-flight transactions with status pending.
+     * The in-flight transaction is always returned first; completed and failed history is ordered
+     * by the order parameter.
+     *
+     * @param id Unique identifier of the staking position. (required)
+     * @param pageSize Number of results per page (minimum: 1, maximum: 100). (required)
+     * @param pageCursor Cursor for the next page of results. Use the value from the &#39;next&#39;
+     *     field in the previous response. (optional)
+     * @param order ASC / DESC ordering for completed/failed history (default DESC). The in-flight
+     *     transaction is always returned first. (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;StakingPositionRelatedTransactionsPaginatedResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<StakingPositionRelatedTransactionsPaginatedResponse>>
+            getPositionRelatedTransactions(
+                    @jakarta.annotation.Nonnull String id,
+                    @jakarta.annotation.Nonnull Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable String order,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getPositionRelatedTransactionsRequestBuilder(
-                                            id, pageSize, pageCursor, order))
+                                            id, pageSize, pageCursor, order, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getPositionRelatedTransactionsRequestBuilder(
-                                                    id, pageSize, pageCursor, order);
+                                                    id, pageSize, pageCursor, order, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -932,7 +1411,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -952,18 +1436,42 @@ public class StakingApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    StakingPositionRelatedTransactionsPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            StakingPositionRelatedTransactionsPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            StakingPositionRelatedTransactionsPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        StakingPositionRelatedTransactionsPaginatedResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                StakingPositionRelatedTransactionsPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        StakingPositionRelatedTransactionsPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -985,7 +1493,12 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder getPositionRelatedTransactionsRequestBuilder(
-            String id, Integer pageSize, String pageCursor, String order) throws ApiException {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getPositionRelatedTransactions", "id", id);
         ValidationUtils.assertParamExists("getPositionRelatedTransactions", "pageSize", pageSize);
 
@@ -1023,11 +1536,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List staking positions (Paginated) Returns staking positions with core details: amounts,
      * rewards, status, chain, and vault. It supports cursor-based pagination for efficient data
@@ -1047,11 +1564,40 @@ public class StakingApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<StakingPositionsPaginatedResponse>> getPositions(
-            Integer pageSize,
-            ChainDescriptor chainDescriptor,
-            String vaultAccountId,
-            String pageCursor,
-            String order) {
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order) {
+        return getPositions(pageSize, chainDescriptor, vaultAccountId, pageCursor, order, null);
+    }
+
+    /**
+     * List staking positions (Paginated) Returns staking positions with core details: amounts,
+     * rewards, status, chain, and vault. It supports cursor-based pagination for efficient data
+     * retrieval. This endpoint always returns a paginated response with {data, next} structure.
+     * Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param pageSize Number of results per page. When provided, the response returns a paginated
+     *     object with {data, next}. If omitted, all results are returned as an array. (required)
+     * @param chainDescriptor Protocol identifier to filter positions (e.g., ATOM_COS/AXL/CELESTIA).
+     *     If omitted, positions across all supported chains are returned. (optional)
+     * @param vaultAccountId Filter positions by Fireblocks vault account ID. If omitted, positions
+     *     across all vault accounts are returned. (optional)
+     * @param pageCursor Cursor for the next page of results. Use the value from the &#39;next&#39;
+     *     field in the previous response. (optional)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;StakingPositionsPaginatedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<StakingPositionsPaginatedResponse>> getPositions(
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1061,7 +1607,8 @@ public class StakingApi {
                                             chainDescriptor,
                                             vaultAccountId,
                                             pageCursor,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1070,7 +1617,8 @@ public class StakingApi {
                                                     chainDescriptor,
                                                     vaultAccountId,
                                                     pageCursor,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1081,7 +1629,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1099,17 +1652,40 @@ public class StakingApi {
                                             getApiException("getPositions", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<StakingPositionsPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            StakingPositionsPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            StakingPositionsPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        StakingPositionsPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        StakingPositionsPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<StakingPositionsPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1131,11 +1707,12 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder getPositionsRequestBuilder(
-            Integer pageSize,
-            ChainDescriptor chainDescriptor,
-            String vaultAccountId,
-            String pageCursor,
-            String order)
+            @jakarta.annotation.Nonnull Integer pageSize,
+            @jakarta.annotation.Nullable ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("getPositions", "pageSize", pageSize);
 
@@ -1175,11 +1752,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List staking providers Returns all available staking providers with metadata such as name,
      * ID, and supported chains. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
@@ -1189,14 +1770,28 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<Provider>>> getProviders() {
+        return getProviders(null);
+    }
+
+    /**
+     * List staking providers Returns all available staking providers with metadata such as name,
+     * ID, and supported chains. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer,
+     * Approver, Editor, Viewer.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;Provider&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<Provider>>> getProviders(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getProvidersRequestBuilder())
+                            ? CompletableFuture.completedFuture(getProvidersRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getProvidersRequestBuilder();
+                                            return getProvidersRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1207,7 +1802,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1225,17 +1825,39 @@ public class StakingApi {
                                             getApiException("getProviders", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<Provider>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<Provider>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<Provider>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<Provider> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<Provider>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<Provider>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1253,7 +1875,8 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getProvidersRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getProvidersRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1267,11 +1890,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get positions summary Returns an aggregated cross-vault summary: active/inactive counts,
      * total staked, and total rewards per chain.
@@ -1280,14 +1907,27 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DelegationSummary>> getSummary() {
+        return getSummary(null);
+    }
+
+    /**
+     * Get positions summary Returns an aggregated cross-vault summary: active/inactive counts,
+     * total staked, and total rewards per chain.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DelegationSummary&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DelegationSummary>> getSummary(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getSummaryRequestBuilder())
+                            ? CompletableFuture.completedFuture(getSummaryRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSummaryRequestBuilder();
+                                            return getSummaryRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1298,7 +1938,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1316,17 +1961,39 @@ public class StakingApi {
                                             getApiException("getSummary", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DelegationSummary>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DelegationSummary>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DelegationSummary>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DelegationSummary responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DelegationSummary>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DelegationSummary>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1344,7 +2011,8 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getSummaryRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getSummaryRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1358,11 +2026,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get positions summary by vault Returns per-vault aggregates: status breakdown, total staked,
      * and total rewards per chain.
@@ -1371,14 +2043,28 @@ public class StakingApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> getSummaryByVault() {
+        return getSummaryByVault(null);
+    }
+
+    /**
+     * Get positions summary by vault Returns per-vault aggregates: status breakdown, total staked,
+     * and total rewards per chain.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Map&lt;String, DelegationSummary&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> getSummaryByVault(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getSummaryByVaultRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getSummaryByVaultRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSummaryByVaultRequestBuilder();
+                                            return getSummaryByVaultRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1389,7 +2075,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1407,19 +2098,41 @@ public class StakingApi {
                                             getApiException("getSummaryByVault", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Map<String, DelegationSummary>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Map<
-                                                                                    String,
-                                                                                    DelegationSummary>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Map<String, DelegationSummary>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Map<String, DelegationSummary> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        Map<
+                                                                                String,
+                                                                                DelegationSummary>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Map<String, DelegationSummary>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1439,7 +2152,8 @@ public class StakingApi {
         }
     }
 
-    private HttpRequest.Builder getSummaryByVaultRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getSummaryByVaultRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1453,11 +2167,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Merge staking positions Merges the source stake account into the destination, consolidating
      * the balance into the destination and closing the source account once complete. Both accounts
@@ -1474,9 +2192,33 @@ public class StakingApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> mergeStakeAccounts(
-            MergeStakeAccountsRequest mergeStakeAccountsRequest,
-            String chainDescriptor,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return mergeStakeAccounts(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Merge staking positions Merges the source stake account into the destination, consolidating
+     * the balance into the destination and closing the source account once complete. Both accounts
+     * must be from the same validator provider and of same vault account.. Supported chains: Solana
+     * (SOL). Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param mergeStakeAccountsRequest (required)
+     * @param chainDescriptor Protocol identifier for the merge staking operation (e.g., SOL).
+     *     (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;MergeStakeAccountsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> mergeStakeAccounts(
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1484,14 +2226,16 @@ public class StakingApi {
                                     mergeStakeAccountsRequestBuilder(
                                             mergeStakeAccountsRequest,
                                             chainDescriptor,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return mergeStakeAccountsRequestBuilder(
                                                     mergeStakeAccountsRequest,
                                                     chainDescriptor,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1502,7 +2246,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1521,17 +2270,39 @@ public class StakingApi {
                                                     "mergeStakeAccounts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<MergeStakeAccountsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            MergeStakeAccountsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<MergeStakeAccountsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        MergeStakeAccountsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        MergeStakeAccountsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<MergeStakeAccountsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1552,9 +2323,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder mergeStakeAccountsRequestBuilder(
-            MergeStakeAccountsRequest mergeStakeAccountsRequest,
-            String chainDescriptor,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull MergeStakeAccountsRequest mergeStakeAccountsRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "mergeStakeAccounts", "mergeStakeAccountsRequest", mergeStakeAccountsRequest);
@@ -1588,11 +2360,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Split a staking position Splits a staking position by creating a new stake account with the
      * requested amount, while keeping the original account with the remaining balance. Supported
@@ -1607,18 +2383,45 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SplitResponse>> split(
-            SplitRequest splitRequest, String chainDescriptor, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SplitRequest splitRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return split(splitRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Split a staking position Splits a staking position by creating a new stake account with the
+     * requested amount, while keeping the original account with the remaining balance. Supported
+     * chains: Solana (SOL).
+     *
+     * @param splitRequest (required)
+     * @param chainDescriptor Protocol identifier for the staking operation (e.g., SOL). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SplitResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SplitResponse>> split(
+            @jakarta.annotation.Nonnull SplitRequest splitRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     splitRequestBuilder(
-                                            splitRequest, chainDescriptor, idempotencyKey))
+                                            splitRequest, chainDescriptor, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return splitRequestBuilder(
-                                                    splitRequest, chainDescriptor, idempotencyKey);
+                                                    splitRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1629,7 +2432,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1647,17 +2455,39 @@ public class StakingApi {
                                             getApiException("split", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SplitResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SplitResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SplitResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SplitResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SplitResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SplitResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1676,7 +2506,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder splitRequestBuilder(
-            SplitRequest splitRequest, String chainDescriptor, String idempotencyKey)
+            @jakarta.annotation.Nonnull SplitRequest splitRequest,
+            @jakarta.annotation.Nonnull String chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("split", "splitRequest", splitRequest);
         ValidationUtils.assertParamExistsAndNotEmpty("split", "chainDescriptor", chainDescriptor);
@@ -1707,11 +2540,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Initiate or add to existing stake Creates a new staking position and returns its unique ID.
      * For Ethereum compounding validator (EIP-7251): when the &#39;id&#39; of an existing
@@ -1732,18 +2569,51 @@ public class StakingApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<StakeResponse>> stake(
-            StakeRequest stakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey) {
+            @jakarta.annotation.Nonnull StakeRequest stakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return stake(stakeRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Initiate or add to existing stake Creates a new staking position and returns its unique ID.
+     * For Ethereum compounding validator (EIP-7251): when the &#39;id&#39; of an existing
+     * compounding validator position is provided, adds to that position; otherwise creates a new
+     * position. For Ethereum legacy validator: creates a new position regardless of existing
+     * delegations. For Cosmos chains and Ethereum liquid staking (Lido): automatically add to
+     * existing positions for the same validator provider and same vault account if one exists,
+     * otherwise create a new position. For Solana and Polygon (MATIC/POL): always create new
+     * positions regardless of existing delegations.
+     *
+     * @param stakeRequest (required)
+     * @param chainDescriptor Protocol identifier for the stake staking operation (e.g.,
+     *     ATOM_COS/AXL/CELESTIA). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;StakeResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<StakeResponse>> stake(
+            @jakarta.annotation.Nonnull StakeRequest stakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     stakeRequestBuilder(
-                                            stakeRequest, chainDescriptor, idempotencyKey))
+                                            stakeRequest, chainDescriptor, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return stakeRequestBuilder(
-                                                    stakeRequest, chainDescriptor, idempotencyKey);
+                                                    stakeRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1754,7 +2624,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1772,17 +2647,39 @@ public class StakingApi {
                                             getApiException("stake", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<StakeResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            StakeResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<StakeResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        StakeResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        StakeResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<StakeResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1801,7 +2698,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder stakeRequestBuilder(
-            StakeRequest stakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey)
+            @jakarta.annotation.Nonnull StakeRequest stakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("stake", "stakeRequest", stakeRequest);
         ValidationUtils.assertParamExists("stake", "chainDescriptor", chainDescriptor);
@@ -1832,11 +2732,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Initiate unstake Submits a chain-specific unstake request.
      *
@@ -1850,20 +2754,47 @@ public class StakingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> unstake(
-            UnstakeRequest unstakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey) {
+            @jakarta.annotation.Nonnull UnstakeRequest unstakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return unstake(unstakeRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Initiate unstake Submits a chain-specific unstake request.
+     *
+     * @param unstakeRequest (required)
+     * @param chainDescriptor Protocol identifier for the unstake staking operation (e.g.,
+     *     SOL/SOL_TEST/MATIC). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> unstake(
+            @jakarta.annotation.Nonnull UnstakeRequest unstakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     unstakeRequestBuilder(
-                                            unstakeRequest, chainDescriptor, idempotencyKey))
+                                            unstakeRequest,
+                                            chainDescriptor,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return unstakeRequestBuilder(
                                                     unstakeRequest,
                                                     chainDescriptor,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1874,7 +2805,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1891,11 +2827,26 @@ public class StakingApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("unstake", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1910,7 +2861,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder unstakeRequestBuilder(
-            UnstakeRequest unstakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey)
+            @jakarta.annotation.Nonnull UnstakeRequest unstakeRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("unstake", "unstakeRequest", unstakeRequest);
         ValidationUtils.assertParamExists("unstake", "chainDescriptor", chainDescriptor);
@@ -1941,11 +2895,15 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Withdraw staked funds Withdraws funds that have completed the unbonding period. Typically
      * requires the position to be deactivated first (unstake → unbond → withdraw). Amount and
@@ -1964,22 +2922,52 @@ public class StakingApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> withdraw(
-            WithdrawRequest withdrawRequest,
-            ChainDescriptor chainDescriptor,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull WithdrawRequest withdrawRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return withdraw(withdrawRequest, chainDescriptor, idempotencyKey, null);
+    }
+
+    /**
+     * Withdraw staked funds Withdraws funds that have completed the unbonding period. Typically
+     * requires the position to be deactivated first (unstake → unbond → withdraw). Amount and
+     * timing vary by chain protocol. Partial withdrawal is supported for ETH compounding validators
+     * (EIP-7251/Pectra) and Cosmos chains via the optional &#39;amount&#39; field. For ETH
+     * compounding validators, the remaining balance must be at least 32 ETH after the withdrawal.
+     * For all other chains, omitting &#39;amount&#39; withdraws the entire available balance.
+     *
+     * @param withdrawRequest (required)
+     * @param chainDescriptor Protocol identifier for the withdraw staking operation (e.g.,
+     *     ATOM_COS/ETH/STETH_ETH). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> withdraw(
+            @jakarta.annotation.Nonnull WithdrawRequest withdrawRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     withdrawRequestBuilder(
-                                            withdrawRequest, chainDescriptor, idempotencyKey))
+                                            withdrawRequest,
+                                            chainDescriptor,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return withdrawRequestBuilder(
                                                     withdrawRequest,
                                                     chainDescriptor,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1990,7 +2978,12 @@ public class StakingApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2007,11 +3000,26 @@ public class StakingApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("withdraw", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -2026,7 +3034,10 @@ public class StakingApi {
     }
 
     private HttpRequest.Builder withdrawRequestBuilder(
-            WithdrawRequest withdrawRequest, ChainDescriptor chainDescriptor, String idempotencyKey)
+            @jakarta.annotation.Nonnull WithdrawRequest withdrawRequest,
+            @jakarta.annotation.Nonnull ChainDescriptor chainDescriptor,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("withdraw", "withdrawRequest", withdrawRequest);
         ValidationUtils.assertParamExists("withdraw", "chainDescriptor", chainDescriptor);
@@ -2057,6 +3068,9 @@ public class StakingApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

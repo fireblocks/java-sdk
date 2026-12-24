@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidateNaturalPersonNameIdentifier {
     public static final String JSON_PROPERTY_NAME_IDENTIFIER = "nameIdentifier";
 
@@ -70,13 +70,13 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
      * @return nameIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleValidateNaturalNameIdentifier> getNameIdentifier() {
         return nameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNameIdentifier(
             @jakarta.annotation.Nullable
@@ -106,13 +106,13 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
      * @return localNameIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCAL_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleValidateNaturalNameIdentifier> getLocalNameIdentifier() {
         return localNameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCAL_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLocalNameIdentifier(
             @jakarta.annotation.Nullable
@@ -142,13 +142,13 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
      * @return phoneticNameIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleValidateNaturalNameIdentifier> getPhoneticNameIdentifier() {
         return phoneticNameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPhoneticNameIdentifier(
             @jakarta.annotation.Nullable
@@ -204,10 +204,7 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -251,12 +248,14 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%snameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -274,12 +273,14 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%slocalNameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -297,12 +298,14 @@ public class TravelRuleValidateNaturalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sphoneticNameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

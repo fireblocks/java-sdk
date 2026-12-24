@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LimitTypeDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private LimitTypeEnum type;
@@ -38,16 +38,15 @@ public class LimitTypeDetails {
     @jakarta.annotation.Nonnull private String price;
 
     public static final String JSON_PROPERTY_TIME_IN_FORCE = "timeInForce";
-    @jakarta.annotation.Nonnull private FokTimeInForce timeInForce;
+    @jakarta.annotation.Nonnull private TimeInForce timeInForce;
 
     public LimitTypeDetails() {}
 
     @JsonCreator
     public LimitTypeDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) LimitTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_PRICE, required = true) String price,
-            @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
-                    FokTimeInForce timeInForce) {
+            @JsonProperty(JSON_PROPERTY_TYPE) LimitTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_PRICE) String price,
+            @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE) TimeInForce timeInForce) {
         this.type = type;
         this.price = price;
         this.timeInForce = timeInForce;
@@ -64,13 +63,13 @@ public class LimitTypeDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public LimitTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull LimitTypeEnum type) {
         this.type = type;
@@ -87,19 +86,19 @@ public class LimitTypeDetails {
      * @return price
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPrice() {
         return price;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrice(@jakarta.annotation.Nonnull String price) {
         this.price = price;
     }
 
-    public LimitTypeDetails timeInForce(@jakarta.annotation.Nonnull FokTimeInForce timeInForce) {
+    public LimitTypeDetails timeInForce(@jakarta.annotation.Nonnull TimeInForce timeInForce) {
         this.timeInForce = timeInForce;
         return this;
     }
@@ -110,15 +109,15 @@ public class LimitTypeDetails {
      * @return timeInForce
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE)
+    @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public FokTimeInForce getTimeInForce() {
+    public TimeInForce getTimeInForce() {
         return timeInForce;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE)
+    @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setTimeInForce(@jakarta.annotation.Nonnull FokTimeInForce timeInForce) {
+    public void setTimeInForce(@jakarta.annotation.Nonnull TimeInForce timeInForce) {
         this.timeInForce = timeInForce;
     }
 
@@ -158,10 +157,7 @@ public class LimitTypeDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -200,6 +196,7 @@ public class LimitTypeDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -210,6 +207,7 @@ public class LimitTypeDetails {
         if (getPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprice%s=%s",
                             prefix,
                             suffix,

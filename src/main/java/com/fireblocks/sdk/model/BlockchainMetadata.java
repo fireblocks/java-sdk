@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainMetadata {
     public static final String JSON_PROPERTY_SCOPE = "scope";
     @jakarta.annotation.Nonnull private AssetScope scope;
@@ -50,8 +50,8 @@ public class BlockchainMetadata {
 
     @JsonCreator
     public BlockchainMetadata(
-            @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true) AssetScope scope,
-            @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true) Boolean deprecated) {
+            @JsonProperty(JSON_PROPERTY_SCOPE) AssetScope scope,
+            @JsonProperty(JSON_PROPERTY_DEPRECATED) Boolean deprecated) {
         this.scope = scope;
         this.deprecated = deprecated;
     }
@@ -67,13 +67,13 @@ public class BlockchainMetadata {
      * @return scope
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetScope getScope() {
         return scope;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScope(@jakarta.annotation.Nonnull AssetScope scope) {
         this.scope = scope;
@@ -90,13 +90,13 @@ public class BlockchainMetadata {
      * @return deprecated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getDeprecated() {
         return deprecated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeprecated(@jakarta.annotation.Nonnull Boolean deprecated) {
         this.deprecated = deprecated;
@@ -121,13 +121,13 @@ public class BlockchainMetadata {
      * @return media
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<BlockchainMedia> getMedia() {
         return media;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMedia(@jakarta.annotation.Nullable List<BlockchainMedia> media) {
         this.media = media;
@@ -144,13 +144,13 @@ public class BlockchainMetadata {
      * @return explorer
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPLORER)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BlockchainExplorer getExplorer() {
         return explorer;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPLORER)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExplorer(@jakarta.annotation.Nullable BlockchainExplorer explorer) {
         this.explorer = explorer;
@@ -194,10 +194,7 @@ public class BlockchainMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -236,6 +233,7 @@ public class BlockchainMetadata {
         if (getScope() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscope%s=%s",
                             prefix,
                             suffix,
@@ -246,6 +244,7 @@ public class BlockchainMetadata {
         if (getDeprecated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeprecated%s=%s",
                             prefix,
                             suffix,
@@ -261,12 +260,14 @@ public class BlockchainMetadata {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smedia%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

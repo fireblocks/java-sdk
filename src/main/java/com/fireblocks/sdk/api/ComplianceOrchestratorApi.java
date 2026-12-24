@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.ValidationUtils;
@@ -27,6 +28,8 @@ import com.fireblocks.sdk.model.TriggerScreeningRequest;
 import com.fireblocks.sdk.model.TriggerScreeningResponse;
 import com.fireblocks.sdk.model.UpdateWorkflowStatusRequest;
 import com.fireblocks.sdk.model.UpdateWorkflowStatusResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -34,6 +37,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -43,19 +47,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ComplianceOrchestratorApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ComplianceOrchestratorApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ComplianceOrchestratorApi(ApiClient apiClient) {
@@ -78,11 +103,22 @@ public class ComplianceOrchestratorApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -118,6 +154,61 @@ public class ComplianceOrchestratorApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Get a Compliance Orchestrator screening&#39;s result Returns the result of a screening
      * started by &#x60;POST /v1/compliance/orchestrator/screenings&#x60;, with a result per
      * workflow step and an audit log. Safe to poll: a screening still in flight reports
@@ -130,16 +221,35 @@ public class ComplianceOrchestratorApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetScreeningResultResponse>> getScreeningResult(
-            String screeningId) {
+            @jakarta.annotation.Nonnull String screeningId) {
+        return getScreeningResult(screeningId, null);
+    }
+
+    /**
+     * Get a Compliance Orchestrator screening&#39;s result Returns the result of a screening
+     * started by &#x60;POST /v1/compliance/orchestrator/screenings&#x60;, with a result per
+     * workflow step and an audit log. Safe to poll: a screening still in flight reports
+     * &#x60;PENDING&#x60; or &#x60;RUNNING&#x60;. Only screenings owned by the requesting tenant
+     * are returned.
+     *
+     * @param screeningId The screening&#39;s identifier, returned by &#x60;POST
+     *     /v1/compliance/orchestrator/screenings&#x60;. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetScreeningResultResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetScreeningResultResponse>> getScreeningResult(
+            @jakarta.annotation.Nonnull String screeningId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getScreeningResultRequestBuilder(screeningId))
+                                    getScreeningResultRequestBuilder(screeningId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getScreeningResultRequestBuilder(screeningId);
+                                            return getScreeningResultRequestBuilder(
+                                                    screeningId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -150,7 +260,12 @@ public class ComplianceOrchestratorApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -169,17 +284,39 @@ public class ComplianceOrchestratorApi {
                                                     "getScreeningResult", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetScreeningResultResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetScreeningResultResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetScreeningResultResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetScreeningResultResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetScreeningResultResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetScreeningResultResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -199,7 +336,8 @@ public class ComplianceOrchestratorApi {
         }
     }
 
-    private HttpRequest.Builder getScreeningResultRequestBuilder(String screeningId)
+    private HttpRequest.Builder getScreeningResultRequestBuilder(
+            @jakarta.annotation.Nonnull String screeningId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getScreeningResult", "screeningId", screeningId);
@@ -218,11 +356,15 @@ public class ComplianceOrchestratorApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a Compliance Orchestrator workflow Returns a workflow&#39;s status and its steps in
      * execution order. Read it to see what a given &#x60;workflowId&#x60; will screen, and which
@@ -232,16 +374,32 @@ public class ComplianceOrchestratorApi {
      * @return CompletableFuture&lt;ApiResponse&lt;GetWorkflowResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<GetWorkflowResponse>> getWorkflow(String workflowId) {
+    public CompletableFuture<ApiResponse<GetWorkflowResponse>> getWorkflow(
+            @jakarta.annotation.Nonnull String workflowId) {
+        return getWorkflow(workflowId, null);
+    }
+
+    /**
+     * Get a Compliance Orchestrator workflow Returns a workflow&#39;s status and its steps in
+     * execution order. Read it to see what a given &#x60;workflowId&#x60; will screen, and which
+     * fields its rules may reference.
+     *
+     * @param workflowId The workflow&#39;s identifier. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetWorkflowResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetWorkflowResponse>> getWorkflow(
+            @jakarta.annotation.Nonnull String workflowId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWorkflowRequestBuilder(workflowId))
+                                    getWorkflowRequestBuilder(workflowId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWorkflowRequestBuilder(workflowId);
+                                            return getWorkflowRequestBuilder(workflowId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -252,7 +410,12 @@ public class ComplianceOrchestratorApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -270,17 +433,39 @@ public class ComplianceOrchestratorApi {
                                             getApiException("getWorkflow", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetWorkflowResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetWorkflowResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetWorkflowResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetWorkflowResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetWorkflowResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetWorkflowResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -298,7 +483,9 @@ public class ComplianceOrchestratorApi {
         }
     }
 
-    private HttpRequest.Builder getWorkflowRequestBuilder(String workflowId) throws ApiException {
+    private HttpRequest.Builder getWorkflowRequestBuilder(
+            @jakarta.annotation.Nonnull String workflowId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getWorkflow", "workflowId", workflowId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -315,11 +502,15 @@ public class ComplianceOrchestratorApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Trigger a Compliance Orchestrator screening Starts a compliance screening against an active
      * workflow and returns a &#x60;screeningId&#x60;. The screening runs asynchronously — poll
@@ -335,18 +526,43 @@ public class ComplianceOrchestratorApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TriggerScreeningResponse>> triggerScreening(
-            TriggerScreeningRequest triggerScreeningRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull TriggerScreeningRequest triggerScreeningRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return triggerScreening(triggerScreeningRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Trigger a Compliance Orchestrator screening Starts a compliance screening against an active
+     * workflow and returns a &#x60;screeningId&#x60;. The screening runs asynchronously — poll
+     * &#x60;GET /v1/compliance/orchestrator/screenings/{screeningId}&#x60; for the result. Unlike
+     * the screening that applies automatically to submitted transactions under
+     * &#x60;/v1/screening&#x60;, this is called on demand, before anything exists on-chain.
+     *
+     * @param triggerScreeningRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TriggerScreeningResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TriggerScreeningResponse>> triggerScreening(
+            @jakarta.annotation.Nonnull TriggerScreeningRequest triggerScreeningRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     triggerScreeningRequestBuilder(
-                                            triggerScreeningRequest, idempotencyKey))
+                                            triggerScreeningRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return triggerScreeningRequestBuilder(
-                                                    triggerScreeningRequest, idempotencyKey);
+                                                    triggerScreeningRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -357,7 +573,12 @@ public class ComplianceOrchestratorApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -375,17 +596,39 @@ public class ComplianceOrchestratorApi {
                                             getApiException("triggerScreening", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TriggerScreeningResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TriggerScreeningResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TriggerScreeningResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TriggerScreeningResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TriggerScreeningResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TriggerScreeningResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -406,7 +649,9 @@ public class ComplianceOrchestratorApi {
     }
 
     private HttpRequest.Builder triggerScreeningRequestBuilder(
-            TriggerScreeningRequest triggerScreeningRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull TriggerScreeningRequest triggerScreeningRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "triggerScreening", "triggerScreeningRequest", triggerScreeningRequest);
@@ -434,11 +679,15 @@ public class ComplianceOrchestratorApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update a Compliance Orchestrator workflow&#39;s status Moves a workflow between
      * &#x60;DRAFT&#x60; and &#x60;ACTIVE&#x60;. A workflow must be &#x60;ACTIVE&#x60; before
@@ -454,9 +703,32 @@ public class ComplianceOrchestratorApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UpdateWorkflowStatusResponse>> updateWorkflowStatus(
-            UpdateWorkflowStatusRequest updateWorkflowStatusRequest,
-            String workflowId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateWorkflowStatusRequest updateWorkflowStatusRequest,
+            @jakarta.annotation.Nonnull String workflowId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateWorkflowStatus(updateWorkflowStatusRequest, workflowId, idempotencyKey, null);
+    }
+
+    /**
+     * Update a Compliance Orchestrator workflow&#39;s status Moves a workflow between
+     * &#x60;DRAFT&#x60; and &#x60;ACTIVE&#x60;. A workflow must be &#x60;ACTIVE&#x60; before
+     * &#x60;POST /v1/compliance/orchestrator/screenings&#x60; will accept a screening against it.
+     * Returns the workflow&#39;s id and new status, not its full configuration.
+     *
+     * @param updateWorkflowStatusRequest (required)
+     * @param workflowId The workflow&#39;s identifier. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UpdateWorkflowStatusResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UpdateWorkflowStatusResponse>> updateWorkflowStatus(
+            @jakarta.annotation.Nonnull UpdateWorkflowStatusRequest updateWorkflowStatusRequest,
+            @jakarta.annotation.Nonnull String workflowId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -464,14 +736,16 @@ public class ComplianceOrchestratorApi {
                                     updateWorkflowStatusRequestBuilder(
                                             updateWorkflowStatusRequest,
                                             workflowId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateWorkflowStatusRequestBuilder(
                                                     updateWorkflowStatusRequest,
                                                     workflowId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -482,7 +756,12 @@ public class ComplianceOrchestratorApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -501,17 +780,39 @@ public class ComplianceOrchestratorApi {
                                                     "updateWorkflowStatus", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UpdateWorkflowStatusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UpdateWorkflowStatusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UpdateWorkflowStatusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UpdateWorkflowStatusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UpdateWorkflowStatusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UpdateWorkflowStatusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -532,9 +833,10 @@ public class ComplianceOrchestratorApi {
     }
 
     private HttpRequest.Builder updateWorkflowStatusRequestBuilder(
-            UpdateWorkflowStatusRequest updateWorkflowStatusRequest,
-            String workflowId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull UpdateWorkflowStatusRequest updateWorkflowStatusRequest,
+            @jakarta.annotation.Nonnull String workflowId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateWorkflowStatus", "updateWorkflowStatusRequest", updateWorkflowStatusRequest);
@@ -566,6 +868,9 @@ public class ComplianceOrchestratorApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

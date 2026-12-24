@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsWildcardFilter.JSON_PROPERTY_WILDCARD_FILTER})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsWildcardFilter {
     public static final String JSON_PROPERTY_WILDCARD_FILTER = "WildcardFilter";
     @jakarta.annotation.Nonnull private ActiveContractsWildcardFilterBody wildcardFilter;
@@ -33,7 +33,7 @@ public class ActiveContractsWildcardFilter {
 
     @JsonCreator
     public ActiveContractsWildcardFilter(
-            @JsonProperty(value = JSON_PROPERTY_WILDCARD_FILTER, required = true)
+            @JsonProperty(JSON_PROPERTY_WILDCARD_FILTER)
                     ActiveContractsWildcardFilterBody wildcardFilter) {
         this.wildcardFilter = wildcardFilter;
     }
@@ -50,13 +50,13 @@ public class ActiveContractsWildcardFilter {
      * @return wildcardFilter
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WILDCARD_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_WILDCARD_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsWildcardFilterBody getWildcardFilter() {
         return wildcardFilter;
     }
 
-    @JsonProperty(JSON_PROPERTY_WILDCARD_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_WILDCARD_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWildcardFilter(
             @jakarta.annotation.Nonnull ActiveContractsWildcardFilterBody wildcardFilter) {
@@ -96,10 +96,7 @@ public class ActiveContractsWildcardFilter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

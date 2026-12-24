@@ -39,7 +39,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WebhookCustomHeadersSet {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -60,12 +60,11 @@ public class WebhookCustomHeadersSet {
 
     @JsonCreator
     public WebhookCustomHeadersSet(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
-                    List<String> headerNames,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) Long updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_HEADER_NAMES) List<String> headerNames,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) Long updatedAt) {
         this.id = id;
         this.name = name;
         this.headerNames = headerNames;
@@ -85,13 +84,13 @@ public class WebhookCustomHeadersSet {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -108,13 +107,13 @@ public class WebhookCustomHeadersSet {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -140,13 +139,13 @@ public class WebhookCustomHeadersSet {
      * @return headerNames
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HEADER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getHeaderNames() {
         return headerNames;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHeaderNames(@jakarta.annotation.Nonnull List<String> headerNames) {
         this.headerNames = headerNames;
@@ -163,13 +162,13 @@ public class WebhookCustomHeadersSet {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -186,13 +185,13 @@ public class WebhookCustomHeadersSet {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull Long updatedAt) {
         this.updatedAt = updatedAt;
@@ -238,10 +237,7 @@ public class WebhookCustomHeadersSet {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -280,14 +276,18 @@ public class WebhookCustomHeadersSet {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -299,13 +299,18 @@ public class WebhookCustomHeadersSet {
             for (int i = 0; i < getHeaderNames().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sheaderNames%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getHeaderNames().get(i)))));
             }
@@ -315,6 +320,7 @@ public class WebhookCustomHeadersSet {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -325,6 +331,7 @@ public class WebhookCustomHeadersSet {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

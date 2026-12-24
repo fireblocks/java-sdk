@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountBalances {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nonnull private String assetId;
@@ -60,11 +60,10 @@ public class ConnectedAccountBalances {
 
     @JsonCreator
     public ConnectedAccountBalances(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE_AMOUNT, required = true)
-                    String availableAmount,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_AMOUNT, required = true) String totalAmount,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE_TYPE, required = true) String balanceType) {
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE_AMOUNT) String availableAmount,
+            @JsonProperty(JSON_PROPERTY_TOTAL_AMOUNT) String totalAmount,
+            @JsonProperty(JSON_PROPERTY_BALANCE_TYPE) String balanceType) {
         this.assetId = assetId;
         this.availableAmount = availableAmount;
         this.totalAmount = totalAmount;
@@ -82,13 +81,13 @@ public class ConnectedAccountBalances {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -106,13 +105,13 @@ public class ConnectedAccountBalances {
      * @return availableAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAvailableAmount() {
         return availableAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailableAmount(@jakarta.annotation.Nonnull String availableAmount) {
         this.availableAmount = availableAmount;
@@ -129,13 +128,13 @@ public class ConnectedAccountBalances {
      * @return totalAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalAmount() {
         return totalAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalAmount(@jakarta.annotation.Nonnull String totalAmount) {
         this.totalAmount = totalAmount;
@@ -152,13 +151,13 @@ public class ConnectedAccountBalances {
      * @return lockedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLockedAmount(@jakarta.annotation.Nullable String lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -175,13 +174,13 @@ public class ConnectedAccountBalances {
      * @return creditAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREDIT_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_CREDIT_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCreditAmount() {
         return creditAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREDIT_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_CREDIT_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreditAmount(@jakarta.annotation.Nullable String creditAmount) {
         this.creditAmount = creditAmount;
@@ -198,13 +197,13 @@ public class ConnectedAccountBalances {
      * @return balanceType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalanceType() {
         return balanceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalanceType(@jakarta.annotation.Nonnull String balanceType) {
         this.balanceType = balanceType;
@@ -221,13 +220,13 @@ public class ConnectedAccountBalances {
      * @return balanceName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBalanceName() {
         return balanceName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalanceName(@jakarta.annotation.Nullable String balanceName) {
         this.balanceName = balanceName;
@@ -284,10 +283,7 @@ public class ConnectedAccountBalances {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -326,6 +322,7 @@ public class ConnectedAccountBalances {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -336,6 +333,7 @@ public class ConnectedAccountBalances {
         if (getAvailableAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailableAmount%s=%s",
                             prefix,
                             suffix,
@@ -346,6 +344,7 @@ public class ConnectedAccountBalances {
         if (getTotalAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalAmount%s=%s",
                             prefix,
                             suffix,
@@ -356,6 +355,7 @@ public class ConnectedAccountBalances {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +366,7 @@ public class ConnectedAccountBalances {
         if (getCreditAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screditAmount%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +377,7 @@ public class ConnectedAccountBalances {
         if (getBalanceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalanceType%s=%s",
                             prefix,
                             suffix,
@@ -386,6 +388,7 @@ public class ConnectedAccountBalances {
         if (getBalanceName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalanceName%s=%s",
                             prefix,
                             suffix,

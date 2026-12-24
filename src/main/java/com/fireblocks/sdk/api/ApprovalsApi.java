@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -29,6 +30,8 @@ import com.fireblocks.sdk.model.ListApprovalApiKeysResponse;
 import com.fireblocks.sdk.model.ListApprovalsResponse;
 import com.fireblocks.sdk.model.RegisterApprovalApiKeyRequest;
 import com.fireblocks.sdk.model.RegisterApprovalApiKeyResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -38,6 +41,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -48,19 +52,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApprovalsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ApprovalsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ApprovalsApi(ApiClient apiClient) {
@@ -83,11 +108,22 @@ public class ApprovalsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -123,6 +159,61 @@ public class ApprovalsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Approve an approval request Approve a pending approval request as the authenticated API user.
      * The caller signs the request&#39;s signable data with the private key of a registered
      * approval API key and submits the base64url-encoded signature, optionally with the key ID. The
@@ -140,22 +231,52 @@ public class ApprovalsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> approveApproval(
-            ApproveApprovalRequest approveApprovalRequest,
-            String requestId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull ApproveApprovalRequest approveApprovalRequest,
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return approveApproval(approveApprovalRequest, requestId, idempotencyKey, null);
+    }
+
+    /**
+     * Approve an approval request Approve a pending approval request as the authenticated API user.
+     * The caller signs the request&#39;s signable data with the private key of a registered
+     * approval API key and submits the base64url-encoded signature, optionally with the key ID. The
+     * server verifies the signature against the registered public key — using the given key ID, or
+     * matching against all of the user&#39;s registered keys when the key ID is omitted — and
+     * advances the approval quorum. Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver,
+     * Signer, Security Admin.
+     *
+     * @param approveApprovalRequest (required)
+     * @param requestId The approval request ID. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> approveApproval(
+            @jakarta.annotation.Nonnull ApproveApprovalRequest approveApprovalRequest,
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     approveApprovalRequestBuilder(
-                                            approveApprovalRequest, requestId, idempotencyKey))
+                                            approveApprovalRequest,
+                                            requestId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return approveApprovalRequestBuilder(
                                                     approveApprovalRequest,
                                                     requestId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -166,7 +287,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -183,11 +309,26 @@ public class ApprovalsApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("approveApproval", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -202,7 +343,10 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder approveApprovalRequestBuilder(
-            ApproveApprovalRequest approveApprovalRequest, String requestId, String idempotencyKey)
+            @jakarta.annotation.Nonnull ApproveApprovalRequest approveApprovalRequest,
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "approveApproval", "approveApprovalRequest", approveApprovalRequest);
@@ -233,11 +377,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Register an approval key Register an approval public key for an API user, used to sign
      * approval requests. Up to 2 active keys are supported per API user. Returns the
@@ -258,22 +406,54 @@ public class ApprovalsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RegisterApprovalApiKeyResponse>> createApprovalKey(
-            RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest,
-            String userId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest,
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createApprovalKey(registerApprovalApiKeyRequest, userId, idempotencyKey, null);
+    }
+
+    /**
+     * Register an approval key Register an approval public key for an API user, used to sign
+     * approval requests. Up to 2 active keys are supported per API user. Returns the
+     * server-generated key ID used for deletion. The &#x60;userId&#x60; must be the authenticated
+     * API user&#39;s own ID. Registering a key for another user is not supported and is rejected.
+     * Registration may require approval. In that case the response carries
+     * &#x60;ccrIdPendingRegistration&#x60;, the key reads as
+     * &#x60;APPROVAL_API_KEY_STATUS_PENDING_REGISTRATION&#x60; and cannot sign until the request is
+     * approved. A rejected request removes the key. Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin, Approver, Signer, Security Admin.
+     *
+     * @param registerApprovalApiKeyRequest (required)
+     * @param userId The ID of the API user to register the approval key for. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RegisterApprovalApiKeyResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RegisterApprovalApiKeyResponse>> createApprovalKey(
+            @jakarta.annotation.Nonnull RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest,
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createApprovalKeyRequestBuilder(
-                                            registerApprovalApiKeyRequest, userId, idempotencyKey))
+                                            registerApprovalApiKeyRequest,
+                                            userId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createApprovalKeyRequestBuilder(
                                                     registerApprovalApiKeyRequest,
                                                     userId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -284,7 +464,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -302,17 +487,39 @@ public class ApprovalsApi {
                                             getApiException("createApprovalKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RegisterApprovalApiKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RegisterApprovalApiKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RegisterApprovalApiKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RegisterApprovalApiKeyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RegisterApprovalApiKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RegisterApprovalApiKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -333,9 +540,10 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder createApprovalKeyRequestBuilder(
-            RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest,
-            String userId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull RegisterApprovalApiKeyRequest registerApprovalApiKeyRequest,
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createApprovalKey",
@@ -368,11 +576,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete an approval key Delete (revoke) an approval public key for the specified API user. The
      * deletion may require approval: it always does for the API user&#39;s last key or another
@@ -390,17 +602,45 @@ public class ApprovalsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteApprovalApiKeyResponse>> deleteApprovalKey(
-            String userId, String keyId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return deleteApprovalKey(userId, keyId, idempotencyKey, null);
+    }
+
+    /**
+     * Delete an approval key Delete (revoke) an approval public key for the specified API user. The
+     * deletion may require approval: it always does for the API user&#39;s last key or another
+     * user&#39;s key. In that case the response carries &#x60;ccrIdPendingDeletion&#x60;, the key
+     * reads as &#x60;APPROVAL_API_KEY_STATUS_PENDING_DELETION&#x60; and stays active until the
+     * request is approved. A rejected request leaves the key enabled. Endpoint Permission: Owner,
+     * Admin, Non-Signing Admin, Approver, Signer, Security Admin.
+     *
+     * @param userId The ID of the API user whose approval key to delete. (required)
+     * @param keyId The ID of the approval key to delete. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteApprovalApiKeyResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteApprovalApiKeyResponse>> deleteApprovalKey(
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteApprovalKeyRequestBuilder(userId, keyId, idempotencyKey))
+                                    deleteApprovalKeyRequestBuilder(
+                                            userId, keyId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteApprovalKeyRequestBuilder(
-                                                    userId, keyId, idempotencyKey);
+                                                    userId, keyId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -411,7 +651,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -429,17 +674,39 @@ public class ApprovalsApi {
                                             getApiException("deleteApprovalKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteApprovalApiKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteApprovalApiKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DeleteApprovalApiKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteApprovalApiKeyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteApprovalApiKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteApprovalApiKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -460,7 +727,11 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder deleteApprovalKeyRequestBuilder(
-            String userId, String keyId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("deleteApprovalKey", "userId", userId);
         ValidationUtils.assertParamExistsAndNotEmpty("deleteApprovalKey", "keyId", keyId);
 
@@ -482,11 +753,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a single approval request Retrieve full detail for a single approval request by ID,
      * including the payload to sign and, when requested, the request&#39;s
@@ -512,18 +787,53 @@ public class ApprovalsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ApprovalRequestItem>> getApprovalById(
-            String requestId, String userId, String quorumStatusMode) {
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable String quorumStatusMode) {
+        return getApprovalById(requestId, userId, quorumStatusMode, null);
+    }
+
+    /**
+     * Get a single approval request Retrieve full detail for a single approval request by ID,
+     * including the payload to sign and, when requested, the request&#39;s
+     * &#x60;quorumStatus&#x60;. Because this endpoint addresses one request, it accepts
+     * &#x60;quorumStatusMode&#x3D;FULL&#x60;, which adds the participating approvers and their
+     * individual approval state. &#x60;userStatus&#x60; reflects the authenticated user by default.
+     * Pass &#x60;userId&#x60; to report it for another user instead. Endpoint Permission: Owner,
+     * Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer,
+     * Auditor, NCW Signer, NCW Admin, Collaterals Signer.
+     *
+     * @param requestId The approval request ID. (required)
+     * @param userId Report &#x60;userStatus&#x60; for this user instead of the authenticated user.
+     *     This selects whose approval state is returned; it does not change which requests can be
+     *     fetched. Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role;
+     *     other roles are rejected with 403. (optional)
+     * @param quorumStatusMode How much quorum detail to include in &#x60;quorumStatus&#x60;.
+     *     &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;. &#x60;SUMMARY&#x60;
+     *     returns the approval thresholds, current counts and status. &#x60;FULL&#x60; adds
+     *     &#x60;users&#x60; and the per-group &#x60;members&#x60; indexes identifying who may
+     *     approve and who already has. Any other value is rejected with 400; the parameter is
+     *     case-sensitive. (optional, default to NONE)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ApprovalRequestItem&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ApprovalRequestItem>> getApprovalById(
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable String quorumStatusMode,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getApprovalByIdRequestBuilder(
-                                            requestId, userId, quorumStatusMode))
+                                            requestId, userId, quorumStatusMode, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getApprovalByIdRequestBuilder(
-                                                    requestId, userId, quorumStatusMode);
+                                                    requestId, userId, quorumStatusMode, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -534,7 +844,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -552,17 +867,39 @@ public class ApprovalsApi {
                                             getApiException("getApprovalById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ApprovalRequestItem>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ApprovalRequestItem>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ApprovalRequestItem>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ApprovalRequestItem responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ApprovalRequestItem>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ApprovalRequestItem>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -581,7 +918,11 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder getApprovalByIdRequestBuilder(
-            String requestId, String userId, String quorumStatusMode) throws ApiException {
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable String quorumStatusMode,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getApprovalById", "requestId", requestId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -617,11 +958,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List approval keys List the approval public keys registered for the specified API user.
      * Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin,
@@ -636,17 +981,42 @@ public class ApprovalsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListApprovalApiKeysResponse>> getApprovalKeys(
-            String userId, Integer pageSize, String pageCursor) {
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getApprovalKeys(userId, pageSize, pageCursor, null);
+    }
+
+    /**
+     * List approval keys List the approval public keys registered for the specified API user.
+     * Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin,
+     * Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
+     *
+     * @param userId The ID of the API user whose approval keys to list. (required)
+     * @param pageSize Number of results per page. Maximum 15. Defaults to 10. (optional, default to
+     *     10)
+     * @param pageCursor Cursor returned from the previous response (the &#x60;next&#x60; field) to
+     *     fetch the next page. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListApprovalApiKeysResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListApprovalApiKeysResponse>> getApprovalKeys(
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getApprovalKeysRequestBuilder(userId, pageSize, pageCursor))
+                                    getApprovalKeysRequestBuilder(
+                                            userId, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getApprovalKeysRequestBuilder(
-                                                    userId, pageSize, pageCursor);
+                                                    userId, pageSize, pageCursor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -657,7 +1027,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -675,17 +1050,39 @@ public class ApprovalsApi {
                                             getApiException("getApprovalKeys", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListApprovalApiKeysResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListApprovalApiKeysResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListApprovalApiKeysResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListApprovalApiKeysResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListApprovalApiKeysResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListApprovalApiKeysResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -706,7 +1103,11 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder getApprovalKeysRequestBuilder(
-            String userId, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nonnull String userId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getApprovalKeys", "userId", userId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -741,11 +1142,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List approval requests Retrieve the pending approval requests the authenticated API user is
      * eligible to act on, including requests the user has already approved that are still pending
@@ -787,12 +1192,71 @@ public class ApprovalsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListApprovalsResponse>> getApprovals(
-            Boolean includeUserApproved,
-            String userId,
-            Boolean includeAllUsers,
-            String quorumStatusMode,
-            Integer pageSize,
-            String pageCursor) {
+            @jakarta.annotation.Nullable Boolean includeUserApproved,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable Boolean includeAllUsers,
+            @jakarta.annotation.Nullable String quorumStatusMode,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getApprovals(
+                includeUserApproved,
+                userId,
+                includeAllUsers,
+                quorumStatusMode,
+                pageSize,
+                pageCursor,
+                null);
+    }
+
+    /**
+     * List approval requests Retrieve the pending approval requests the authenticated API user is
+     * eligible to act on, including requests the user has already approved that are still pending
+     * overall. The response is scoped to the authenticated user by default. Pass &#x60;userId&#x60;
+     * to read another user&#39;s queue, or &#x60;includeAllUsers&#x3D;true&#x60; to read every
+     * pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or
+     * Security Auditor role and are rejected with 403 otherwise. Set
+     * &#x60;quorumStatusMode&#x3D;SUMMARY&#x60; to include each request&#39;s approval thresholds
+     * and counts. The per-approver breakdown is available only when fetching a single request — see
+     * &#x60;GET /approvals/{requestId}&#x60;. Endpoint Permission: Owner, Admin, Non-Signing Admin,
+     * Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW
+     * Admin, Collaterals Signer.
+     *
+     * @param includeUserApproved When true, also include requests the authenticated user has
+     *     already approved that are still pending overall. Defaults to false (only requests the
+     *     user has not yet acted on). (optional)
+     * @param userId Return the pending requests for this user instead of the authenticated user.
+     *     Requires an Admin, Non-Signing Admin, Security Admin or Security Auditor role; other
+     *     roles are rejected with 403. Cannot be combined with
+     *     &#x60;includeAllUsers&#x3D;true&#x60; — sending both is rejected with 400. (optional)
+     * @param includeAllUsers When true, return every pending request in the workspace instead of a
+     *     single user&#39;s queue. Defaults to false. Requires an Admin, Non-Signing Admin,
+     *     Security Admin or Security Auditor role; other roles are rejected with 403. In this mode
+     *     &#x60;userStatus&#x60; is always &#x60;USER_STATUS_NOT_APPLICABLE&#x60;, because the
+     *     response is not scoped to one user, and &#x60;includeUserApproved&#x60; has no effect.
+     *     Cannot be combined with &#x60;userId&#x60;. (optional, default to false)
+     * @param quorumStatusMode How much quorum detail to include in each request&#39;s
+     *     &#x60;quorumStatus&#x60;. &#x60;NONE&#x60; (the default) returns it as &#x60;null&#x60;.
+     *     &#x60;SUMMARY&#x60; returns the approval thresholds, current counts and status.
+     *     &#x60;FULL&#x60; is rejected with 400 on this endpoint because the per-approver breakdown
+     *     requires a single request — use &#x60;GET /approvals/{requestId}&#x60; for it. Any other
+     *     value is rejected with 400; the parameter is case-sensitive. (optional, default to NONE)
+     * @param pageSize Number of results per page. Maximum 30. Defaults to 20. (optional, default to
+     *     20)
+     * @param pageCursor Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch
+     *     the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the
+     *     first page. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListApprovalsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListApprovalsResponse>> getApprovals(
+            @jakarta.annotation.Nullable Boolean includeUserApproved,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable Boolean includeAllUsers,
+            @jakarta.annotation.Nullable String quorumStatusMode,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -803,7 +1267,8 @@ public class ApprovalsApi {
                                             includeAllUsers,
                                             quorumStatusMode,
                                             pageSize,
-                                            pageCursor))
+                                            pageCursor,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -813,7 +1278,8 @@ public class ApprovalsApi {
                                                     includeAllUsers,
                                                     quorumStatusMode,
                                                     pageSize,
-                                                    pageCursor);
+                                                    pageCursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -824,7 +1290,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -842,17 +1313,39 @@ public class ApprovalsApi {
                                             getApiException("getApprovals", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListApprovalsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListApprovalsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListApprovalsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListApprovalsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListApprovalsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListApprovalsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -873,12 +1366,13 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder getApprovalsRequestBuilder(
-            Boolean includeUserApproved,
-            String userId,
-            Boolean includeAllUsers,
-            String quorumStatusMode,
-            Integer pageSize,
-            String pageCursor)
+            @jakarta.annotation.Nullable Boolean includeUserApproved,
+            @jakarta.annotation.Nullable String userId,
+            @jakarta.annotation.Nullable Boolean includeAllUsers,
+            @jakarta.annotation.Nullable String quorumStatusMode,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -921,11 +1415,15 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Reject an approval request Reject a pending approval request as the authenticated API user.
      * No signature is required (unlike approve). The caller must be eligible to act on the request;
@@ -940,17 +1438,40 @@ public class ApprovalsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> rejectApproval(
-            String requestId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return rejectApproval(requestId, idempotencyKey, null);
+    }
+
+    /**
+     * Reject an approval request Reject a pending approval request as the authenticated API user.
+     * No signature is required (unlike approve). The caller must be eligible to act on the request;
+     * rejecting finalizes the request as rejected per the approval policy. Endpoint Permission:
+     * Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin.
+     *
+     * @param requestId The approval request ID. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> rejectApproval(
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    rejectApprovalRequestBuilder(requestId, idempotencyKey))
+                                    rejectApprovalRequestBuilder(
+                                            requestId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return rejectApprovalRequestBuilder(
-                                                    requestId, idempotencyKey);
+                                                    requestId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -961,7 +1482,12 @@ public class ApprovalsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -978,11 +1504,26 @@ public class ApprovalsApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("rejectApproval", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -997,7 +1538,10 @@ public class ApprovalsApi {
     }
 
     private HttpRequest.Builder rejectApprovalRequestBuilder(
-            String requestId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String requestId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("rejectApproval", "requestId", requestId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1017,6 +1561,9 @@ public class ApprovalsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

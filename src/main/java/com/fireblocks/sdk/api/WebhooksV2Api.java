@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -54,6 +55,8 @@ import com.fireblocks.sdk.model.WebhookMtlsConfig;
 import com.fireblocks.sdk.model.WebhookMtlsCsrResponse;
 import com.fireblocks.sdk.model.WebhookOauthCredentials;
 import com.fireblocks.sdk.model.WebhookPaginatedResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -64,6 +67,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -75,19 +79,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WebhooksV2Api {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public WebhooksV2Api() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public WebhooksV2Api(ApiClient apiClient) {
@@ -110,11 +135,22 @@ public class WebhooksV2Api {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -150,6 +186,61 @@ public class WebhooksV2Api {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create a new webhook Creates a new webhook, which will be triggered on the specified events
      * **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
      *
@@ -161,18 +252,38 @@ public class WebhooksV2Api {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Webhook>> createWebhook(
-            CreateWebhookRequest createWebhookRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateWebhookRequest createWebhookRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createWebhook(createWebhookRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new webhook Creates a new webhook, which will be triggered on the specified events
+     * **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param createWebhookRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Webhook>> createWebhook(
+            @jakarta.annotation.Nonnull CreateWebhookRequest createWebhookRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createWebhookRequestBuilder(
-                                            createWebhookRequest, idempotencyKey))
+                                            createWebhookRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createWebhookRequestBuilder(
-                                                    createWebhookRequest, idempotencyKey);
+                                                    createWebhookRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -183,7 +294,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -201,17 +317,38 @@ public class WebhooksV2Api {
                                             getApiException("createWebhook", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Webhook>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Webhook>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Webhook>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Webhook responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Webhook>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Webhook>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -229,7 +366,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder createWebhookRequestBuilder(
-            CreateWebhookRequest createWebhookRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateWebhookRequest createWebhookRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "createWebhook", "createWebhookRequest", createWebhookRequest);
 
@@ -255,11 +395,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a custom headers set Creates a reusable set of custom HTTP headers. Attach it to a
      * webhook by passing the returned id as that webhook&#39;s &#x60;webhookCustomHeadersId&#x60;,
@@ -283,20 +427,55 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> createWebhookCustomHeaders(
-            CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createWebhookCustomHeaders(createWebhookCustomHeadersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a custom headers set Creates a reusable set of custom HTTP headers. Attach it to a
+     * webhook by passing the returned id as that webhook&#39;s &#x60;webhookCustomHeadersId&#x60;,
+     * to send the headers with that webhook&#39;s notifications, or to OAuth credentials as their
+     * &#x60;webhookCustomHeadersId&#x60;, to send them on the token request to your authorization
+     * server. Several webhooks and OAuth credentials may share one set, so changing it covers all
+     * of them at once. Header values are write-only and are never returned. One set of rules
+     * applies to every use of a set, whether a webhook or OAuth credentials attach it: a value is a
+     * string or an array of strings (one header line per element), except &#x60;Cookie&#x60; and
+     * &#x60;Authorization&#x60;, which take a single string. Where Fireblocks sends its own
+     * &#x60;Authorization&#x60; header (an OAuth bearer token on a delivery,
+     * &#x60;client_secret_basic&#x60; on a token request), a custom &#x60;Authorization&#x60;
+     * header is not sent. Attaching a set checks only that it exists in your workspace. **Endpoint
+     * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param createWebhookCustomHeadersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookCustomHeadersSet&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> createWebhookCustomHeaders(
+            @jakarta.annotation.Nonnull
+                    CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createWebhookCustomHeadersRequestBuilder(
-                                            createWebhookCustomHeadersRequest, idempotencyKey))
+                                            createWebhookCustomHeadersRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createWebhookCustomHeadersRequestBuilder(
                                                     createWebhookCustomHeadersRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -307,7 +486,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -327,17 +511,39 @@ public class WebhooksV2Api {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookCustomHeadersSet>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookCustomHeadersSet>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookCustomHeadersSet>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookCustomHeadersSet responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookCustomHeadersSet>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookCustomHeadersSet>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -358,8 +564,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder createWebhookCustomHeadersRequestBuilder(
-            CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createWebhookCustomHeaders",
@@ -389,11 +597,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create an mTLS configuration Stores a certificate signed against the CSR from &#x60;GET
      * /v1/webhooks_settings/mtls_csr&#x60; and returns its id, which is then set as
@@ -413,18 +625,51 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookMtlsConfig>> createWebhookMtlsConfig(
-            CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createWebhookMtlsConfig(createWebhookMtlsConfigRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create an mTLS configuration Stores a certificate signed against the CSR from &#x60;GET
+     * /v1/webhooks_settings/mtls_csr&#x60; and returns its id, which is then set as
+     * &#x60;webhookMtlsId&#x60; on a webhook or on OAuth credentials. The private key the
+     * certificate was issued for is derived from the certificate, so it is never named by the
+     * caller. Re-uploading a certificate already stored returns the existing id rather than
+     * creating a second configuration, so several webhooks and OAuth credentials can share one
+     * certificate. The certificate is rejected with a &#x60;400&#x60; when it is not valid PEM, is
+     * expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a
+     * private key this workspace holds. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param createWebhookMtlsConfigRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookMtlsConfig&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookMtlsConfig>> createWebhookMtlsConfig(
+            @jakarta.annotation.Nonnull
+                    CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createWebhookMtlsConfigRequestBuilder(
-                                            createWebhookMtlsConfigRequest, idempotencyKey))
+                                            createWebhookMtlsConfigRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createWebhookMtlsConfigRequestBuilder(
-                                                    createWebhookMtlsConfigRequest, idempotencyKey);
+                                                    createWebhookMtlsConfigRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -435,7 +680,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -454,17 +704,39 @@ public class WebhooksV2Api {
                                                     "createWebhookMtlsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookMtlsConfig>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookMtlsConfig>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookMtlsConfig>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookMtlsConfig responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookMtlsConfig>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookMtlsConfig>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -483,7 +755,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder createWebhookMtlsConfigRequestBuilder(
-            CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createWebhookMtlsConfig",
@@ -513,11 +788,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create OAuth credentials Creates a reusable OAuth client credential set. Attach it to a
      * webhook by passing the returned id as that webhook&#39;s &#x60;webhookOauthId&#x60;. Several
@@ -537,18 +816,47 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookOauthCredentials>> createWebhookOauth(
-            CreateWebhookOauthRequest createWebhookOauthRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateWebhookOauthRequest createWebhookOauthRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createWebhookOauth(createWebhookOauthRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create OAuth credentials Creates a reusable OAuth client credential set. Attach it to a
+     * webhook by passing the returned id as that webhook&#39;s &#x60;webhookOauthId&#x60;. Several
+     * webhooks may share one credential set, so rotating its client secret covers all of them at
+     * once. The client secret is write-only and is never returned. With &#x60;authMethod&#x60;
+     * &#x60;private_key_jwt&#x60; no client secret is sent: Fireblocks generates two key pairs for
+     * the credentials, the signing key and its successor, and keeps the private halves. The public
+     * halves are published at the &#x60;jwksUri&#x60; returned with the credentials; register that
+     * URL as the client&#39;s &#x60;jwks_uri&#x60; on your authorization server. **Endpoint
+     * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param createWebhookOauthRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookOauthCredentials&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookOauthCredentials>> createWebhookOauth(
+            @jakarta.annotation.Nonnull CreateWebhookOauthRequest createWebhookOauthRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createWebhookOauthRequestBuilder(
-                                            createWebhookOauthRequest, idempotencyKey))
+                                            createWebhookOauthRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createWebhookOauthRequestBuilder(
-                                                    createWebhookOauthRequest, idempotencyKey);
+                                                    createWebhookOauthRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -559,7 +867,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -578,17 +891,39 @@ public class WebhooksV2Api {
                                                     "createWebhookOauth", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookOauthCredentials>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookOauthCredentials>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookOauthCredentials>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookOauthCredentials responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookOauthCredentials>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookOauthCredentials>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -609,7 +944,9 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder createWebhookOauthRequestBuilder(
-            CreateWebhookOauthRequest createWebhookOauthRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateWebhookOauthRequest createWebhookOauthRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createWebhookOauth", "createWebhookOauthRequest", createWebhookOauthRequest);
@@ -637,11 +974,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete webhook Delete a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing
      * Admin.
@@ -650,16 +991,31 @@ public class WebhooksV2Api {
      * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
      *     with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Webhook>> deleteWebhook(UUID webhookId) {
+    public CompletableFuture<ApiResponse<Webhook>> deleteWebhook(
+            @jakarta.annotation.Nonnull UUID webhookId) {
+        return deleteWebhook(webhookId, null);
+    }
+
+    /**
+     * Delete webhook Delete a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin.
+     *
+     * @param webhookId The unique identifier of the webhook (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Webhook>> deleteWebhook(
+            @jakarta.annotation.Nonnull UUID webhookId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteWebhookRequestBuilder(webhookId))
+                                    deleteWebhookRequestBuilder(webhookId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteWebhookRequestBuilder(webhookId);
+                                            return deleteWebhookRequestBuilder(webhookId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -670,7 +1026,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -688,17 +1049,38 @@ public class WebhooksV2Api {
                                             getApiException("deleteWebhook", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Webhook>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Webhook>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Webhook>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Webhook responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Webhook>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Webhook>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -715,7 +1097,9 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder deleteWebhookRequestBuilder(UUID webhookId) throws ApiException {
+    private HttpRequest.Builder deleteWebhookRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteWebhook", "webhookId", webhookId.toString());
 
@@ -733,11 +1117,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a custom headers set Deletes a custom headers set. By default the delete is refused
      * while the set is still in use: if any webhook or OAuth credentials use it, nothing is deleted
@@ -761,18 +1149,51 @@ public class WebhooksV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteWebhookCustomHeadersResponse>>
-            deleteWebhookCustomHeaders(UUID webhookCustomHeadersId, Boolean forceDelete) {
+            deleteWebhookCustomHeaders(
+                    @jakarta.annotation.Nonnull UUID webhookCustomHeadersId,
+                    @jakarta.annotation.Nullable Boolean forceDelete) {
+        return deleteWebhookCustomHeaders(webhookCustomHeadersId, forceDelete, null);
+    }
+
+    /**
+     * Delete a custom headers set Deletes a custom headers set. By default the delete is refused
+     * while the set is still in use: if any webhook or OAuth credentials use it, nothing is deleted
+     * and the request fails with &#x60;409 Conflict&#x60;, naming the reason and listing the ids of
+     * the webhooks and OAuth credentials using it. This protects a shared set from being removed
+     * out from under the things that depend on it. Pass &#x60;forceDelete&#x3D;true&#x60; to delete
+     * anyway. That detaches everything using the set — it clears each webhook&#39;s and each OAuth
+     * credential set&#39;s &#x60;webhookCustomHeadersId&#x60;, it does **not** delete the webhook
+     * or the credentials — then deletes the set and returns the deleted resource together with
+     * &#x60;detachedWebhookIds&#x60; and &#x60;detachedWebhookOauthIds&#x60;. A detached webhook
+     * stops sending these headers with its notifications, and detached OAuth credentials stop
+     * sending them on the token request. When nothing uses the set the delete succeeds either way,
+     * and both lists come back empty. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param webhookCustomHeadersId The unique identifier of the custom headers set (required)
+     * @param forceDelete Delete the set even while webhooks or OAuth credentials still use it,
+     *     detaching them instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a
+     *     &#x60;409 Conflict&#x60; whenever anything still uses the set. (optional, default to
+     *     false)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteWebhookCustomHeadersResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteWebhookCustomHeadersResponse>>
+            deleteWebhookCustomHeaders(
+                    @jakarta.annotation.Nonnull UUID webhookCustomHeadersId,
+                    @jakarta.annotation.Nullable Boolean forceDelete,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     deleteWebhookCustomHeadersRequestBuilder(
-                                            webhookCustomHeadersId, forceDelete))
+                                            webhookCustomHeadersId, forceDelete, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteWebhookCustomHeadersRequestBuilder(
-                                                    webhookCustomHeadersId, forceDelete);
+                                                    webhookCustomHeadersId, forceDelete, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -783,7 +1204,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -803,17 +1229,40 @@ public class WebhooksV2Api {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteWebhookCustomHeadersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteWebhookCustomHeadersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            DeleteWebhookCustomHeadersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteWebhookCustomHeadersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteWebhookCustomHeadersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteWebhookCustomHeadersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -835,7 +1284,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder deleteWebhookCustomHeadersRequestBuilder(
-            UUID webhookCustomHeadersId, Boolean forceDelete) throws ApiException {
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId,
+            @jakarta.annotation.Nullable Boolean forceDelete,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteWebhookCustomHeaders",
                 "webhookCustomHeadersId",
@@ -873,11 +1325,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete an mTLS configuration Deletes an mTLS configuration. By default the delete is refused
      * while the configuration is still in use: if any webhook or OAuth credentials reference it,
@@ -903,18 +1359,51 @@ public class WebhooksV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteWebhookMtlsConfigResponse>> deleteWebhookMtlsConfig(
-            UUID webhookMtlsId, Boolean forceDelete) {
+            @jakarta.annotation.Nonnull UUID webhookMtlsId,
+            @jakarta.annotation.Nullable Boolean forceDelete) {
+        return deleteWebhookMtlsConfig(webhookMtlsId, forceDelete, null);
+    }
+
+    /**
+     * Delete an mTLS configuration Deletes an mTLS configuration. By default the delete is refused
+     * while the configuration is still in use: if any webhook or OAuth credentials reference it,
+     * nothing is deleted and the request fails with &#x60;409 Conflict&#x60;, naming the reason and
+     * listing the ids of what references it. This protects a shared configuration from being
+     * removed out from under the webhooks and token requests that depend on it. Pass
+     * &#x60;forceDelete&#x3D;true&#x60; to delete anyway. That detaches everything referencing it —
+     * it clears &#x60;webhookMtlsId&#x60; on each webhook and OAuth credentials, it does **not**
+     * delete them — then deletes the configuration and returns the deleted resource together with
+     * &#x60;detachedWebhookIds&#x60; and &#x60;detachedWebhookOauthIds&#x60;. Detached webhooks
+     * keep delivering notifications, and detached OAuth credentials keep requesting tokens, but
+     * without a client certificate, so an endpoint that requires mTLS will reject them from that
+     * point on. When nothing references the configuration the delete succeeds either way, and both
+     * lists come back empty. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param webhookMtlsId The unique identifier of the mTLS configuration (required)
+     * @param forceDelete Delete the configuration even while webhooks or OAuth credentials still
+     *     reference it, detaching them instead of refusing; their ids are returned in
+     *     &#x60;detachedWebhookIds&#x60; and &#x60;detachedWebhookOauthIds&#x60;. Leave it unset,
+     *     or &#x60;false&#x60;, to get a &#x60;409 Conflict&#x60; whenever anything still
+     *     references the configuration. (optional, default to false)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteWebhookMtlsConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteWebhookMtlsConfigResponse>> deleteWebhookMtlsConfig(
+            @jakarta.annotation.Nonnull UUID webhookMtlsId,
+            @jakarta.annotation.Nullable Boolean forceDelete,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     deleteWebhookMtlsConfigRequestBuilder(
-                                            webhookMtlsId, forceDelete))
+                                            webhookMtlsId, forceDelete, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteWebhookMtlsConfigRequestBuilder(
-                                                    webhookMtlsId, forceDelete);
+                                                    webhookMtlsId, forceDelete, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -925,7 +1414,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -944,17 +1438,40 @@ public class WebhooksV2Api {
                                                     "deleteWebhookMtlsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteWebhookMtlsConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteWebhookMtlsConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            DeleteWebhookMtlsConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteWebhookMtlsConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteWebhookMtlsConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteWebhookMtlsConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -975,7 +1492,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder deleteWebhookMtlsConfigRequestBuilder(
-            UUID webhookMtlsId, Boolean forceDelete) throws ApiException {
+            @jakarta.annotation.Nonnull UUID webhookMtlsId,
+            @jakarta.annotation.Nullable Boolean forceDelete,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteWebhookMtlsConfig", "webhookMtlsId", webhookMtlsId.toString());
 
@@ -1009,11 +1529,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete OAuth credentials Deletes an OAuth credential set. By default the delete is refused
      * while the credentials are still in use: if any webhook references them, nothing is deleted
@@ -1038,17 +1562,50 @@ public class WebhooksV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteWebhookOauthResponse>> deleteWebhookOauth(
-            UUID webhookOauthId, Boolean forceDelete) {
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable Boolean forceDelete) {
+        return deleteWebhookOauth(webhookOauthId, forceDelete, null);
+    }
+
+    /**
+     * Delete OAuth credentials Deletes an OAuth credential set. By default the delete is refused
+     * while the credentials are still in use: if any webhook references them, nothing is deleted
+     * and the request fails with &#x60;409 Conflict&#x60;, naming the reason and listing the ids of
+     * the referencing webhooks. This protects a shared credential set from being removed out from
+     * under the webhooks that depend on it, since several webhooks may reference the same one. Pass
+     * &#x60;forceDelete&#x3D;true&#x60; to delete anyway. That detaches every referencing webhook —
+     * it clears each webhook&#39;s &#x60;webhookOauthId&#x60;, it does **not** delete the webhook —
+     * then deletes the credential set and returns the deleted resource together with
+     * &#x60;detachedWebhookIds&#x60;. The detached webhooks keep delivering notifications, but
+     * without an &#x60;Authorization&#x60; header, so their endpoints will see unauthenticated
+     * deliveries from that point on. When nothing references the credentials the delete succeeds
+     * either way, and &#x60;detachedWebhookIds&#x60; comes back empty. **Endpoint Permissions:**
+     * Owner, Admin, Non-Signing Admin.
+     *
+     * @param webhookOauthId The unique identifier of the OAuth credentials (required)
+     * @param forceDelete Delete the credentials even while webhooks still reference them, detaching
+     *     those webhooks instead of refusing. Leave it unset, or &#x60;false&#x60;, to get a
+     *     &#x60;409 Conflict&#x60; whenever anything still references the credentials. (optional,
+     *     default to false)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteWebhookOauthResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteWebhookOauthResponse>> deleteWebhookOauth(
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable Boolean forceDelete,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteWebhookOauthRequestBuilder(webhookOauthId, forceDelete))
+                                    deleteWebhookOauthRequestBuilder(
+                                            webhookOauthId, forceDelete, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteWebhookOauthRequestBuilder(
-                                                    webhookOauthId, forceDelete);
+                                                    webhookOauthId, forceDelete, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1059,7 +1616,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1078,17 +1640,39 @@ public class WebhooksV2Api {
                                                     "deleteWebhookOauth", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteWebhookOauthResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteWebhookOauthResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DeleteWebhookOauthResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteWebhookOauthResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteWebhookOauthResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteWebhookOauthResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1109,7 +1693,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder deleteWebhookOauthRequestBuilder(
-            UUID webhookOauthId, Boolean forceDelete) throws ApiException {
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable Boolean forceDelete,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteWebhookOauth", "webhookOauthId", webhookOauthId.toString());
 
@@ -1144,11 +1731,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get webhook metrics Get webhook metrics by webhook id and metric name
      *
@@ -1158,16 +1749,34 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookMetric>> getMetrics(
-            UUID webhookId, String metricName) {
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nonnull String metricName) {
+        return getMetrics(webhookId, metricName, null);
+    }
+
+    /**
+     * Get webhook metrics Get webhook metrics by webhook id and metric name
+     *
+     * @param webhookId (required)
+     * @param metricName Name of the metric to retrieve (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookMetric&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookMetric>> getMetrics(
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nonnull String metricName,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getMetricsRequestBuilder(webhookId, metricName))
+                                    getMetricsRequestBuilder(webhookId, metricName, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getMetricsRequestBuilder(webhookId, metricName);
+                                            return getMetricsRequestBuilder(
+                                                    webhookId, metricName, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1178,7 +1787,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1196,17 +1810,39 @@ public class WebhooksV2Api {
                                             getApiException("getMetrics", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookMetric>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookMetric>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookMetric>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookMetric responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookMetric>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookMetric>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1224,7 +1860,10 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getMetricsRequestBuilder(UUID webhookId, String metricName)
+    private HttpRequest.Builder getMetricsRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nonnull String metricName,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getMetrics", "webhookId", webhookId.toString());
@@ -1245,11 +1884,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get mTLS CSR Returns the Certificate Signing Request (CSR) PEM that customers use to generate
      * their signed client certificate. The private key the CSR is built from is held by Fireblocks
@@ -1266,16 +1909,39 @@ public class WebhooksV2Api {
      * @return CompletableFuture&lt;ApiResponse&lt;WebhookMtlsCsrResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> getMtlsCsr(String keyAlgorithm) {
+    public CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> getMtlsCsr(
+            @jakarta.annotation.Nullable String keyAlgorithm) {
+        return getMtlsCsr(keyAlgorithm, null);
+    }
+
+    /**
+     * Get mTLS CSR Returns the Certificate Signing Request (CSR) PEM that customers use to generate
+     * their signed client certificate. The private key the CSR is built from is held by Fireblocks
+     * and is specific to this workspace. It is created on the first request for a given key type,
+     * and the same CSR is returned on subsequent requests for that type. Pass
+     * &#x60;keyAlgorithm&#x60; to choose RSA or ECDSA. A workspace may hold one key of each: the
+     * CSR returned is always the one for the type requested, so a certificate signed against it
+     * matches the key used at delivery time. **Endpoint Permissions:** Owner, Admin, Non-Signing
+     * Admin.
+     *
+     * @param keyAlgorithm Algorithm of the private key the CSR is generated for. ECDSA keys are
+     *     smaller and quicker to issue, but the certificate authority signing the request has to
+     *     accept an EC subject key, which some do not by default. (optional, default to RSA)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookMtlsCsrResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> getMtlsCsr(
+            @jakarta.annotation.Nullable String keyAlgorithm, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getMtlsCsrRequestBuilder(keyAlgorithm))
+                                    getMtlsCsrRequestBuilder(keyAlgorithm, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getMtlsCsrRequestBuilder(keyAlgorithm);
+                                            return getMtlsCsrRequestBuilder(keyAlgorithm, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1286,7 +1952,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1304,17 +1975,39 @@ public class WebhooksV2Api {
                                             getApiException("getMtlsCsr", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookMtlsCsrResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookMtlsCsrResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookMtlsCsrResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookMtlsCsrResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookMtlsCsrResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookMtlsCsrResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1334,7 +2027,9 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getMtlsCsrRequestBuilder(String keyAlgorithm) throws ApiException {
+    private HttpRequest.Builder getMtlsCsrRequestBuilder(
+            @jakarta.annotation.Nullable String keyAlgorithm, Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1364,11 +2059,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get notification by id Get notification by id
      *
@@ -1379,18 +2078,41 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<NotificationWithData>> getNotification(
-            String webhookId, String notificationId, Boolean includeData) {
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable Boolean includeData) {
+        return getNotification(webhookId, notificationId, includeData, null);
+    }
+
+    /**
+     * Get notification by id Get notification by id
+     *
+     * @param webhookId The ID of the webhook to fetch (required)
+     * @param notificationId The ID of the notification to fetch (required)
+     * @param includeData Include the data of the notification (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NotificationWithData&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NotificationWithData>> getNotification(
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable Boolean includeData,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getNotificationRequestBuilder(
-                                            webhookId, notificationId, includeData))
+                                            webhookId, notificationId, includeData, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getNotificationRequestBuilder(
-                                                    webhookId, notificationId, includeData);
+                                                    webhookId,
+                                                    notificationId,
+                                                    includeData,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1401,7 +2123,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1419,17 +2146,39 @@ public class WebhooksV2Api {
                                             getApiException("getNotification", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NotificationWithData>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NotificationWithData>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NotificationWithData>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NotificationWithData responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NotificationWithData>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NotificationWithData>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1450,7 +2199,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder getNotificationRequestBuilder(
-            String webhookId, String notificationId, Boolean includeData) throws ApiException {
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable Boolean includeData,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getNotification", "webhookId", webhookId);
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getNotification", "notificationId", notificationId);
@@ -1487,11 +2240,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get notification attempts Get notification attempts by notification id
      *
@@ -1504,16 +2261,41 @@ public class WebhooksV2Api {
      */
     public CompletableFuture<ApiResponse<NotificationAttemptsPaginatedResponse>>
             getNotificationAttempts(
-                    String webhookId,
-                    String notificationId,
-                    String pageCursor,
-                    BigDecimal pageSize) {
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String notificationId,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return getNotificationAttempts(webhookId, notificationId, pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get notification attempts Get notification attempts by notification id
+     *
+     * @param webhookId The ID of the webhook to fetch (required)
+     * @param notificationId The ID of the notification to fetch (required)
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 10)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NotificationAttemptsPaginatedResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NotificationAttemptsPaginatedResponse>>
+            getNotificationAttempts(
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String notificationId,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable BigDecimal pageSize,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getNotificationAttemptsRequestBuilder(
-                                            webhookId, notificationId, pageCursor, pageSize))
+                                            webhookId,
+                                            notificationId,
+                                            pageCursor,
+                                            pageSize,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1521,7 +2303,8 @@ public class WebhooksV2Api {
                                                     webhookId,
                                                     notificationId,
                                                     pageCursor,
-                                                    pageSize);
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1532,7 +2315,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1551,17 +2339,41 @@ public class WebhooksV2Api {
                                                     "getNotificationAttempts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NotificationAttemptsPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NotificationAttemptsPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            NotificationAttemptsPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NotificationAttemptsPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NotificationAttemptsPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        NotificationAttemptsPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1583,7 +2395,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder getNotificationAttemptsRequestBuilder(
-            String webhookId, String notificationId, String pageCursor, BigDecimal pageSize)
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getNotificationAttempts", "webhookId", webhookId);
@@ -1624,11 +2440,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all notifications by webhook id Get all notifications by webhook id (paginated)
      *
@@ -1641,23 +2461,68 @@ public class WebhooksV2Api {
      *     after this time (default 31 days ago) (optional)
      * @param endTime End time in milliseconds since epoch to filter by notifications created before
      *     this time (default current time) (optional)
-     * @param statuses List of notification statuses to filter by (optional
-     * @param events List of webhook event types to filter by (optional
+     * @param statuses List of notification statuses to filter by (optional)
+     * @param events List of webhook event types to filter by (optional)
      * @param resourceId Resource ID to filter by (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;NotificationPaginatedResponse&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<NotificationPaginatedResponse>> getNotifications(
-            UUID webhookId,
-            String order,
-            String sortBy,
-            String pageCursor,
-            BigDecimal pageSize,
-            BigDecimal startTime,
-            BigDecimal endTime,
-            List<NotificationStatus> statuses,
-            List<WebhookEvent> events,
-            String resourceId) {
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable BigDecimal startTime,
+            @jakarta.annotation.Nullable BigDecimal endTime,
+            @jakarta.annotation.Nullable List<NotificationStatus> statuses,
+            @jakarta.annotation.Nullable List<WebhookEvent> events,
+            @jakarta.annotation.Nullable String resourceId) {
+        return getNotifications(
+                webhookId,
+                order,
+                sortBy,
+                pageCursor,
+                pageSize,
+                startTime,
+                endTime,
+                statuses,
+                events,
+                resourceId,
+                null);
+    }
+
+    /**
+     * Get all notifications by webhook id Get all notifications by webhook id (paginated)
+     *
+     * @param webhookId (required)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param sortBy Sort by field (optional, default to updatedAt)
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 100)
+     * @param startTime Start time in milliseconds since epoch to filter by notifications created
+     *     after this time (default 31 days ago) (optional)
+     * @param endTime End time in milliseconds since epoch to filter by notifications created before
+     *     this time (default current time) (optional)
+     * @param statuses List of notification statuses to filter by (optional)
+     * @param events List of webhook event types to filter by (optional)
+     * @param resourceId Resource ID to filter by (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NotificationPaginatedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NotificationPaginatedResponse>> getNotifications(
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable BigDecimal startTime,
+            @jakarta.annotation.Nullable BigDecimal endTime,
+            @jakarta.annotation.Nullable List<NotificationStatus> statuses,
+            @jakarta.annotation.Nullable List<WebhookEvent> events,
+            @jakarta.annotation.Nullable String resourceId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1672,7 +2537,8 @@ public class WebhooksV2Api {
                                             endTime,
                                             statuses,
                                             events,
-                                            resourceId))
+                                            resourceId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1686,7 +2552,8 @@ public class WebhooksV2Api {
                                                     endTime,
                                                     statuses,
                                                     events,
-                                                    resourceId);
+                                                    resourceId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1697,7 +2564,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1715,17 +2587,39 @@ public class WebhooksV2Api {
                                             getApiException("getNotifications", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NotificationPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NotificationPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NotificationPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NotificationPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NotificationPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NotificationPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1746,16 +2640,17 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder getNotificationsRequestBuilder(
-            UUID webhookId,
-            String order,
-            String sortBy,
-            String pageCursor,
-            BigDecimal pageSize,
-            BigDecimal startTime,
-            BigDecimal endTime,
-            List<NotificationStatus> statuses,
-            List<WebhookEvent> events,
-            String resourceId)
+            @jakarta.annotation.Nonnull UUID webhookId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable BigDecimal startTime,
+            @jakarta.annotation.Nullable BigDecimal endTime,
+            @jakarta.annotation.Nullable List<NotificationStatus> statuses,
+            @jakarta.annotation.Nullable List<WebhookEvent> events,
+            @jakarta.annotation.Nullable String resourceId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getNotifications", "webhookId", webhookId.toString());
@@ -1806,11 +2701,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get resend by query job status Get the status of a resend by query job
      *
@@ -1821,17 +2720,38 @@ public class WebhooksV2Api {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>>
-            getResendByQueryJobStatus(String webhookId, String jobId) {
+            getResendByQueryJobStatus(
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String jobId) {
+        return getResendByQueryJobStatus(webhookId, jobId, null);
+    }
+
+    /**
+     * Get resend by query job status Get the status of a resend by query job
+     *
+     * @param webhookId The ID of the webhook (required)
+     * @param jobId The ID of the resend job (required)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;ResendFailedNotificationsJobStatusResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>>
+            getResendByQueryJobStatus(
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String jobId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getResendByQueryJobStatusRequestBuilder(webhookId, jobId))
+                                    getResendByQueryJobStatusRequestBuilder(
+                                            webhookId, jobId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getResendByQueryJobStatusRequestBuilder(
-                                                    webhookId, jobId);
+                                                    webhookId, jobId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1842,7 +2762,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1861,18 +2786,41 @@ public class WebhooksV2Api {
                                                     "getResendByQueryJobStatus", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    ResendFailedNotificationsJobStatusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ResendFailedNotificationsJobStatusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ResendFailedNotificationsJobStatusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ResendFailedNotificationsJobStatusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ResendFailedNotificationsJobStatusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ResendFailedNotificationsJobStatusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1894,7 +2842,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder getResendByQueryJobStatusRequestBuilder(
-            String webhookId, String jobId) throws ApiException {
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String jobId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getResendByQueryJobStatus", "webhookId", webhookId);
         ValidationUtils.assertParamExistsAndNotEmpty("getResendByQueryJobStatus", "jobId", jobId);
@@ -1914,11 +2865,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get resend job status Get the status of a resend job
      *
@@ -1929,17 +2884,37 @@ public class WebhooksV2Api {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>>
-            getResendJobStatus(String webhookId, String jobId) {
+            getResendJobStatus(
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String jobId) {
+        return getResendJobStatus(webhookId, jobId, null);
+    }
+
+    /**
+     * Get resend job status Get the status of a resend job
+     *
+     * @param webhookId The ID of the webhook (required)
+     * @param jobId The ID of the resend job (required)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;ResendFailedNotificationsJobStatusResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>>
+            getResendJobStatus(
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nonnull String jobId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getResendJobStatusRequestBuilder(webhookId, jobId))
+                                    getResendJobStatusRequestBuilder(webhookId, jobId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getResendJobStatusRequestBuilder(
-                                                    webhookId, jobId);
+                                                    webhookId, jobId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1950,7 +2925,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1969,18 +2949,41 @@ public class WebhooksV2Api {
                                                     "getResendJobStatus", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    ResendFailedNotificationsJobStatusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ResendFailedNotificationsJobStatusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ResendFailedNotificationsJobStatusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ResendFailedNotificationsJobStatusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ResendFailedNotificationsJobStatusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ResendFailedNotificationsJobStatusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2001,7 +3004,10 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getResendJobStatusRequestBuilder(String webhookId, String jobId)
+    private HttpRequest.Builder getResendJobStatusRequestBuilder(
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String jobId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getResendJobStatus", "webhookId", webhookId);
         ValidationUtils.assertParamExistsAndNotEmpty("getResendJobStatus", "jobId", jobId);
@@ -2021,11 +3027,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get webhook by id Retrieve a webhook by its id
      *
@@ -2033,15 +3043,30 @@ public class WebhooksV2Api {
      * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
      *     with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Webhook>> getWebhook(UUID webhookId) {
+    public CompletableFuture<ApiResponse<Webhook>> getWebhook(
+            @jakarta.annotation.Nonnull UUID webhookId) {
+        return getWebhook(webhookId, null);
+    }
+
+    /**
+     * Get webhook by id Retrieve a webhook by its id
+     *
+     * @param webhookId The unique identifier of the webhook (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Webhook>> getWebhook(
+            @jakarta.annotation.Nonnull UUID webhookId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getWebhookRequestBuilder(webhookId))
+                            ? CompletableFuture.completedFuture(
+                                    getWebhookRequestBuilder(webhookId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWebhookRequestBuilder(webhookId);
+                                            return getWebhookRequestBuilder(webhookId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2052,7 +3077,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2070,17 +3100,38 @@ public class WebhooksV2Api {
                                             getApiException("getWebhook", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Webhook>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Webhook>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Webhook>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Webhook responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Webhook>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Webhook>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2097,7 +3148,9 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookRequestBuilder(UUID webhookId) throws ApiException {
+    private HttpRequest.Builder getWebhookRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getWebhook", "webhookId", webhookId.toString());
 
@@ -2115,11 +3168,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a custom headers set by id Retrieve a custom headers set by its id. Header values are
      * never returned, only the header names.
@@ -2129,17 +3186,32 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> getWebhookCustomHeaders(
-            UUID webhookCustomHeadersId) {
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId) {
+        return getWebhookCustomHeaders(webhookCustomHeadersId, null);
+    }
+
+    /**
+     * Get a custom headers set by id Retrieve a custom headers set by its id. Header values are
+     * never returned, only the header names.
+     *
+     * @param webhookCustomHeadersId The unique identifier of the custom headers set (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookCustomHeadersSet&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> getWebhookCustomHeaders(
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhookCustomHeadersRequestBuilder(webhookCustomHeadersId))
+                                    getWebhookCustomHeadersRequestBuilder(
+                                            webhookCustomHeadersId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getWebhookCustomHeadersRequestBuilder(
-                                                    webhookCustomHeadersId);
+                                                    webhookCustomHeadersId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2150,7 +3222,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2169,17 +3246,39 @@ public class WebhooksV2Api {
                                                     "getWebhookCustomHeaders", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookCustomHeadersSet>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookCustomHeadersSet>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookCustomHeadersSet>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookCustomHeadersSet responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookCustomHeadersSet>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookCustomHeadersSet>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2199,7 +3298,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookCustomHeadersRequestBuilder(UUID webhookCustomHeadersId)
+    private HttpRequest.Builder getWebhookCustomHeadersRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getWebhookCustomHeaders",
@@ -2222,11 +3322,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all custom headers sets Lists every custom headers set for the workspace. Header values
      * are never returned, only the header names.
@@ -2236,15 +3340,29 @@ public class WebhooksV2Api {
      */
     public CompletableFuture<ApiResponse<List<WebhookCustomHeadersSet>>>
             getWebhookCustomHeadersList() {
+        return getWebhookCustomHeadersList(null);
+    }
+
+    /**
+     * Get all custom headers sets Lists every custom headers set for the workspace. Header values
+     * are never returned, only the header names.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;WebhookCustomHeadersSet&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<WebhookCustomHeadersSet>>>
+            getWebhookCustomHeadersList(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhookCustomHeadersListRequestBuilder())
+                                    getWebhookCustomHeadersListRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWebhookCustomHeadersListRequestBuilder();
+                                            return getWebhookCustomHeadersListRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2255,7 +3373,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2275,18 +3398,40 @@ public class WebhooksV2Api {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<WebhookCustomHeadersSet>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    WebhookCustomHeadersSet>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<WebhookCustomHeadersSet>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<WebhookCustomHeadersSet> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                WebhookCustomHeadersSet>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<WebhookCustomHeadersSet>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2306,7 +3451,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookCustomHeadersListRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getWebhookCustomHeadersListRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2320,11 +3466,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get an mTLS configuration by id Retrieve one stored mTLS configuration by its id.
      *
@@ -2333,17 +3483,30 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookMtlsConfig>> getWebhookMtlsConfig(
-            UUID webhookMtlsId) {
+            @jakarta.annotation.Nonnull UUID webhookMtlsId) {
+        return getWebhookMtlsConfig(webhookMtlsId, null);
+    }
+
+    /**
+     * Get an mTLS configuration by id Retrieve one stored mTLS configuration by its id.
+     *
+     * @param webhookMtlsId The unique identifier of the mTLS configuration (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookMtlsConfig&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookMtlsConfig>> getWebhookMtlsConfig(
+            @jakarta.annotation.Nonnull UUID webhookMtlsId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhookMtlsConfigRequestBuilder(webhookMtlsId))
+                                    getWebhookMtlsConfigRequestBuilder(webhookMtlsId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getWebhookMtlsConfigRequestBuilder(
-                                                    webhookMtlsId);
+                                                    webhookMtlsId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2354,7 +3517,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2373,17 +3541,39 @@ public class WebhooksV2Api {
                                                     "getWebhookMtlsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookMtlsConfig>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookMtlsConfig>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookMtlsConfig>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookMtlsConfig responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookMtlsConfig>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookMtlsConfig>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2401,7 +3591,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookMtlsConfigRequestBuilder(UUID webhookMtlsId)
+    private HttpRequest.Builder getWebhookMtlsConfigRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookMtlsId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getWebhookMtlsConfig", "webhookMtlsId", webhookMtlsId.toString());
@@ -2420,11 +3611,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List the uploaded mTLS configurations Lists the workspace&#39;s mTLS configurations, newest
      * first. Pass &#x60;ids&#x60; to ask about particular ones instead — useful for resolving the
@@ -2432,21 +3627,39 @@ public class WebhooksV2Api {
      *
      * @param ids Return only the configurations with these ids, instead of all of them. Repeat the
      *     parameter for each id. An id belonging to another workspace, or to nothing, is left out
-     *     of the response rather than failing the request. (optional
+     *     of the response rather than failing the request. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;List&lt;WebhookMtlsConfig&gt;&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<WebhookMtlsConfig>>> getWebhookMtlsConfigs(
-            List<UUID> ids) {
+            @jakarta.annotation.Nullable List<UUID> ids) {
+        return getWebhookMtlsConfigs(ids, null);
+    }
+
+    /**
+     * List the uploaded mTLS configurations Lists the workspace&#39;s mTLS configurations, newest
+     * first. Pass &#x60;ids&#x60; to ask about particular ones instead — useful for resolving the
+     * &#x60;webhookMtlsId&#x60; values on a set of webhooks in one call.
+     *
+     * @param ids Return only the configurations with these ids, instead of all of them. Repeat the
+     *     parameter for each id. An id belonging to another workspace, or to nothing, is left out
+     *     of the response rather than failing the request. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;WebhookMtlsConfig&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<WebhookMtlsConfig>>> getWebhookMtlsConfigs(
+            @jakarta.annotation.Nullable List<UUID> ids, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhookMtlsConfigsRequestBuilder(ids))
+                                    getWebhookMtlsConfigsRequestBuilder(ids, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWebhookMtlsConfigsRequestBuilder(ids);
+                                            return getWebhookMtlsConfigsRequestBuilder(
+                                                    ids, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2457,7 +3670,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2476,18 +3694,40 @@ public class WebhooksV2Api {
                                                     "getWebhookMtlsConfigs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<WebhookMtlsConfig>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    WebhookMtlsConfig>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<WebhookMtlsConfig>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<WebhookMtlsConfig> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                WebhookMtlsConfig>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<WebhookMtlsConfig>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2507,7 +3747,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookMtlsConfigsRequestBuilder(List<UUID> ids)
+    private HttpRequest.Builder getWebhookMtlsConfigsRequestBuilder(
+            @jakarta.annotation.Nullable List<UUID> ids, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -2538,11 +3779,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get OAuth credentials by id Retrieve an OAuth credential set by its id. The client secret is
      * never returned.
@@ -2552,16 +3797,31 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookOauthCredentials>> getWebhookOauth(
-            UUID webhookOauthId) {
+            @jakarta.annotation.Nonnull UUID webhookOauthId) {
+        return getWebhookOauth(webhookOauthId, null);
+    }
+
+    /**
+     * Get OAuth credentials by id Retrieve an OAuth credential set by its id. The client secret is
+     * never returned.
+     *
+     * @param webhookOauthId The unique identifier of the OAuth credentials (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookOauthCredentials&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookOauthCredentials>> getWebhookOauth(
+            @jakarta.annotation.Nonnull UUID webhookOauthId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhookOauthRequestBuilder(webhookOauthId))
+                                    getWebhookOauthRequestBuilder(webhookOauthId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWebhookOauthRequestBuilder(webhookOauthId);
+                                            return getWebhookOauthRequestBuilder(
+                                                    webhookOauthId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2572,7 +3832,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2590,17 +3855,39 @@ public class WebhooksV2Api {
                                             getApiException("getWebhookOauth", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookOauthCredentials>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookOauthCredentials>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookOauthCredentials>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookOauthCredentials responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookOauthCredentials>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookOauthCredentials>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2620,7 +3907,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookOauthRequestBuilder(UUID webhookOauthId)
+    private HttpRequest.Builder getWebhookOauthRequestBuilder(
+            @jakarta.annotation.Nonnull UUID webhookOauthId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getWebhookOauth", "webhookOauthId", webhookOauthId.toString());
@@ -2640,11 +3928,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all OAuth credentials Lists every OAuth credential set for the workspace. Client secrets
      * are never returned.
@@ -2653,14 +3945,28 @@ public class WebhooksV2Api {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<WebhookOauthCredentials>>> getWebhookOauths() {
+        return getWebhookOauths(null);
+    }
+
+    /**
+     * Get all OAuth credentials Lists every OAuth credential set for the workspace. Client secrets
+     * are never returned.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;WebhookOauthCredentials&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<WebhookOauthCredentials>>> getWebhookOauths(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getWebhookOauthsRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getWebhookOauthsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getWebhookOauthsRequestBuilder();
+                                            return getWebhookOauthsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2671,7 +3977,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2689,18 +4000,40 @@ public class WebhooksV2Api {
                                             getApiException("getWebhookOauths", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<WebhookOauthCredentials>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    WebhookOauthCredentials>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<WebhookOauthCredentials>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<WebhookOauthCredentials> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                WebhookOauthCredentials>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<WebhookOauthCredentials>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2720,7 +4053,8 @@ public class WebhooksV2Api {
         }
     }
 
-    private HttpRequest.Builder getWebhookOauthsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getWebhookOauthsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2734,11 +4068,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all webhooks Get all webhooks (paginated).
      *
@@ -2749,17 +4087,37 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookPaginatedResponse>> getWebhooks(
-            String order, String pageCursor, BigDecimal pageSize) {
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return getWebhooks(order, pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get all webhooks Get all webhooks (paginated).
+     *
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 10)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookPaginatedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookPaginatedResponse>> getWebhooks(
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getWebhooksRequestBuilder(order, pageCursor, pageSize))
+                                    getWebhooksRequestBuilder(order, pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getWebhooksRequestBuilder(
-                                                    order, pageCursor, pageSize);
+                                                    order, pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2770,7 +4128,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2788,17 +4151,39 @@ public class WebhooksV2Api {
                                             getApiException("getWebhooks", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2819,7 +4204,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder getWebhooksRequestBuilder(
-            String order, String pageCursor, BigDecimal pageSize) throws ApiException {
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2853,11 +4242,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Resend failed notifications Resend all failed notifications for a webhook in the last 24
      * hours Endpoint Permission: Owner, Admin, Non-Signing Admin, Editor, Signer.
@@ -2872,9 +4265,34 @@ public class WebhooksV2Api {
      */
     public CompletableFuture<ApiResponse<ResendFailedNotificationsResponse>>
             resendFailedNotifications(
-                    ResendFailedNotificationsRequest resendFailedNotificationsRequest,
-                    String webhookId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            ResendFailedNotificationsRequest resendFailedNotificationsRequest,
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return resendFailedNotifications(
+                resendFailedNotificationsRequest, webhookId, idempotencyKey, null);
+    }
+
+    /**
+     * Resend failed notifications Resend all failed notifications for a webhook in the last 24
+     * hours Endpoint Permission: Owner, Admin, Non-Signing Admin, Editor, Signer.
+     *
+     * @param resendFailedNotificationsRequest (required)
+     * @param webhookId The ID of the webhook (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ResendFailedNotificationsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ResendFailedNotificationsResponse>>
+            resendFailedNotifications(
+                    @jakarta.annotation.Nonnull
+                            ResendFailedNotificationsRequest resendFailedNotificationsRequest,
+                    @jakarta.annotation.Nonnull String webhookId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2882,14 +4300,16 @@ public class WebhooksV2Api {
                                     resendFailedNotificationsRequestBuilder(
                                             resendFailedNotificationsRequest,
                                             webhookId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return resendFailedNotificationsRequestBuilder(
                                                     resendFailedNotificationsRequest,
                                                     webhookId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2900,7 +4320,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2919,17 +4344,40 @@ public class WebhooksV2Api {
                                                     "resendFailedNotifications", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ResendFailedNotificationsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ResendFailedNotificationsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ResendFailedNotificationsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ResendFailedNotificationsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ResendFailedNotificationsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ResendFailedNotificationsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2951,9 +4399,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder resendFailedNotificationsRequestBuilder(
-            ResendFailedNotificationsRequest resendFailedNotificationsRequest,
-            String webhookId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    ResendFailedNotificationsRequest resendFailedNotificationsRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "resendFailedNotifications",
@@ -2987,11 +4437,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Resend notification by id Resend notification by ID Endpoint Permission: Owner, Admin,
      * Non-Signing Admin, Editor, Signer.
@@ -3005,18 +4459,44 @@ public class WebhooksV2Api {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> resendNotificationById(
-            String webhookId, String notificationId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return resendNotificationById(webhookId, notificationId, idempotencyKey, null);
+    }
+
+    /**
+     * Resend notification by id Resend notification by ID Endpoint Permission: Owner, Admin,
+     * Non-Signing Admin, Editor, Signer.
+     *
+     * @param webhookId The ID of the webhook (required)
+     * @param notificationId The ID of the notification (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> resendNotificationById(
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     resendNotificationByIdRequestBuilder(
-                                            webhookId, notificationId, idempotencyKey))
+                                            webhookId, notificationId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return resendNotificationByIdRequestBuilder(
-                                                    webhookId, notificationId, idempotencyKey);
+                                                    webhookId,
+                                                    notificationId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3027,7 +4507,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3045,11 +4530,26 @@ public class WebhooksV2Api {
                                             getApiException(
                                                     "resendNotificationById", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -3064,7 +4564,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder resendNotificationByIdRequestBuilder(
-            String webhookId, String notificationId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nonnull String notificationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "resendNotificationById", "webhookId", webhookId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -3089,11 +4593,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Resend notifications by query Resend notifications matching the given query filters
      * (statuses, events, time range, resource ID) Endpoint Permission: Owner, Admin, Non-Signing
@@ -3108,20 +4616,48 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ResendByQueryResponse>> resendNotificationsByQuery(
-            ResendByQueryRequest resendByQueryRequest, String webhookId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull ResendByQueryRequest resendByQueryRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return resendNotificationsByQuery(resendByQueryRequest, webhookId, idempotencyKey, null);
+    }
+
+    /**
+     * Resend notifications by query Resend notifications matching the given query filters
+     * (statuses, events, time range, resource ID) Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin, Editor, Signer.
+     *
+     * @param resendByQueryRequest (required)
+     * @param webhookId The ID of the webhook (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ResendByQueryResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ResendByQueryResponse>> resendNotificationsByQuery(
+            @jakarta.annotation.Nonnull ResendByQueryRequest resendByQueryRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     resendNotificationsByQueryRequestBuilder(
-                                            resendByQueryRequest, webhookId, idempotencyKey))
+                                            resendByQueryRequest,
+                                            webhookId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return resendNotificationsByQueryRequestBuilder(
                                                     resendByQueryRequest,
                                                     webhookId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3132,7 +4668,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3152,17 +4693,39 @@ public class WebhooksV2Api {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ResendByQueryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ResendByQueryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ResendByQueryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ResendByQueryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ResendByQueryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ResendByQueryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3183,7 +4746,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder resendNotificationsByQueryRequestBuilder(
-            ResendByQueryRequest resendByQueryRequest, String webhookId, String idempotencyKey)
+            @jakarta.annotation.Nonnull ResendByQueryRequest resendByQueryRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "resendNotificationsByQuery", "resendByQueryRequest", resendByQueryRequest);
@@ -3214,11 +4780,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Resend notifications by resource Id Resend notifications by resource Id Endpoint Permission:
      * Owner, Admin, Non-Signing Admin, Editor, Signer.
@@ -3232,9 +4802,33 @@ public class WebhooksV2Api {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> resendNotificationsByResourceId(
-            ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest,
-            String webhookId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return resendNotificationsByResourceId(
+                resendNotificationsByResourceIdRequest, webhookId, idempotencyKey, null);
+    }
+
+    /**
+     * Resend notifications by resource Id Resend notifications by resource Id Endpoint Permission:
+     * Owner, Admin, Non-Signing Admin, Editor, Signer.
+     *
+     * @param resendNotificationsByResourceIdRequest (required)
+     * @param webhookId The ID of the webhook (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> resendNotificationsByResourceId(
+            @jakarta.annotation.Nonnull
+                    ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3242,14 +4836,16 @@ public class WebhooksV2Api {
                                     resendNotificationsByResourceIdRequestBuilder(
                                             resendNotificationsByResourceIdRequest,
                                             webhookId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return resendNotificationsByResourceIdRequestBuilder(
                                                     resendNotificationsByResourceIdRequest,
                                                     webhookId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3260,7 +4856,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3279,11 +4880,26 @@ public class WebhooksV2Api {
                                                     "resendNotificationsByResourceId",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -3298,9 +4914,11 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder resendNotificationsByResourceIdRequestBuilder(
-            ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest,
-            String webhookId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest,
+            @jakarta.annotation.Nonnull String webhookId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "resendNotificationsByResourceId",
@@ -3334,11 +4952,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Revoke a signing key of OAuth credentials Deletes a key of OAuth credentials at once, for
      * when a key may have leaked: it drops out of the published set immediately rather than being
@@ -3365,9 +4987,44 @@ public class WebhooksV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RevokeWebhookOauthKeyResponse>> revokeWebhookOauthKey(
-            UUID webhookOauthId,
-            RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return revokeWebhookOauthKey(
+                webhookOauthId, revokeWebhookOauthKeyRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Revoke a signing key of OAuth credentials Deletes a key of OAuth credentials at once, for
+     * when a key may have leaked: it drops out of the published set immediately rather than being
+     * kept for 30 days. Revoking never causes an outage. Without a &#x60;kid&#x60;, revokes the key
+     * Fireblocks is signing with: signing switches to the successor, which your authorization
+     * server already holds, and a new successor is generated. A cached access token is discarded,
+     * so the next delivery fetches a new one. With the successor&#39;s &#x60;kid&#x60;, deletes the
+     * successor and generates a new one; signing is unchanged. With the &#x60;kid&#x60; of a key
+     * rotated out by &#x60;rotate_key&#x60; and still published, deletes that key, and a cached
+     * access token is discarded as well. Credentials using &#x60;private_key_jwt&#x60; always keep
+     * a key to sign with. Returns the &#x60;kid&#x60; of the key revoked, which without a
+     * &#x60;kid&#x60; in the request is the key Fireblocks was signing with. The public keys are at
+     * the &#x60;jwksUri&#x60; of the credentials: fetch them again, or register the new successor
+     * with your authorization server. Use &#x60;rotate_key&#x60; for a routine rotation, which
+     * keeps the replaced key published for 30 days. **Endpoint Permissions:** Owner, Admin,
+     * Non-Signing Admin.
+     *
+     * @param webhookOauthId The unique identifier of the OAuth credentials (required)
+     * @param revokeWebhookOauthKeyRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RevokeWebhookOauthKeyResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RevokeWebhookOauthKeyResponse>> revokeWebhookOauthKey(
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3375,14 +5032,16 @@ public class WebhooksV2Api {
                                     revokeWebhookOauthKeyRequestBuilder(
                                             webhookOauthId,
                                             revokeWebhookOauthKeyRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return revokeWebhookOauthKeyRequestBuilder(
                                                     webhookOauthId,
                                                     revokeWebhookOauthKeyRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3393,7 +5052,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3412,17 +5076,39 @@ public class WebhooksV2Api {
                                                     "revokeWebhookOauthKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RevokeWebhookOauthKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RevokeWebhookOauthKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RevokeWebhookOauthKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RevokeWebhookOauthKeyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RevokeWebhookOauthKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RevokeWebhookOauthKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3443,9 +5129,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder revokeWebhookOauthKeyRequestBuilder(
-            UUID webhookOauthId,
-            RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "revokeWebhookOauthKey", "webhookOauthId", webhookOauthId.toString());
@@ -3476,11 +5163,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Rotate the signing key of OAuth credentials Switches the OAuth credentials to their successor
      * key and generates a new successor, for credentials using &#x60;private_key_jwt&#x60;. Takes
@@ -3504,18 +5195,49 @@ public class WebhooksV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RotateWebhookOauthKeyResponse>> rotateWebhookOauthKey(
-            UUID webhookOauthId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return rotateWebhookOauthKey(webhookOauthId, idempotencyKey, null);
+    }
+
+    /**
+     * Rotate the signing key of OAuth credentials Switches the OAuth credentials to their successor
+     * key and generates a new successor, for credentials using &#x60;private_key_jwt&#x60;. Takes
+     * no body. The new signing key is one your authorization server already holds, since the
+     * successor is published from the start, so the switch causes no outage. The key replaced is no
+     * longer used to sign, but stays in the published set for 30 days and is then deleted. Rotating
+     * again within those 30 days is allowed: each key rotated out keeps its own 30 days, and any of
+     * them can be revoked by &#x60;kid&#x60;. The credentials can hold at most 5 keys in their
+     * signing algorithm at once, counting the active key, its successor and those rotated out; at
+     * that limit, revoke a rotated-out key (the error names the oldest) and rotate again. To stop
+     * trusting a key at once — after a leak — use &#x60;revoke_key&#x60; instead. Returns the
+     * &#x60;kid&#x60; of the key rotated out. The public keys are at the &#x60;jwksUri&#x60; of the
+     * credentials: fetch them again, or register the new successor with your authorization server,
+     * before the next rotation. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param webhookOauthId The unique identifier of the OAuth credentials (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RotateWebhookOauthKeyResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RotateWebhookOauthKeyResponse>> rotateWebhookOauthKey(
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     rotateWebhookOauthKeyRequestBuilder(
-                                            webhookOauthId, idempotencyKey))
+                                            webhookOauthId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return rotateWebhookOauthKeyRequestBuilder(
-                                                    webhookOauthId, idempotencyKey);
+                                                    webhookOauthId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3526,7 +5248,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3545,17 +5272,39 @@ public class WebhooksV2Api {
                                                     "rotateWebhookOauthKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RotateWebhookOauthKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RotateWebhookOauthKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RotateWebhookOauthKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RotateWebhookOauthKeyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RotateWebhookOauthKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RotateWebhookOauthKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3576,7 +5325,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder rotateWebhookOauthKeyRequestBuilder(
-            UUID webhookOauthId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "rotateWebhookOauthKey", "webhookOauthId", webhookOauthId.toString());
 
@@ -3598,11 +5350,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update webhook Update a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing
      * Admin.
@@ -3613,17 +5369,36 @@ public class WebhooksV2Api {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Webhook>> updateWebhook(
-            UpdateWebhookRequest updateWebhookRequest, UUID webhookId) {
+            @jakarta.annotation.Nonnull UpdateWebhookRequest updateWebhookRequest,
+            @jakarta.annotation.Nonnull UUID webhookId) {
+        return updateWebhook(updateWebhookRequest, webhookId, null);
+    }
+
+    /**
+     * Update webhook Update a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin.
+     *
+     * @param updateWebhookRequest (required)
+     * @param webhookId The unique identifier of the webhook (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Webhook&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Webhook>> updateWebhook(
+            @jakarta.annotation.Nonnull UpdateWebhookRequest updateWebhookRequest,
+            @jakarta.annotation.Nonnull UUID webhookId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateWebhookRequestBuilder(updateWebhookRequest, webhookId))
+                                    updateWebhookRequestBuilder(
+                                            updateWebhookRequest, webhookId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateWebhookRequestBuilder(
-                                                    updateWebhookRequest, webhookId);
+                                                    updateWebhookRequest, webhookId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3634,7 +5409,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3652,17 +5432,38 @@ public class WebhooksV2Api {
                                             getApiException("updateWebhook", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Webhook>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Webhook>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Webhook>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Webhook responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Webhook>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Webhook>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3680,7 +5481,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder updateWebhookRequestBuilder(
-            UpdateWebhookRequest updateWebhookRequest, UUID webhookId) throws ApiException {
+            @jakarta.annotation.Nonnull UpdateWebhookRequest updateWebhookRequest,
+            @jakarta.annotation.Nonnull UUID webhookId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateWebhook", "updateWebhookRequest", updateWebhookRequest);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -3707,11 +5511,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update a custom headers set Updates only the fields present in the request; anything omitted
      * is left as it is. &#x60;headers&#x60; is merged name by name rather than replaced: a header
@@ -3730,21 +5538,51 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> updateWebhookCustomHeaders(
-            UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest,
-            UUID webhookCustomHeadersId) {
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId) {
+        return updateWebhookCustomHeaders(
+                updateWebhookCustomHeadersRequest, webhookCustomHeadersId, null);
+    }
+
+    /**
+     * Update a custom headers set Updates only the fields present in the request; anything omitted
+     * is left as it is. &#x60;headers&#x60; is merged name by name rather than replaced: a header
+     * sent with a value is added or overwritten, a header sent as &#x60;null&#x60; is deleted, and
+     * a header you omit is left alone. The change applies to every webhook and OAuth credential set
+     * that uses the set. A change that would leave the set with no headers is refused with a
+     * &#x60;400&#x60; — delete the set instead. Where Fireblocks sends its own
+     * &#x60;Authorization&#x60; header, a custom &#x60;Authorization&#x60; header is not sent: on a
+     * webhook that has OAuth credentials attached (the OAuth bearer token), and on the token
+     * request of OAuth credentials that use &#x60;client_secret_basic&#x60;. **Endpoint
+     * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param updateWebhookCustomHeadersRequest (required)
+     * @param webhookCustomHeadersId The unique identifier of the custom headers set (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookCustomHeadersSet&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> updateWebhookCustomHeaders(
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateWebhookCustomHeadersRequestBuilder(
                                             updateWebhookCustomHeadersRequest,
-                                            webhookCustomHeadersId))
+                                            webhookCustomHeadersId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateWebhookCustomHeadersRequestBuilder(
                                                     updateWebhookCustomHeadersRequest,
-                                                    webhookCustomHeadersId);
+                                                    webhookCustomHeadersId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3755,7 +5593,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3775,17 +5618,39 @@ public class WebhooksV2Api {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookCustomHeadersSet>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookCustomHeadersSet>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookCustomHeadersSet>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookCustomHeadersSet responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookCustomHeadersSet>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookCustomHeadersSet>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3806,8 +5671,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder updateWebhookCustomHeadersRequestBuilder(
-            UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest,
-            UUID webhookCustomHeadersId)
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest,
+            @jakarta.annotation.Nonnull UUID webhookCustomHeadersId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateWebhookCustomHeaders",
@@ -3842,11 +5709,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update an mTLS configuration Renames a configuration, replaces its certificate, or both. Only
      * the fields present in the request are changed; anything omitted is left as it is, and a
@@ -3864,18 +5735,47 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookMtlsConfig>> updateWebhookMtlsConfig(
-            UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest, UUID webhookMtlsId) {
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nonnull UUID webhookMtlsId) {
+        return updateWebhookMtlsConfig(updateWebhookMtlsConfigRequest, webhookMtlsId, null);
+    }
+
+    /**
+     * Update an mTLS configuration Renames a configuration, replaces its certificate, or both. Only
+     * the fields present in the request are changed; anything omitted is left as it is, and a
+     * request with neither field is rejected with a &#x60;400&#x60;. Replacing
+     * &#x60;signedCert&#x60; switches every webhook and OAuth credentials set using this
+     * configuration over to the new certificate in one write, and the private key it was issued for
+     * is re-derived from the certificate. A replacement is rejected with a &#x60;400&#x60; when it
+     * is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or
+     * was not issued for a private key this workspace holds. Sending &#x60;name: null&#x60; removes
+     * the label. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param updateWebhookMtlsConfigRequest (required)
+     * @param webhookMtlsId The unique identifier of the mTLS configuration (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookMtlsConfig&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookMtlsConfig>> updateWebhookMtlsConfig(
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nonnull UUID webhookMtlsId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateWebhookMtlsConfigRequestBuilder(
-                                            updateWebhookMtlsConfigRequest, webhookMtlsId))
+                                            updateWebhookMtlsConfigRequest, webhookMtlsId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateWebhookMtlsConfigRequestBuilder(
-                                                    updateWebhookMtlsConfigRequest, webhookMtlsId);
+                                                    updateWebhookMtlsConfigRequest,
+                                                    webhookMtlsId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3886,7 +5786,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3905,17 +5810,39 @@ public class WebhooksV2Api {
                                                     "updateWebhookMtlsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookMtlsConfig>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookMtlsConfig>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookMtlsConfig>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookMtlsConfig responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookMtlsConfig>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookMtlsConfig>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3934,7 +5861,10 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder updateWebhookMtlsConfigRequestBuilder(
-            UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest, UUID webhookMtlsId)
+            @jakarta.annotation.Nonnull
+                    UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest,
+            @jakarta.annotation.Nonnull UUID webhookMtlsId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateWebhookMtlsConfig",
@@ -3965,11 +5895,15 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update OAuth credentials Updates only the fields present in the request; anything omitted is
      * left as it is. Sending &#x60;clientSecret&#x60; on its own rotates the secret for every
@@ -3994,18 +5928,52 @@ public class WebhooksV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WebhookOauthCredentials>> updateWebhookOauth(
-            UpdateWebhookOauthRequest updateWebhookOauthRequest, UUID webhookOauthId) {
+            @jakarta.annotation.Nonnull UpdateWebhookOauthRequest updateWebhookOauthRequest,
+            @jakarta.annotation.Nonnull UUID webhookOauthId) {
+        return updateWebhookOauth(updateWebhookOauthRequest, webhookOauthId, null);
+    }
+
+    /**
+     * Update OAuth credentials Updates only the fields present in the request; anything omitted is
+     * left as it is. Sending &#x60;clientSecret&#x60; on its own rotates the secret for every
+     * webhook using these credentials. &#x60;customJwtClaims&#x60; and &#x60;customBodyParams&#x60;
+     * are merged key by key rather than replaced: a key sent with a value is added or overwritten,
+     * a key sent with a &#x60;null&#x60; value is deleted, and a key you omit is left alone.
+     * Setting one of the two to &#x60;null&#x60; as a whole clears that map, which is the quick way
+     * to empty it without naming every key. There is no ambiguity between the two uses of
+     * &#x60;null&#x60; — one names an entry to delete, the other names the field. A claim cannot be
+     * set to JSON &#x60;null&#x60;, though, on this endpoint or on create, because &#x60;null&#x60;
+     * is spent on deletion. &#x60;webhookMtlsId&#x60; and &#x60;webhookCustomHeadersId&#x60; are
+     * scalars rather than maps, so &#x60;null&#x60; there does remove them.
+     * &#x60;webhookCustomHeadersId&#x60; points the credentials at a set of extra token request
+     * headers from &#x60;/v1/webhooks_settings/custom_headers&#x60;; under
+     * &#x60;client_secret_basic&#x60; Fireblocks sends its own &#x60;Authorization&#x60; header
+     * with the credentials, so a custom &#x60;Authorization&#x60; header in the set is not sent.
+     * **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @param updateWebhookOauthRequest (required)
+     * @param webhookOauthId The unique identifier of the OAuth credentials (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WebhookOauthCredentials&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WebhookOauthCredentials>> updateWebhookOauth(
+            @jakarta.annotation.Nonnull UpdateWebhookOauthRequest updateWebhookOauthRequest,
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateWebhookOauthRequestBuilder(
-                                            updateWebhookOauthRequest, webhookOauthId))
+                                            updateWebhookOauthRequest, webhookOauthId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateWebhookOauthRequestBuilder(
-                                                    updateWebhookOauthRequest, webhookOauthId);
+                                                    updateWebhookOauthRequest,
+                                                    webhookOauthId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4016,7 +5984,12 @@ public class WebhooksV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4035,17 +6008,39 @@ public class WebhooksV2Api {
                                                     "updateWebhookOauth", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WebhookOauthCredentials>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WebhookOauthCredentials>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WebhookOauthCredentials>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WebhookOauthCredentials responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WebhookOauthCredentials>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WebhookOauthCredentials>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4066,7 +6061,9 @@ public class WebhooksV2Api {
     }
 
     private HttpRequest.Builder updateWebhookOauthRequestBuilder(
-            UpdateWebhookOauthRequest updateWebhookOauthRequest, UUID webhookOauthId)
+            @jakarta.annotation.Nonnull UpdateWebhookOauthRequest updateWebhookOauthRequest,
+            @jakarta.annotation.Nonnull UUID webhookOauthId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateWebhookOauth", "updateWebhookOauthRequest", updateWebhookOauthRequest);
@@ -4096,6 +6093,9 @@ public class WebhooksV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

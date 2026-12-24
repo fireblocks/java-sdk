@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoSelectionConfigResponse {
     public static final String JSON_PROPERTY_CONFIGURED = "configured";
     @jakarta.annotation.Nullable private UtxoSelectionConfigEntry configured;
@@ -43,8 +43,7 @@ public class UtxoSelectionConfigResponse {
 
     @JsonCreator
     public UtxoSelectionConfigResponse(
-            @JsonProperty(value = JSON_PROPERTY_EFFECTIVE, required = true)
-                    EffectiveUtxoSelectionConfig effective) {
+            @JsonProperty(JSON_PROPERTY_EFFECTIVE) EffectiveUtxoSelectionConfig effective) {
         this.effective = effective;
     }
 
@@ -60,13 +59,13 @@ public class UtxoSelectionConfigResponse {
      * @return configured
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIGURED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UtxoSelectionConfigEntry getConfigured() {
         return configured;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIGURED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfigured(@jakarta.annotation.Nullable UtxoSelectionConfigEntry configured) {
         this.configured = configured;
@@ -84,13 +83,13 @@ public class UtxoSelectionConfigResponse {
      * @return effective
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public EffectiveUtxoSelectionConfig getEffective() {
         return effective;
     }
 
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEffective(@jakarta.annotation.Nonnull EffectiveUtxoSelectionConfig effective) {
         this.effective = effective;
@@ -130,10 +129,7 @@ public class UtxoSelectionConfigResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

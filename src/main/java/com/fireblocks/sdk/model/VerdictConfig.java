@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VerdictConfig {
     /** Verdict action */
     public enum ActionEnum {
@@ -95,8 +95,7 @@ public class VerdictConfig {
     public VerdictConfig() {}
 
     @JsonCreator
-    public VerdictConfig(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true) ActionEnum action) {
+    public VerdictConfig(@JsonProperty(JSON_PROPERTY_ACTION) ActionEnum action) {
         this.action = action;
     }
 
@@ -111,13 +110,13 @@ public class VerdictConfig {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull ActionEnum action) {
         this.action = action;
@@ -134,13 +133,13 @@ public class VerdictConfig {
      * @return approvers
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVERS)
+    @JsonProperty(value = JSON_PROPERTY_APPROVERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ApproversConfig getApprovers() {
         return approvers;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVERS)
+    @JsonProperty(value = JSON_PROPERTY_APPROVERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovers(@jakarta.annotation.Nullable ApproversConfig approvers) {
         this.approvers = approvers;
@@ -158,13 +157,13 @@ public class VerdictConfig {
      * @return designatedSigners
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESIGNATED_SIGNERS)
+    @JsonProperty(value = JSON_PROPERTY_DESIGNATED_SIGNERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DesignatedSignersConfig getDesignatedSigners() {
         return designatedSigners;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESIGNATED_SIGNERS)
+    @JsonProperty(value = JSON_PROPERTY_DESIGNATED_SIGNERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDesignatedSigners(
             @jakarta.annotation.Nullable DesignatedSignersConfig designatedSigners) {
@@ -209,10 +208,7 @@ public class VerdictConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -251,6 +247,7 @@ public class VerdictConfig {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

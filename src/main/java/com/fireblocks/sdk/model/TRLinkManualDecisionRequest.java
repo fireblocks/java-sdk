@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkManualDecisionRequest {
     public static final String JSON_PROPERTY_ACTION = "action";
     @jakarta.annotation.Nonnull private TRLinkManualDecisionAction action;
@@ -42,8 +42,7 @@ public class TRLinkManualDecisionRequest {
 
     @JsonCreator
     public TRLinkManualDecisionRequest(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TRLinkManualDecisionAction action) {
+            @JsonProperty(JSON_PROPERTY_ACTION) TRLinkManualDecisionAction action) {
         this.action = action;
     }
 
@@ -59,13 +58,13 @@ public class TRLinkManualDecisionRequest {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkManualDecisionAction getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TRLinkManualDecisionAction action) {
         this.action = action;
@@ -83,13 +82,13 @@ public class TRLinkManualDecisionRequest {
      * @return reason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReason(@jakarta.annotation.Nullable String reason) {
         this.reason = reason;
@@ -129,10 +128,7 @@ public class TRLinkManualDecisionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +167,7 @@ public class TRLinkManualDecisionRequest {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +178,7 @@ public class TRLinkManualDecisionRequest {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,

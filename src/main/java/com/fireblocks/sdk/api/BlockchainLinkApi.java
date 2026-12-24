@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -35,6 +36,8 @@ import com.fireblocks.sdk.model.GetTestWalletAddressResponse;
 import com.fireblocks.sdk.model.ListBlockchainsResponse2;
 import com.fireblocks.sdk.model.TriggerValidationFlowResponse;
 import com.fireblocks.sdk.model.UpdateBlockchainResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -45,6 +48,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -56,19 +60,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainLinkApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public BlockchainLinkApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public BlockchainLinkApi(ApiClient apiClient) {
@@ -91,11 +116,22 @@ public class BlockchainLinkApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -131,6 +167,61 @@ public class BlockchainLinkApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Activate a blockchain (triggers activation workflow) Starts the asynchronous activation
      * workflow for the blockchain identified by its ID, transitioning it towards the ACTIVATED
      * state.
@@ -143,18 +234,39 @@ public class BlockchainLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ActivateBlockchainResponse>> activateBlockchainLinkChain(
-            String blockchainId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return activateBlockchainLinkChain(blockchainId, idempotencyKey, null);
+    }
+
+    /**
+     * Activate a blockchain (triggers activation workflow) Starts the asynchronous activation
+     * workflow for the blockchain identified by its ID, transitioning it towards the ACTIVATED
+     * state.
+     *
+     * @param blockchainId Required blockchain ID to activate (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ActivateBlockchainResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ActivateBlockchainResponse>> activateBlockchainLinkChain(
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     activateBlockchainLinkChainRequestBuilder(
-                                            blockchainId, idempotencyKey))
+                                            blockchainId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return activateBlockchainLinkChainRequestBuilder(
-                                                    blockchainId, idempotencyKey);
+                                                    blockchainId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -165,7 +277,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -185,17 +302,39 @@ public class BlockchainLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ActivateBlockchainResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ActivateBlockchainResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ActivateBlockchainResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ActivateBlockchainResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ActivateBlockchainResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ActivateBlockchainResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -216,7 +355,10 @@ public class BlockchainLinkApi {
     }
 
     private HttpRequest.Builder activateBlockchainLinkChainRequestBuilder(
-            String blockchainId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "activateBlockchainLinkChain", "blockchainId", blockchainId);
 
@@ -237,11 +379,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new blockchain Registers a new tenant-managed blockchain from the supplied declared
      * properties. The blockchain starts in the CREATED state and must be activated separately
@@ -255,18 +401,41 @@ public class BlockchainLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateBlockchainResponse>> createBlockchainLinkChain(
-            CreateBlockchainRequest createBlockchainRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateBlockchainRequest createBlockchainRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createBlockchainLinkChain(createBlockchainRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new blockchain Registers a new tenant-managed blockchain from the supplied declared
+     * properties. The blockchain starts in the CREATED state and must be activated separately
+     * before it can be used.
+     *
+     * @param createBlockchainRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateBlockchainResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateBlockchainResponse>> createBlockchainLinkChain(
+            @jakarta.annotation.Nonnull CreateBlockchainRequest createBlockchainRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createBlockchainLinkChainRequestBuilder(
-                                            createBlockchainRequest, idempotencyKey))
+                                            createBlockchainRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createBlockchainLinkChainRequestBuilder(
-                                                    createBlockchainRequest, idempotencyKey);
+                                                    createBlockchainRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -277,7 +446,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -296,17 +470,39 @@ public class BlockchainLinkApi {
                                                     "createBlockchainLinkChain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateBlockchainResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateBlockchainResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateBlockchainResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateBlockchainResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateBlockchainResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateBlockchainResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -327,7 +523,9 @@ public class BlockchainLinkApi {
     }
 
     private HttpRequest.Builder createBlockchainLinkChainRequestBuilder(
-            CreateBlockchainRequest createBlockchainRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateBlockchainRequest createBlockchainRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createBlockchainLinkChain", "createBlockchainRequest", createBlockchainRequest);
@@ -355,11 +553,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a blockchain Permanently removes a blockchain identified by its ID. The blockchain
      * must not be in an active lifecycle state.
@@ -368,17 +570,32 @@ public class BlockchainLinkApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteBlockchainLinkChain(String blockchainId) {
+    public CompletableFuture<ApiResponse<Void>> deleteBlockchainLinkChain(
+            @jakarta.annotation.Nonnull String blockchainId) {
+        return deleteBlockchainLinkChain(blockchainId, null);
+    }
+
+    /**
+     * Delete a blockchain Permanently removes a blockchain identified by its ID. The blockchain
+     * must not be in an active lifecycle state.
+     *
+     * @param blockchainId tenant_id is extracted from JWT token context (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteBlockchainLinkChain(
+            @jakarta.annotation.Nonnull String blockchainId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteBlockchainLinkChainRequestBuilder(blockchainId))
+                                    deleteBlockchainLinkChainRequestBuilder(blockchainId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteBlockchainLinkChainRequestBuilder(
-                                                    blockchainId);
+                                                    blockchainId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -389,7 +606,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -407,11 +629,26 @@ public class BlockchainLinkApi {
                                             getApiException(
                                                     "deleteBlockchainLinkChain", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -425,7 +662,8 @@ public class BlockchainLinkApi {
         }
     }
 
-    private HttpRequest.Builder deleteBlockchainLinkChainRequestBuilder(String blockchainId)
+    private HttpRequest.Builder deleteBlockchainLinkChainRequestBuilder(
+            @jakarta.annotation.Nonnull String blockchainId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteBlockchainLinkChain", "blockchainId", blockchainId);
@@ -444,11 +682,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get tenant billing info Returns the tenant&#39;s blockchain activation limit and current
      * usage. tenant_id is derived from the JWT token context.
@@ -457,15 +699,29 @@ public class BlockchainLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetBillingInfoResponse>> getBlockchainLinkBillingInfo() {
+        return getBlockchainLinkBillingInfo(null);
+    }
+
+    /**
+     * Get tenant billing info Returns the tenant&#39;s blockchain activation limit and current
+     * usage. tenant_id is derived from the JWT token context.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetBillingInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetBillingInfoResponse>> getBlockchainLinkBillingInfo(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getBlockchainLinkBillingInfoRequestBuilder())
+                                    getBlockchainLinkBillingInfoRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getBlockchainLinkBillingInfoRequestBuilder();
+                                            return getBlockchainLinkBillingInfoRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -476,7 +732,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -496,17 +757,39 @@ public class BlockchainLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetBillingInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetBillingInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetBillingInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetBillingInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetBillingInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetBillingInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -526,7 +809,8 @@ public class BlockchainLinkApi {
         }
     }
 
-    private HttpRequest.Builder getBlockchainLinkBillingInfoRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getBlockchainLinkBillingInfoRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -540,11 +824,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a blockchain by ID Returns a single blockchain owned by the tenant, identified by its ID.
      *
@@ -554,17 +842,31 @@ public class BlockchainLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetBlockchainByIdResponse>> getBlockchainLinkChain(
-            String blockchainId) {
+            @jakarta.annotation.Nonnull String blockchainId) {
+        return getBlockchainLinkChain(blockchainId, null);
+    }
+
+    /**
+     * Get a blockchain by ID Returns a single blockchain owned by the tenant, identified by its ID.
+     *
+     * @param blockchainId ID of the blockchain to retrieve (supplied as a path parameter).
+     *     (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetBlockchainByIdResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetBlockchainByIdResponse>> getBlockchainLinkChain(
+            @jakarta.annotation.Nonnull String blockchainId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getBlockchainLinkChainRequestBuilder(blockchainId))
+                                    getBlockchainLinkChainRequestBuilder(blockchainId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getBlockchainLinkChainRequestBuilder(
-                                                    blockchainId);
+                                                    blockchainId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -575,7 +877,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -594,17 +901,39 @@ public class BlockchainLinkApi {
                                                     "getBlockchainLinkChain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetBlockchainByIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetBlockchainByIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetBlockchainByIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetBlockchainByIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetBlockchainByIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetBlockchainByIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -624,7 +953,8 @@ public class BlockchainLinkApi {
         }
     }
 
-    private HttpRequest.Builder getBlockchainLinkChainRequestBuilder(String blockchainId)
+    private HttpRequest.Builder getBlockchainLinkChainRequestBuilder(
+            @jakarta.annotation.Nonnull String blockchainId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getBlockchainLinkChain", "blockchainId", blockchainId);
@@ -643,11 +973,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the test wallet address Returns the Ethereum address derived from the configured external
      * wallet private key, used by the UI for test transfers. tenant_id is derived from the JWT
@@ -658,15 +992,30 @@ public class BlockchainLinkApi {
      */
     public CompletableFuture<ApiResponse<GetTestWalletAddressResponse>>
             getBlockchainLinkTestWalletAddress() {
+        return getBlockchainLinkTestWalletAddress(null);
+    }
+
+    /**
+     * Get the test wallet address Returns the Ethereum address derived from the configured external
+     * wallet private key, used by the UI for test transfers. tenant_id is derived from the JWT
+     * token context.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetTestWalletAddressResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetTestWalletAddressResponse>>
+            getBlockchainLinkTestWalletAddress(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getBlockchainLinkTestWalletAddressRequestBuilder())
+                                    getBlockchainLinkTestWalletAddressRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getBlockchainLinkTestWalletAddressRequestBuilder();
+                                            return getBlockchainLinkTestWalletAddressRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -677,7 +1026,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -697,17 +1051,39 @@ public class BlockchainLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetTestWalletAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetTestWalletAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetTestWalletAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetTestWalletAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetTestWalletAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetTestWalletAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -727,8 +1103,8 @@ public class BlockchainLinkApi {
         }
     }
 
-    private HttpRequest.Builder getBlockchainLinkTestWalletAddressRequestBuilder()
-            throws ApiException {
+    private HttpRequest.Builder getBlockchainLinkTestWalletAddressRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -742,11 +1118,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List blockchains with pagination and filtering Returns the tenant&#39;s blockchains,
      * paginated and filterable by state, network environment, and free-text search, with
@@ -759,23 +1139,66 @@ public class BlockchainLinkApi {
      * @param pageSize Maximum number of items per page. Default 20, clamped to [1, 1000].
      *     (optional, default to 20)
      * @param search Free-text search across chain and symbol name. (optional)
-     * @param status Include filter (repeated query params). (optional
+     * @param status Include filter (repeated query params). (optional)
      * @param blockchainEnv Filter by network. (optional)
      * @param sortBy Sort field. Default: createdAt. (optional)
      * @param order Sort order. Default: DESC. (optional, default to DESC)
-     * @param statusExclude Exclude filter (repeated query params). (optional
+     * @param statusExclude Exclude filter (repeated query params). (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;ListBlockchainsResponse2&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListBlockchainsResponse2>> listBlockchainLinkChains(
-            String pageCursor,
-            BigDecimal pageSize,
-            String search,
-            List<BlockchainStateFilter> status,
-            BlockchainEnvironment blockchainEnv,
-            BlockchainSortField sortBy,
-            String order,
-            List<BlockchainStateFilter> statusExclude) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> status,
+            @jakarta.annotation.Nullable BlockchainEnvironment blockchainEnv,
+            @jakarta.annotation.Nullable BlockchainSortField sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> statusExclude) {
+        return listBlockchainLinkChains(
+                pageCursor,
+                pageSize,
+                search,
+                status,
+                blockchainEnv,
+                sortBy,
+                order,
+                statusExclude,
+                null);
+    }
+
+    /**
+     * List blockchains with pagination and filtering Returns the tenant&#39;s blockchains,
+     * paginated and filterable by state, network environment, and free-text search, with
+     * configurable sorting.
+     *
+     * @param pageCursor tenant_id is extracted from JWT token context. Opaque cursor for the
+     *     requested page. Currently encodes the 1-based page number as a decimal string
+     *     (\&quot;1\&quot;, \&quot;2\&quot;, ...); treat as opaque on the client. Absent &#x3D;
+     *     first page. (optional)
+     * @param pageSize Maximum number of items per page. Default 20, clamped to [1, 1000].
+     *     (optional, default to 20)
+     * @param search Free-text search across chain and symbol name. (optional)
+     * @param status Include filter (repeated query params). (optional)
+     * @param blockchainEnv Filter by network. (optional)
+     * @param sortBy Sort field. Default: createdAt. (optional)
+     * @param order Sort order. Default: DESC. (optional, default to DESC)
+     * @param statusExclude Exclude filter (repeated query params). (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListBlockchainsResponse2&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListBlockchainsResponse2>> listBlockchainLinkChains(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> status,
+            @jakarta.annotation.Nullable BlockchainEnvironment blockchainEnv,
+            @jakarta.annotation.Nullable BlockchainSortField sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> statusExclude,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -788,7 +1211,8 @@ public class BlockchainLinkApi {
                                             blockchainEnv,
                                             sortBy,
                                             order,
-                                            statusExclude))
+                                            statusExclude,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -800,7 +1224,8 @@ public class BlockchainLinkApi {
                                                     blockchainEnv,
                                                     sortBy,
                                                     order,
-                                                    statusExclude);
+                                                    statusExclude,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -811,7 +1236,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -830,17 +1260,39 @@ public class BlockchainLinkApi {
                                                     "listBlockchainLinkChains", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListBlockchainsResponse2>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListBlockchainsResponse2>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListBlockchainsResponse2>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListBlockchainsResponse2 responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListBlockchainsResponse2>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListBlockchainsResponse2>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -861,14 +1313,15 @@ public class BlockchainLinkApi {
     }
 
     private HttpRequest.Builder listBlockchainLinkChainsRequestBuilder(
-            String pageCursor,
-            BigDecimal pageSize,
-            String search,
-            List<BlockchainStateFilter> status,
-            BlockchainEnvironment blockchainEnv,
-            BlockchainSortField sortBy,
-            String order,
-            List<BlockchainStateFilter> statusExclude)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> status,
+            @jakarta.annotation.Nullable BlockchainEnvironment blockchainEnv,
+            @jakarta.annotation.Nullable BlockchainSortField sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<BlockchainStateFilter> statusExclude,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -914,11 +1367,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Trigger validation workflow Starts the asynchronous validation workflow for a blockchain and
      * its associated validation session.
@@ -931,18 +1388,40 @@ public class BlockchainLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TriggerValidationFlowResponse>>
-            triggerBlockchainLinkValidation(UUID blockchainId, String idempotencyKey) {
+            triggerBlockchainLinkValidation(
+                    @jakarta.annotation.Nonnull UUID blockchainId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return triggerBlockchainLinkValidation(blockchainId, idempotencyKey, null);
+    }
+
+    /**
+     * Trigger validation workflow Starts the asynchronous validation workflow for a blockchain and
+     * its associated validation session.
+     *
+     * @param blockchainId ID of the blockchain to validate. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TriggerValidationFlowResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TriggerValidationFlowResponse>>
+            triggerBlockchainLinkValidation(
+                    @jakarta.annotation.Nonnull UUID blockchainId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     triggerBlockchainLinkValidationRequestBuilder(
-                                            blockchainId, idempotencyKey))
+                                            blockchainId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return triggerBlockchainLinkValidationRequestBuilder(
-                                                    blockchainId, idempotencyKey);
+                                                    blockchainId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -953,7 +1432,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -973,17 +1457,39 @@ public class BlockchainLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TriggerValidationFlowResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TriggerValidationFlowResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TriggerValidationFlowResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TriggerValidationFlowResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TriggerValidationFlowResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TriggerValidationFlowResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1004,7 +1510,10 @@ public class BlockchainLinkApi {
     }
 
     private HttpRequest.Builder triggerBlockchainLinkValidationRequestBuilder(
-            UUID blockchainId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull UUID blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "triggerBlockchainLinkValidation", "blockchainId", blockchainId.toString());
 
@@ -1025,11 +1534,15 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update a blockchain Updates the declared properties of an existing blockchain identified by
      * its ID. Only the fields supplied in the request are modified.
@@ -1043,9 +1556,31 @@ public class BlockchainLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UpdateBlockchainResponse>> updateBlockchainLinkChain(
-            BlockchainDeclaredProperties blockchainDeclaredProperties,
-            String blockchainId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull BlockchainDeclaredProperties blockchainDeclaredProperties,
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateBlockchainLinkChain(
+                blockchainDeclaredProperties, blockchainId, idempotencyKey, null);
+    }
+
+    /**
+     * Update a blockchain Updates the declared properties of an existing blockchain identified by
+     * its ID. Only the fields supplied in the request are modified.
+     *
+     * @param blockchainDeclaredProperties (required)
+     * @param blockchainId ID of the blockchain to update (supplied as a path parameter). (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UpdateBlockchainResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UpdateBlockchainResponse>> updateBlockchainLinkChain(
+            @jakarta.annotation.Nonnull BlockchainDeclaredProperties blockchainDeclaredProperties,
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1053,14 +1588,16 @@ public class BlockchainLinkApi {
                                     updateBlockchainLinkChainRequestBuilder(
                                             blockchainDeclaredProperties,
                                             blockchainId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateBlockchainLinkChainRequestBuilder(
                                                     blockchainDeclaredProperties,
                                                     blockchainId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1071,7 +1608,12 @@ public class BlockchainLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1090,17 +1632,39 @@ public class BlockchainLinkApi {
                                                     "updateBlockchainLinkChain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UpdateBlockchainResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UpdateBlockchainResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UpdateBlockchainResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UpdateBlockchainResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UpdateBlockchainResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UpdateBlockchainResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1121,9 +1685,10 @@ public class BlockchainLinkApi {
     }
 
     private HttpRequest.Builder updateBlockchainLinkChainRequestBuilder(
-            BlockchainDeclaredProperties blockchainDeclaredProperties,
-            String blockchainId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull BlockchainDeclaredProperties blockchainDeclaredProperties,
+            @jakarta.annotation.Nonnull String blockchainId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateBlockchainLinkChain",
@@ -1157,6 +1722,9 @@ public class BlockchainLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

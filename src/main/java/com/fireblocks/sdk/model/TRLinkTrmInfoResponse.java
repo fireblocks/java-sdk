@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Travel Rule Message information */
 @JsonPropertyOrder({
@@ -40,19 +43,19 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkTrmInfoResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
 
     public static final String JSON_PROPERTY_VERSION = "version";
-    @jakarta.annotation.Nullable private String version;
+    private JsonNullable<String> version = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STATUS = "status";
-    @jakarta.annotation.Nullable private TRLinkTrmStatus status;
+    private JsonNullable<TRLinkTrmStatus> status = JsonNullable.<TRLinkTrmStatus>undefined();
 
     public static final String JSON_PROPERTY_REASON = "reason";
-    @jakarta.annotation.Nullable private String reason;
+    private JsonNullable<String> reason = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
     @jakarta.annotation.Nonnull private String externalId;
@@ -70,10 +73,10 @@ public class TRLinkTrmInfoResponse {
     @jakarta.annotation.Nonnull private TRLinkTrmDirection direction;
 
     public static final String JSON_PROPERTY_ORIGINATOR_VASP_ID = "originatorVaspId";
-    @jakarta.annotation.Nullable private String originatorVaspId;
+    private JsonNullable<String> originatorVaspId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BENEFICIARY_VASP_ID = "beneficiaryVaspId";
-    @jakarta.annotation.Nullable private String beneficiaryVaspId;
+    private JsonNullable<String> beneficiaryVaspId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TXN_INFO = "txnInfo";
     @jakarta.annotation.Nonnull private TRLinkTxnInfo txnInfo;
@@ -88,15 +91,13 @@ public class TRLinkTrmInfoResponse {
 
     @JsonCreator
     public TRLinkTrmInfoResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true) String externalId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) TRLinkAsset asset,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = true)
-                    TRLinkTrmDirection direction,
-            @JsonProperty(value = JSON_PROPERTY_TXN_INFO, required = true) TRLinkTxnInfo txnInfo,
-            @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
-                    TRLinkIvmsResponse ivms101) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_EXTERNAL_ID) String externalId,
+            @JsonProperty(JSON_PROPERTY_ASSET) TRLinkAsset asset,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_DIRECTION) TRLinkTrmDirection direction,
+            @JsonProperty(JSON_PROPERTY_TXN_INFO) TRLinkTxnInfo txnInfo,
+            @JsonProperty(JSON_PROPERTY_IVMS101) TRLinkIvmsResponse ivms101) {
         this.id = id;
         this.externalId = externalId;
         this.asset = asset;
@@ -117,20 +118,20 @@ public class TRLinkTrmInfoResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
     }
 
     public TRLinkTrmInfoResponse version(@jakarta.annotation.Nullable String version) {
-        this.version = version;
+        this.version = JsonNullable.<String>of(version);
         return this;
     }
 
@@ -140,20 +141,28 @@ public class TRLinkTrmInfoResponse {
      * @return version
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERSION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getVersion() {
+        return version.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getVersion_JsonNullable() {
         return version;
     }
 
     @JsonProperty(JSON_PROPERTY_VERSION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setVersion(@jakarta.annotation.Nullable String version) {
+    public void setVersion_JsonNullable(JsonNullable<String> version) {
         this.version = version;
     }
 
+    public void setVersion(@jakarta.annotation.Nullable String version) {
+        this.version = JsonNullable.<String>of(version);
+    }
+
     public TRLinkTrmInfoResponse status(@jakarta.annotation.Nullable TRLinkTrmStatus status) {
-        this.status = status;
+        this.status = JsonNullable.<TRLinkTrmStatus>of(status);
         return this;
     }
 
@@ -163,20 +172,28 @@ public class TRLinkTrmInfoResponse {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public TRLinkTrmStatus getStatus() {
+        return status.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<TRLinkTrmStatus> getStatus_JsonNullable() {
         return status;
     }
 
     @JsonProperty(JSON_PROPERTY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setStatus(@jakarta.annotation.Nullable TRLinkTrmStatus status) {
+    public void setStatus_JsonNullable(JsonNullable<TRLinkTrmStatus> status) {
         this.status = status;
     }
 
+    public void setStatus(@jakarta.annotation.Nullable TRLinkTrmStatus status) {
+        this.status = JsonNullable.<TRLinkTrmStatus>of(status);
+    }
+
     public TRLinkTrmInfoResponse reason(@jakarta.annotation.Nullable String reason) {
-        this.reason = reason;
+        this.reason = JsonNullable.<String>of(reason);
         return this;
     }
 
@@ -186,16 +203,24 @@ public class TRLinkTrmInfoResponse {
      * @return reason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getReason() {
+        return reason.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getReason_JsonNullable() {
         return reason;
     }
 
     @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setReason(@jakarta.annotation.Nullable String reason) {
+    public void setReason_JsonNullable(JsonNullable<String> reason) {
         this.reason = reason;
+    }
+
+    public void setReason(@jakarta.annotation.Nullable String reason) {
+        this.reason = JsonNullable.<String>of(reason);
     }
 
     public TRLinkTrmInfoResponse externalId(@jakarta.annotation.Nonnull String externalId) {
@@ -209,13 +234,13 @@ public class TRLinkTrmInfoResponse {
      * @return externalId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExternalId(@jakarta.annotation.Nonnull String externalId) {
         this.externalId = externalId;
@@ -232,13 +257,13 @@ public class TRLinkTrmInfoResponse {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkAsset getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull TRLinkAsset asset) {
         this.asset = asset;
@@ -255,13 +280,13 @@ public class TRLinkTrmInfoResponse {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -278,13 +303,13 @@ public class TRLinkTrmInfoResponse {
      * @return fiatValue
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FIAT_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_FIAT_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkFiatValue getFiatValue() {
         return fiatValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIAT_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_FIAT_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFiatValue(@jakarta.annotation.Nullable TRLinkFiatValue fiatValue) {
         this.fiatValue = fiatValue;
@@ -302,13 +327,13 @@ public class TRLinkTrmInfoResponse {
      * @return direction
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkTrmDirection getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDirection(@jakarta.annotation.Nonnull TRLinkTrmDirection direction) {
         this.direction = direction;
@@ -316,7 +341,7 @@ public class TRLinkTrmInfoResponse {
 
     public TRLinkTrmInfoResponse originatorVaspId(
             @jakarta.annotation.Nullable String originatorVaspId) {
-        this.originatorVaspId = originatorVaspId;
+        this.originatorVaspId = JsonNullable.<String>of(originatorVaspId);
         return this;
     }
 
@@ -326,21 +351,29 @@ public class TRLinkTrmInfoResponse {
      * @return originatorVaspId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getOriginatorVaspId() {
+        return originatorVaspId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_VASP_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getOriginatorVaspId_JsonNullable() {
         return originatorVaspId;
     }
 
     @JsonProperty(JSON_PROPERTY_ORIGINATOR_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOriginatorVaspId(@jakarta.annotation.Nullable String originatorVaspId) {
+    public void setOriginatorVaspId_JsonNullable(JsonNullable<String> originatorVaspId) {
         this.originatorVaspId = originatorVaspId;
+    }
+
+    public void setOriginatorVaspId(@jakarta.annotation.Nullable String originatorVaspId) {
+        this.originatorVaspId = JsonNullable.<String>of(originatorVaspId);
     }
 
     public TRLinkTrmInfoResponse beneficiaryVaspId(
             @jakarta.annotation.Nullable String beneficiaryVaspId) {
-        this.beneficiaryVaspId = beneficiaryVaspId;
+        this.beneficiaryVaspId = JsonNullable.<String>of(beneficiaryVaspId);
         return this;
     }
 
@@ -350,16 +383,24 @@ public class TRLinkTrmInfoResponse {
      * @return beneficiaryVaspId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBeneficiaryVaspId() {
+        return beneficiaryVaspId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_VASP_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBeneficiaryVaspId_JsonNullable() {
         return beneficiaryVaspId;
     }
 
     @JsonProperty(JSON_PROPERTY_BENEFICIARY_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBeneficiaryVaspId(@jakarta.annotation.Nullable String beneficiaryVaspId) {
+    public void setBeneficiaryVaspId_JsonNullable(JsonNullable<String> beneficiaryVaspId) {
         this.beneficiaryVaspId = beneficiaryVaspId;
+    }
+
+    public void setBeneficiaryVaspId(@jakarta.annotation.Nullable String beneficiaryVaspId) {
+        this.beneficiaryVaspId = JsonNullable.<String>of(beneficiaryVaspId);
     }
 
     public TRLinkTrmInfoResponse txnInfo(@jakarta.annotation.Nonnull TRLinkTxnInfo txnInfo) {
@@ -373,13 +414,13 @@ public class TRLinkTrmInfoResponse {
      * @return txnInfo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TXN_INFO)
+    @JsonProperty(value = JSON_PROPERTY_TXN_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkTxnInfo getTxnInfo() {
         return txnInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_TXN_INFO)
+    @JsonProperty(value = JSON_PROPERTY_TXN_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxnInfo(@jakarta.annotation.Nonnull TRLinkTxnInfo txnInfo) {
         this.txnInfo = txnInfo;
@@ -396,13 +437,13 @@ public class TRLinkTrmInfoResponse {
      * @return ivms101
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkIvmsResponse getIvms101() {
         return ivms101;
     }
 
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIvms101(@jakarta.annotation.Nonnull TRLinkIvmsResponse ivms101) {
         this.ivms101 = ivms101;
@@ -420,13 +461,13 @@ public class TRLinkTrmInfoResponse {
      * @return providerData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_DATA)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkProviderData getProviderData() {
         return providerData;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_DATA)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderData(@jakarta.annotation.Nullable TRLinkProviderData providerData) {
         this.providerData = providerData;
@@ -443,38 +484,54 @@ public class TRLinkTrmInfoResponse {
         }
         TRLinkTrmInfoResponse trLinkTrmInfoResponse = (TRLinkTrmInfoResponse) o;
         return Objects.equals(this.id, trLinkTrmInfoResponse.id)
-                && Objects.equals(this.version, trLinkTrmInfoResponse.version)
-                && Objects.equals(this.status, trLinkTrmInfoResponse.status)
-                && Objects.equals(this.reason, trLinkTrmInfoResponse.reason)
+                && equalsNullable(this.version, trLinkTrmInfoResponse.version)
+                && equalsNullable(this.status, trLinkTrmInfoResponse.status)
+                && equalsNullable(this.reason, trLinkTrmInfoResponse.reason)
                 && Objects.equals(this.externalId, trLinkTrmInfoResponse.externalId)
                 && Objects.equals(this.asset, trLinkTrmInfoResponse.asset)
                 && Objects.equals(this.amount, trLinkTrmInfoResponse.amount)
                 && Objects.equals(this.fiatValue, trLinkTrmInfoResponse.fiatValue)
                 && Objects.equals(this.direction, trLinkTrmInfoResponse.direction)
-                && Objects.equals(this.originatorVaspId, trLinkTrmInfoResponse.originatorVaspId)
-                && Objects.equals(this.beneficiaryVaspId, trLinkTrmInfoResponse.beneficiaryVaspId)
+                && equalsNullable(this.originatorVaspId, trLinkTrmInfoResponse.originatorVaspId)
+                && equalsNullable(this.beneficiaryVaspId, trLinkTrmInfoResponse.beneficiaryVaspId)
                 && Objects.equals(this.txnInfo, trLinkTrmInfoResponse.txnInfo)
                 && Objects.equals(this.ivms101, trLinkTrmInfoResponse.ivms101)
                 && Objects.equals(this.providerData, trLinkTrmInfoResponse.providerData);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
                 id,
-                version,
-                status,
-                reason,
+                hashCodeNullable(version),
+                hashCodeNullable(status),
+                hashCodeNullable(reason),
                 externalId,
                 asset,
                 amount,
                 fiatValue,
                 direction,
-                originatorVaspId,
-                beneficiaryVaspId,
+                hashCodeNullable(originatorVaspId),
+                hashCodeNullable(beneficiaryVaspId),
                 txnInfo,
                 ivms101,
                 providerData);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -506,10 +563,7 @@ public class TRLinkTrmInfoResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -548,14 +602,18 @@ public class TRLinkTrmInfoResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `version` to the URL query string
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,
@@ -566,6 +624,7 @@ public class TRLinkTrmInfoResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -576,6 +635,7 @@ public class TRLinkTrmInfoResponse {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -586,6 +646,7 @@ public class TRLinkTrmInfoResponse {
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,
@@ -601,6 +662,7 @@ public class TRLinkTrmInfoResponse {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -616,6 +678,7 @@ public class TRLinkTrmInfoResponse {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -626,6 +689,7 @@ public class TRLinkTrmInfoResponse {
         if (getOriginatorVaspId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginatorVaspId%s=%s",
                             prefix,
                             suffix,
@@ -636,6 +700,7 @@ public class TRLinkTrmInfoResponse {
         if (getBeneficiaryVaspId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVaspId%s=%s",
                             prefix,
                             suffix,

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainExplorer {
     public static final String JSON_PROPERTY_BASE = "base";
     @jakarta.annotation.Nonnull private String base;
@@ -47,8 +47,7 @@ public class BlockchainExplorer {
     public BlockchainExplorer() {}
 
     @JsonCreator
-    public BlockchainExplorer(
-            @JsonProperty(value = JSON_PROPERTY_BASE, required = true) String base) {
+    public BlockchainExplorer(@JsonProperty(JSON_PROPERTY_BASE) String base) {
         this.base = base;
     }
 
@@ -63,13 +62,13 @@ public class BlockchainExplorer {
      * @return base
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE)
+    @JsonProperty(value = JSON_PROPERTY_BASE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBase() {
         return base;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE)
+    @JsonProperty(value = JSON_PROPERTY_BASE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBase(@jakarta.annotation.Nonnull String base) {
         this.base = base;
@@ -86,13 +85,13 @@ public class BlockchainExplorer {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -109,13 +108,13 @@ public class BlockchainExplorer {
      * @return tx
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX)
+    @JsonProperty(value = JSON_PROPERTY_TX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTx() {
         return tx;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX)
+    @JsonProperty(value = JSON_PROPERTY_TX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTx(@jakarta.annotation.Nullable String tx) {
         this.tx = tx;
@@ -132,13 +131,13 @@ public class BlockchainExplorer {
      * @return token
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getToken() {
         return token;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setToken(@jakarta.annotation.Nullable String token) {
         this.token = token;
@@ -182,10 +181,7 @@ public class BlockchainExplorer {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -224,6 +220,7 @@ public class BlockchainExplorer {
         if (getBase() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbase%s=%s",
                             prefix,
                             suffix,
@@ -234,6 +231,7 @@ public class BlockchainExplorer {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -244,14 +242,18 @@ public class BlockchainExplorer {
         if (getTx() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stx%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTx()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getTx()))));
         }
 
         // add `token` to the URL query string
         if (getToken() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stoken%s=%s",
                             prefix,
                             suffix,

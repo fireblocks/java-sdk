@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAccount {
     public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
     @jakarta.annotation.Nonnull private String accountId;
@@ -40,8 +40,8 @@ public class EmbeddedWalletAccount {
 
     @JsonCreator
     public EmbeddedWalletAccount(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId,
-            @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true) String walletId) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId,
+            @JsonProperty(JSON_PROPERTY_WALLET_ID) String walletId) {
         this.accountId = accountId;
         this.walletId = walletId;
     }
@@ -57,13 +57,13 @@ public class EmbeddedWalletAccount {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -80,13 +80,13 @@ public class EmbeddedWalletAccount {
      * @return walletId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWalletId() {
         return walletId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWalletId(@jakarta.annotation.Nonnull String walletId) {
         this.walletId = walletId;
@@ -126,10 +126,7 @@ public class EmbeddedWalletAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class EmbeddedWalletAccount {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class EmbeddedWalletAccount {
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,

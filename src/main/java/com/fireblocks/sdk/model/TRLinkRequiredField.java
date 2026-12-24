@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkRequiredField.JSON_PROPERTY_TYPE, TRLinkRequiredField.JSON_PROPERTY_PATH})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRequiredField {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private String type;
@@ -37,8 +37,8 @@ public class TRLinkRequiredField {
 
     @JsonCreator
     public TRLinkRequiredField(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type,
-            @JsonProperty(value = JSON_PROPERTY_PATH, required = true) String path) {
+            @JsonProperty(JSON_PROPERTY_TYPE) String type,
+            @JsonProperty(JSON_PROPERTY_PATH) String path) {
         this.type = type;
         this.path = path;
     }
@@ -54,13 +54,13 @@ public class TRLinkRequiredField {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -77,13 +77,13 @@ public class TRLinkRequiredField {
      * @return path
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PATH)
+    @JsonProperty(value = JSON_PROPERTY_PATH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPath() {
         return path;
     }
 
-    @JsonProperty(JSON_PROPERTY_PATH)
+    @JsonProperty(value = JSON_PROPERTY_PATH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPath(@jakarta.annotation.Nonnull String path) {
         this.path = path;
@@ -123,10 +123,7 @@ public class TRLinkRequiredField {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -165,6 +162,7 @@ public class TRLinkRequiredField {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -175,6 +173,7 @@ public class TRLinkRequiredField {
         if (getPath() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spath%s=%s",
                             prefix,
                             suffix,

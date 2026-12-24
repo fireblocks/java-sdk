@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Request to create a Travel Rule Message with IVMS101 PII data */
 @JsonPropertyOrder({
@@ -41,46 +44,46 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkCreateTrmRequest {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
-    @jakarta.annotation.Nullable private String assetId;
+    private JsonNullable<String> assetId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_AMOUNT = "amount";
-    @jakarta.annotation.Nullable private String amount;
+    private JsonNullable<String> amount = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_AMOUNT_U_S_D = "amountUSD";
-    @jakarta.annotation.Nullable private String amountUSD;
+    private JsonNullable<String> amountUSD = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SOURCE = "source";
     @jakarta.annotation.Nullable private TRLinkSourceTransferPeerPath source;
 
     public static final String JSON_PROPERTY_SRC_ADDRESS = "srcAddress";
-    @jakarta.annotation.Nullable private String srcAddress;
+    private JsonNullable<String> srcAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DESTINATION = "destination";
     @jakarta.annotation.Nullable private TRLinkDestinationTransferPeerPath destination;
 
     public static final String JSON_PROPERTY_DEST_ADDRESS = "destAddress";
-    @jakarta.annotation.Nullable private String destAddress;
+    private JsonNullable<String> destAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DEST_TAG = "destTag";
-    @jakarta.annotation.Nullable private String destTag;
+    private JsonNullable<String> destTag = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TX_ID = "txId";
-    @jakarta.annotation.Nullable private UUID txId;
+    private JsonNullable<UUID> txId = JsonNullable.<UUID>undefined();
 
     public static final String JSON_PROPERTY_TX_HASH = "txHash";
-    @jakarta.annotation.Nullable private String txHash;
+    private JsonNullable<String> txHash = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DIRECTION = "direction";
     @jakarta.annotation.Nullable private TRLinkTransactionDirection direction;
 
     public static final String JSON_PROPERTY_ORIGINATOR_VASP_ID = "originatorVaspId";
-    @jakarta.annotation.Nullable private String originatorVaspId;
+    private JsonNullable<String> originatorVaspId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BENEFICIARY_VASP_ID = "beneficiaryVaspId";
-    @jakarta.annotation.Nullable private String beneficiaryVaspId;
+    private JsonNullable<String> beneficiaryVaspId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_IVMS101 = "ivms101";
     @jakarta.annotation.Nonnull private TRLinkIvms ivms101;
@@ -88,13 +91,12 @@ public class TRLinkCreateTrmRequest {
     public TRLinkCreateTrmRequest() {}
 
     @JsonCreator
-    public TRLinkCreateTrmRequest(
-            @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true) TRLinkIvms ivms101) {
+    public TRLinkCreateTrmRequest(@JsonProperty(JSON_PROPERTY_IVMS101) TRLinkIvms ivms101) {
         this.ivms101 = ivms101;
     }
 
     public TRLinkCreateTrmRequest assetId(@jakarta.annotation.Nullable String assetId) {
-        this.assetId = assetId;
+        this.assetId = JsonNullable.<String>of(assetId);
         return this;
     }
 
@@ -104,20 +106,28 @@ public class TRLinkCreateTrmRequest {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAssetId() {
+        return assetId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAssetId_JsonNullable() {
         return assetId;
     }
 
     @JsonProperty(JSON_PROPERTY_ASSET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAssetId(@jakarta.annotation.Nullable String assetId) {
+    public void setAssetId_JsonNullable(JsonNullable<String> assetId) {
         this.assetId = assetId;
     }
 
+    public void setAssetId(@jakarta.annotation.Nullable String assetId) {
+        this.assetId = JsonNullable.<String>of(assetId);
+    }
+
     public TRLinkCreateTrmRequest amount(@jakarta.annotation.Nullable String amount) {
-        this.amount = amount;
+        this.amount = JsonNullable.<String>of(amount);
         return this;
     }
 
@@ -127,20 +137,28 @@ public class TRLinkCreateTrmRequest {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAmount() {
+        return amount.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAmount_JsonNullable() {
         return amount;
     }
 
     @JsonProperty(JSON_PROPERTY_AMOUNT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAmount(@jakarta.annotation.Nullable String amount) {
+    public void setAmount_JsonNullable(JsonNullable<String> amount) {
         this.amount = amount;
     }
 
+    public void setAmount(@jakarta.annotation.Nullable String amount) {
+        this.amount = JsonNullable.<String>of(amount);
+    }
+
     public TRLinkCreateTrmRequest amountUSD(@jakarta.annotation.Nullable String amountUSD) {
-        this.amountUSD = amountUSD;
+        this.amountUSD = JsonNullable.<String>of(amountUSD);
         return this;
     }
 
@@ -150,16 +168,24 @@ public class TRLinkCreateTrmRequest {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAmountUSD() {
+        return amountUSD.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAmountUSD_JsonNullable() {
         return amountUSD;
     }
 
     @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAmountUSD(@jakarta.annotation.Nullable String amountUSD) {
+    public void setAmountUSD_JsonNullable(JsonNullable<String> amountUSD) {
         this.amountUSD = amountUSD;
+    }
+
+    public void setAmountUSD(@jakarta.annotation.Nullable String amountUSD) {
+        this.amountUSD = JsonNullable.<String>of(amountUSD);
     }
 
     public TRLinkCreateTrmRequest source(
@@ -174,20 +200,20 @@ public class TRLinkCreateTrmRequest {
      * @return source
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkSourceTransferPeerPath getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSource(@jakarta.annotation.Nullable TRLinkSourceTransferPeerPath source) {
         this.source = source;
     }
 
     public TRLinkCreateTrmRequest srcAddress(@jakarta.annotation.Nullable String srcAddress) {
-        this.srcAddress = srcAddress;
+        this.srcAddress = JsonNullable.<String>of(srcAddress);
         return this;
     }
 
@@ -197,16 +223,24 @@ public class TRLinkCreateTrmRequest {
      * @return srcAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSrcAddress() {
+        return srcAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SRC_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSrcAddress_JsonNullable() {
         return srcAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_SRC_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSrcAddress(@jakarta.annotation.Nullable String srcAddress) {
+    public void setSrcAddress_JsonNullable(JsonNullable<String> srcAddress) {
         this.srcAddress = srcAddress;
+    }
+
+    public void setSrcAddress(@jakarta.annotation.Nullable String srcAddress) {
+        this.srcAddress = JsonNullable.<String>of(srcAddress);
     }
 
     public TRLinkCreateTrmRequest destination(
@@ -221,13 +255,13 @@ public class TRLinkCreateTrmRequest {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkDestinationTransferPeerPath getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(
             @jakarta.annotation.Nullable TRLinkDestinationTransferPeerPath destination) {
@@ -235,7 +269,7 @@ public class TRLinkCreateTrmRequest {
     }
 
     public TRLinkCreateTrmRequest destAddress(@jakarta.annotation.Nullable String destAddress) {
-        this.destAddress = destAddress;
+        this.destAddress = JsonNullable.<String>of(destAddress);
         return this;
     }
 
@@ -245,20 +279,28 @@ public class TRLinkCreateTrmRequest {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestAddress() {
+        return destAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestAddress_JsonNullable() {
         return destAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
+    public void setDestAddress_JsonNullable(JsonNullable<String> destAddress) {
         this.destAddress = destAddress;
     }
 
+    public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
+        this.destAddress = JsonNullable.<String>of(destAddress);
+    }
+
     public TRLinkCreateTrmRequest destTag(@jakarta.annotation.Nullable String destTag) {
-        this.destTag = destTag;
+        this.destTag = JsonNullable.<String>of(destTag);
         return this;
     }
 
@@ -268,20 +310,28 @@ public class TRLinkCreateTrmRequest {
      * @return destTag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TAG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestTag() {
+        return destTag.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_TAG, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestTag_JsonNullable() {
         return destTag;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_TAG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestTag(@jakarta.annotation.Nullable String destTag) {
+    public void setDestTag_JsonNullable(JsonNullable<String> destTag) {
         this.destTag = destTag;
     }
 
+    public void setDestTag(@jakarta.annotation.Nullable String destTag) {
+        this.destTag = JsonNullable.<String>of(destTag);
+    }
+
     public TRLinkCreateTrmRequest txId(@jakarta.annotation.Nullable UUID txId) {
-        this.txId = txId;
+        this.txId = JsonNullable.<UUID>of(txId);
         return this;
     }
 
@@ -291,20 +341,28 @@ public class TRLinkCreateTrmRequest {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public UUID getTxId() {
+        return txId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<UUID> getTxId_JsonNullable() {
         return txId;
     }
 
     @JsonProperty(JSON_PROPERTY_TX_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTxId(@jakarta.annotation.Nullable UUID txId) {
+    public void setTxId_JsonNullable(JsonNullable<UUID> txId) {
         this.txId = txId;
     }
 
+    public void setTxId(@jakarta.annotation.Nullable UUID txId) {
+        this.txId = JsonNullable.<UUID>of(txId);
+    }
+
     public TRLinkCreateTrmRequest txHash(@jakarta.annotation.Nullable String txHash) {
-        this.txHash = txHash;
+        this.txHash = JsonNullable.<String>of(txHash);
         return this;
     }
 
@@ -314,16 +372,24 @@ public class TRLinkCreateTrmRequest {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTxHash() {
+        return txHash.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTxHash_JsonNullable() {
         return txHash;
     }
 
     @JsonProperty(JSON_PROPERTY_TX_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTxHash(@jakarta.annotation.Nullable String txHash) {
+    public void setTxHash_JsonNullable(JsonNullable<String> txHash) {
         this.txHash = txHash;
+    }
+
+    public void setTxHash(@jakarta.annotation.Nullable String txHash) {
+        this.txHash = JsonNullable.<String>of(txHash);
     }
 
     public TRLinkCreateTrmRequest direction(
@@ -338,13 +404,13 @@ public class TRLinkCreateTrmRequest {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkTransactionDirection getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable TRLinkTransactionDirection direction) {
         this.direction = direction;
@@ -352,7 +418,7 @@ public class TRLinkCreateTrmRequest {
 
     public TRLinkCreateTrmRequest originatorVaspId(
             @jakarta.annotation.Nullable String originatorVaspId) {
-        this.originatorVaspId = originatorVaspId;
+        this.originatorVaspId = JsonNullable.<String>of(originatorVaspId);
         return this;
     }
 
@@ -362,21 +428,29 @@ public class TRLinkCreateTrmRequest {
      * @return originatorVaspId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getOriginatorVaspId() {
+        return originatorVaspId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_VASP_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getOriginatorVaspId_JsonNullable() {
         return originatorVaspId;
     }
 
     @JsonProperty(JSON_PROPERTY_ORIGINATOR_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOriginatorVaspId(@jakarta.annotation.Nullable String originatorVaspId) {
+    public void setOriginatorVaspId_JsonNullable(JsonNullable<String> originatorVaspId) {
         this.originatorVaspId = originatorVaspId;
+    }
+
+    public void setOriginatorVaspId(@jakarta.annotation.Nullable String originatorVaspId) {
+        this.originatorVaspId = JsonNullable.<String>of(originatorVaspId);
     }
 
     public TRLinkCreateTrmRequest beneficiaryVaspId(
             @jakarta.annotation.Nullable String beneficiaryVaspId) {
-        this.beneficiaryVaspId = beneficiaryVaspId;
+        this.beneficiaryVaspId = JsonNullable.<String>of(beneficiaryVaspId);
         return this;
     }
 
@@ -386,16 +460,24 @@ public class TRLinkCreateTrmRequest {
      * @return beneficiaryVaspId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBeneficiaryVaspId() {
+        return beneficiaryVaspId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_VASP_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBeneficiaryVaspId_JsonNullable() {
         return beneficiaryVaspId;
     }
 
     @JsonProperty(JSON_PROPERTY_BENEFICIARY_VASP_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBeneficiaryVaspId(@jakarta.annotation.Nullable String beneficiaryVaspId) {
+    public void setBeneficiaryVaspId_JsonNullable(JsonNullable<String> beneficiaryVaspId) {
         this.beneficiaryVaspId = beneficiaryVaspId;
+    }
+
+    public void setBeneficiaryVaspId(@jakarta.annotation.Nullable String beneficiaryVaspId) {
+        this.beneficiaryVaspId = JsonNullable.<String>of(beneficiaryVaspId);
     }
 
     public TRLinkCreateTrmRequest ivms101(@jakarta.annotation.Nonnull TRLinkIvms ivms101) {
@@ -409,13 +491,13 @@ public class TRLinkCreateTrmRequest {
      * @return ivms101
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkIvms getIvms101() {
         return ivms101;
     }
 
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIvms101(@jakarta.annotation.Nonnull TRLinkIvms ivms101) {
         this.ivms101 = ivms101;
@@ -431,39 +513,55 @@ public class TRLinkCreateTrmRequest {
             return false;
         }
         TRLinkCreateTrmRequest trLinkCreateTrmRequest = (TRLinkCreateTrmRequest) o;
-        return Objects.equals(this.assetId, trLinkCreateTrmRequest.assetId)
-                && Objects.equals(this.amount, trLinkCreateTrmRequest.amount)
-                && Objects.equals(this.amountUSD, trLinkCreateTrmRequest.amountUSD)
+        return equalsNullable(this.assetId, trLinkCreateTrmRequest.assetId)
+                && equalsNullable(this.amount, trLinkCreateTrmRequest.amount)
+                && equalsNullable(this.amountUSD, trLinkCreateTrmRequest.amountUSD)
                 && Objects.equals(this.source, trLinkCreateTrmRequest.source)
-                && Objects.equals(this.srcAddress, trLinkCreateTrmRequest.srcAddress)
+                && equalsNullable(this.srcAddress, trLinkCreateTrmRequest.srcAddress)
                 && Objects.equals(this.destination, trLinkCreateTrmRequest.destination)
-                && Objects.equals(this.destAddress, trLinkCreateTrmRequest.destAddress)
-                && Objects.equals(this.destTag, trLinkCreateTrmRequest.destTag)
-                && Objects.equals(this.txId, trLinkCreateTrmRequest.txId)
-                && Objects.equals(this.txHash, trLinkCreateTrmRequest.txHash)
+                && equalsNullable(this.destAddress, trLinkCreateTrmRequest.destAddress)
+                && equalsNullable(this.destTag, trLinkCreateTrmRequest.destTag)
+                && equalsNullable(this.txId, trLinkCreateTrmRequest.txId)
+                && equalsNullable(this.txHash, trLinkCreateTrmRequest.txHash)
                 && Objects.equals(this.direction, trLinkCreateTrmRequest.direction)
-                && Objects.equals(this.originatorVaspId, trLinkCreateTrmRequest.originatorVaspId)
-                && Objects.equals(this.beneficiaryVaspId, trLinkCreateTrmRequest.beneficiaryVaspId)
+                && equalsNullable(this.originatorVaspId, trLinkCreateTrmRequest.originatorVaspId)
+                && equalsNullable(this.beneficiaryVaspId, trLinkCreateTrmRequest.beneficiaryVaspId)
                 && Objects.equals(this.ivms101, trLinkCreateTrmRequest.ivms101);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                assetId,
-                amount,
-                amountUSD,
+                hashCodeNullable(assetId),
+                hashCodeNullable(amount),
+                hashCodeNullable(amountUSD),
                 source,
-                srcAddress,
+                hashCodeNullable(srcAddress),
                 destination,
-                destAddress,
-                destTag,
-                txId,
-                txHash,
+                hashCodeNullable(destAddress),
+                hashCodeNullable(destTag),
+                hashCodeNullable(txId),
+                hashCodeNullable(txHash),
                 direction,
-                originatorVaspId,
-                beneficiaryVaspId,
+                hashCodeNullable(originatorVaspId),
+                hashCodeNullable(beneficiaryVaspId),
                 ivms101);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -495,10 +593,7 @@ public class TRLinkCreateTrmRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -537,6 +632,7 @@ public class TRLinkCreateTrmRequest {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -547,6 +643,7 @@ public class TRLinkCreateTrmRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -557,6 +654,7 @@ public class TRLinkCreateTrmRequest {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,
@@ -572,6 +670,7 @@ public class TRLinkCreateTrmRequest {
         if (getSrcAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcAddress%s=%s",
                             prefix,
                             suffix,
@@ -587,6 +686,7 @@ public class TRLinkCreateTrmRequest {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -597,6 +697,7 @@ public class TRLinkCreateTrmRequest {
         if (getDestTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestTag%s=%s",
                             prefix,
                             suffix,
@@ -607,6 +708,7 @@ public class TRLinkCreateTrmRequest {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -617,6 +719,7 @@ public class TRLinkCreateTrmRequest {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -627,6 +730,7 @@ public class TRLinkCreateTrmRequest {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -637,6 +741,7 @@ public class TRLinkCreateTrmRequest {
         if (getOriginatorVaspId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginatorVaspId%s=%s",
                             prefix,
                             suffix,
@@ -647,6 +752,7 @@ public class TRLinkCreateTrmRequest {
         if (getBeneficiaryVaspId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVaspId%s=%s",
                             prefix,
                             suffix,

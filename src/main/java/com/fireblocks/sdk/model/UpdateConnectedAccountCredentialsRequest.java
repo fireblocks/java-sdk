@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateConnectedAccountCredentialsRequest {
     public static final String JSON_PROPERTY_CREDS = "creds";
     @jakarta.annotation.Nonnull private byte[] creds;
@@ -41,8 +41,8 @@ public class UpdateConnectedAccountCredentialsRequest {
 
     @JsonCreator
     public UpdateConnectedAccountCredentialsRequest(
-            @JsonProperty(value = JSON_PROPERTY_CREDS, required = true) byte[] creds,
-            @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true) String apiKey) {
+            @JsonProperty(JSON_PROPERTY_CREDS) byte[] creds,
+            @JsonProperty(JSON_PROPERTY_API_KEY) String apiKey) {
         this.creds = creds;
         this.apiKey = apiKey;
     }
@@ -60,13 +60,13 @@ public class UpdateConnectedAccountCredentialsRequest {
      * @return creds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREDS)
+    @JsonProperty(value = JSON_PROPERTY_CREDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public byte[] getCreds() {
         return creds;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREDS)
+    @JsonProperty(value = JSON_PROPERTY_CREDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreds(@jakarta.annotation.Nonnull byte[] creds) {
         this.creds = creds;
@@ -84,13 +84,13 @@ public class UpdateConnectedAccountCredentialsRequest {
      * @return apiKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getApiKey() {
         return apiKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApiKey(@jakarta.annotation.Nonnull String apiKey) {
         this.apiKey = apiKey;
@@ -131,10 +131,7 @@ public class UpdateConnectedAccountCredentialsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +170,7 @@ public class UpdateConnectedAccountCredentialsRequest {
         if (getCreds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screds%s=%s",
                             prefix,
                             suffix,
@@ -183,6 +181,7 @@ public class UpdateConnectedAccountCredentialsRequest {
         if (getApiKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapiKey%s=%s",
                             prefix,
                             suffix,

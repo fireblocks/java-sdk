@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ChainDescriptor;
 import com.fireblocks.sdk.model.ChainInfoResponse;
@@ -34,11 +35,11 @@ import com.fireblocks.sdk.model.WithdrawRequest;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for StakingApi */
-@Ignore
+@Disabled
 public class StakingApiTest {
 
     private final StakingApi api = new StakingApi();
@@ -48,14 +49,18 @@ public class StakingApiTest {
      *
      * <p>Approves the provider&#39;s terms of service. Must be called once before performing any
      * staking operation with this provider.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void approveTermsOfServiceByProviderIdTest() {
+    public void approveTermsOfServiceByProviderIdTest() throws ApiException {
         StakingProvider providerId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.approveTermsOfServiceByProviderId(providerId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -63,15 +68,19 @@ public class StakingApiTest {
      *
      * <p>Claims available staking rewards for the specified chain and vault. Supported chains:
      * Solana, Polygon (POL/Matic) and Celestia. Behavior depends on protocol reward distribution.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void claimRewardsTest() {
+    public void claimRewardsTest() throws ApiException {
         ClaimRewardsRequest claimRewardsRequest = null;
         String chainDescriptor = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.claimRewards(claimRewardsRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -83,14 +92,18 @@ public class StakingApiTest {
      * consolidation transaction, where the source validator is consolidated into the destination
      * validator. Supported chains: Ethereum (ETH) only. Endpoint Permission: Owner, Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void consolidateTest() {
+    public void consolidateTest() throws ApiException {
         MergeStakeAccountsRequest mergeStakeAccountsRequest = null;
         String chainDescriptor = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> response =
                 api.consolidate(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -99,13 +112,17 @@ public class StakingApiTest {
      * <p>Returns all staking positions with core details: amounts, rewards, status, chain, and
      * vault. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor,
      * Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAllDelegationsTest() {
+    public void getAllDelegationsTest() throws ApiException {
         ChainDescriptor chainDescriptor = null;
         String vaultAccountId = null;
         CompletableFuture<ApiResponse<List<Delegation>>> response =
                 api.getAllDelegations(chainDescriptor, vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -113,12 +130,16 @@ public class StakingApiTest {
      *
      * <p>Returns chain-specific staking information such as epoch/slot cadence, lockup or unbonding
      * periods, fee/reward mechanics, and other operational constraints.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getChainInfoTest() {
+    public void getChainInfoTest() throws ApiException {
         ChainDescriptor chainDescriptor = null;
         CompletableFuture<ApiResponse<ChainInfoResponse>> response =
                 api.getChainInfo(chainDescriptor);
+
+        // TODO: test validations
     }
 
     /**
@@ -126,10 +147,14 @@ public class StakingApiTest {
      *
      * <p>Returns an alphabetical list of blockchains supported for staking by the current workspace
      * context. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getChainsTest() {
+    public void getChainsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<ChainDescriptor>>> response = api.getChains();
+
+        // TODO: test validations
     }
 
     /**
@@ -137,11 +162,15 @@ public class StakingApiTest {
      *
      * <p>Returns full details for a single staking position: amounts, rewards, status, chain, and
      * vault.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getDelegationByIdTest() {
+    public void getDelegationByIdTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<Delegation>> response = api.getDelegationById(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -150,15 +179,19 @@ public class StakingApiTest {
      * <p>Returns enriched transaction history for a staking position with cursor-based pagination.
      * Includes in-flight transactions with status pending. The in-flight transaction is always
      * returned first; completed and failed history is ordered by the order parameter.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPositionRelatedTransactionsTest() {
+    public void getPositionRelatedTransactionsTest() throws ApiException {
         String id = null;
         Integer pageSize = null;
         String pageCursor = null;
         String order = null;
         CompletableFuture<ApiResponse<StakingPositionRelatedTransactionsPaginatedResponse>>
                 response = api.getPositionRelatedTransactions(id, pageSize, pageCursor, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -168,9 +201,11 @@ public class StakingApiTest {
      * It supports cursor-based pagination for efficient data retrieval. This endpoint always
      * returns a paginated response with {data, next} structure. Endpoint Permission: Owner, Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPositionsTest() {
+    public void getPositionsTest() throws ApiException {
         Integer pageSize = null;
         ChainDescriptor chainDescriptor = null;
         String vaultAccountId = null;
@@ -178,6 +213,8 @@ public class StakingApiTest {
         String order = null;
         CompletableFuture<ApiResponse<StakingPositionsPaginatedResponse>> response =
                 api.getPositions(pageSize, chainDescriptor, vaultAccountId, pageCursor, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -186,10 +223,14 @@ public class StakingApiTest {
      * <p>Returns all available staking providers with metadata such as name, ID, and supported
      * chains. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor,
      * Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getProvidersTest() {
+    public void getProvidersTest() throws ApiException {
         CompletableFuture<ApiResponse<List<Provider>>> response = api.getProviders();
+
+        // TODO: test validations
     }
 
     /**
@@ -197,21 +238,29 @@ public class StakingApiTest {
      *
      * <p>Returns an aggregated cross-vault summary: active/inactive counts, total staked, and total
      * rewards per chain.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSummaryTest() {
+    public void getSummaryTest() throws ApiException {
         CompletableFuture<ApiResponse<DelegationSummary>> response = api.getSummary();
+
+        // TODO: test validations
     }
 
     /**
      * Get positions summary by vault
      *
      * <p>Returns per-vault aggregates: status breakdown, total staked, and total rewards per chain.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSummaryByVaultTest() {
+    public void getSummaryByVaultTest() throws ApiException {
         CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> response =
                 api.getSummaryByVault();
+
+        // TODO: test validations
     }
 
     /**
@@ -221,14 +270,18 @@ public class StakingApiTest {
      * destination and closing the source account once complete. Both accounts must be from the same
      * validator provider and of same vault account.. Supported chains: Solana (SOL). Endpoint
      * Permission: Owner, Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void mergeStakeAccountsTest() {
+    public void mergeStakeAccountsTest() throws ApiException {
         MergeStakeAccountsRequest mergeStakeAccountsRequest = null;
         String chainDescriptor = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> response =
                 api.mergeStakeAccounts(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -236,14 +289,18 @@ public class StakingApiTest {
      *
      * <p>Splits a staking position by creating a new stake account with the requested amount, while
      * keeping the original account with the remaining balance. Supported chains: Solana (SOL).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void splitTest() {
+    public void splitTest() throws ApiException {
         SplitRequest splitRequest = null;
         String chainDescriptor = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SplitResponse>> response =
                 api.split(splitRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -257,29 +314,37 @@ public class StakingApiTest {
      * validator provider and same vault account if one exists, otherwise create a new position. For
      * Solana and Polygon (MATIC/POL): always create new positions regardless of existing
      * delegations.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void stakeTest() {
+    public void stakeTest() throws ApiException {
         StakeRequest stakeRequest = null;
         ChainDescriptor chainDescriptor = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<StakeResponse>> response =
                 api.stake(stakeRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Initiate unstake
      *
      * <p>Submits a chain-specific unstake request.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unstakeTest() {
+    public void unstakeTest() throws ApiException {
         UnstakeRequest unstakeRequest = null;
         ChainDescriptor chainDescriptor = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.unstake(unstakeRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -291,14 +356,18 @@ public class StakingApiTest {
      * and Cosmos chains via the optional &#39;amount&#39; field. For ETH compounding validators,
      * the remaining balance must be at least 32 ETH after the withdrawal. For all other chains,
      * omitting &#39;amount&#39; withdraws the entire available balance.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void withdrawTest() {
+    public void withdrawTest() throws ApiException {
         WithdrawRequest withdrawRequest = null;
         ChainDescriptor chainDescriptor = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.withdraw(withdrawRequest, chainDescriptor, idempotencyKey);
+
+        // TODO: test validations
     }
 }

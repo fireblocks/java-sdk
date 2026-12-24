@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -40,7 +44,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DeleteWebhookCustomHeadersResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -67,15 +71,13 @@ public class DeleteWebhookCustomHeadersResponse {
 
     @JsonCreator
     public DeleteWebhookCustomHeadersResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
-                    List<String> headerNames,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) Long updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
-                    List<UUID> detachedWebhookIds,
-            @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_HEADER_NAMES) List<String> headerNames,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) Long updatedAt,
+            @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS) List<UUID> detachedWebhookIds,
+            @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS)
                     List<UUID> detachedWebhookOauthIds) {
         this.id = id;
         this.name = name;
@@ -98,13 +100,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -121,13 +123,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -153,13 +155,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return headerNames
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HEADER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getHeaderNames() {
         return headerNames;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAMES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHeaderNames(@jakarta.annotation.Nonnull List<String> headerNames) {
         this.headerNames = headerNames;
@@ -177,13 +179,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -201,13 +203,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull Long updatedAt) {
         this.updatedAt = updatedAt;
@@ -236,13 +238,13 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return detachedWebhookIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getDetachedWebhookIds() {
         return detachedWebhookIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDetachedWebhookIds(@jakarta.annotation.Nonnull List<UUID> detachedWebhookIds) {
         this.detachedWebhookIds = detachedWebhookIds;
@@ -271,17 +273,63 @@ public class DeleteWebhookCustomHeadersResponse {
      * @return detachedWebhookOauthIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getDetachedWebhookOauthIds() {
         return detachedWebhookOauthIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_OAUTH_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDetachedWebhookOauthIds(
             @jakarta.annotation.Nonnull List<UUID> detachedWebhookOauthIds) {
         this.detachedWebhookOauthIds = detachedWebhookOauthIds;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public DeleteWebhookCustomHeadersResponse putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this DeleteWebhookCustomHeadersResponse object is equal to o. */
@@ -305,7 +353,10 @@ public class DeleteWebhookCustomHeadersResponse {
                         deleteWebhookCustomHeadersResponse.detachedWebhookIds)
                 && Objects.equals(
                         this.detachedWebhookOauthIds,
-                        deleteWebhookCustomHeadersResponse.detachedWebhookOauthIds);
+                        deleteWebhookCustomHeadersResponse.detachedWebhookOauthIds)
+                && Objects.equals(
+                        this.additionalProperties,
+                        deleteWebhookCustomHeadersResponse.additionalProperties);
     }
 
     @Override
@@ -317,7 +368,8 @@ public class DeleteWebhookCustomHeadersResponse {
                 createdAt,
                 updatedAt,
                 detachedWebhookIds,
-                detachedWebhookOauthIds);
+                detachedWebhookOauthIds,
+                additionalProperties);
     }
 
     @Override
@@ -335,6 +387,9 @@ public class DeleteWebhookCustomHeadersResponse {
         sb.append("    detachedWebhookOauthIds: ")
                 .append(toIndentedString(detachedWebhookOauthIds))
                 .append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -344,10 +399,7 @@ public class DeleteWebhookCustomHeadersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -386,14 +438,18 @@ public class DeleteWebhookCustomHeadersResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -405,13 +461,18 @@ public class DeleteWebhookCustomHeadersResponse {
             for (int i = 0; i < getHeaderNames().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sheaderNames%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getHeaderNames().get(i)))));
             }
@@ -421,6 +482,7 @@ public class DeleteWebhookCustomHeadersResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -431,6 +493,7 @@ public class DeleteWebhookCustomHeadersResponse {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -443,13 +506,18 @@ public class DeleteWebhookCustomHeadersResponse {
                 if (getDetachedWebhookIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sdetachedWebhookIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getDetachedWebhookIds().get(i)))));
@@ -463,13 +531,18 @@ public class DeleteWebhookCustomHeadersResponse {
                 if (getDetachedWebhookOauthIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sdetachedWebhookOauthIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getDetachedWebhookOauthIds().get(i)))));

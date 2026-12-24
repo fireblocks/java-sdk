@@ -29,7 +29,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateCallbackHandlerResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -40,8 +40,7 @@ public class UpdateCallbackHandlerResponse {
     public UpdateCallbackHandlerResponse() {}
 
     @JsonCreator
-    public UpdateCallbackHandlerResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id) {
+    public UpdateCallbackHandlerResponse(@JsonProperty(JSON_PROPERTY_ID) UUID id) {
         this.id = id;
     }
 
@@ -56,13 +55,13 @@ public class UpdateCallbackHandlerResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -80,13 +79,13 @@ public class UpdateCallbackHandlerResponse {
      * @return callbackHandler
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CallbackHandlerRequest getCallbackHandler() {
         return callbackHandler;
     }
 
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCallbackHandler(
             @jakarta.annotation.Nullable CallbackHandlerRequest callbackHandler) {
@@ -129,10 +128,7 @@ public class UpdateCallbackHandlerResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,8 +167,11 @@ public class UpdateCallbackHandlerResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `callbackHandler` to the URL query string

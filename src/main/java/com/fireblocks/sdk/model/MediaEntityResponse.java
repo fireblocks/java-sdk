@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MediaEntityResponse {
     public static final String JSON_PROPERTY_URL = "url";
     @jakarta.annotation.Nonnull private String url;
@@ -88,9 +88,8 @@ public class MediaEntityResponse {
 
     @JsonCreator
     public MediaEntityResponse(
-            @JsonProperty(value = JSON_PROPERTY_URL, required = true) String url,
-            @JsonProperty(value = JSON_PROPERTY_CONTENT_TYPE, required = true)
-                    ContentTypeEnum contentType) {
+            @JsonProperty(JSON_PROPERTY_URL) String url,
+            @JsonProperty(JSON_PROPERTY_CONTENT_TYPE) ContentTypeEnum contentType) {
         this.url = url;
         this.contentType = contentType;
     }
@@ -106,13 +105,13 @@ public class MediaEntityResponse {
      * @return url
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUrl(@jakarta.annotation.Nonnull String url) {
         this.url = url;
@@ -130,13 +129,13 @@ public class MediaEntityResponse {
      * @return contentType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContentTypeEnum getContentType() {
         return contentType;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContentType(@jakarta.annotation.Nonnull ContentTypeEnum contentType) {
         this.contentType = contentType;
@@ -176,10 +175,7 @@ public class MediaEntityResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +214,7 @@ public class MediaEntityResponse {
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -228,6 +225,7 @@ public class MediaEntityResponse {
         if (getContentType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontentType%s=%s",
                             prefix,
                             suffix,

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActionRecord {
     /** Kind of step in the lending sequence. */
     public enum ActionTypeEnum {
@@ -137,10 +137,9 @@ public class ActionRecord {
 
     @JsonCreator
     public ActionRecord(
-            @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
-                    ActionTypeEnum actionType,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) String updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ACTION_TYPE) ActionTypeEnum actionType,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) String updatedAt) {
         this.actionType = actionType;
         this.status = status;
         this.updatedAt = updatedAt;
@@ -157,13 +156,13 @@ public class ActionRecord {
      * @return actionType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionTypeEnum getActionType() {
         return actionType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActionType(@jakarta.annotation.Nonnull ActionTypeEnum actionType) {
         this.actionType = actionType;
@@ -180,13 +179,13 @@ public class ActionRecord {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -203,13 +202,13 @@ public class ActionRecord {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxId(@jakarta.annotation.Nullable String txId) {
         this.txId = txId;
@@ -226,13 +225,13 @@ public class ActionRecord {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -249,13 +248,13 @@ public class ActionRecord {
      * @return errorMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorMessage() {
         return errorMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorMessage(@jakarta.annotation.Nullable String errorMessage) {
         this.errorMessage = errorMessage;
@@ -272,13 +271,13 @@ public class ActionRecord {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull String updatedAt) {
         this.updatedAt = updatedAt;
@@ -326,10 +325,7 @@ public class ActionRecord {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -368,6 +364,7 @@ public class ActionRecord {
         if (getActionType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactionType%s=%s",
                             prefix,
                             suffix,
@@ -378,6 +375,7 @@ public class ActionRecord {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -388,6 +386,7 @@ public class ActionRecord {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -398,6 +397,7 @@ public class ActionRecord {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +408,7 @@ public class ActionRecord {
         if (getErrorMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorMessage%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +419,7 @@ public class ActionRecord {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

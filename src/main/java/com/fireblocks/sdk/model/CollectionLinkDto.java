@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionLinkDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -86,9 +86,9 @@ public class CollectionLinkDto {
 
     @JsonCreator
     public CollectionLinkDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) CollectionType type) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_TYPE) CollectionType type) {
         this.id = id;
         this.status = status;
         this.type = type;
@@ -105,13 +105,13 @@ public class CollectionLinkDto {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -128,13 +128,13 @@ public class CollectionLinkDto {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -151,13 +151,13 @@ public class CollectionLinkDto {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CollectionType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull CollectionType type) {
         this.type = type;
@@ -175,13 +175,13 @@ public class CollectionLinkDto {
      * @return displayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
         this.displayName = displayName;
@@ -199,13 +199,13 @@ public class CollectionLinkDto {
      * @return collectionMetadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COLLECTION_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CollectionMetadataDto getCollectionMetadata() {
         return collectionMetadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_COLLECTION_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCollectionMetadata(
             @jakarta.annotation.Nullable CollectionMetadataDto collectionMetadata) {
@@ -254,10 +254,7 @@ public class CollectionLinkDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -296,14 +293,18 @@ public class CollectionLinkDto {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -314,6 +315,7 @@ public class CollectionLinkDto {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -324,6 +326,7 @@ public class CollectionLinkDto {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,

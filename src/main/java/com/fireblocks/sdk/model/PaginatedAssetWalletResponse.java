@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PaginatedAssetWalletResponse {
     public static final String JSON_PROPERTY_ASSET_WALLETS = "assetWallets";
     @jakarta.annotation.Nullable private List<AssetWallet> assetWallets;
@@ -58,13 +58,13 @@ public class PaginatedAssetWalletResponse {
      * @return assetWallets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_WALLETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_WALLETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AssetWallet> getAssetWallets() {
         return assetWallets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_WALLETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_WALLETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetWallets(@jakarta.annotation.Nullable List<AssetWallet> assetWallets) {
         this.assetWallets = assetWallets;
@@ -82,13 +82,13 @@ public class PaginatedAssetWalletResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PaginatedAssetWalletResponsePaging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable PaginatedAssetWalletResponsePaging paging) {
         this.paging = paging;
@@ -129,10 +129,7 @@ public class PaginatedAssetWalletResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,12 +173,14 @@ public class PaginatedAssetWalletResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassetWallets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

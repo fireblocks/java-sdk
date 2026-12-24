@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TravelRuleVaspForVault.JSON_PROPERTY_VASP_DID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleVaspForVault {
     public static final String JSON_PROPERTY_VASP_DID = "vaspDid";
     @jakarta.annotation.Nullable private String vaspDid;
@@ -42,13 +42,13 @@ public class TravelRuleVaspForVault {
      * @return vaspDid
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VASP_DID)
+    @JsonProperty(value = JSON_PROPERTY_VASP_DID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaspDid() {
         return vaspDid;
     }
 
-    @JsonProperty(JSON_PROPERTY_VASP_DID)
+    @JsonProperty(value = JSON_PROPERTY_VASP_DID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaspDid(@jakarta.annotation.Nullable String vaspDid) {
         this.vaspDid = vaspDid;
@@ -86,10 +86,7 @@ public class TravelRuleVaspForVault {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class TravelRuleVaspForVault {
         if (getVaspDid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaspDid%s=%s",
                             prefix,
                             suffix,

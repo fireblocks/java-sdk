@@ -13,11 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -35,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LimitExecutionRequestDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private LimitTypeEnum type;
@@ -44,7 +48,7 @@ public class LimitExecutionRequestDetails {
     @jakarta.annotation.Nonnull private String price;
 
     public static final String JSON_PROPERTY_TIME_IN_FORCE = "timeInForce";
-    @jakarta.annotation.Nonnull private FokTimeInForce timeInForce;
+    @jakarta.annotation.Nonnull private TimeInForce timeInForce;
 
     public static final String JSON_PROPERTY_SIDE = "side";
     @jakarta.annotation.Nonnull private Side side;
@@ -68,15 +72,13 @@ public class LimitExecutionRequestDetails {
 
     @JsonCreator
     public LimitExecutionRequestDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) LimitTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_PRICE, required = true) String price,
-            @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
-                    FokTimeInForce timeInForce,
-            @JsonProperty(value = JSON_PROPERTY_SIDE, required = true) Side side,
-            @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true) String baseAmount,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) LimitTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_PRICE) String price,
+            @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE) TimeInForce timeInForce,
+            @JsonProperty(JSON_PROPERTY_SIDE) Side side,
+            @JsonProperty(JSON_PROPERTY_BASE_AMOUNT) String baseAmount,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId) {
         this.type = type;
         this.price = price;
         this.timeInForce = timeInForce;
@@ -97,13 +99,13 @@ public class LimitExecutionRequestDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public LimitTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull LimitTypeEnum type) {
         this.type = type;
@@ -120,20 +122,20 @@ public class LimitExecutionRequestDetails {
      * @return price
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPrice() {
         return price;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrice(@jakarta.annotation.Nonnull String price) {
         this.price = price;
     }
 
     public LimitExecutionRequestDetails timeInForce(
-            @jakarta.annotation.Nonnull FokTimeInForce timeInForce) {
+            @jakarta.annotation.Nonnull TimeInForce timeInForce) {
         this.timeInForce = timeInForce;
         return this;
     }
@@ -144,15 +146,15 @@ public class LimitExecutionRequestDetails {
      * @return timeInForce
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE)
+    @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public FokTimeInForce getTimeInForce() {
+    public TimeInForce getTimeInForce() {
         return timeInForce;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_IN_FORCE)
+    @JsonProperty(value = JSON_PROPERTY_TIME_IN_FORCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setTimeInForce(@jakarta.annotation.Nonnull FokTimeInForce timeInForce) {
+    public void setTimeInForce(@jakarta.annotation.Nonnull TimeInForce timeInForce) {
         this.timeInForce = timeInForce;
     }
 
@@ -167,13 +169,13 @@ public class LimitExecutionRequestDetails {
      * @return side
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Side getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSide(@jakarta.annotation.Nonnull Side side) {
         this.side = side;
@@ -190,13 +192,13 @@ public class LimitExecutionRequestDetails {
      * @return baseAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAmount(@jakarta.annotation.Nonnull String baseAmount) {
         this.baseAmount = baseAmount;
@@ -214,13 +216,13 @@ public class LimitExecutionRequestDetails {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -238,13 +240,13 @@ public class LimitExecutionRequestDetails {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -262,13 +264,13 @@ public class LimitExecutionRequestDetails {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -286,16 +288,62 @@ public class LimitExecutionRequestDetails {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public LimitExecutionRequestDetails putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this LimitExecutionRequestDetails object is equal to o. */
@@ -317,7 +365,10 @@ public class LimitExecutionRequestDetails {
                 && Objects.equals(this.baseAssetId, limitExecutionRequestDetails.baseAssetId)
                 && Objects.equals(this.baseAssetRail, limitExecutionRequestDetails.baseAssetRail)
                 && Objects.equals(this.quoteAssetId, limitExecutionRequestDetails.quoteAssetId)
-                && Objects.equals(this.quoteAssetRail, limitExecutionRequestDetails.quoteAssetRail);
+                && Objects.equals(this.quoteAssetRail, limitExecutionRequestDetails.quoteAssetRail)
+                && Objects.equals(
+                        this.additionalProperties,
+                        limitExecutionRequestDetails.additionalProperties);
     }
 
     @Override
@@ -331,7 +382,8 @@ public class LimitExecutionRequestDetails {
                 baseAssetId,
                 baseAssetRail,
                 quoteAssetId,
-                quoteAssetRail);
+                quoteAssetRail,
+                additionalProperties);
     }
 
     @Override
@@ -347,6 +399,9 @@ public class LimitExecutionRequestDetails {
         sb.append("    baseAssetRail: ").append(toIndentedString(baseAssetRail)).append("\n");
         sb.append("    quoteAssetId: ").append(toIndentedString(quoteAssetId)).append("\n");
         sb.append("    quoteAssetRail: ").append(toIndentedString(quoteAssetRail)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -356,10 +411,7 @@ public class LimitExecutionRequestDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -398,6 +450,7 @@ public class LimitExecutionRequestDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +461,7 @@ public class LimitExecutionRequestDetails {
         if (getPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprice%s=%s",
                             prefix,
                             suffix,
@@ -423,6 +477,7 @@ public class LimitExecutionRequestDetails {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -433,6 +488,7 @@ public class LimitExecutionRequestDetails {
         if (getBaseAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAmount%s=%s",
                             prefix,
                             suffix,
@@ -443,6 +499,7 @@ public class LimitExecutionRequestDetails {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -453,6 +510,7 @@ public class LimitExecutionRequestDetails {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +521,7 @@ public class LimitExecutionRequestDetails {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -473,6 +532,7 @@ public class LimitExecutionRequestDetails {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,

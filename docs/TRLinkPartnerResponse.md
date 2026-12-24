@@ -7,7 +7,6 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **UUID** | Partner unique identifier |  |
 |**ident** | **String** | Partner identification code |  |
 |**name** | **String** | Partner display name |  |
 |**description** | **String** | Partner description |  [optional] |

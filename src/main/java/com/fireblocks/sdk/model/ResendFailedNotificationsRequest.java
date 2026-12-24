@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendFailedNotificationsRequest {
     public static final String JSON_PROPERTY_START_TIME = "startTime";
     @jakarta.annotation.Nullable private BigDecimal startTime;
@@ -55,13 +55,13 @@ public class ResendFailedNotificationsRequest {
      * @return startTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_START_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getStartTime() {
         return startTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_START_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStartTime(@jakarta.annotation.Nullable BigDecimal startTime) {
         this.startTime = startTime;
@@ -88,13 +88,13 @@ public class ResendFailedNotificationsRequest {
      * @return events
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<WebhookEvent> getEvents() {
         return events;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEvents(@jakarta.annotation.Nullable List<WebhookEvent> events) {
         this.events = events;
@@ -135,10 +135,7 @@ public class ResendFailedNotificationsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,6 +174,7 @@ public class ResendFailedNotificationsRequest {
         if (getStartTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstartTime%s=%s",
                             prefix,
                             suffix,
@@ -189,13 +187,18 @@ public class ResendFailedNotificationsRequest {
                 if (getEvents().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sevents%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getEvents().get(i)))));
                 }

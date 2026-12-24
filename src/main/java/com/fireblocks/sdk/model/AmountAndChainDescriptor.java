@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountAndChainDescriptor {
     public static final String JSON_PROPERTY_CHAIN_DESCRIPTOR = "chainDescriptor";
     @jakarta.annotation.Nonnull private String chainDescriptor;
@@ -40,9 +40,8 @@ public class AmountAndChainDescriptor {
 
     @JsonCreator
     public AmountAndChainDescriptor(
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.chainDescriptor = chainDescriptor;
         this.amount = amount;
     }
@@ -59,13 +58,13 @@ public class AmountAndChainDescriptor {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -82,13 +81,13 @@ public class AmountAndChainDescriptor {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -128,10 +127,7 @@ public class AmountAndChainDescriptor {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class AmountAndChainDescriptor {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class AmountAndChainDescriptor {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

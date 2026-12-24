@@ -18,7 +18,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createTrustProofOfAddress
 
-> CompletableFuture<ApiResponse<TrustProofOfAddressCreateResponse>> createTrustProofOfAddress createTrustProofOfAddress(trustProofOfAddressRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<TrustProofOfAddressCreateResponse>> createTrustProofOfAddress(trustProofOfAddressRequest, idempotencyKey)
 
 Create Trust Network Proof of Address
 
@@ -97,7 +97,7 @@ No authorization required
 
 ## getTrustProofOfAddress
 
-> CompletableFuture<ApiResponse<TrustProofOfAddressResponse>> getTrustProofOfAddress getTrustProofOfAddress(transactionId)
+> CompletableFuture<ApiResponse<TrustProofOfAddressResponse>> getTrustProofOfAddress(transactionId)
 
 Retrieve Trust Network Proof of Address Signature
 
@@ -174,7 +174,7 @@ No authorization required
 
 ## getVASPByDID
 
-> CompletableFuture<ApiResponse<TravelRuleVASP>> getVASPByDID getVASPByDID(did, fields)
+> CompletableFuture<ApiResponse<TravelRuleVASP>> getVASPByDID(did, fields)
 
 Get VASP details
 
@@ -254,7 +254,7 @@ No authorization required
 
 ## getVASPs
 
-> CompletableFuture<ApiResponse<TravelRuleGetAllVASPsResponse>> getVASPs getVASPs(order, pageSize, fields, search, reviewValue, pageCursor)
+> CompletableFuture<ApiResponse<TravelRuleGetAllVASPsResponse>> getVASPs(order, pageSize, fields, search, reviewValue, pageCursor)
 
 Get All VASPs
 
@@ -341,7 +341,7 @@ No authorization required
 
 ## getVaspForVault
 
-> CompletableFuture<ApiResponse<TravelRuleVaspForVault>> getVaspForVault getVaspForVault(vaultAccountId)
+> CompletableFuture<ApiResponse<TravelRuleVaspForVault>> getVaspForVault(vaultAccountId)
 
 Get assigned VASP to vault
 
@@ -418,7 +418,7 @@ No authorization required
 
 ## setVaspForVault
 
-> CompletableFuture<ApiResponse<TravelRuleVaspForVault>> setVaspForVault setVaspForVault(travelRuleVaspForVault, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<TravelRuleVaspForVault>> setVaspForVault(travelRuleVaspForVault, vaultAccountId, idempotencyKey)
 
 Assign VASP to vault
 
@@ -499,7 +499,7 @@ No authorization required
 
 ## updateVasp
 
-> CompletableFuture<ApiResponse<TravelRuleUpdateVASPDetails>> updateVasp updateVasp(travelRuleUpdateVASPDetails, idempotencyKey)
+> CompletableFuture<ApiResponse<TravelRuleUpdateVASPDetails>> updateVasp(travelRuleUpdateVASPDetails, idempotencyKey)
 
 Add jsonDidKey to VASP details
 
@@ -579,7 +579,7 @@ No authorization required
 
 ## validateFullTravelRuleTransaction
 
-> CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> validateFullTravelRuleTransaction validateFullTravelRuleTransaction(travelRuleValidateFullTransactionRequest, notation, idempotencyKey)
+> CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> validateFullTravelRuleTransaction(travelRuleValidateFullTransactionRequest, notation, idempotencyKey)
 
 Validate Full Travel Rule Transaction
 
@@ -660,7 +660,7 @@ No authorization required
 
 ## validateTravelRuleTransaction
 
-> CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> validateTravelRuleTransaction validateTravelRuleTransaction(travelRuleValidateTransactionRequest, notation, idempotencyKey)
+> CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> validateTravelRuleTransaction(travelRuleValidateTransactionRequest, notation, idempotencyKey)
 
 Validate Travel Rule Transaction
 

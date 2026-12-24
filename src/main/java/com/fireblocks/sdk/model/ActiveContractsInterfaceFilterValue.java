@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsInterfaceFilterValue {
     public static final String JSON_PROPERTY_INTERFACE_ID = "interfaceId";
     @jakarta.annotation.Nonnull private String interfaceId;
@@ -44,7 +44,7 @@ public class ActiveContractsInterfaceFilterValue {
 
     @JsonCreator
     public ActiveContractsInterfaceFilterValue(
-            @JsonProperty(value = JSON_PROPERTY_INTERFACE_ID, required = true) String interfaceId) {
+            @JsonProperty(JSON_PROPERTY_INTERFACE_ID) String interfaceId) {
         this.interfaceId = interfaceId;
     }
 
@@ -60,13 +60,13 @@ public class ActiveContractsInterfaceFilterValue {
      * @return interfaceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INTERFACE_ID)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getInterfaceId() {
         return interfaceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERFACE_ID)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInterfaceId(@jakarta.annotation.Nonnull String interfaceId) {
         this.interfaceId = interfaceId;
@@ -84,13 +84,13 @@ public class ActiveContractsInterfaceFilterValue {
      * @return includeInterfaceView
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_INTERFACE_VIEW)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_INTERFACE_VIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIncludeInterfaceView() {
         return includeInterfaceView;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_INTERFACE_VIEW)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_INTERFACE_VIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeInterfaceView(@jakarta.annotation.Nullable Boolean includeInterfaceView) {
         this.includeInterfaceView = includeInterfaceView;
@@ -108,13 +108,13 @@ public class ActiveContractsInterfaceFilterValue {
      * @return includeCreatedEventBlob
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIncludeCreatedEventBlob() {
         return includeCreatedEventBlob;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeCreatedEventBlob(
             @jakarta.annotation.Nullable Boolean includeCreatedEventBlob) {
@@ -166,10 +166,7 @@ public class ActiveContractsInterfaceFilterValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -208,6 +205,7 @@ public class ActiveContractsInterfaceFilterValue {
         if (getInterfaceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinterfaceId%s=%s",
                             prefix,
                             suffix,
@@ -218,6 +216,7 @@ public class ActiveContractsInterfaceFilterValue {
         if (getIncludeInterfaceView() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincludeInterfaceView%s=%s",
                             prefix,
                             suffix,
@@ -229,6 +228,7 @@ public class ActiveContractsInterfaceFilterValue {
         if (getIncludeCreatedEventBlob() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincludeCreatedEventBlob%s=%s",
                             prefix,
                             suffix,

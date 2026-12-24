@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class JsActiveContract {
     public static final String JSON_PROPERTY_CREATED_EVENT = "createdEvent";
     @jakarta.annotation.Nonnull private ActiveContractCreatedEvent createdEvent;
@@ -40,10 +40,8 @@ public class JsActiveContract {
 
     @JsonCreator
     public JsActiveContract(
-            @JsonProperty(value = JSON_PROPERTY_CREATED_EVENT, required = true)
-                    ActiveContractCreatedEvent createdEvent,
-            @JsonProperty(value = JSON_PROPERTY_SYNCHRONIZER_ID, required = true)
-                    String synchronizerId) {
+            @JsonProperty(JSON_PROPERTY_CREATED_EVENT) ActiveContractCreatedEvent createdEvent,
+            @JsonProperty(JSON_PROPERTY_SYNCHRONIZER_ID) String synchronizerId) {
         this.createdEvent = createdEvent;
         this.synchronizerId = synchronizerId;
     }
@@ -60,13 +58,13 @@ public class JsActiveContract {
      * @return createdEvent
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_EVENT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_EVENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractCreatedEvent getCreatedEvent() {
         return createdEvent;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_EVENT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_EVENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedEvent(
             @jakarta.annotation.Nonnull ActiveContractCreatedEvent createdEvent) {
@@ -84,13 +82,13 @@ public class JsActiveContract {
      * @return synchronizerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYNCHRONIZER_ID)
+    @JsonProperty(value = JSON_PROPERTY_SYNCHRONIZER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSynchronizerId() {
         return synchronizerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYNCHRONIZER_ID)
+    @JsonProperty(value = JSON_PROPERTY_SYNCHRONIZER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSynchronizerId(@jakarta.annotation.Nonnull String synchronizerId) {
         this.synchronizerId = synchronizerId;
@@ -130,10 +128,7 @@ public class JsActiveContract {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,6 +172,7 @@ public class JsActiveContract {
         if (getSynchronizerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssynchronizerId%s=%s",
                             prefix,
                             suffix,

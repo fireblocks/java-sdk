@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SorobanCallData.JSON_PROPERTY_ENVELOPE_XDR})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SorobanCallData {
     public static final String JSON_PROPERTY_ENVELOPE_XDR = "envelopeXdr";
     @jakarta.annotation.Nonnull private byte[] envelopeXdr;
@@ -39,8 +39,7 @@ public class SorobanCallData {
     public SorobanCallData() {}
 
     @JsonCreator
-    public SorobanCallData(
-            @JsonProperty(value = JSON_PROPERTY_ENVELOPE_XDR, required = true) byte[] envelopeXdr) {
+    public SorobanCallData(@JsonProperty(JSON_PROPERTY_ENVELOPE_XDR) byte[] envelopeXdr) {
         this.envelopeXdr = envelopeXdr;
     }
 
@@ -62,13 +61,13 @@ public class SorobanCallData {
      * @return envelopeXdr
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENVELOPE_XDR)
+    @JsonProperty(value = JSON_PROPERTY_ENVELOPE_XDR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public byte[] getEnvelopeXdr() {
         return envelopeXdr;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENVELOPE_XDR)
+    @JsonProperty(value = JSON_PROPERTY_ENVELOPE_XDR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnvelopeXdr(@jakarta.annotation.Nonnull byte[] envelopeXdr) {
         this.envelopeXdr = envelopeXdr;
@@ -106,10 +105,7 @@ public class SorobanCallData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -148,6 +144,7 @@ public class SorobanCallData {
         if (getEnvelopeXdr() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senvelopeXdr%s=%s",
                             prefix,
                             suffix,

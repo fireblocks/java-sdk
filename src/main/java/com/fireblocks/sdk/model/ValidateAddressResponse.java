@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ValidateAddressResponse {
     public static final String JSON_PROPERTY_IS_VALID = "isValid";
     @jakarta.annotation.Nullable private Boolean isValid;
@@ -52,13 +52,13 @@ public class ValidateAddressResponse {
      * @return isValid
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_VALID)
+    @JsonProperty(value = JSON_PROPERTY_IS_VALID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsValid() {
         return isValid;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_VALID)
+    @JsonProperty(value = JSON_PROPERTY_IS_VALID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsValid(@jakarta.annotation.Nullable Boolean isValid) {
         this.isValid = isValid;
@@ -75,13 +75,13 @@ public class ValidateAddressResponse {
      * @return isActive
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_IS_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsActive() {
         return isActive;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_IS_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsActive(@jakarta.annotation.Nullable Boolean isActive) {
         this.isActive = isActive;
@@ -98,13 +98,13 @@ public class ValidateAddressResponse {
      * @return requiresTag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRES_TAG)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRES_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getRequiresTag() {
         return requiresTag;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRES_TAG)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRES_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequiresTag(@jakarta.annotation.Nullable Boolean requiresTag) {
         this.requiresTag = requiresTag;
@@ -146,10 +146,7 @@ public class ValidateAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,6 +185,7 @@ public class ValidateAddressResponse {
         if (getIsValid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisValid%s=%s",
                             prefix,
                             suffix,
@@ -198,6 +196,7 @@ public class ValidateAddressResponse {
         if (getIsActive() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisActive%s=%s",
                             prefix,
                             suffix,
@@ -208,6 +207,7 @@ public class ValidateAddressResponse {
         if (getRequiresTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequiresTag%s=%s",
                             prefix,
                             suffix,

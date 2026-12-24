@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AssetMetadata.JSON_PROPERTY_SCOPE, AssetMetadata.JSON_PROPERTY_DEPRECATED})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetMetadata {
     /** The scope of the asset */
     public enum ScopeEnum {
@@ -71,8 +71,8 @@ public class AssetMetadata {
 
     @JsonCreator
     public AssetMetadata(
-            @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true) ScopeEnum scope,
-            @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true) Boolean deprecated) {
+            @JsonProperty(JSON_PROPERTY_SCOPE) ScopeEnum scope,
+            @JsonProperty(JSON_PROPERTY_DEPRECATED) Boolean deprecated) {
         this.scope = scope;
         this.deprecated = deprecated;
     }
@@ -88,13 +88,13 @@ public class AssetMetadata {
      * @return scope
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScopeEnum getScope() {
         return scope;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScope(@jakarta.annotation.Nonnull ScopeEnum scope) {
         this.scope = scope;
@@ -111,13 +111,13 @@ public class AssetMetadata {
      * @return deprecated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getDeprecated() {
         return deprecated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeprecated(@jakarta.annotation.Nonnull Boolean deprecated) {
         this.deprecated = deprecated;
@@ -157,10 +157,7 @@ public class AssetMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class AssetMetadata {
         if (getScope() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscope%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class AssetMetadata {
         if (getDeprecated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeprecated%s=%s",
                             prefix,
                             suffix,

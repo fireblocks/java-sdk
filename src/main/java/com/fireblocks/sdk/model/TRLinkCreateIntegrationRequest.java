@@ -30,7 +30,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkCreateIntegrationRequest {
     public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
     @jakarta.annotation.Nonnull private UUID customerId;
@@ -45,9 +45,8 @@ public class TRLinkCreateIntegrationRequest {
 
     @JsonCreator
     public TRLinkCreateIntegrationRequest(
-            @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = true) UUID customerId,
-            @JsonProperty(value = JSON_PROPERTY_PARTNER_IDENT, required = true)
-                    String partnerIdent) {
+            @JsonProperty(JSON_PROPERTY_CUSTOMER_ID) UUID customerId,
+            @JsonProperty(JSON_PROPERTY_PARTNER_IDENT) String partnerIdent) {
         this.customerId = customerId;
         this.partnerIdent = partnerIdent;
     }
@@ -63,13 +62,13 @@ public class TRLinkCreateIntegrationRequest {
      * @return customerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getCustomerId() {
         return customerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCustomerId(@jakarta.annotation.Nonnull UUID customerId) {
         this.customerId = customerId;
@@ -87,13 +86,13 @@ public class TRLinkCreateIntegrationRequest {
      * @return partnerIdent
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTNER_IDENT)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_IDENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPartnerIdent() {
         return partnerIdent;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTNER_IDENT)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_IDENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPartnerIdent(@jakarta.annotation.Nonnull String partnerIdent) {
         this.partnerIdent = partnerIdent;
@@ -114,13 +113,13 @@ public class TRLinkCreateIntegrationRequest {
      * @return customerIntegrationId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getCustomerIntegrationId() {
         return customerIntegrationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerIntegrationId(@jakarta.annotation.Nullable UUID customerIntegrationId) {
         this.customerIntegrationId = customerIntegrationId;
@@ -167,10 +166,7 @@ public class TRLinkCreateIntegrationRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -209,6 +205,7 @@ public class TRLinkCreateIntegrationRequest {
         if (getCustomerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerId%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +216,7 @@ public class TRLinkCreateIntegrationRequest {
         if (getPartnerIdent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartnerIdent%s=%s",
                             prefix,
                             suffix,
@@ -229,6 +227,7 @@ public class TRLinkCreateIntegrationRequest {
         if (getCustomerIntegrationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerIntegrationId%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NotificationAttempt {
     public static final String JSON_PROPERTY_SENT_TIME = "sentTime";
     @jakarta.annotation.Nonnull private Long sentTime;
@@ -82,8 +82,8 @@ public class NotificationAttempt {
 
     @JsonCreator
     public NotificationAttempt(
-            @JsonProperty(value = JSON_PROPERTY_SENT_TIME, required = true) Long sentTime,
-            @JsonProperty(value = JSON_PROPERTY_DURATION, required = true) Integer duration) {
+            @JsonProperty(JSON_PROPERTY_SENT_TIME) Long sentTime,
+            @JsonProperty(JSON_PROPERTY_DURATION) Integer duration) {
         this.sentTime = sentTime;
         this.duration = duration;
     }
@@ -99,13 +99,13 @@ public class NotificationAttempt {
      * @return sentTime
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SENT_TIME)
+    @JsonProperty(value = JSON_PROPERTY_SENT_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getSentTime() {
         return sentTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_SENT_TIME)
+    @JsonProperty(value = JSON_PROPERTY_SENT_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSentTime(@jakarta.annotation.Nonnull Long sentTime) {
         this.sentTime = sentTime;
@@ -122,13 +122,13 @@ public class NotificationAttempt {
      * @return duration
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DURATION)
+    @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getDuration() {
         return duration;
     }
 
-    @JsonProperty(JSON_PROPERTY_DURATION)
+    @JsonProperty(value = JSON_PROPERTY_DURATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDuration(@jakarta.annotation.Nonnull Integer duration) {
         this.duration = duration;
@@ -145,13 +145,13 @@ public class NotificationAttempt {
      * @return responseCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESPONSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getResponseCode() {
         return responseCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESPONSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResponseCode(@jakarta.annotation.Nullable Integer responseCode) {
         this.responseCode = responseCode;
@@ -169,13 +169,13 @@ public class NotificationAttempt {
      * @return failureReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE_REASON)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FailureReasonEnum getFailureReason() {
         return failureReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE_REASON)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailureReason(@jakarta.annotation.Nullable FailureReasonEnum failureReason) {
         this.failureReason = failureReason;
@@ -219,10 +219,7 @@ public class NotificationAttempt {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -261,6 +258,7 @@ public class NotificationAttempt {
         if (getSentTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssentTime%s=%s",
                             prefix,
                             suffix,
@@ -271,6 +269,7 @@ public class NotificationAttempt {
         if (getDuration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sduration%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +280,7 @@ public class NotificationAttempt {
         if (getResponseCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresponseCode%s=%s",
                             prefix,
                             suffix,
@@ -291,6 +291,7 @@ public class NotificationAttempt {
         if (getFailureReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailureReason%s=%s",
                             prefix,
                             suffix,

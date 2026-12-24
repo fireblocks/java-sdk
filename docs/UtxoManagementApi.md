@@ -15,7 +15,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getUtxoSelectionConfig
 
-> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getUtxoSelectionConfig getUtxoSelectionConfig()
+> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getUtxoSelectionConfig()
 
 Get UTXO selection config
 
@@ -88,7 +88,7 @@ No authorization required
 
 ## getUtxos
 
-> CompletableFuture<ApiResponse<ListUtxosResponse>> getUtxos getUtxos(vaultAccountId, assetId, pageCursor, pageSize, sort, order, includeAllLabels, includeAnyLabels, excludeAnyLabels, includeStatuses, address, txHash, txId, minAmount, maxAmount)
+> CompletableFuture<ApiResponse<ListUtxosResponse>> getUtxos(vaultAccountId, assetId, pageCursor, pageSize, sort, order, includeAllLabels, includeAnyLabels, excludeAnyLabels, includeStatuses, address, txHash, txId, minAmount, maxAmount)
 
 List unspent outputs (UTXOs)
 
@@ -193,7 +193,7 @@ No authorization required
 
 ## getVaultAssetUtxoSelectionConfig
 
-> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getVaultAssetUtxoSelectionConfig getVaultAssetUtxoSelectionConfig(vaultAccountId, assetId)
+> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getVaultAssetUtxoSelectionConfig(vaultAccountId, assetId)
 
 Get vault and asset UTXO selection config
 
@@ -272,7 +272,7 @@ No authorization required
 
 ## updateUtxoLabels
 
-> CompletableFuture<ApiResponse<AttachDetachUtxoLabelsResponse>> updateUtxoLabels updateUtxoLabels(attachDetachUtxoLabelsRequest, vaultAccountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<AttachDetachUtxoLabelsResponse>> updateUtxoLabels(attachDetachUtxoLabelsRequest, vaultAccountId, assetId, idempotencyKey)
 
 Attach or detach labels to/from UTXOs
 
@@ -356,7 +356,7 @@ No authorization required
 
 ## upsertUtxoSelectionConfig
 
-> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertUtxoSelectionConfig upsertUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, idempotencyKey)
 
 Upsert UTXO selection config
 
@@ -435,7 +435,7 @@ No authorization required
 
 ## upsertVaultAssetUtxoSelectionConfig
 
-> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertVaultAssetUtxoSelectionConfig upsertVaultAssetUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, vaultAccountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertVaultAssetUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, vaultAccountId, assetId, idempotencyKey)
 
 Upsert vault and asset UTXO selection config
 

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateInternalTransferRequest {
     public static final String JSON_PROPERTY_ASSET = "asset";
     @jakarta.annotation.Nonnull private String asset;
@@ -48,12 +48,10 @@ public class CreateInternalTransferRequest {
 
     @JsonCreator
     public CreateInternalTransferRequest(
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) String asset,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = true)
-                    TradingAccountType sourceType,
-            @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = true)
-                    TradingAccountType destType) {
+            @JsonProperty(JSON_PROPERTY_ASSET) String asset,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_SOURCE_TYPE) TradingAccountType sourceType,
+            @JsonProperty(JSON_PROPERTY_DEST_TYPE) TradingAccountType destType) {
         this.asset = asset;
         this.amount = amount;
         this.sourceType = sourceType;
@@ -71,13 +69,13 @@ public class CreateInternalTransferRequest {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull String asset) {
         this.asset = asset;
@@ -94,13 +92,13 @@ public class CreateInternalTransferRequest {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -118,13 +116,13 @@ public class CreateInternalTransferRequest {
      * @return sourceType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TradingAccountType getSourceType() {
         return sourceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSourceType(@jakarta.annotation.Nonnull TradingAccountType sourceType) {
         this.sourceType = sourceType;
@@ -142,13 +140,13 @@ public class CreateInternalTransferRequest {
      * @return destType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TradingAccountType getDestType() {
         return destType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestType(@jakarta.annotation.Nonnull TradingAccountType destType) {
         this.destType = destType;
@@ -193,10 +191,7 @@ public class CreateInternalTransferRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -235,6 +230,7 @@ public class CreateInternalTransferRequest {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -245,6 +241,7 @@ public class CreateInternalTransferRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -255,6 +252,7 @@ public class CreateInternalTransferRequest {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -265,6 +263,7 @@ public class CreateInternalTransferRequest {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,

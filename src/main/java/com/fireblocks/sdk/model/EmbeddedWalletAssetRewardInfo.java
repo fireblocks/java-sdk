@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EmbeddedWalletAssetRewardInfo.JSON_PROPERTY_PENDING_REWARDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAssetRewardInfo {
     public static final String JSON_PROPERTY_PENDING_REWARDS = "pendingRewards";
     @jakarta.annotation.Nonnull private String pendingRewards;
@@ -34,8 +34,7 @@ public class EmbeddedWalletAssetRewardInfo {
 
     @JsonCreator
     public EmbeddedWalletAssetRewardInfo(
-            @JsonProperty(value = JSON_PROPERTY_PENDING_REWARDS, required = true)
-                    String pendingRewards) {
+            @JsonProperty(JSON_PROPERTY_PENDING_REWARDS) String pendingRewards) {
         this.pendingRewards = pendingRewards;
     }
 
@@ -51,13 +50,13 @@ public class EmbeddedWalletAssetRewardInfo {
      * @return pendingRewards
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PENDING_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REWARDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPendingRewards() {
         return pendingRewards;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_REWARDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPendingRewards(@jakarta.annotation.Nonnull String pendingRewards) {
         this.pendingRewards = pendingRewards;
@@ -96,10 +95,7 @@ public class EmbeddedWalletAssetRewardInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +134,7 @@ public class EmbeddedWalletAssetRewardInfo {
         if (getPendingRewards() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spendingRewards%s=%s",
                             prefix,
                             suffix,

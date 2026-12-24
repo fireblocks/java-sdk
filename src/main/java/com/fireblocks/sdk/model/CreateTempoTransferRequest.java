@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -20,7 +22,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -51,7 +55,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateTempoTransferRequest {
     public static final String JSON_PROPERTY_NOTE = "note";
     @jakarta.annotation.Nullable private String note;
@@ -198,9 +202,8 @@ public class CreateTempoTransferRequest {
 
     @JsonCreator
     public CreateTempoTransferRequest(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
-                    TempoTransferSource source) {
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_SOURCE) TempoTransferSource source) {
         this.assetId = assetId;
         this.source = source;
     }
@@ -216,13 +219,13 @@ public class CreateTempoTransferRequest {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -240,13 +243,13 @@ public class CreateTempoTransferRequest {
      * @return externalTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalTxId() {
         return externalTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
         this.externalTxId = externalTxId;
@@ -265,13 +268,13 @@ public class CreateTempoTransferRequest {
      * @return feeCurrency
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_FEE_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeeCurrency() {
         return feeCurrency;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_FEE_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeCurrency(@jakarta.annotation.Nullable String feeCurrency) {
         this.feeCurrency = feeCurrency;
@@ -289,13 +292,13 @@ public class CreateTempoTransferRequest {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -313,13 +316,13 @@ public class CreateTempoTransferRequest {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TempoTransferSource getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull TempoTransferSource source) {
         this.source = source;
@@ -337,13 +340,13 @@ public class CreateTempoTransferRequest {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TempoTransferDestination getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(@jakarta.annotation.Nullable TempoTransferDestination destination) {
         this.destination = destination;
@@ -362,13 +365,13 @@ public class CreateTempoTransferRequest {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -386,13 +389,13 @@ public class CreateTempoTransferRequest {
      * @return treatAsGrossAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getTreatAsGrossAmount() {
         return treatAsGrossAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTreatAsGrossAmount(@jakarta.annotation.Nullable Boolean treatAsGrossAmount) {
         this.treatAsGrossAmount = treatAsGrossAmount;
@@ -409,13 +412,13 @@ public class CreateTempoTransferRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -433,13 +436,13 @@ public class CreateTempoTransferRequest {
      * @return travelRuleMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessage() {
         return travelRuleMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessage(@jakarta.annotation.Nullable String travelRuleMessage) {
         this.travelRuleMessage = travelRuleMessage;
@@ -458,13 +461,13 @@ public class CreateTempoTransferRequest {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -481,13 +484,13 @@ public class CreateTempoTransferRequest {
      * @return useGasless
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUseGasless() {
         return useGasless;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseGasless(@jakarta.annotation.Nullable Boolean useGasless) {
         this.useGasless = useGasless;
@@ -505,13 +508,13 @@ public class CreateTempoTransferRequest {
      * @return configurations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionConfigurations getConfigurations() {
         return configurations;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfigurations(
             @jakarta.annotation.Nullable TransactionConfigurations configurations) {
@@ -530,13 +533,13 @@ public class CreateTempoTransferRequest {
      * @return maxFeePerGas
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_FEE_PER_GAS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE_PER_GAS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxFeePerGas() {
         return maxFeePerGas;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_FEE_PER_GAS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE_PER_GAS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxFeePerGas(@jakarta.annotation.Nullable String maxFeePerGas) {
         this.maxFeePerGas = maxFeePerGas;
@@ -554,13 +557,13 @@ public class CreateTempoTransferRequest {
      * @return maxPriorityFeePerGas
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_PRIORITY_FEE_PER_GAS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_PRIORITY_FEE_PER_GAS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxPriorityFeePerGas() {
         return maxPriorityFeePerGas;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_PRIORITY_FEE_PER_GAS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_PRIORITY_FEE_PER_GAS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxPriorityFeePerGas(@jakarta.annotation.Nullable String maxPriorityFeePerGas) {
         this.maxPriorityFeePerGas = maxPriorityFeePerGas;
@@ -587,13 +590,13 @@ public class CreateTempoTransferRequest {
      * @return destinations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TempoTransferDestinationItem> getDestinations() {
         return destinations;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestinations(
             @jakarta.annotation.Nullable List<TempoTransferDestinationItem> destinations) {
@@ -612,13 +615,13 @@ public class CreateTempoTransferRequest {
      * @return failOnLowFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAIL_ON_LOW_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FAIL_ON_LOW_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getFailOnLowFee() {
         return failOnLowFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAIL_ON_LOW_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FAIL_ON_LOW_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailOnLowFee(@jakarta.annotation.Nullable Boolean failOnLowFee) {
         this.failOnLowFee = failOnLowFee;
@@ -635,13 +638,13 @@ public class CreateTempoTransferRequest {
      * @return gasLimit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasLimit() {
         return gasLimit;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasLimit(@jakarta.annotation.Nullable String gasLimit) {
         this.gasLimit = gasLimit;
@@ -659,13 +662,13 @@ public class CreateTempoTransferRequest {
      * @return replaceTxByHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REPLACE_TX_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACE_TX_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReplaceTxByHash() {
         return replaceTxByHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPLACE_TX_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACE_TX_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReplaceTxByHash(@jakarta.annotation.Nullable String replaceTxByHash) {
         this.replaceTxByHash = replaceTxByHash;
@@ -683,13 +686,13 @@ public class CreateTempoTransferRequest {
      * @return feePayerAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeePayerAccountId() {
         return feePayerAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeePayerAccountId(@jakarta.annotation.Nullable String feePayerAccountId) {
         this.feePayerAccountId = feePayerAccountId;
@@ -710,13 +713,13 @@ public class CreateTempoTransferRequest {
      * @return nonceStrategy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NONCE_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_NONCE_STRATEGY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public NonceStrategyEnum getNonceStrategy() {
         return nonceStrategy;
     }
 
-    @JsonProperty(JSON_PROPERTY_NONCE_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_NONCE_STRATEGY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNonceStrategy(@jakarta.annotation.Nullable NonceStrategyEnum nonceStrategy) {
         this.nonceStrategy = nonceStrategy;
@@ -734,16 +737,62 @@ public class CreateTempoTransferRequest {
      * @return nonceLane
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NONCE_LANE)
+    @JsonProperty(value = JSON_PROPERTY_NONCE_LANE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getNonceLane() {
         return nonceLane;
     }
 
-    @JsonProperty(JSON_PROPERTY_NONCE_LANE)
+    @JsonProperty(value = JSON_PROPERTY_NONCE_LANE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNonceLane(@jakarta.annotation.Nullable Integer nonceLane) {
         this.nonceLane = nonceLane;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public CreateTempoTransferRequest putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this CreateTempoTransferRequest object is equal to o. */
@@ -782,7 +831,9 @@ public class CreateTempoTransferRequest {
                 && Objects.equals(
                         this.feePayerAccountId, createTempoTransferRequest.feePayerAccountId)
                 && Objects.equals(this.nonceStrategy, createTempoTransferRequest.nonceStrategy)
-                && Objects.equals(this.nonceLane, createTempoTransferRequest.nonceLane);
+                && Objects.equals(this.nonceLane, createTempoTransferRequest.nonceLane)
+                && Objects.equals(
+                        this.additionalProperties, createTempoTransferRequest.additionalProperties);
     }
 
     @Override
@@ -809,7 +860,8 @@ public class CreateTempoTransferRequest {
                 replaceTxByHash,
                 feePayerAccountId,
                 nonceStrategy,
-                nonceLane);
+                nonceLane,
+                additionalProperties);
     }
 
     @Override
@@ -848,6 +900,9 @@ public class CreateTempoTransferRequest {
                 .append("\n");
         sb.append("    nonceStrategy: ").append(toIndentedString(nonceStrategy)).append("\n");
         sb.append("    nonceLane: ").append(toIndentedString(nonceLane)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -857,10 +912,7 @@ public class CreateTempoTransferRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -899,6 +951,7 @@ public class CreateTempoTransferRequest {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -909,6 +962,7 @@ public class CreateTempoTransferRequest {
         if (getExternalTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalTxId%s=%s",
                             prefix,
                             suffix,
@@ -919,6 +973,7 @@ public class CreateTempoTransferRequest {
         if (getFeeCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeCurrency%s=%s",
                             prefix,
                             suffix,
@@ -929,6 +984,7 @@ public class CreateTempoTransferRequest {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -949,6 +1005,7 @@ public class CreateTempoTransferRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -959,6 +1016,7 @@ public class CreateTempoTransferRequest {
         if (getTreatAsGrossAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%streatAsGrossAmount%s=%s",
                             prefix,
                             suffix,
@@ -969,6 +1027,7 @@ public class CreateTempoTransferRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -979,6 +1038,7 @@ public class CreateTempoTransferRequest {
         if (getTravelRuleMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessage%s=%s",
                             prefix,
                             suffix,
@@ -989,6 +1049,7 @@ public class CreateTempoTransferRequest {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,
@@ -1000,6 +1061,7 @@ public class CreateTempoTransferRequest {
         if (getUseGasless() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suseGasless%s=%s",
                             prefix,
                             suffix,
@@ -1015,6 +1077,7 @@ public class CreateTempoTransferRequest {
         if (getMaxFeePerGas() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxFeePerGas%s=%s",
                             prefix,
                             suffix,
@@ -1025,6 +1088,7 @@ public class CreateTempoTransferRequest {
         if (getMaxPriorityFeePerGas() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxPriorityFeePerGas%s=%s",
                             prefix,
                             suffix,
@@ -1041,12 +1105,14 @@ public class CreateTempoTransferRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdestinations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -1059,6 +1125,7 @@ public class CreateTempoTransferRequest {
         if (getFailOnLowFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailOnLowFee%s=%s",
                             prefix,
                             suffix,
@@ -1069,6 +1136,7 @@ public class CreateTempoTransferRequest {
         if (getGasLimit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasLimit%s=%s",
                             prefix,
                             suffix,
@@ -1079,6 +1147,7 @@ public class CreateTempoTransferRequest {
         if (getReplaceTxByHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreplaceTxByHash%s=%s",
                             prefix,
                             suffix,
@@ -1089,6 +1158,7 @@ public class CreateTempoTransferRequest {
         if (getFeePayerAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeePayerAccountId%s=%s",
                             prefix,
                             suffix,
@@ -1099,6 +1169,7 @@ public class CreateTempoTransferRequest {
         if (getNonceStrategy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snonceStrategy%s=%s",
                             prefix,
                             suffix,
@@ -1109,6 +1180,7 @@ public class CreateTempoTransferRequest {
         if (getNonceLane() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snonceLane%s=%s",
                             prefix,
                             suffix,

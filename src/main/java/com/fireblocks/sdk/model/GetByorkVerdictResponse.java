@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetByorkVerdictResponse {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private ByorkVerdictResponseStatusEnum status;
@@ -40,10 +40,8 @@ public class GetByorkVerdictResponse {
 
     @JsonCreator
     public GetByorkVerdictResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ByorkVerdictResponseStatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
-                    ByorkVerdictEnum verdict) {
+            @JsonProperty(JSON_PROPERTY_STATUS) ByorkVerdictResponseStatusEnum status,
+            @JsonProperty(JSON_PROPERTY_VERDICT) ByorkVerdictEnum verdict) {
         this.status = status;
         this.verdict = verdict;
     }
@@ -60,13 +58,13 @@ public class GetByorkVerdictResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ByorkVerdictResponseStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ByorkVerdictResponseStatusEnum status) {
         this.status = status;
@@ -83,13 +81,13 @@ public class GetByorkVerdictResponse {
      * @return verdict
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ByorkVerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerdict(@jakarta.annotation.Nonnull ByorkVerdictEnum verdict) {
         this.verdict = verdict;
@@ -129,10 +127,7 @@ public class GetByorkVerdictResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +166,7 @@ public class GetByorkVerdictResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +177,7 @@ public class GetByorkVerdictResponse {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,

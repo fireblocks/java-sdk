@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Destination peer path for transaction */
 @JsonPropertyOrder({
@@ -30,16 +33,16 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkDestinationTransferPeerPath {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private String type;
 
     public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nullable private String id;
+    private JsonNullable<String> id = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_WALLET_ID = "walletId";
-    @jakarta.annotation.Nullable private String walletId;
+    private JsonNullable<String> walletId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ONE_TIME_ADDRESS = "oneTimeAddress";
     @jakarta.annotation.Nullable private TRLinkOneTimeAddress oneTimeAddress;
@@ -47,8 +50,7 @@ public class TRLinkDestinationTransferPeerPath {
     public TRLinkDestinationTransferPeerPath() {}
 
     @JsonCreator
-    public TRLinkDestinationTransferPeerPath(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+    public TRLinkDestinationTransferPeerPath(@JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.type = type;
     }
 
@@ -63,20 +65,20 @@ public class TRLinkDestinationTransferPeerPath {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
     }
 
     public TRLinkDestinationTransferPeerPath id(@jakarta.annotation.Nullable String id) {
-        this.id = id;
+        this.id = JsonNullable.<String>of(id);
         return this;
     }
 
@@ -86,21 +88,29 @@ public class TRLinkDestinationTransferPeerPath {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getId() {
+        return id.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getId_JsonNullable() {
         return id;
     }
 
     @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setId(@jakarta.annotation.Nullable String id) {
+    public void setId_JsonNullable(JsonNullable<String> id) {
         this.id = id;
+    }
+
+    public void setId(@jakarta.annotation.Nullable String id) {
+        this.id = JsonNullable.<String>of(id);
     }
 
     public TRLinkDestinationTransferPeerPath walletId(
             @jakarta.annotation.Nullable String walletId) {
-        this.walletId = walletId;
+        this.walletId = JsonNullable.<String>of(walletId);
         return this;
     }
 
@@ -110,16 +120,24 @@ public class TRLinkDestinationTransferPeerPath {
      * @return walletId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getWalletId() {
+        return walletId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getWalletId_JsonNullable() {
         return walletId;
     }
 
     @JsonProperty(JSON_PROPERTY_WALLET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setWalletId(@jakarta.annotation.Nullable String walletId) {
+    public void setWalletId_JsonNullable(JsonNullable<String> walletId) {
         this.walletId = walletId;
+    }
+
+    public void setWalletId(@jakarta.annotation.Nullable String walletId) {
+        this.walletId = JsonNullable.<String>of(walletId);
     }
 
     public TRLinkDestinationTransferPeerPath oneTimeAddress(
@@ -134,13 +152,13 @@ public class TRLinkDestinationTransferPeerPath {
      * @return oneTimeAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkOneTimeAddress getOneTimeAddress() {
         return oneTimeAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOneTimeAddress(
             @jakarta.annotation.Nullable TRLinkOneTimeAddress oneTimeAddress) {
@@ -159,15 +177,31 @@ public class TRLinkDestinationTransferPeerPath {
         TRLinkDestinationTransferPeerPath trLinkDestinationTransferPeerPath =
                 (TRLinkDestinationTransferPeerPath) o;
         return Objects.equals(this.type, trLinkDestinationTransferPeerPath.type)
-                && Objects.equals(this.id, trLinkDestinationTransferPeerPath.id)
-                && Objects.equals(this.walletId, trLinkDestinationTransferPeerPath.walletId)
+                && equalsNullable(this.id, trLinkDestinationTransferPeerPath.id)
+                && equalsNullable(this.walletId, trLinkDestinationTransferPeerPath.walletId)
                 && Objects.equals(
                         this.oneTimeAddress, trLinkDestinationTransferPeerPath.oneTimeAddress);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(type, id, walletId, oneTimeAddress);
+        return Objects.hash(type, hashCodeNullable(id), hashCodeNullable(walletId), oneTimeAddress);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -187,10 +221,7 @@ public class TRLinkDestinationTransferPeerPath {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -229,6 +260,7 @@ public class TRLinkDestinationTransferPeerPath {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -239,14 +271,18 @@ public class TRLinkDestinationTransferPeerPath {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `walletId` to the URL query string
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,

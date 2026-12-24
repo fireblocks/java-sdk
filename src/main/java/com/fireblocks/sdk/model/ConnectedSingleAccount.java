@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedSingleAccount {
     public static final String JSON_PROPERTY_SUB_ACCOUNTS_IDS = "subAccountsIds";
     @jakarta.annotation.Nullable private List<String> subAccountsIds;
@@ -63,13 +63,13 @@ public class ConnectedSingleAccount {
      * @return subAccountsIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_ACCOUNTS_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_ACCOUNTS_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getSubAccountsIds() {
         return subAccountsIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_ACCOUNTS_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_ACCOUNTS_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubAccountsIds(@jakarta.annotation.Nullable List<String> subAccountsIds) {
         this.subAccountsIds = subAccountsIds;
@@ -90,13 +90,13 @@ public class ConnectedSingleAccount {
      * @return totalCredit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConnectedAccountCredit getTotalCredit() {
         return totalCredit;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalCredit(@jakarta.annotation.Nullable ConnectedAccountCredit totalCredit) {
         this.totalCredit = totalCredit;
@@ -117,13 +117,13 @@ public class ConnectedSingleAccount {
      * @return availableCredit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConnectedAccountCredit getAvailableCredit() {
         return availableCredit;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailableCredit(
             @jakarta.annotation.Nullable ConnectedAccountCredit availableCredit) {
@@ -166,10 +166,7 @@ public class ConnectedSingleAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -209,13 +206,18 @@ public class ConnectedSingleAccount {
             for (int i = 0; i < getSubAccountsIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%ssubAccountsIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSubAccountsIds().get(i)))));
             }

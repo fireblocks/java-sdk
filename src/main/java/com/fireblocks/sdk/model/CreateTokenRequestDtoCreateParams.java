@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(
         using =
                 CreateTokenRequestDtoCreateParams.CreateTokenRequestDtoCreateParamsDeserializer
@@ -80,11 +83,48 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public CreateTokenRequestDtoCreateParams deserialize(
                 JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
@@ -121,7 +161,7 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(EVMTokenCreateParamsDto.class);
+                            readRequiringCreatorProperties(jp, tree, EVMTokenCreateParamsDto.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -133,55 +173,6 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
                 log.log(
                         Level.FINER,
                         "Input data does not match schema 'EVMTokenCreateParamsDto'",
-                        e);
-            }
-
-            // deserialize SolanaSimpleCreateParams
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SolanaSimpleCreateParams.class.equals(Integer.class)
-                        || SolanaSimpleCreateParams.class.equals(Long.class)
-                        || SolanaSimpleCreateParams.class.equals(Float.class)
-                        || SolanaSimpleCreateParams.class.equals(Double.class)
-                        || SolanaSimpleCreateParams.class.equals(Boolean.class)
-                        || SolanaSimpleCreateParams.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((SolanaSimpleCreateParams.class.equals(Integer.class)
-                                                || SolanaSimpleCreateParams.class.equals(
-                                                        Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((SolanaSimpleCreateParams.class.equals(Float.class)
-                                                || SolanaSimpleCreateParams.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (SolanaSimpleCreateParams.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (SolanaSimpleCreateParams.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(SolanaSimpleCreateParams.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'SolanaSimpleCreateParams'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'SolanaSimpleCreateParams'",
                         e);
             }
 
@@ -218,8 +209,8 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(StellarRippleCreateParamsDto.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, StellarRippleCreateParamsDto.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -236,6 +227,55 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
                         e);
             }
 
+            // deserialize SolanaSimpleCreateParams
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (SolanaSimpleCreateParams.class.equals(Integer.class)
+                        || SolanaSimpleCreateParams.class.equals(Long.class)
+                        || SolanaSimpleCreateParams.class.equals(Float.class)
+                        || SolanaSimpleCreateParams.class.equals(Double.class)
+                        || SolanaSimpleCreateParams.class.equals(Boolean.class)
+                        || SolanaSimpleCreateParams.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((SolanaSimpleCreateParams.class.equals(Integer.class)
+                                                || SolanaSimpleCreateParams.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((SolanaSimpleCreateParams.class.equals(Float.class)
+                                                || SolanaSimpleCreateParams.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (SolanaSimpleCreateParams.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (SolanaSimpleCreateParams.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, SolanaSimpleCreateParams.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'SolanaSimpleCreateParams'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'SolanaSimpleCreateParams'",
+                        e);
+            }
+
             if (match == 1) {
                 CreateTokenRequestDtoCreateParams ret = new CreateTokenRequestDtoCreateParams();
                 ret.setActualInstance(deserialized);
@@ -243,9 +283,19 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for CreateTokenRequestDtoCreateParams: %d"
                                     + " classes match result, expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -263,26 +313,86 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
     public CreateTokenRequestDtoCreateParams() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public CreateTokenRequestDtoCreateParams(EVMTokenCreateParamsDto o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public CreateTokenRequestDtoCreateParams putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public CreateTokenRequestDtoCreateParams(SolanaSimpleCreateParams o) {
-        super("oneOf", Boolean.FALSE);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
+    /** Return true if this CreateTokenRequestDto_createParams object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties,
+                        ((CreateTokenRequestDtoCreateParams) o).additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
+    }
+
+    public CreateTokenRequestDtoCreateParams(EVMTokenCreateParamsDto o) {
+        this();
         setActualInstance(o);
     }
 
     public CreateTokenRequestDtoCreateParams(StellarRippleCreateParamsDto o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public CreateTokenRequestDtoCreateParams(SolanaSimpleCreateParams o) {
+        this();
         setActualInstance(o);
     }
 
     static {
         schemas.put("EVMTokenCreateParamsDto", EVMTokenCreateParamsDto.class);
-        schemas.put("SolanaSimpleCreateParams", SolanaSimpleCreateParams.class);
         schemas.put("StellarRippleCreateParamsDto", StellarRippleCreateParamsDto.class);
+        schemas.put("SolanaSimpleCreateParams", SolanaSimpleCreateParams.class);
         JSON.registerDescendants(
                 CreateTokenRequestDtoCreateParams.class, Collections.unmodifiableMap(schemas));
     }
@@ -307,13 +417,13 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
             return;
         }
 
-        if (JSON.isInstanceOf(SolanaSimpleCreateParams.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(
+                StellarRippleCreateParamsDto.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(
-                StellarRippleCreateParamsDto.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(SolanaSimpleCreateParams.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -347,17 +457,6 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `SolanaSimpleCreateParams`. If the actual instance is not
-     * `SolanaSimpleCreateParams`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `SolanaSimpleCreateParams`
-     * @throws ClassCastException if the instance is not `SolanaSimpleCreateParams`
-     */
-    public SolanaSimpleCreateParams getSolanaSimpleCreateParams() throws ClassCastException {
-        return (SolanaSimpleCreateParams) super.getActualInstance();
-    }
-
-    /**
      * Get the actual instance of `StellarRippleCreateParamsDto`. If the actual instance is not
      * `StellarRippleCreateParamsDto`, the ClassCastException will be thrown.
      *
@@ -367,6 +466,17 @@ public class CreateTokenRequestDtoCreateParams extends AbstractOpenApiSchema {
     public StellarRippleCreateParamsDto getStellarRippleCreateParamsDto()
             throws ClassCastException {
         return (StellarRippleCreateParamsDto) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `SolanaSimpleCreateParams`. If the actual instance is not
+     * `SolanaSimpleCreateParams`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `SolanaSimpleCreateParams`
+     * @throws ClassCastException if the instance is not `SolanaSimpleCreateParams`
+     */
+    public SolanaSimpleCreateParams getSolanaSimpleCreateParams() throws ClassCastException {
+        return (SolanaSimpleCreateParams) super.getActualInstance();
     }
 
     /**

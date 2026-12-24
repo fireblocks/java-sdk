@@ -24,7 +24,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## checkThirdPartyRouting
 
-> CompletableFuture<ApiResponse<ThirdPartyRouting>> checkThirdPartyRouting checkThirdPartyRouting(connectionId, assetType)
+> CompletableFuture<ApiResponse<ThirdPartyRouting>> checkThirdPartyRouting(connectionId, assetType)
 
 Retrieve third-party network routing validation
 
@@ -103,7 +103,7 @@ No authorization required
 
 ## createNetworkConnection
 
-> CompletableFuture<ApiResponse<NetworkConnectionResponse>> createNetworkConnection createNetworkConnection(networkConnection, idempotencyKey)
+> CompletableFuture<ApiResponse<NetworkConnectionResponse>> createNetworkConnection(networkConnection, idempotencyKey)
 
 Create a new network connection
 
@@ -182,7 +182,7 @@ No authorization required
 
 ## createNetworkId
 
-> CompletableFuture<ApiResponse<NetworkIdResponse>> createNetworkId createNetworkId(createNetworkIdRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<NetworkIdResponse>> createNetworkId(createNetworkIdRequest, idempotencyKey)
 
 Creates a new Network ID
 
@@ -261,7 +261,7 @@ No authorization required
 
 ## deleteNetworkConnection
 
-> CompletableFuture<ApiResponse<DeleteNetworkConnectionResponse>> deleteNetworkConnection deleteNetworkConnection(connectionId)
+> CompletableFuture<ApiResponse<DeleteNetworkConnectionResponse>> deleteNetworkConnection(connectionId)
 
 Delete a network connection by ID
 
@@ -338,7 +338,7 @@ No authorization required
 
 ## deleteNetworkId
 
-> CompletableFuture<ApiResponse<DeleteNetworkIdResponse>> deleteNetworkId deleteNetworkId(networkId)
+> CompletableFuture<ApiResponse<DeleteNetworkIdResponse>> deleteNetworkId(networkId)
 
 Delete specific network ID.
 
@@ -415,7 +415,7 @@ No authorization required
 
 ## getNetwork
 
-> CompletableFuture<ApiResponse<NetworkConnectionResponse>> getNetwork getNetwork(connectionId)
+> CompletableFuture<ApiResponse<NetworkConnectionResponse>> getNetwork(connectionId)
 
 Get a network connection
 
@@ -492,7 +492,7 @@ No authorization required
 
 ## getNetworkConnections
 
-> CompletableFuture<ApiResponse<List<NetworkConnectionResponse>>> getNetworkConnections getNetworkConnections()
+> CompletableFuture<ApiResponse<List<NetworkConnectionResponse>>> getNetworkConnections()
 
 List network connections
 
@@ -565,7 +565,7 @@ No authorization required
 
 ## getNetworkId
 
-> CompletableFuture<ApiResponse<NetworkIdResponse>> getNetworkId getNetworkId(networkId)
+> CompletableFuture<ApiResponse<NetworkIdResponse>> getNetworkId(networkId)
 
 Return specific network ID.
 
@@ -642,7 +642,7 @@ No authorization required
 
 ## getNetworkIds
 
-> CompletableFuture<ApiResponse<List<NetworkIdResponse>>> getNetworkIds getNetworkIds()
+> CompletableFuture<ApiResponse<List<NetworkIdResponse>>> getNetworkIds()
 
 Get all network IDs
 
@@ -715,7 +715,7 @@ No authorization required
 
 ## getRoutingPolicyAssetGroups
 
-> CompletableFuture<ApiResponse<List<String>>> getRoutingPolicyAssetGroups getRoutingPolicyAssetGroups()
+> CompletableFuture<ApiResponse<List<String>>> getRoutingPolicyAssetGroups()
 
 Return all enabled routing policy asset groups
 
@@ -788,7 +788,7 @@ No authorization required
 
 ## searchNetworkIds
 
-> CompletableFuture<ApiResponse<SearchNetworkIdsResponse>> searchNetworkIds searchNetworkIds(search, excludeSelf, onlySelf, excludeConnected, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<SearchNetworkIdsResponse>> searchNetworkIds(search, excludeSelf, onlySelf, excludeConnected, pageCursor, pageSize)
 
 Get both local IDs and discoverable remote IDs
 
@@ -875,7 +875,7 @@ No authorization required
 
 ## setNetworkIdDiscoverability
 
-> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdDiscoverability setNetworkIdDiscoverability(setNetworkIdDiscoverabilityRequest, networkId)
+> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdDiscoverability(setNetworkIdDiscoverabilityRequest, networkId)
 
 Update network ID&#39;s discoverability.
 
@@ -954,7 +954,7 @@ No authorization required
 
 ## setNetworkIdName
 
-> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdName setNetworkIdName(setNetworkIdNameRequest, networkId)
+> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdName(setNetworkIdNameRequest, networkId)
 
 Update network ID&#39;s name.
 
@@ -1033,7 +1033,7 @@ No authorization required
 
 ## setNetworkIdRoutingPolicy
 
-> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdRoutingPolicy setNetworkIdRoutingPolicy(networkId, setNetworkIdRoutingPolicyRequest)
+> CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdRoutingPolicy(networkId, setNetworkIdRoutingPolicyRequest)
 
 Update network id routing policy.
 
@@ -1112,7 +1112,7 @@ No authorization required
 
 ## setRoutingPolicy
 
-> CompletableFuture<ApiResponse<SetRoutingPolicyResponse>> setRoutingPolicy setRoutingPolicy(connectionId, setRoutingPolicyRequest)
+> CompletableFuture<ApiResponse<SetRoutingPolicyResponse>> setRoutingPolicy(connectionId, setRoutingPolicyRequest)
 
 Update network connection routing policy.
 

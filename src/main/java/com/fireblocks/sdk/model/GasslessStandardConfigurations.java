@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GasslessStandardConfigurations.JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GasslessStandardConfigurations {
     public static final String JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS =
             "gaslessStandardConfigurations";
@@ -61,14 +61,14 @@ public class GasslessStandardConfigurations {
      * @return gaslessStandardConfigurations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, GasslessStandardConfigurationsGaslessStandardConfigurationsValue>
             getGaslessStandardConfigurations() {
         return gaslessStandardConfigurations;
     }
 
-    @JsonProperty(JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_GASLESS_STANDARD_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGaslessStandardConfigurations(
             @jakarta.annotation.Nullable
@@ -114,10 +114,7 @@ public class GasslessStandardConfigurations {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -161,12 +158,14 @@ public class GasslessStandardConfigurations {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgaslessStandardConfigurations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

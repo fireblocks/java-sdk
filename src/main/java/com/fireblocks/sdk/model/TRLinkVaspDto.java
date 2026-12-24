@@ -16,14 +16,17 @@ package com.fireblocks.sdk.model;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkVaspDto */
 @JsonPropertyOrder({
@@ -36,8 +39,8 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
-public class TRLinkVaspDto extends HashMap<String, Object> {
+        comments = "Generator version: 7.28.0")
+public class TRLinkVaspDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
 
@@ -45,7 +48,7 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
     @jakarta.annotation.Nonnull private String name;
 
     public static final String JSON_PROPERTY_LEGAL_NAME = "legalName";
-    @jakarta.annotation.Nullable private String legalName;
+    private JsonNullable<String> legalName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NATIONAL_IDENTIFICATION = "nationalIdentification";
     @jakarta.annotation.Nullable private TRLinkVaspNationalIdentification nationalIdentification;
@@ -54,14 +57,14 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
     @jakarta.annotation.Nullable private TRLinkVaspGeographicAddress geographicAddress;
 
     public static final String JSON_PROPERTY_PUBLIC_KEY = "publicKey";
-    @jakarta.annotation.Nullable private String publicKey;
+    private JsonNullable<String> publicKey = JsonNullable.<String>undefined();
 
     public TRLinkVaspDto() {}
 
     @JsonCreator
     public TRLinkVaspDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name) {
         this.id = id;
         this.name = name;
     }
@@ -77,13 +80,13 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -100,20 +103,20 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
     }
 
     public TRLinkVaspDto legalName(@jakarta.annotation.Nullable String legalName) {
-        this.legalName = legalName;
+        this.legalName = JsonNullable.<String>of(legalName);
         return this;
     }
 
@@ -123,16 +126,24 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return legalName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getLegalName() {
+        return legalName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getLegalName_JsonNullable() {
         return legalName;
     }
 
     @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLegalName(@jakarta.annotation.Nullable String legalName) {
+    public void setLegalName_JsonNullable(JsonNullable<String> legalName) {
         this.legalName = legalName;
+    }
+
+    public void setLegalName(@jakarta.annotation.Nullable String legalName) {
+        this.legalName = JsonNullable.<String>of(legalName);
     }
 
     public TRLinkVaspDto nationalIdentification(
@@ -147,13 +158,13 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return nationalIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkVaspNationalIdentification getNationalIdentification() {
         return nationalIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNationalIdentification(
             @jakarta.annotation.Nullable TRLinkVaspNationalIdentification nationalIdentification) {
@@ -172,13 +183,13 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return geographicAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_GEOGRAPHIC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkVaspGeographicAddress getGeographicAddress() {
         return geographicAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_GEOGRAPHIC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGeographicAddress(
             @jakarta.annotation.Nullable TRLinkVaspGeographicAddress geographicAddress) {
@@ -186,7 +197,7 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
     }
 
     public TRLinkVaspDto publicKey(@jakarta.annotation.Nullable String publicKey) {
-        this.publicKey = publicKey;
+        this.publicKey = JsonNullable.<String>of(publicKey);
         return this;
     }
 
@@ -196,16 +207,24 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * @return publicKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPublicKey() {
+        return publicKey.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPublicKey_JsonNullable() {
         return publicKey;
     }
 
     @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPublicKey(@jakarta.annotation.Nullable String publicKey) {
+    public void setPublicKey_JsonNullable(JsonNullable<String> publicKey) {
         this.publicKey = publicKey;
+    }
+
+    public void setPublicKey(@jakarta.annotation.Nullable String publicKey) {
+        this.publicKey = JsonNullable.<String>of(publicKey);
     }
 
     /**
@@ -266,12 +285,20 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
         TRLinkVaspDto trLinkVaspDto = (TRLinkVaspDto) o;
         return Objects.equals(this.id, trLinkVaspDto.id)
                 && Objects.equals(this.name, trLinkVaspDto.name)
-                && Objects.equals(this.legalName, trLinkVaspDto.legalName)
+                && equalsNullable(this.legalName, trLinkVaspDto.legalName)
                 && Objects.equals(this.nationalIdentification, trLinkVaspDto.nationalIdentification)
                 && Objects.equals(this.geographicAddress, trLinkVaspDto.geographicAddress)
-                && Objects.equals(this.publicKey, trLinkVaspDto.publicKey)
-                && Objects.equals(this.additionalProperties, trLinkVaspDto.additionalProperties)
-                && super.equals(o);
+                && equalsNullable(this.publicKey, trLinkVaspDto.publicKey)
+                && Objects.equals(this.additionalProperties, trLinkVaspDto.additionalProperties);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -279,19 +306,24 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
         return Objects.hash(
                 id,
                 name,
-                legalName,
+                hashCodeNullable(legalName),
                 nationalIdentification,
                 geographicAddress,
-                publicKey,
-                super.hashCode(),
+                hashCodeNullable(publicKey),
                 additionalProperties);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class TRLinkVaspDto {\n");
-        sb.append("    ").append(toIndentedString(super.toString())).append("\n");
         sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    legalName: ").append(toIndentedString(legalName)).append("\n");
@@ -314,10 +346,7 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -356,14 +385,18 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -374,6 +407,7 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
         if (getLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalName%s=%s",
                             prefix,
                             suffix,
@@ -397,6 +431,7 @@ public class TRLinkVaspDto extends HashMap<String, Object> {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,

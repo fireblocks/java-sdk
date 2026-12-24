@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuthorizationInfo {
     public static final String JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER =
             "allowOperatorAsAuthorizer";
@@ -94,13 +94,13 @@ public class AuthorizationInfo {
      * @return allowOperatorAsAuthorizer
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER)
+    @JsonProperty(value = JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAllowOperatorAsAuthorizer() {
         return allowOperatorAsAuthorizer;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER)
+    @JsonProperty(value = JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAllowOperatorAsAuthorizer(
             @jakarta.annotation.Nullable Boolean allowOperatorAsAuthorizer) {
@@ -118,13 +118,13 @@ public class AuthorizationInfo {
      * @return logic
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGIC)
+    @JsonProperty(value = JSON_PROPERTY_LOGIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public LogicEnum getLogic() {
         return logic;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGIC)
+    @JsonProperty(value = JSON_PROPERTY_LOGIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogic(@jakarta.annotation.Nullable LogicEnum logic) {
         this.logic = logic;
@@ -149,13 +149,13 @@ public class AuthorizationInfo {
      * @return groups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AuthorizationGroups> getGroups() {
         return groups;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGroups(@jakarta.annotation.Nullable List<AuthorizationGroups> groups) {
         this.groups = groups;
@@ -200,10 +200,7 @@ public class AuthorizationInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -242,6 +239,7 @@ public class AuthorizationInfo {
         if (getAllowOperatorAsAuthorizer() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sallowOperatorAsAuthorizer%s=%s",
                             prefix,
                             suffix,
@@ -253,6 +251,7 @@ public class AuthorizationInfo {
         if (getLogic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogic%s=%s",
                             prefix,
                             suffix,
@@ -268,12 +267,14 @@ public class AuthorizationInfo {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgroups%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

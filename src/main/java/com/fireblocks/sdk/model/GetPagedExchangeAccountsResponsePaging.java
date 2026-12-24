@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetPagedExchangeAccountsResponsePaging {
     public static final String JSON_PROPERTY_AFTER = "after";
     @jakarta.annotation.Nullable private String after;
@@ -48,13 +48,13 @@ public class GetPagedExchangeAccountsResponsePaging {
      * @return after
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAfter() {
         return after;
     }
 
-    @JsonProperty(JSON_PROPERTY_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_AFTER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAfter(@jakarta.annotation.Nullable String after) {
         this.after = after;
@@ -72,13 +72,13 @@ public class GetPagedExchangeAccountsResponsePaging {
      * @return before
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BEFORE)
+    @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBefore() {
         return before;
     }
 
-    @JsonProperty(JSON_PROPERTY_BEFORE)
+    @JsonProperty(value = JSON_PROPERTY_BEFORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBefore(@jakarta.annotation.Nullable String before) {
         this.before = before;
@@ -119,10 +119,7 @@ public class GetPagedExchangeAccountsResponsePaging {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -161,6 +158,7 @@ public class GetPagedExchangeAccountsResponsePaging {
         if (getAfter() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%safter%s=%s",
                             prefix,
                             suffix,
@@ -171,6 +169,7 @@ public class GetPagedExchangeAccountsResponsePaging {
         if (getBefore() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbefore%s=%s",
                             prefix,
                             suffix,

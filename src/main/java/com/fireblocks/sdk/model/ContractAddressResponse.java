@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ContractAddressResponse.JSON_PROPERTY_CONTRACT_ADDRESS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractAddressResponse {
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
     @jakarta.annotation.Nonnull private String contractAddress;
@@ -34,8 +34,7 @@ public class ContractAddressResponse {
 
     @JsonCreator
     public ContractAddressResponse(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress) {
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress) {
         this.contractAddress = contractAddress;
     }
 
@@ -51,13 +50,13 @@ public class ContractAddressResponse {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -95,10 +94,7 @@ public class ContractAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -137,6 +133,7 @@ public class ContractAddressResponse {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,

@@ -14,7 +14,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createUserGroup
 
-> CompletableFuture<ApiResponse<CreateUserGroupResponse>> createUserGroup createUserGroup(userGroupCreateRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateUserGroupResponse>> createUserGroup(userGroupCreateRequest, idempotencyKey)
 
 Create user group
 
@@ -93,7 +93,7 @@ No authorization required
 
 ## deleteUserGroup
 
-> CompletableFuture<ApiResponse<Void>> deleteUserGroup deleteUserGroup(groupId)
+> CompletableFuture<ApiResponse<Void>> deleteUserGroup(groupId)
 
 Delete user group
 
@@ -169,7 +169,7 @@ No authorization required
 
 ## getUserGroup
 
-> CompletableFuture<ApiResponse<UserGroupResponse>> getUserGroup getUserGroup(groupId)
+> CompletableFuture<ApiResponse<UserGroupResponse>> getUserGroup(groupId)
 
 Get user group
 
@@ -246,7 +246,7 @@ No authorization required
 
 ## getUserGroups
 
-> CompletableFuture<ApiResponse<List<UserGroupResponse>>> getUserGroups getUserGroups()
+> CompletableFuture<ApiResponse<List<UserGroupResponse>>> getUserGroups()
 
 List user groups
 
@@ -319,7 +319,7 @@ No authorization required
 
 ## updateUserGroup
 
-> CompletableFuture<ApiResponse<UserGroupCreateResponse>> updateUserGroup updateUserGroup(userGroupUpdateRequest, groupId, idempotencyKey)
+> CompletableFuture<ApiResponse<UserGroupCreateResponse>> updateUserGroup(userGroupUpdateRequest, groupId, idempotencyKey)
 
 Update user group
 

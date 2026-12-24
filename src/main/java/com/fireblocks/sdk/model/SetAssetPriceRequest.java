@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetAssetPriceRequest {
     public static final String JSON_PROPERTY_CURRENCY = "currency";
     @jakarta.annotation.Nonnull private String currency;
@@ -41,8 +41,8 @@ public class SetAssetPriceRequest {
 
     @JsonCreator
     public SetAssetPriceRequest(
-            @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true) String currency,
-            @JsonProperty(value = JSON_PROPERTY_PRICE, required = true) BigDecimal price) {
+            @JsonProperty(JSON_PROPERTY_CURRENCY) String currency,
+            @JsonProperty(JSON_PROPERTY_PRICE) BigDecimal price) {
         this.currency = currency;
         this.price = price;
     }
@@ -58,13 +58,13 @@ public class SetAssetPriceRequest {
      * @return currency
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrency(@jakarta.annotation.Nonnull String currency) {
         this.currency = currency;
@@ -81,13 +81,13 @@ public class SetAssetPriceRequest {
      * @return price
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getPrice() {
         return price;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrice(@jakarta.annotation.Nonnull BigDecimal price) {
         this.price = price;
@@ -127,10 +127,7 @@ public class SetAssetPriceRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +166,7 @@ public class SetAssetPriceRequest {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,
@@ -179,6 +177,7 @@ public class SetAssetPriceRequest {
         if (getPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprice%s=%s",
                             prefix,
                             suffix,

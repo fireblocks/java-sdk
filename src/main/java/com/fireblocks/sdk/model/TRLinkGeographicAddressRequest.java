@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Geographic address following IVMS101 standard */
 @JsonPropertyOrder({
@@ -37,51 +40,57 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkGeographicAddressRequest {
     public static final String JSON_PROPERTY_ADDRESS_LINE = "addressLine";
-    @jakarta.annotation.Nullable private List<String> addressLine;
+    private JsonNullable<List<String>> addressLine = JsonNullable.<List<String>>undefined();
 
     public static final String JSON_PROPERTY_STREET_NAME = "streetName";
-    @jakarta.annotation.Nullable private String streetName;
+    private JsonNullable<String> streetName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BUILDING_NUMBER = "buildingNumber";
-    @jakarta.annotation.Nullable private String buildingNumber;
+    private JsonNullable<String> buildingNumber = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_FLOOR = "floor";
-    @jakarta.annotation.Nullable private String floor;
+    private JsonNullable<String> floor = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_POST_BOX = "postBox";
-    @jakarta.annotation.Nullable private String postBox;
+    private JsonNullable<String> postBox = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_POST_CODE = "postCode";
-    @jakarta.annotation.Nullable private String postCode;
+    private JsonNullable<String> postCode = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TOWN_NAME = "townName";
-    @jakarta.annotation.Nullable private String townName;
+    private JsonNullable<String> townName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DISTRICT_NAME = "districtName";
-    @jakarta.annotation.Nullable private String districtName;
+    private JsonNullable<String> districtName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_COUNTRY_SUB_DIVISION = "countrySubDivision";
-    @jakarta.annotation.Nullable private String countrySubDivision;
+    private JsonNullable<String> countrySubDivision = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_COUNTRY = "country";
-    @jakarta.annotation.Nullable private String country;
+    private JsonNullable<String> country = JsonNullable.<String>undefined();
 
     public TRLinkGeographicAddressRequest() {}
 
     public TRLinkGeographicAddressRequest addressLine(
             @jakarta.annotation.Nullable List<String> addressLine) {
-        this.addressLine = addressLine;
+        this.addressLine = JsonNullable.<List<String>>of(addressLine);
         return this;
     }
 
     public TRLinkGeographicAddressRequest addAddressLineItem(String addressLineItem) {
-        if (this.addressLine == null) {
-            this.addressLine = new ArrayList<>();
+        if (this.addressLine == null
+                || !this.addressLine.isPresent()
+                || this.addressLine.get() == null) {
+            this.addressLine = JsonNullable.<List<String>>of(new ArrayList<>());
         }
-        this.addressLine.add(addressLineItem);
+        try {
+            this.addressLine.get().add(addressLineItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -91,21 +100,29 @@ public class TRLinkGeographicAddressRequest {
      * @return addressLine
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<String> getAddressLine() {
+        return addressLine.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<String>> getAddressLine_JsonNullable() {
         return addressLine;
     }
 
     @JsonProperty(JSON_PROPERTY_ADDRESS_LINE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAddressLine(@jakarta.annotation.Nullable List<String> addressLine) {
+    public void setAddressLine_JsonNullable(JsonNullable<List<String>> addressLine) {
         this.addressLine = addressLine;
+    }
+
+    public void setAddressLine(@jakarta.annotation.Nullable List<String> addressLine) {
+        this.addressLine = JsonNullable.<List<String>>of(addressLine);
     }
 
     public TRLinkGeographicAddressRequest streetName(
             @jakarta.annotation.Nullable String streetName) {
-        this.streetName = streetName;
+        this.streetName = JsonNullable.<String>of(streetName);
         return this;
     }
 
@@ -115,21 +132,29 @@ public class TRLinkGeographicAddressRequest {
      * @return streetName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getStreetName() {
+        return streetName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getStreetName_JsonNullable() {
         return streetName;
     }
 
     @JsonProperty(JSON_PROPERTY_STREET_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setStreetName(@jakarta.annotation.Nullable String streetName) {
+    public void setStreetName_JsonNullable(JsonNullable<String> streetName) {
         this.streetName = streetName;
+    }
+
+    public void setStreetName(@jakarta.annotation.Nullable String streetName) {
+        this.streetName = JsonNullable.<String>of(streetName);
     }
 
     public TRLinkGeographicAddressRequest buildingNumber(
             @jakarta.annotation.Nullable String buildingNumber) {
-        this.buildingNumber = buildingNumber;
+        this.buildingNumber = JsonNullable.<String>of(buildingNumber);
         return this;
     }
 
@@ -139,20 +164,28 @@ public class TRLinkGeographicAddressRequest {
      * @return buildingNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBuildingNumber() {
+        return buildingNumber.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBuildingNumber_JsonNullable() {
         return buildingNumber;
     }
 
     @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBuildingNumber(@jakarta.annotation.Nullable String buildingNumber) {
+    public void setBuildingNumber_JsonNullable(JsonNullable<String> buildingNumber) {
         this.buildingNumber = buildingNumber;
     }
 
+    public void setBuildingNumber(@jakarta.annotation.Nullable String buildingNumber) {
+        this.buildingNumber = JsonNullable.<String>of(buildingNumber);
+    }
+
     public TRLinkGeographicAddressRequest floor(@jakarta.annotation.Nullable String floor) {
-        this.floor = floor;
+        this.floor = JsonNullable.<String>of(floor);
         return this;
     }
 
@@ -162,20 +195,28 @@ public class TRLinkGeographicAddressRequest {
      * @return floor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FLOOR)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getFloor() {
+        return floor.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_FLOOR, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getFloor_JsonNullable() {
         return floor;
     }
 
     @JsonProperty(JSON_PROPERTY_FLOOR)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setFloor(@jakarta.annotation.Nullable String floor) {
+    public void setFloor_JsonNullable(JsonNullable<String> floor) {
         this.floor = floor;
     }
 
+    public void setFloor(@jakarta.annotation.Nullable String floor) {
+        this.floor = JsonNullable.<String>of(floor);
+    }
+
     public TRLinkGeographicAddressRequest postBox(@jakarta.annotation.Nullable String postBox) {
-        this.postBox = postBox;
+        this.postBox = JsonNullable.<String>of(postBox);
         return this;
     }
 
@@ -185,20 +226,28 @@ public class TRLinkGeographicAddressRequest {
      * @return postBox
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POST_BOX)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPostBox() {
+        return postBox.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_POST_BOX, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPostBox_JsonNullable() {
         return postBox;
     }
 
     @JsonProperty(JSON_PROPERTY_POST_BOX)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPostBox(@jakarta.annotation.Nullable String postBox) {
+    public void setPostBox_JsonNullable(JsonNullable<String> postBox) {
         this.postBox = postBox;
     }
 
+    public void setPostBox(@jakarta.annotation.Nullable String postBox) {
+        this.postBox = JsonNullable.<String>of(postBox);
+    }
+
     public TRLinkGeographicAddressRequest postCode(@jakarta.annotation.Nullable String postCode) {
-        this.postCode = postCode;
+        this.postCode = JsonNullable.<String>of(postCode);
         return this;
     }
 
@@ -208,20 +257,28 @@ public class TRLinkGeographicAddressRequest {
      * @return postCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POST_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPostCode() {
+        return postCode.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_POST_CODE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPostCode_JsonNullable() {
         return postCode;
     }
 
     @JsonProperty(JSON_PROPERTY_POST_CODE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPostCode(@jakarta.annotation.Nullable String postCode) {
+    public void setPostCode_JsonNullable(JsonNullable<String> postCode) {
         this.postCode = postCode;
     }
 
+    public void setPostCode(@jakarta.annotation.Nullable String postCode) {
+        this.postCode = JsonNullable.<String>of(postCode);
+    }
+
     public TRLinkGeographicAddressRequest townName(@jakarta.annotation.Nullable String townName) {
-        this.townName = townName;
+        this.townName = JsonNullable.<String>of(townName);
         return this;
     }
 
@@ -231,21 +288,29 @@ public class TRLinkGeographicAddressRequest {
      * @return townName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOWN_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTownName() {
+        return townName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TOWN_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTownName_JsonNullable() {
         return townName;
     }
 
     @JsonProperty(JSON_PROPERTY_TOWN_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTownName(@jakarta.annotation.Nullable String townName) {
+    public void setTownName_JsonNullable(JsonNullable<String> townName) {
         this.townName = townName;
+    }
+
+    public void setTownName(@jakarta.annotation.Nullable String townName) {
+        this.townName = JsonNullable.<String>of(townName);
     }
 
     public TRLinkGeographicAddressRequest districtName(
             @jakarta.annotation.Nullable String districtName) {
-        this.districtName = districtName;
+        this.districtName = JsonNullable.<String>of(districtName);
         return this;
     }
 
@@ -255,21 +320,29 @@ public class TRLinkGeographicAddressRequest {
      * @return districtName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISTRICT_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDistrictName() {
+        return districtName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DISTRICT_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDistrictName_JsonNullable() {
         return districtName;
     }
 
     @JsonProperty(JSON_PROPERTY_DISTRICT_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDistrictName(@jakarta.annotation.Nullable String districtName) {
+    public void setDistrictName_JsonNullable(JsonNullable<String> districtName) {
         this.districtName = districtName;
+    }
+
+    public void setDistrictName(@jakarta.annotation.Nullable String districtName) {
+        this.districtName = JsonNullable.<String>of(districtName);
     }
 
     public TRLinkGeographicAddressRequest countrySubDivision(
             @jakarta.annotation.Nullable String countrySubDivision) {
-        this.countrySubDivision = countrySubDivision;
+        this.countrySubDivision = JsonNullable.<String>of(countrySubDivision);
         return this;
     }
 
@@ -279,20 +352,28 @@ public class TRLinkGeographicAddressRequest {
      * @return countrySubDivision
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_SUB_DIVISION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCountrySubDivision() {
+        return countrySubDivision.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_SUB_DIVISION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCountrySubDivision_JsonNullable() {
         return countrySubDivision;
     }
 
     @JsonProperty(JSON_PROPERTY_COUNTRY_SUB_DIVISION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCountrySubDivision(@jakarta.annotation.Nullable String countrySubDivision) {
+    public void setCountrySubDivision_JsonNullable(JsonNullable<String> countrySubDivision) {
         this.countrySubDivision = countrySubDivision;
     }
 
+    public void setCountrySubDivision(@jakarta.annotation.Nullable String countrySubDivision) {
+        this.countrySubDivision = JsonNullable.<String>of(countrySubDivision);
+    }
+
     public TRLinkGeographicAddressRequest country(@jakarta.annotation.Nullable String country) {
-        this.country = country;
+        this.country = JsonNullable.<String>of(country);
         return this;
     }
 
@@ -302,16 +383,24 @@ public class TRLinkGeographicAddressRequest {
      * @return country
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCountry() {
+        return country.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCountry_JsonNullable() {
         return country;
     }
 
     @JsonProperty(JSON_PROPERTY_COUNTRY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCountry(@jakarta.annotation.Nullable String country) {
+    public void setCountry_JsonNullable(JsonNullable<String> country) {
         this.country = country;
+    }
+
+    public void setCountry(@jakarta.annotation.Nullable String country) {
+        this.country = JsonNullable.<String>of(country);
     }
 
     /** Return true if this TRLinkGeographicAddressRequest object is equal to o. */
@@ -325,33 +414,49 @@ public class TRLinkGeographicAddressRequest {
         }
         TRLinkGeographicAddressRequest trLinkGeographicAddressRequest =
                 (TRLinkGeographicAddressRequest) o;
-        return Objects.equals(this.addressLine, trLinkGeographicAddressRequest.addressLine)
-                && Objects.equals(this.streetName, trLinkGeographicAddressRequest.streetName)
-                && Objects.equals(
+        return equalsNullable(this.addressLine, trLinkGeographicAddressRequest.addressLine)
+                && equalsNullable(this.streetName, trLinkGeographicAddressRequest.streetName)
+                && equalsNullable(
                         this.buildingNumber, trLinkGeographicAddressRequest.buildingNumber)
-                && Objects.equals(this.floor, trLinkGeographicAddressRequest.floor)
-                && Objects.equals(this.postBox, trLinkGeographicAddressRequest.postBox)
-                && Objects.equals(this.postCode, trLinkGeographicAddressRequest.postCode)
-                && Objects.equals(this.townName, trLinkGeographicAddressRequest.townName)
-                && Objects.equals(this.districtName, trLinkGeographicAddressRequest.districtName)
-                && Objects.equals(
+                && equalsNullable(this.floor, trLinkGeographicAddressRequest.floor)
+                && equalsNullable(this.postBox, trLinkGeographicAddressRequest.postBox)
+                && equalsNullable(this.postCode, trLinkGeographicAddressRequest.postCode)
+                && equalsNullable(this.townName, trLinkGeographicAddressRequest.townName)
+                && equalsNullable(this.districtName, trLinkGeographicAddressRequest.districtName)
+                && equalsNullable(
                         this.countrySubDivision, trLinkGeographicAddressRequest.countrySubDivision)
-                && Objects.equals(this.country, trLinkGeographicAddressRequest.country);
+                && equalsNullable(this.country, trLinkGeographicAddressRequest.country);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                addressLine,
-                streetName,
-                buildingNumber,
-                floor,
-                postBox,
-                postCode,
-                townName,
-                districtName,
-                countrySubDivision,
-                country);
+                hashCodeNullable(addressLine),
+                hashCodeNullable(streetName),
+                hashCodeNullable(buildingNumber),
+                hashCodeNullable(floor),
+                hashCodeNullable(postBox),
+                hashCodeNullable(postCode),
+                hashCodeNullable(townName),
+                hashCodeNullable(districtName),
+                hashCodeNullable(countrySubDivision),
+                hashCodeNullable(country));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -379,10 +484,7 @@ public class TRLinkGeographicAddressRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -422,13 +524,18 @@ public class TRLinkGeographicAddressRequest {
             for (int i = 0; i < getAddressLine().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%saddressLine%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAddressLine().get(i)))));
             }
@@ -438,6 +545,7 @@ public class TRLinkGeographicAddressRequest {
         if (getStreetName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstreetName%s=%s",
                             prefix,
                             suffix,
@@ -448,6 +556,7 @@ public class TRLinkGeographicAddressRequest {
         if (getBuildingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbuildingNumber%s=%s",
                             prefix,
                             suffix,
@@ -458,6 +567,7 @@ public class TRLinkGeographicAddressRequest {
         if (getFloor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfloor%s=%s",
                             prefix,
                             suffix,
@@ -468,6 +578,7 @@ public class TRLinkGeographicAddressRequest {
         if (getPostBox() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostBox%s=%s",
                             prefix,
                             suffix,
@@ -478,6 +589,7 @@ public class TRLinkGeographicAddressRequest {
         if (getPostCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostCode%s=%s",
                             prefix,
                             suffix,
@@ -488,6 +600,7 @@ public class TRLinkGeographicAddressRequest {
         if (getTownName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stownName%s=%s",
                             prefix,
                             suffix,
@@ -498,6 +611,7 @@ public class TRLinkGeographicAddressRequest {
         if (getDistrictName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdistrictName%s=%s",
                             prefix,
                             suffix,
@@ -508,6 +622,7 @@ public class TRLinkGeographicAddressRequest {
         if (getCountrySubDivision() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountrySubDivision%s=%s",
                             prefix,
                             suffix,
@@ -518,6 +633,7 @@ public class TRLinkGeographicAddressRequest {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,

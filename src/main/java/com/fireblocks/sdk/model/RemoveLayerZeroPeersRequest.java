@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -33,7 +37,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RemoveLayerZeroPeersRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -53,14 +57,11 @@ public class RemoveLayerZeroPeersRequest {
 
     @JsonCreator
     public RemoveLayerZeroPeersRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
-                    UUID sourceAdapterTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS, required = true)
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID) UUID sourceAdapterTokenLinkId,
+            @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS)
                     List<UUID> destinationAdapterTokenLinkIds,
-            @JsonProperty(value = JSON_PROPERTY_BIDIRECTIONAL, required = true)
-                    Boolean bidirectional) {
+            @JsonProperty(JSON_PROPERTY_BIDIRECTIONAL) Boolean bidirectional) {
         this.vaultAccountId = vaultAccountId;
         this.sourceAdapterTokenLinkId = sourceAdapterTokenLinkId;
         this.destinationAdapterTokenLinkIds = destinationAdapterTokenLinkIds;
@@ -79,13 +80,13 @@ public class RemoveLayerZeroPeersRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -103,13 +104,13 @@ public class RemoveLayerZeroPeersRequest {
      * @return sourceAdapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getSourceAdapterTokenLinkId() {
         return sourceAdapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSourceAdapterTokenLinkId(
             @jakarta.annotation.Nonnull UUID sourceAdapterTokenLinkId) {
@@ -137,13 +138,13 @@ public class RemoveLayerZeroPeersRequest {
      * @return destinationAdapterTokenLinkIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getDestinationAdapterTokenLinkIds() {
         return destinationAdapterTokenLinkIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationAdapterTokenLinkIds(
             @jakarta.annotation.Nonnull List<UUID> destinationAdapterTokenLinkIds) {
@@ -162,16 +163,62 @@ public class RemoveLayerZeroPeersRequest {
      * @return bidirectional
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BIDIRECTIONAL)
+    @JsonProperty(value = JSON_PROPERTY_BIDIRECTIONAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getBidirectional() {
         return bidirectional;
     }
 
-    @JsonProperty(JSON_PROPERTY_BIDIRECTIONAL)
+    @JsonProperty(value = JSON_PROPERTY_BIDIRECTIONAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBidirectional(@jakarta.annotation.Nonnull Boolean bidirectional) {
         this.bidirectional = bidirectional;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public RemoveLayerZeroPeersRequest putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this RemoveLayerZeroPeersRequest object is equal to o. */
@@ -191,7 +238,10 @@ public class RemoveLayerZeroPeersRequest {
                 && Objects.equals(
                         this.destinationAdapterTokenLinkIds,
                         removeLayerZeroPeersRequest.destinationAdapterTokenLinkIds)
-                && Objects.equals(this.bidirectional, removeLayerZeroPeersRequest.bidirectional);
+                && Objects.equals(this.bidirectional, removeLayerZeroPeersRequest.bidirectional)
+                && Objects.equals(
+                        this.additionalProperties,
+                        removeLayerZeroPeersRequest.additionalProperties);
     }
 
     @Override
@@ -200,7 +250,8 @@ public class RemoveLayerZeroPeersRequest {
                 vaultAccountId,
                 sourceAdapterTokenLinkId,
                 destinationAdapterTokenLinkIds,
-                bidirectional);
+                bidirectional,
+                additionalProperties);
     }
 
     @Override
@@ -215,6 +266,9 @@ public class RemoveLayerZeroPeersRequest {
                 .append(toIndentedString(destinationAdapterTokenLinkIds))
                 .append("\n");
         sb.append("    bidirectional: ").append(toIndentedString(bidirectional)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -224,10 +278,7 @@ public class RemoveLayerZeroPeersRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -266,6 +317,7 @@ public class RemoveLayerZeroPeersRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -276,6 +328,7 @@ public class RemoveLayerZeroPeersRequest {
         if (getSourceAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAdapterTokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -289,13 +342,18 @@ public class RemoveLayerZeroPeersRequest {
                 if (getDestinationAdapterTokenLinkIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sdestinationAdapterTokenLinkIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getDestinationAdapterTokenLinkIds().get(i)))));
@@ -307,6 +365,7 @@ public class RemoveLayerZeroPeersRequest {
         if (getBidirectional() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbidirectional%s=%s",
                             prefix,
                             suffix,

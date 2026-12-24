@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EarnCurator.JSON_PROPERTY_NAME, EarnCurator.JSON_PROPERTY_ICON_URL})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EarnCurator {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -46,13 +46,13 @@ public class EarnCurator {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -69,13 +69,13 @@ public class EarnCurator {
      * @return iconUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ICON_URL)
+    @JsonProperty(value = JSON_PROPERTY_ICON_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public URI getIconUrl() {
         return iconUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_ICON_URL)
+    @JsonProperty(value = JSON_PROPERTY_ICON_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIconUrl(@jakarta.annotation.Nullable URI iconUrl) {
         this.iconUrl = iconUrl;
@@ -115,10 +115,7 @@ public class EarnCurator {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -157,6 +154,7 @@ public class EarnCurator {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -167,6 +165,7 @@ public class EarnCurator {
         if (getIconUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siconUrl%s=%s",
                             prefix,
                             suffix,

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UsdcGatewayWalletAsset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -48,10 +48,10 @@ public class UsdcGatewayWalletAsset {
 
     @JsonCreator
     public UsdcGatewayWalletAsset(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true) String balance,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN, required = true) String chain,
-            @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true) String network) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_BALANCE) String balance,
+            @JsonProperty(JSON_PROPERTY_CHAIN) String chain,
+            @JsonProperty(JSON_PROPERTY_NETWORK) String network) {
         this.id = id;
         this.balance = balance;
         this.chain = chain;
@@ -69,13 +69,13 @@ public class UsdcGatewayWalletAsset {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -92,13 +92,13 @@ public class UsdcGatewayWalletAsset {
      * @return balance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalance(@jakarta.annotation.Nonnull String balance) {
         this.balance = balance;
@@ -115,13 +115,13 @@ public class UsdcGatewayWalletAsset {
      * @return chain
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChain() {
         return chain;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChain(@jakarta.annotation.Nonnull String chain) {
         this.chain = chain;
@@ -138,13 +138,13 @@ public class UsdcGatewayWalletAsset {
      * @return network
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNetwork() {
         return network;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNetwork(@jakarta.annotation.Nonnull String network) {
         this.network = network;
@@ -188,10 +188,7 @@ public class UsdcGatewayWalletAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -230,14 +227,18 @@ public class UsdcGatewayWalletAsset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `balance` to the URL query string
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -248,6 +249,7 @@ public class UsdcGatewayWalletAsset {
         if (getChain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schain%s=%s",
                             prefix,
                             suffix,
@@ -258,6 +260,7 @@ public class UsdcGatewayWalletAsset {
         if (getNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetwork%s=%s",
                             prefix,
                             suffix,

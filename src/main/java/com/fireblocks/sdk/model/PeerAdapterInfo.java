@@ -30,7 +30,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PeerAdapterInfo {
     public static final String JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID = "adapterTokenLinkId";
     @jakarta.annotation.Nonnull private UUID adapterTokenLinkId;
@@ -45,12 +45,9 @@ public class PeerAdapterInfo {
 
     @JsonCreator
     public PeerAdapterInfo(
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
-                    UUID adapterTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
-                    String adapterAddress,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
-                    String baseAssetId) {
+            @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID) UUID adapterTokenLinkId,
+            @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS) String adapterAddress,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId) {
         this.adapterTokenLinkId = adapterTokenLinkId;
         this.adapterAddress = adapterAddress;
         this.baseAssetId = baseAssetId;
@@ -67,13 +64,13 @@ public class PeerAdapterInfo {
      * @return adapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getAdapterTokenLinkId() {
         return adapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterTokenLinkId(@jakarta.annotation.Nonnull UUID adapterTokenLinkId) {
         this.adapterTokenLinkId = adapterTokenLinkId;
@@ -90,13 +87,13 @@ public class PeerAdapterInfo {
      * @return adapterAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAdapterAddress() {
         return adapterAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterAddress(@jakarta.annotation.Nonnull String adapterAddress) {
         this.adapterAddress = adapterAddress;
@@ -113,13 +110,13 @@ public class PeerAdapterInfo {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -163,10 +160,7 @@ public class PeerAdapterInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -205,6 +199,7 @@ public class PeerAdapterInfo {
         if (getAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterTokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -215,6 +210,7 @@ public class PeerAdapterInfo {
         if (getAdapterAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterAddress%s=%s",
                             prefix,
                             suffix,
@@ -225,6 +221,7 @@ public class PeerAdapterInfo {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,

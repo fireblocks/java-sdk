@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsInterfaceFilter.JSON_PROPERTY_INTERFACE_FILTER})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsInterfaceFilter {
     public static final String JSON_PROPERTY_INTERFACE_FILTER = "InterfaceFilter";
     @jakarta.annotation.Nonnull private ActiveContractsInterfaceFilterBody interfaceFilter;
@@ -33,7 +33,7 @@ public class ActiveContractsInterfaceFilter {
 
     @JsonCreator
     public ActiveContractsInterfaceFilter(
-            @JsonProperty(value = JSON_PROPERTY_INTERFACE_FILTER, required = true)
+            @JsonProperty(JSON_PROPERTY_INTERFACE_FILTER)
                     ActiveContractsInterfaceFilterBody interfaceFilter) {
         this.interfaceFilter = interfaceFilter;
     }
@@ -50,13 +50,13 @@ public class ActiveContractsInterfaceFilter {
      * @return interfaceFilter
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INTERFACE_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsInterfaceFilterBody getInterfaceFilter() {
         return interfaceFilter;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERFACE_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_INTERFACE_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInterfaceFilter(
             @jakarta.annotation.Nonnull ActiveContractsInterfaceFilterBody interfaceFilter) {
@@ -96,10 +96,7 @@ public class ActiveContractsInterfaceFilter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

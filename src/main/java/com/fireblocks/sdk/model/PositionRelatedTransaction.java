@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PositionRelatedTransaction {
     public static final String JSON_PROPERTY_TX_ID = "txId";
     @jakarta.annotation.Nonnull private String txId;
@@ -155,10 +155,9 @@ public class PositionRelatedTransaction {
 
     @JsonCreator
     public PositionRelatedTransaction(
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId,
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
-                    OffsetDateTime timestamp,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId,
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) OffsetDateTime timestamp,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.txId = txId;
         this.timestamp = timestamp;
         this.status = status;
@@ -175,13 +174,13 @@ public class PositionRelatedTransaction {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -198,13 +197,13 @@ public class PositionRelatedTransaction {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -223,13 +222,13 @@ public class PositionRelatedTransaction {
      * @return stakingOperation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STAKING_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_STAKING_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public StakingOperationEnum getStakingOperation() {
         return stakingOperation;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKING_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_STAKING_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStakingOperation(
             @jakarta.annotation.Nullable StakingOperationEnum stakingOperation) {
@@ -248,13 +247,13 @@ public class PositionRelatedTransaction {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull OffsetDateTime timestamp) {
         this.timestamp = timestamp;
@@ -271,13 +270,13 @@ public class PositionRelatedTransaction {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -294,13 +293,13 @@ public class PositionRelatedTransaction {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -317,13 +316,13 @@ public class PositionRelatedTransaction {
      * @return txNote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxNote() {
         return txNote;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxNote(@jakarta.annotation.Nullable String txNote) {
         this.txNote = txNote;
@@ -341,13 +340,13 @@ public class PositionRelatedTransaction {
      * @return completionTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMPLETION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_COMPLETION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getCompletionTime() {
         return completionTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPLETION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_COMPLETION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCompletionTime(@jakarta.annotation.Nullable OffsetDateTime completionTime) {
         this.completionTime = completionTime;
@@ -401,10 +400,7 @@ public class PositionRelatedTransaction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -443,6 +439,7 @@ public class PositionRelatedTransaction {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -453,6 +450,7 @@ public class PositionRelatedTransaction {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +461,7 @@ public class PositionRelatedTransaction {
         if (getStakingOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstakingOperation%s=%s",
                             prefix,
                             suffix,
@@ -473,6 +472,7 @@ public class PositionRelatedTransaction {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -483,6 +483,7 @@ public class PositionRelatedTransaction {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -493,6 +494,7 @@ public class PositionRelatedTransaction {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -503,6 +505,7 @@ public class PositionRelatedTransaction {
         if (getTxNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxNote%s=%s",
                             prefix,
                             suffix,
@@ -513,6 +516,7 @@ public class PositionRelatedTransaction {
         if (getCompletionTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scompletionTime%s=%s",
                             prefix,
                             suffix,

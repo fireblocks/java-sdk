@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateConsoleUser {
     public static final String JSON_PROPERTY_FIRST_NAME = "firstName";
     @jakarta.annotation.Nonnull private String firstName;
@@ -48,10 +48,10 @@ public class CreateConsoleUser {
 
     @JsonCreator
     public CreateConsoleUser(
-            @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true) String firstName,
-            @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true) String lastName,
-            @JsonProperty(value = JSON_PROPERTY_ROLE, required = true) String role,
-            @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true) String email) {
+            @JsonProperty(JSON_PROPERTY_FIRST_NAME) String firstName,
+            @JsonProperty(JSON_PROPERTY_LAST_NAME) String lastName,
+            @JsonProperty(JSON_PROPERTY_ROLE) String role,
+            @JsonProperty(JSON_PROPERTY_EMAIL) String email) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.role = role;
@@ -69,13 +69,13 @@ public class CreateConsoleUser {
      * @return firstName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFirstName() {
         return firstName;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFirstName(@jakarta.annotation.Nonnull String firstName) {
         this.firstName = firstName;
@@ -92,13 +92,13 @@ public class CreateConsoleUser {
      * @return lastName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLastName() {
         return lastName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastName(@jakarta.annotation.Nonnull String lastName) {
         this.lastName = lastName;
@@ -115,13 +115,13 @@ public class CreateConsoleUser {
      * @return role
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRole() {
         return role;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRole(@jakarta.annotation.Nonnull String role) {
         this.role = role;
@@ -138,13 +138,13 @@ public class CreateConsoleUser {
      * @return email
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEmail(@jakarta.annotation.Nonnull String email) {
         this.email = email;
@@ -188,10 +188,7 @@ public class CreateConsoleUser {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -230,6 +227,7 @@ public class CreateConsoleUser {
         if (getFirstName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfirstName%s=%s",
                             prefix,
                             suffix,
@@ -240,6 +238,7 @@ public class CreateConsoleUser {
         if (getLastName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastName%s=%s",
                             prefix,
                             suffix,
@@ -250,6 +249,7 @@ public class CreateConsoleUser {
         if (getRole() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srole%s=%s",
                             prefix,
                             suffix,
@@ -260,6 +260,7 @@ public class CreateConsoleUser {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,

@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## resendTransactionWebhooks
 
-> CompletableFuture<ApiResponse<ResendWebhooksByTransactionIdResponse>> resendTransactionWebhooks resendTransactionWebhooks(resendTransactionWebhooksRequest, txId, idempotencyKey)
+> CompletableFuture<ApiResponse<ResendWebhooksByTransactionIdResponse>> resendTransactionWebhooks(resendTransactionWebhooksRequest, txId, idempotencyKey)
 
 Resend webhooks for a transaction by ID
 
@@ -92,7 +92,7 @@ No authorization required
 
 ## resendWebhooks
 
-> CompletableFuture<ApiResponse<ResendWebhooksResponse>> resendWebhooks resendWebhooks(idempotencyKey)
+> CompletableFuture<ApiResponse<ResendWebhooksResponse>> resendWebhooks(idempotencyKey)
 
 Resend failed webhooks
 

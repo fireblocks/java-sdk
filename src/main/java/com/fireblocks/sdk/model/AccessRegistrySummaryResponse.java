@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AccessRegistrySummaryResponse.JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccessRegistrySummaryResponse {
     public static final String JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES = "totalActiveAddresses";
     @jakarta.annotation.Nonnull private BigDecimal totalActiveAddresses;
@@ -35,8 +35,7 @@ public class AccessRegistrySummaryResponse {
 
     @JsonCreator
     public AccessRegistrySummaryResponse(
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES, required = true)
-                    BigDecimal totalActiveAddresses) {
+            @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES) BigDecimal totalActiveAddresses) {
         this.totalActiveAddresses = totalActiveAddresses;
     }
 
@@ -52,13 +51,13 @@ public class AccessRegistrySummaryResponse {
      * @return totalActiveAddresses
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTotalActiveAddresses() {
         return totalActiveAddresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalActiveAddresses(
             @jakarta.annotation.Nonnull BigDecimal totalActiveAddresses) {
@@ -101,10 +100,7 @@ public class AccessRegistrySummaryResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -143,6 +139,7 @@ public class AccessRegistrySummaryResponse {
         if (getTotalActiveAddresses() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalActiveAddresses%s=%s",
                             prefix,
                             suffix,

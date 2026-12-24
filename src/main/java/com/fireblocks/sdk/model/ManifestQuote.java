@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -32,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ManifestQuote {
     public static final String JSON_PROPERTY_SUPPORTED = "supported";
     @jakarta.annotation.Nonnull private Boolean supported;
@@ -52,8 +56,7 @@ public class ManifestQuote {
     public ManifestQuote() {}
 
     @JsonCreator
-    public ManifestQuote(
-            @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true) Boolean supported) {
+    public ManifestQuote(@JsonProperty(JSON_PROPERTY_SUPPORTED) Boolean supported) {
         this.supported = supported;
     }
 
@@ -68,13 +71,13 @@ public class ManifestQuote {
      * @return supported
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSupported() {
         return supported;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSupported(@jakarta.annotation.Nonnull Boolean supported) {
         this.supported = supported;
@@ -93,13 +96,13 @@ public class ManifestQuote {
      * @return participantsIdentificationPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentificationPolicy getParticipantsIdentificationPolicy() {
         return participantsIdentificationPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentificationPolicy(
             @jakarta.annotation.Nullable
@@ -127,13 +130,13 @@ public class ManifestQuote {
      * @return supportedParties
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ParticipantRelationshipType> getSupportedParties() {
         return supportedParties;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupportedParties(
             @jakarta.annotation.Nullable List<ParticipantRelationshipType> supportedParties) {
@@ -161,17 +164,63 @@ public class ManifestQuote {
      * @return settlementTypes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<DVPSettlementType> getSettlementTypes() {
         return settlementTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSettlementTypes(
             @jakarta.annotation.Nullable List<DVPSettlementType> settlementTypes) {
         this.settlementTypes = settlementTypes;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public ManifestQuote putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this ManifestQuote object is equal to o. */
@@ -189,13 +238,18 @@ public class ManifestQuote {
                         this.participantsIdentificationPolicy,
                         manifestQuote.participantsIdentificationPolicy)
                 && Objects.equals(this.supportedParties, manifestQuote.supportedParties)
-                && Objects.equals(this.settlementTypes, manifestQuote.settlementTypes);
+                && Objects.equals(this.settlementTypes, manifestQuote.settlementTypes)
+                && Objects.equals(this.additionalProperties, manifestQuote.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                supported, participantsIdentificationPolicy, supportedParties, settlementTypes);
+                supported,
+                participantsIdentificationPolicy,
+                supportedParties,
+                settlementTypes,
+                additionalProperties);
     }
 
     @Override
@@ -208,6 +262,9 @@ public class ManifestQuote {
                 .append("\n");
         sb.append("    supportedParties: ").append(toIndentedString(supportedParties)).append("\n");
         sb.append("    settlementTypes: ").append(toIndentedString(settlementTypes)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -217,10 +274,7 @@ public class ManifestQuote {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -259,6 +313,7 @@ public class ManifestQuote {
         if (getSupported() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupported%s=%s",
                             prefix,
                             suffix,
@@ -279,13 +334,18 @@ public class ManifestQuote {
                 if (getSupportedParties().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssupportedParties%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getSupportedParties().get(i)))));
@@ -299,13 +359,18 @@ public class ManifestQuote {
                 if (getSettlementTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssettlementTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getSettlementTypes().get(i)))));
                 }

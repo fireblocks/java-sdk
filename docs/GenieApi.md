@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createGenieSession
 
-> CompletableFuture<ApiResponse<GenieCreateSessionResponse>> createGenieSession createGenieSession(idempotencyKey)
+> CompletableFuture<ApiResponse<GenieCreateSessionResponse>> createGenieSession(idempotencyKey)
 
 Create a Genie session
 
@@ -88,7 +88,7 @@ No authorization required
 
 ## sendGenieMessage
 
-> CompletableFuture<ApiResponse<GenieChatMessage>> sendGenieMessage sendGenieMessage(genieSendMessageRequest, sessionId, idempotencyKey)
+> CompletableFuture<ApiResponse<GenieChatMessage>> sendGenieMessage(genieSendMessageRequest, sessionId, idempotencyKey)
 
 Send a message to a Genie session
 

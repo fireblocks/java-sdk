@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountManifest {
     public static final String JSON_PROPERTY_ASSET_TYPES = "assetTypes";
     @jakarta.annotation.Nonnull private List<ConnectedAccountAssetType> assetTypes;
@@ -42,9 +42,8 @@ public class ConnectedAccountManifest {
 
     @JsonCreator
     public ConnectedAccountManifest(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_TYPES, required = true)
-                    List<ConnectedAccountAssetType> assetTypes,
-            @JsonProperty(value = JSON_PROPERTY_CAPABILITIES, required = true)
+            @JsonProperty(JSON_PROPERTY_ASSET_TYPES) List<ConnectedAccountAssetType> assetTypes,
+            @JsonProperty(JSON_PROPERTY_CAPABILITIES)
                     List<ConnectedAccountCapability> capabilities) {
         this.assetTypes = assetTypes;
         this.capabilities = capabilities;
@@ -70,13 +69,13 @@ public class ConnectedAccountManifest {
      * @return assetTypes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ConnectedAccountAssetType> getAssetTypes() {
         return assetTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetTypes(
             @jakarta.annotation.Nonnull List<ConnectedAccountAssetType> assetTypes) {
@@ -107,13 +106,13 @@ public class ConnectedAccountManifest {
      * @return capabilities
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CAPABILITIES)
+    @JsonProperty(value = JSON_PROPERTY_CAPABILITIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ConnectedAccountCapability> getCapabilities() {
         return capabilities;
     }
 
-    @JsonProperty(JSON_PROPERTY_CAPABILITIES)
+    @JsonProperty(value = JSON_PROPERTY_CAPABILITIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCapabilities(
             @jakarta.annotation.Nonnull List<ConnectedAccountCapability> capabilities) {
@@ -154,10 +153,7 @@ public class ConnectedAccountManifest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -198,13 +194,18 @@ public class ConnectedAccountManifest {
                 if (getAssetTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sassetTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getAssetTypes().get(i)))));
                 }
@@ -217,13 +218,18 @@ public class ConnectedAccountManifest {
                 if (getCapabilities().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%scapabilities%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getCapabilities().get(i)))));
                 }

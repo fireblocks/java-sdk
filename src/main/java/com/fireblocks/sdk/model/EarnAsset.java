@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EarnAsset {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nullable private String address;
@@ -56,13 +56,13 @@ public class EarnAsset {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -79,13 +79,13 @@ public class EarnAsset {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -102,13 +102,13 @@ public class EarnAsset {
      * @return decimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecimals(@jakarta.annotation.Nullable Integer decimals) {
         this.decimals = decimals;
@@ -125,13 +125,13 @@ public class EarnAsset {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -175,10 +175,7 @@ public class EarnAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +214,7 @@ public class EarnAsset {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -227,6 +225,7 @@ public class EarnAsset {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +236,7 @@ public class EarnAsset {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +247,7 @@ public class EarnAsset {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,

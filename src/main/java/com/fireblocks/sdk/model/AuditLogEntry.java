@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuditLogEntry {
     public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
     @jakarta.annotation.Nonnull private String timestamp;
@@ -45,10 +45,9 @@ public class AuditLogEntry {
 
     @JsonCreator
     public AuditLogEntry(
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true) String timestamp,
-            @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
-                    AuditEventTypeEnum eventType,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) byte[] data) {
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) String timestamp,
+            @JsonProperty(JSON_PROPERTY_EVENT_TYPE) AuditEventTypeEnum eventType,
+            @JsonProperty(JSON_PROPERTY_DATA) byte[] data) {
         this.timestamp = timestamp;
         this.eventType = eventType;
         this.data = data;
@@ -65,13 +64,13 @@ public class AuditLogEntry {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull String timestamp) {
         this.timestamp = timestamp;
@@ -88,13 +87,13 @@ public class AuditLogEntry {
      * @return eventType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EVENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AuditEventTypeEnum getEventType() {
         return eventType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEventType(@jakarta.annotation.Nonnull AuditEventTypeEnum eventType) {
         this.eventType = eventType;
@@ -112,13 +111,13 @@ public class AuditLogEntry {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public byte[] getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull byte[] data) {
         this.data = data;
@@ -160,10 +159,7 @@ public class AuditLogEntry {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -202,6 +198,7 @@ public class AuditLogEntry {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -212,6 +209,7 @@ public class AuditLogEntry {
         if (getEventType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seventType%s=%s",
                             prefix,
                             suffix,
@@ -222,6 +220,7 @@ public class AuditLogEntry {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,

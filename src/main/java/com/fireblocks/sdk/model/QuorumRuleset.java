@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuorumRuleset {
     /**
      * Whether every tier in &#x60;groups&#x60; must be satisfied (&#x60;ALL&#x60;) or any single
@@ -83,10 +83,9 @@ public class QuorumRuleset {
 
     @JsonCreator
     public QuorumRuleset(
-            @JsonProperty(value = JSON_PROPERTY_GROUP_MATCH, required = true)
-                    GroupMatchEnum groupMatch,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) QuorumApprovalState status,
-            @JsonProperty(value = JSON_PROPERTY_GROUPS, required = true) List<QuorumGroup> groups) {
+            @JsonProperty(JSON_PROPERTY_GROUP_MATCH) GroupMatchEnum groupMatch,
+            @JsonProperty(JSON_PROPERTY_STATUS) QuorumApprovalState status,
+            @JsonProperty(JSON_PROPERTY_GROUPS) List<QuorumGroup> groups) {
         this.groupMatch = groupMatch;
         this.status = status;
         this.groups = groups;
@@ -104,13 +103,13 @@ public class QuorumRuleset {
      * @return groupMatch
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GROUP_MATCH)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_MATCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public GroupMatchEnum getGroupMatch() {
         return groupMatch;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUP_MATCH)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_MATCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGroupMatch(@jakarta.annotation.Nonnull GroupMatchEnum groupMatch) {
         this.groupMatch = groupMatch;
@@ -127,13 +126,13 @@ public class QuorumRuleset {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumApprovalState getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull QuorumApprovalState status) {
         this.status = status;
@@ -158,13 +157,13 @@ public class QuorumRuleset {
      * @return groups
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<QuorumGroup> getGroups() {
         return groups;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGroups(@jakarta.annotation.Nonnull List<QuorumGroup> groups) {
         this.groups = groups;
@@ -206,10 +205,7 @@ public class QuorumRuleset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -248,6 +244,7 @@ public class QuorumRuleset {
         if (getGroupMatch() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgroupMatch%s=%s",
                             prefix,
                             suffix,
@@ -258,6 +255,7 @@ public class QuorumRuleset {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -273,12 +271,14 @@ public class QuorumRuleset {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgroups%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

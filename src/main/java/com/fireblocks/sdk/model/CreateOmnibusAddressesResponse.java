@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CreateOmnibusAddressesResponse.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateOmnibusAddressesResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<OmnibusAddress> data;
@@ -35,7 +35,7 @@ public class CreateOmnibusAddressesResponse {
 
     @JsonCreator
     public CreateOmnibusAddressesResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) List<OmnibusAddress> data) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<OmnibusAddress> data) {
         this.data = data;
     }
 
@@ -59,13 +59,13 @@ public class CreateOmnibusAddressesResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OmnibusAddress> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<OmnibusAddress> data) {
         this.data = data;
@@ -104,10 +104,7 @@ public class CreateOmnibusAddressesResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -151,12 +148,14 @@ public class CreateOmnibusAddressesResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleIssuer {
     public static final String JSON_PROPERTY_ISSUER_DID = "issuerDid";
     @jakarta.annotation.Nonnull private String issuerDid;
@@ -43,8 +43,7 @@ public class TravelRuleIssuer {
     public TravelRuleIssuer() {}
 
     @JsonCreator
-    public TravelRuleIssuer(
-            @JsonProperty(value = JSON_PROPERTY_ISSUER_DID, required = true) String issuerDid) {
+    public TravelRuleIssuer(@JsonProperty(JSON_PROPERTY_ISSUER_DID) String issuerDid) {
         this.issuerDid = issuerDid;
     }
 
@@ -59,13 +58,13 @@ public class TravelRuleIssuer {
      * @return issuerDid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ISSUER_DID)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_DID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIssuerDid() {
         return issuerDid;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER_DID)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_DID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIssuerDid(@jakarta.annotation.Nonnull String issuerDid) {
         this.issuerDid = issuerDid;
@@ -83,13 +82,13 @@ public class TravelRuleIssuer {
      * @return issuedDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ISSUED_DATE)
+    @JsonProperty(value = JSON_PROPERTY_ISSUED_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIssuedDate() {
         return issuedDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUED_DATE)
+    @JsonProperty(value = JSON_PROPERTY_ISSUED_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIssuedDate(@jakarta.annotation.Nullable String issuedDate) {
         this.issuedDate = issuedDate;
@@ -107,13 +106,13 @@ public class TravelRuleIssuer {
      * @return issuerName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ISSUER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIssuerName() {
         return issuerName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIssuerName(@jakarta.annotation.Nullable String issuerName) {
         this.issuerName = issuerName;
@@ -155,10 +154,7 @@ public class TravelRuleIssuer {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,6 +193,7 @@ public class TravelRuleIssuer {
         if (getIssuerDid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerDid%s=%s",
                             prefix,
                             suffix,
@@ -207,6 +204,7 @@ public class TravelRuleIssuer {
         if (getIssuedDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuedDate%s=%s",
                             prefix,
                             suffix,
@@ -217,6 +215,7 @@ public class TravelRuleIssuer {
         if (getIssuerName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerName%s=%s",
                             prefix,
                             suffix,

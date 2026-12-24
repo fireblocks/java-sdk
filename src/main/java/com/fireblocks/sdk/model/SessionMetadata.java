@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SessionMetadata {
     public static final String JSON_PROPERTY_APP_URL = "appUrl";
     @jakarta.annotation.Nonnull private String appUrl;
@@ -47,8 +47,7 @@ public class SessionMetadata {
     public SessionMetadata() {}
 
     @JsonCreator
-    public SessionMetadata(
-            @JsonProperty(value = JSON_PROPERTY_APP_URL, required = true) String appUrl) {
+    public SessionMetadata(@JsonProperty(JSON_PROPERTY_APP_URL) String appUrl) {
         this.appUrl = appUrl;
     }
 
@@ -63,13 +62,13 @@ public class SessionMetadata {
      * @return appUrl
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APP_URL)
+    @JsonProperty(value = JSON_PROPERTY_APP_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAppUrl() {
         return appUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_URL)
+    @JsonProperty(value = JSON_PROPERTY_APP_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAppUrl(@jakarta.annotation.Nonnull String appUrl) {
         this.appUrl = appUrl;
@@ -86,13 +85,13 @@ public class SessionMetadata {
      * @return appName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_APP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAppName() {
         return appName;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_APP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppName(@jakarta.annotation.Nullable String appName) {
         this.appName = appName;
@@ -109,13 +108,13 @@ public class SessionMetadata {
      * @return appDescription
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APP_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_APP_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAppDescription() {
         return appDescription;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_APP_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppDescription(@jakarta.annotation.Nullable String appDescription) {
         this.appDescription = appDescription;
@@ -132,13 +131,13 @@ public class SessionMetadata {
      * @return appIcon
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APP_ICON)
+    @JsonProperty(value = JSON_PROPERTY_APP_ICON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAppIcon() {
         return appIcon;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_ICON)
+    @JsonProperty(value = JSON_PROPERTY_APP_ICON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppIcon(@jakarta.annotation.Nullable String appIcon) {
         this.appIcon = appIcon;
@@ -182,10 +181,7 @@ public class SessionMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -224,6 +220,7 @@ public class SessionMetadata {
         if (getAppUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappUrl%s=%s",
                             prefix,
                             suffix,
@@ -234,6 +231,7 @@ public class SessionMetadata {
         if (getAppName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappName%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +242,7 @@ public class SessionMetadata {
         if (getAppDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappDescription%s=%s",
                             prefix,
                             suffix,
@@ -254,6 +253,7 @@ public class SessionMetadata {
         if (getAppIcon() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappIcon%s=%s",
                             prefix,
                             suffix,

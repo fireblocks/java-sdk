@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LeanContractDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -108,10 +108,10 @@ public class LeanContractDto {
 
     @JsonCreator
     public LeanContractDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description,
-            @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true) Boolean isPublic) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description,
+            @JsonProperty(JSON_PROPERTY_IS_PUBLIC) Boolean isPublic) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -129,13 +129,13 @@ public class LeanContractDto {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -152,13 +152,13 @@ public class LeanContractDto {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -175,13 +175,13 @@ public class LeanContractDto {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -199,13 +199,13 @@ public class LeanContractDto {
      * @return attributes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractAttributes getAttributes() {
         return attributes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAttributes(@jakarta.annotation.Nullable ContractAttributes attributes) {
         this.attributes = attributes;
@@ -223,13 +223,13 @@ public class LeanContractDto {
      * @return isPublic
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsPublic() {
         return isPublic;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsPublic(@jakarta.annotation.Nonnull Boolean isPublic) {
         this.isPublic = isPublic;
@@ -246,13 +246,13 @@ public class LeanContractDto {
      * @return canDeploy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CAN_DEPLOY)
+    @JsonProperty(value = JSON_PROPERTY_CAN_DEPLOY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCanDeploy() {
         return canDeploy;
     }
 
-    @JsonProperty(JSON_PROPERTY_CAN_DEPLOY)
+    @JsonProperty(value = JSON_PROPERTY_CAN_DEPLOY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCanDeploy(@jakarta.annotation.Nullable Boolean canDeploy) {
         this.canDeploy = canDeploy;
@@ -270,13 +270,13 @@ public class LeanContractDto {
      * @return owner
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOwner() {
         return owner;
     }
 
-    @JsonProperty(JSON_PROPERTY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOwner(@jakarta.annotation.Nullable String owner) {
         this.owner = owner;
@@ -294,13 +294,13 @@ public class LeanContractDto {
      * @return vendor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VendorDto getVendor() {
         return vendor;
     }
 
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVendor(@jakarta.annotation.Nullable VendorDto vendor) {
         this.vendor = vendor;
@@ -317,13 +317,13 @@ public class LeanContractDto {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -378,10 +378,7 @@ public class LeanContractDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -420,14 +417,18 @@ public class LeanContractDto {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +439,7 @@ public class LeanContractDto {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -453,6 +455,7 @@ public class LeanContractDto {
         if (getIsPublic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPublic%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +466,7 @@ public class LeanContractDto {
         if (getCanDeploy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanDeploy%s=%s",
                             prefix,
                             suffix,
@@ -473,6 +477,7 @@ public class LeanContractDto {
         if (getOwner() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sowner%s=%s",
                             prefix,
                             suffix,
@@ -488,6 +493,7 @@ public class LeanContractDto {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

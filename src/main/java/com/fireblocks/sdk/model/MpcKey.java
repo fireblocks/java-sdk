@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MpcKey {
     public static final String JSON_PROPERTY_KEY_ID = "keyId";
     @jakarta.annotation.Nonnull private String keyId;
@@ -55,10 +55,10 @@ public class MpcKey {
 
     @JsonCreator
     public MpcKey(
-            @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true) String keyId,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) String userId,
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true) BigDecimal algorithm,
-            @JsonProperty(value = JSON_PROPERTY_PLAYERS, required = true) List<Players> players) {
+            @JsonProperty(JSON_PROPERTY_KEY_ID) String keyId,
+            @JsonProperty(JSON_PROPERTY_USER_ID) String userId,
+            @JsonProperty(JSON_PROPERTY_ALGORITHM) BigDecimal algorithm,
+            @JsonProperty(JSON_PROPERTY_PLAYERS) List<Players> players) {
         this.keyId = keyId;
         this.userId = userId;
         this.algorithm = algorithm;
@@ -76,13 +76,13 @@ public class MpcKey {
      * @return keyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKeyId() {
         return keyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyId(@jakarta.annotation.Nonnull String keyId) {
         this.keyId = keyId;
@@ -99,13 +99,13 @@ public class MpcKey {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull String userId) {
         this.userId = userId;
@@ -122,13 +122,13 @@ public class MpcKey {
      * @return algorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithm(@jakarta.annotation.Nonnull BigDecimal algorithm) {
         this.algorithm = algorithm;
@@ -153,13 +153,13 @@ public class MpcKey {
      * @return players
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PLAYERS)
+    @JsonProperty(value = JSON_PROPERTY_PLAYERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Players> getPlayers() {
         return players;
     }
 
-    @JsonProperty(JSON_PROPERTY_PLAYERS)
+    @JsonProperty(value = JSON_PROPERTY_PLAYERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPlayers(@jakarta.annotation.Nonnull List<Players> players) {
         this.players = players;
@@ -177,13 +177,13 @@ public class MpcKey {
      * @return lastPreprocessedIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_PREPROCESSED_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LAST_PREPROCESSED_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getLastPreprocessedIndex() {
         return lastPreprocessedIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_PREPROCESSED_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LAST_PREPROCESSED_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastPreprocessedIndex(
             @jakarta.annotation.Nullable BigDecimal lastPreprocessedIndex) {
@@ -232,10 +232,7 @@ public class MpcKey {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -274,6 +271,7 @@ public class MpcKey {
         if (getKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyId%s=%s",
                             prefix,
                             suffix,
@@ -284,6 +282,7 @@ public class MpcKey {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -294,6 +293,7 @@ public class MpcKey {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,
@@ -309,12 +309,14 @@ public class MpcKey {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%splayers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -327,6 +329,7 @@ public class MpcKey {
         if (getLastPreprocessedIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastPreprocessedIndex%s=%s",
                             prefix,
                             suffix,

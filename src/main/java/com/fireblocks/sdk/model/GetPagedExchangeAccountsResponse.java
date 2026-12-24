@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetPagedExchangeAccountsResponse {
     public static final String JSON_PROPERTY_EXCHANGES = "exchanges";
     @jakarta.annotation.Nonnull private List<ExchangeAccount> exchanges;
@@ -50,8 +50,7 @@ public class GetPagedExchangeAccountsResponse {
 
     @JsonCreator
     public GetPagedExchangeAccountsResponse(
-            @JsonProperty(value = JSON_PROPERTY_EXCHANGES, required = true)
-                    List<ExchangeAccount> exchanges) {
+            @JsonProperty(JSON_PROPERTY_EXCHANGES) List<ExchangeAccount> exchanges) {
         this.exchanges = exchanges;
     }
 
@@ -75,13 +74,13 @@ public class GetPagedExchangeAccountsResponse {
      * @return exchanges
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXCHANGES)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ExchangeAccount> getExchanges() {
         return exchanges;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCHANGES)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExchanges(@jakarta.annotation.Nonnull List<ExchangeAccount> exchanges) {
         this.exchanges = exchanges;
@@ -99,13 +98,13 @@ public class GetPagedExchangeAccountsResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public GetPagedExchangeAccountsResponsePaging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(
             @jakarta.annotation.Nullable GetPagedExchangeAccountsResponsePaging paging) {
@@ -123,13 +122,13 @@ public class GetPagedExchangeAccountsResponse {
      * @return prevUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV_URL)
+    @JsonProperty(value = JSON_PROPERTY_PREV_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrevUrl() {
         return prevUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV_URL)
+    @JsonProperty(value = JSON_PROPERTY_PREV_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrevUrl(@jakarta.annotation.Nullable String prevUrl) {
         this.prevUrl = prevUrl;
@@ -146,13 +145,13 @@ public class GetPagedExchangeAccountsResponse {
      * @return nextUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT_URL)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNextUrl() {
         return nextUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT_URL)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNextUrl(@jakarta.annotation.Nullable String nextUrl) {
         this.nextUrl = nextUrl;
@@ -197,10 +196,7 @@ public class GetPagedExchangeAccountsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -244,12 +240,14 @@ public class GetPagedExchangeAccountsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sexchanges%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -267,6 +265,7 @@ public class GetPagedExchangeAccountsResponse {
         if (getPrevUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprevUrl%s=%s",
                             prefix,
                             suffix,
@@ -277,6 +276,7 @@ public class GetPagedExchangeAccountsResponse {
         if (getNextUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snextUrl%s=%s",
                             prefix,
                             suffix,

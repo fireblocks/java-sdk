@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyAndValidationResponse {
     public static final String JSON_PROPERTY_POLICY = "policy";
     @jakarta.annotation.Nonnull private PolicyResponse policy;
@@ -39,9 +39,8 @@ public class PolicyAndValidationResponse {
 
     @JsonCreator
     public PolicyAndValidationResponse(
-            @JsonProperty(value = JSON_PROPERTY_POLICY, required = true) PolicyResponse policy,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
-                    PolicyValidation validation) {
+            @JsonProperty(JSON_PROPERTY_POLICY) PolicyResponse policy,
+            @JsonProperty(JSON_PROPERTY_VALIDATION) PolicyValidation validation) {
         this.policy = policy;
         this.validation = validation;
     }
@@ -57,13 +56,13 @@ public class PolicyAndValidationResponse {
      * @return policy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyResponse getPolicy() {
         return policy;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPolicy(@jakarta.annotation.Nonnull PolicyResponse policy) {
         this.policy = policy;
@@ -81,13 +80,13 @@ public class PolicyAndValidationResponse {
      * @return validation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATION)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyValidation getValidation() {
         return validation;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidation(@jakarta.annotation.Nonnull PolicyValidation validation) {
         this.validation = validation;
@@ -127,10 +126,7 @@ public class PolicyAndValidationResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

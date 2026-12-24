@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractWithAbiDto {
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
     @jakarta.annotation.Nonnull private String contractAddress;
@@ -62,12 +62,11 @@ public class ContractWithAbiDto {
 
     @JsonCreator
     public ContractWithAbiDto(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ABI, required = true) List<AbiFunction> abi,
-            @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true) Boolean isPublic) {
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ABI) List<AbiFunction> abi,
+            @JsonProperty(JSON_PROPERTY_IS_PUBLIC) Boolean isPublic) {
         this.contractAddress = contractAddress;
         this.baseAssetId = baseAssetId;
         this.name = name;
@@ -86,13 +85,13 @@ public class ContractWithAbiDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -109,13 +108,13 @@ public class ContractWithAbiDto {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -132,13 +131,13 @@ public class ContractWithAbiDto {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -163,13 +162,13 @@ public class ContractWithAbiDto {
      * @return abi
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AbiFunction> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbi(@jakarta.annotation.Nonnull List<AbiFunction> abi) {
         this.abi = abi;
@@ -186,13 +185,13 @@ public class ContractWithAbiDto {
      * @return isProxy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_PROXY)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROXY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsProxy() {
         return isProxy;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PROXY)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROXY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsProxy(@jakarta.annotation.Nullable Boolean isProxy) {
         this.isProxy = isProxy;
@@ -209,13 +208,13 @@ public class ContractWithAbiDto {
      * @return implementation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getImplementation() {
         return implementation;
     }
 
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setImplementation(@jakarta.annotation.Nullable String implementation) {
         this.implementation = implementation;
@@ -232,13 +231,13 @@ public class ContractWithAbiDto {
      * @return isPublic
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsPublic() {
         return isPublic;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsPublic(@jakarta.annotation.Nonnull Boolean isPublic) {
         this.isPublic = isPublic;
@@ -289,10 +288,7 @@ public class ContractWithAbiDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -331,6 +327,7 @@ public class ContractWithAbiDto {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -341,6 +338,7 @@ public class ContractWithAbiDto {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -351,6 +349,7 @@ public class ContractWithAbiDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -365,12 +364,14 @@ public class ContractWithAbiDto {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -383,6 +384,7 @@ public class ContractWithAbiDto {
         if (getIsProxy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisProxy%s=%s",
                             prefix,
                             suffix,
@@ -393,6 +395,7 @@ public class ContractWithAbiDto {
         if (getImplementation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%simplementation%s=%s",
                             prefix,
                             suffix,
@@ -403,6 +406,7 @@ public class ContractWithAbiDto {
         if (getIsPublic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPublic%s=%s",
                             prefix,
                             suffix,

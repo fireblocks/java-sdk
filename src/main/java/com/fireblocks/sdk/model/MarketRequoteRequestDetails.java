@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({MarketRequoteRequestDetails.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MarketRequoteRequestDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private MarketRequoteTypeEnum type;
@@ -34,7 +34,7 @@ public class MarketRequoteRequestDetails {
 
     @JsonCreator
     public MarketRequoteRequestDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) MarketRequoteTypeEnum type) {
+            @JsonProperty(JSON_PROPERTY_TYPE) MarketRequoteTypeEnum type) {
         this.type = type;
     }
 
@@ -50,13 +50,13 @@ public class MarketRequoteRequestDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public MarketRequoteTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull MarketRequoteTypeEnum type) {
         this.type = type;
@@ -94,10 +94,7 @@ public class MarketRequoteRequestDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +133,7 @@ public class MarketRequoteRequestDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

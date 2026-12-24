@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UnspentInputsResponse {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nullable private UnspentInput input;
@@ -61,13 +61,13 @@ public class UnspentInputsResponse {
      * @return input
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UnspentInput getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInput(@jakarta.annotation.Nullable UnspentInput input) {
         this.input = input;
@@ -84,13 +84,13 @@ public class UnspentInputsResponse {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -107,13 +107,13 @@ public class UnspentInputsResponse {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -131,13 +131,13 @@ public class UnspentInputsResponse {
      * @return confirmations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getConfirmations() {
         return confirmations;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfirmations(@jakarta.annotation.Nullable BigDecimal confirmations) {
         this.confirmations = confirmations;
@@ -154,13 +154,13 @@ public class UnspentInputsResponse {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable String status) {
         this.status = status;
@@ -206,10 +206,7 @@ public class UnspentInputsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -253,6 +250,7 @@ public class UnspentInputsResponse {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -263,6 +261,7 @@ public class UnspentInputsResponse {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -273,6 +272,7 @@ public class UnspentInputsResponse {
         if (getConfirmations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfirmations%s=%s",
                             prefix,
                             suffix,
@@ -283,6 +283,7 @@ public class UnspentInputsResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

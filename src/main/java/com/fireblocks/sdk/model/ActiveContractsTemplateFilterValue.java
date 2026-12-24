@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsTemplateFilterValue {
     public static final String JSON_PROPERTY_TEMPLATE_ID = "templateId";
     @jakarta.annotation.Nonnull private String templateId;
@@ -40,7 +40,7 @@ public class ActiveContractsTemplateFilterValue {
 
     @JsonCreator
     public ActiveContractsTemplateFilterValue(
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) String templateId) {
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) String templateId) {
         this.templateId = templateId;
     }
 
@@ -56,13 +56,13 @@ public class ActiveContractsTemplateFilterValue {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -80,13 +80,13 @@ public class ActiveContractsTemplateFilterValue {
      * @return includeCreatedEventBlob
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIncludeCreatedEventBlob() {
         return includeCreatedEventBlob;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeCreatedEventBlob(
             @jakarta.annotation.Nullable Boolean includeCreatedEventBlob) {
@@ -132,10 +132,7 @@ public class ActiveContractsTemplateFilterValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -174,6 +171,7 @@ public class ActiveContractsTemplateFilterValue {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -184,6 +182,7 @@ public class ActiveContractsTemplateFilterValue {
         if (getIncludeCreatedEventBlob() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincludeCreatedEventBlob%s=%s",
                             prefix,
                             suffix,

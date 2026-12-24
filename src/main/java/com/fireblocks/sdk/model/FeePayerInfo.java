@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({FeePayerInfo.JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FeePayerInfo {
     public static final String JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID = "feePayerAccountId";
     @jakarta.annotation.Nullable private String feePayerAccountId;
@@ -42,13 +42,13 @@ public class FeePayerInfo {
      * @return feePayerAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeePayerAccountId() {
         return feePayerAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PAYER_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeePayerAccountId(@jakarta.annotation.Nullable String feePayerAccountId) {
         this.feePayerAccountId = feePayerAccountId;
@@ -88,10 +88,7 @@ public class FeePayerInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -130,6 +127,7 @@ public class FeePayerInfo {
         if (getFeePayerAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeePayerAccountId%s=%s",
                             prefix,
                             suffix,

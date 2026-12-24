@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractUploadRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -147,11 +147,11 @@ public class ContractUploadRequest {
 
     @JsonCreator
     public ContractUploadRequest(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description,
-            @JsonProperty(value = JSON_PROPERTY_BYTECODE, required = true) String bytecode,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_ABI, required = true) List<AbiFunction> abi) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description,
+            @JsonProperty(JSON_PROPERTY_BYTECODE) String bytecode,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_ABI) List<AbiFunction> abi) {
         this.name = name;
         this.description = description;
         this.bytecode = bytecode;
@@ -170,13 +170,13 @@ public class ContractUploadRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -193,13 +193,13 @@ public class ContractUploadRequest {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -217,13 +217,13 @@ public class ContractUploadRequest {
      * @return longDescription
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LONG_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_LONG_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLongDescription() {
         return longDescription;
     }
 
-    @JsonProperty(JSON_PROPERTY_LONG_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_LONG_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLongDescription(@jakarta.annotation.Nullable String longDescription) {
         this.longDescription = longDescription;
@@ -240,13 +240,13 @@ public class ContractUploadRequest {
      * @return bytecode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BYTECODE)
+    @JsonProperty(value = JSON_PROPERTY_BYTECODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBytecode() {
         return bytecode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BYTECODE)
+    @JsonProperty(value = JSON_PROPERTY_BYTECODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBytecode(@jakarta.annotation.Nonnull String bytecode) {
         this.bytecode = bytecode;
@@ -263,13 +263,13 @@ public class ContractUploadRequest {
      * @return sourcecode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCECODE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCECODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourcecode() {
         return sourcecode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCECODE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCECODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourcecode(@jakarta.annotation.Nullable String sourcecode) {
         this.sourcecode = sourcecode;
@@ -286,13 +286,13 @@ public class ContractUploadRequest {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -310,13 +310,13 @@ public class ContractUploadRequest {
      * @return docs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DOCS)
+    @JsonProperty(value = JSON_PROPERTY_DOCS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractDoc getDocs() {
         return docs;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOCS)
+    @JsonProperty(value = JSON_PROPERTY_DOCS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDocs(@jakarta.annotation.Nullable ContractDoc docs) {
         this.docs = docs;
@@ -341,13 +341,13 @@ public class ContractUploadRequest {
      * @return abi
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AbiFunction> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbi(@jakarta.annotation.Nonnull List<AbiFunction> abi) {
         this.abi = abi;
@@ -366,13 +366,13 @@ public class ContractUploadRequest {
      * @return attributes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractAttributes getAttributes() {
         return attributes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAttributes(@jakarta.annotation.Nullable ContractAttributes attributes) {
         this.attributes = attributes;
@@ -389,13 +389,13 @@ public class ContractUploadRequest {
      * @return protocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ProtocolEnum getProtocol() {
         return protocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProtocol(@jakarta.annotation.Nullable ProtocolEnum protocol) {
         this.protocol = protocol;
@@ -461,10 +461,7 @@ public class ContractUploadRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -503,6 +500,7 @@ public class ContractUploadRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -513,6 +511,7 @@ public class ContractUploadRequest {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -523,6 +522,7 @@ public class ContractUploadRequest {
         if (getLongDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slongDescription%s=%s",
                             prefix,
                             suffix,
@@ -533,6 +533,7 @@ public class ContractUploadRequest {
         if (getBytecode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbytecode%s=%s",
                             prefix,
                             suffix,
@@ -543,6 +544,7 @@ public class ContractUploadRequest {
         if (getSourcecode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourcecode%s=%s",
                             prefix,
                             suffix,
@@ -553,6 +555,7 @@ public class ContractUploadRequest {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -572,12 +575,14 @@ public class ContractUploadRequest {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -595,6 +600,7 @@ public class ContractUploadRequest {
         if (getProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprotocol%s=%s",
                             prefix,
                             suffix,

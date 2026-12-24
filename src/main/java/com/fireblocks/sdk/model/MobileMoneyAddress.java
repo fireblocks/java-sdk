@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MobileMoneyAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -101,11 +101,9 @@ public class MobileMoneyAddress {
 
     @JsonCreator
     public MobileMoneyAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
-                    String mobilePhoneNumber,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true) ProviderEnum provider) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER) String mobilePhoneNumber,
+            @JsonProperty(JSON_PROPERTY_PROVIDER) ProviderEnum provider) {
         this.accountHolder = accountHolder;
         this.mobilePhoneNumber = mobilePhoneNumber;
         this.provider = provider;
@@ -123,13 +121,13 @@ public class MobileMoneyAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -147,13 +145,13 @@ public class MobileMoneyAddress {
      * @return mobilePhoneNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMobilePhoneNumber() {
         return mobilePhoneNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMobilePhoneNumber(@jakarta.annotation.Nonnull String mobilePhoneNumber) {
         this.mobilePhoneNumber = mobilePhoneNumber;
@@ -170,13 +168,13 @@ public class MobileMoneyAddress {
      * @return provider
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ProviderEnum getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProvider(@jakarta.annotation.Nonnull ProviderEnum provider) {
         this.provider = provider;
@@ -194,13 +192,13 @@ public class MobileMoneyAddress {
      * @return beneficiaryDocumentId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryDocumentId() {
         return beneficiaryDocumentId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryDocumentId(
             @jakarta.annotation.Nullable String beneficiaryDocumentId) {
@@ -219,13 +217,13 @@ public class MobileMoneyAddress {
      * @return beneficiaryRelationship
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_RELATIONSHIP)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_RELATIONSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryRelationship() {
         return beneficiaryRelationship;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_RELATIONSHIP)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_RELATIONSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryRelationship(
             @jakarta.annotation.Nullable String beneficiaryRelationship) {
@@ -244,13 +242,13 @@ public class MobileMoneyAddress {
      * @return successPaymentInstructionRedirectUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSuccessPaymentInstructionRedirectUrl() {
         return successPaymentInstructionRedirectUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccessPaymentInstructionRedirectUrl(
             @jakarta.annotation.Nullable String successPaymentInstructionRedirectUrl) {
@@ -269,13 +267,13 @@ public class MobileMoneyAddress {
      * @return paymentRedirect
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_REDIRECT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_REDIRECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PaymentRedirect getPaymentRedirect() {
         return paymentRedirect;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_REDIRECT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_REDIRECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentRedirect(@jakarta.annotation.Nullable PaymentRedirect paymentRedirect) {
         this.paymentRedirect = paymentRedirect;
@@ -344,10 +342,7 @@ public class MobileMoneyAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -391,6 +386,7 @@ public class MobileMoneyAddress {
         if (getMobilePhoneNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smobilePhoneNumber%s=%s",
                             prefix,
                             suffix,
@@ -401,6 +397,7 @@ public class MobileMoneyAddress {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -411,6 +408,7 @@ public class MobileMoneyAddress {
         if (getBeneficiaryDocumentId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryDocumentId%s=%s",
                             prefix,
                             suffix,
@@ -422,6 +420,7 @@ public class MobileMoneyAddress {
         if (getBeneficiaryRelationship() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryRelationship%s=%s",
                             prefix,
                             suffix,
@@ -433,6 +432,7 @@ public class MobileMoneyAddress {
         if (getSuccessPaymentInstructionRedirectUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccessPaymentInstructionRedirectUrl%s=%s",
                             prefix,
                             suffix,

@@ -44,7 +44,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAddressDetails {
     public static final String JSON_PROPERTY_ACCOUNT_NAME = "accountName";
     @jakarta.annotation.Nonnull private String accountName;
@@ -170,15 +170,13 @@ public class EmbeddedWalletAddressDetails {
 
     @JsonCreator
     public EmbeddedWalletAddressDetails(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true) String accountName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) String asset,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
-                    AddressTypeEnum addressType,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS_DESCRIPTION, required = true)
-                    String addressDescription,
-            @JsonProperty(value = JSON_PROPERTY_TAG, required = true) String tag) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME) String accountName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId,
+            @JsonProperty(JSON_PROPERTY_ASSET) String asset,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE) AddressTypeEnum addressType,
+            @JsonProperty(JSON_PROPERTY_ADDRESS_DESCRIPTION) String addressDescription,
+            @JsonProperty(JSON_PROPERTY_TAG) String tag) {
         this.accountName = accountName;
         this.accountId = accountId;
         this.asset = asset;
@@ -200,13 +198,13 @@ public class EmbeddedWalletAddressDetails {
      * @return accountName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountName() {
         return accountName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountName(@jakarta.annotation.Nonnull String accountName) {
         this.accountName = accountName;
@@ -223,13 +221,13 @@ public class EmbeddedWalletAddressDetails {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -246,13 +244,13 @@ public class EmbeddedWalletAddressDetails {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull String asset) {
         this.asset = asset;
@@ -269,13 +267,13 @@ public class EmbeddedWalletAddressDetails {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -293,13 +291,13 @@ public class EmbeddedWalletAddressDetails {
      * @return addressType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressTypeEnum getAddressType() {
         return addressType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressType(@jakarta.annotation.Nonnull AddressTypeEnum addressType) {
         this.addressType = addressType;
@@ -317,13 +315,13 @@ public class EmbeddedWalletAddressDetails {
      * @return addressDescription
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddressDescription() {
         return addressDescription;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressDescription(@jakarta.annotation.Nonnull String addressDescription) {
         this.addressDescription = addressDescription;
@@ -340,13 +338,13 @@ public class EmbeddedWalletAddressDetails {
      * @return tag
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTag(@jakarta.annotation.Nonnull String tag) {
         this.tag = tag;
@@ -364,13 +362,13 @@ public class EmbeddedWalletAddressDetails {
      * @return addressIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getAddressIndex() {
         return addressIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressIndex(@jakarta.annotation.Nullable BigDecimal addressIndex) {
         this.addressIndex = addressIndex;
@@ -387,13 +385,13 @@ public class EmbeddedWalletAddressDetails {
      * @return change
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHANGE)
+    @JsonProperty(value = JSON_PROPERTY_CHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getChange() {
         return change;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHANGE)
+    @JsonProperty(value = JSON_PROPERTY_CHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChange(@jakarta.annotation.Nullable BigDecimal change) {
         this.change = change;
@@ -410,13 +408,13 @@ public class EmbeddedWalletAddressDetails {
      * @return coinType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COIN_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COIN_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getCoinType() {
         return coinType;
     }
 
-    @JsonProperty(JSON_PROPERTY_COIN_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COIN_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCoinType(@jakarta.annotation.Nullable BigDecimal coinType) {
         this.coinType = coinType;
@@ -434,13 +432,13 @@ public class EmbeddedWalletAddressDetails {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -458,13 +456,13 @@ public class EmbeddedWalletAddressDetails {
      * @return addressFormat
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddressFormat() {
         return addressFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressFormat(@jakarta.annotation.Nullable String addressFormat) {
         this.addressFormat = addressFormat;
@@ -482,13 +480,13 @@ public class EmbeddedWalletAddressDetails {
      * @return legacyAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegacyAddress() {
         return legacyAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegacyAddress(@jakarta.annotation.Nullable String legacyAddress) {
         this.legacyAddress = legacyAddress;
@@ -506,13 +504,13 @@ public class EmbeddedWalletAddressDetails {
      * @return paymentAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPaymentAddress() {
         return paymentAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentAddress(@jakarta.annotation.Nullable String paymentAddress) {
         this.paymentAddress = paymentAddress;
@@ -530,13 +528,13 @@ public class EmbeddedWalletAddressDetails {
      * @return userDefined
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_DEFINED)
+    @JsonProperty(value = JSON_PROPERTY_USER_DEFINED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUserDefined() {
         return userDefined;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_DEFINED)
+    @JsonProperty(value = JSON_PROPERTY_USER_DEFINED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserDefined(@jakarta.annotation.Nullable Boolean userDefined) {
         this.userDefined = userDefined;
@@ -553,13 +551,13 @@ public class EmbeddedWalletAddressDetails {
      * @return state
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public StateEnum getState() {
         return state;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setState(@jakarta.annotation.Nullable StateEnum state) {
         this.state = state;
@@ -647,10 +645,7 @@ public class EmbeddedWalletAddressDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -689,6 +684,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAccountName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountName%s=%s",
                             prefix,
                             suffix,
@@ -699,6 +695,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -709,6 +706,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -719,6 +717,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -729,6 +728,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAddressType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressType%s=%s",
                             prefix,
                             suffix,
@@ -739,6 +739,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAddressDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressDescription%s=%s",
                             prefix,
                             suffix,
@@ -749,6 +750,7 @@ public class EmbeddedWalletAddressDetails {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,
@@ -759,6 +761,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAddressIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressIndex%s=%s",
                             prefix,
                             suffix,
@@ -769,6 +772,7 @@ public class EmbeddedWalletAddressDetails {
         if (getChange() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schange%s=%s",
                             prefix,
                             suffix,
@@ -779,6 +783,7 @@ public class EmbeddedWalletAddressDetails {
         if (getCoinType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scoinType%s=%s",
                             prefix,
                             suffix,
@@ -789,6 +794,7 @@ public class EmbeddedWalletAddressDetails {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -799,6 +805,7 @@ public class EmbeddedWalletAddressDetails {
         if (getAddressFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressFormat%s=%s",
                             prefix,
                             suffix,
@@ -809,6 +816,7 @@ public class EmbeddedWalletAddressDetails {
         if (getLegacyAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyAddress%s=%s",
                             prefix,
                             suffix,
@@ -819,6 +827,7 @@ public class EmbeddedWalletAddressDetails {
         if (getPaymentAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spaymentAddress%s=%s",
                             prefix,
                             suffix,
@@ -829,6 +838,7 @@ public class EmbeddedWalletAddressDetails {
         if (getUserDefined() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserDefined%s=%s",
                             prefix,
                             suffix,
@@ -839,6 +849,7 @@ public class EmbeddedWalletAddressDetails {
         if (getState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstate%s=%s",
                             prefix,
                             suffix,

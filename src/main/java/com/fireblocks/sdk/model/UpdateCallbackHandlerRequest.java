@@ -23,7 +23,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateCallbackHandlerRequest.JSON_PROPERTY_CALLBACK_HANDLER})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateCallbackHandlerRequest {
     public static final String JSON_PROPERTY_CALLBACK_HANDLER = "callbackHandler";
     @jakarta.annotation.Nullable private CallbackHandlerRequest callbackHandler;
@@ -42,13 +42,13 @@ public class UpdateCallbackHandlerRequest {
      * @return callbackHandler
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CallbackHandlerRequest getCallbackHandler() {
         return callbackHandler;
     }
 
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCallbackHandler(
             @jakarta.annotation.Nullable CallbackHandlerRequest callbackHandler) {
@@ -88,10 +88,7 @@ public class UpdateCallbackHandlerRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

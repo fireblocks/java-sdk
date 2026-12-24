@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.BulkSigningKeyJob;
 import com.fireblocks.sdk.model.CreateBulkSigningKeys;
@@ -30,11 +31,11 @@ import com.fireblocks.sdk.model.SigningKeyDto;
 import com.fireblocks.sdk.model.ValidationKeyDto;
 import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for KeyLinkApi */
-@Ignore
+@Disabled
 public class KeyLinkApiTest {
 
     private final KeyLinkApi api = new KeyLinkApi();
@@ -50,13 +51,17 @@ public class KeyLinkApiTest {
      * in the workspace are recognized and skipped, so resubmitting the same request after a failure
      * is safe and only processes what is missing. Every key must carry its own proof of ownership;
      * a bulk registration has no interactive step in which one can arrive later.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createBulkSigningKeysTest() {
+    public void createBulkSigningKeysTest() throws ApiException {
         CreateBulkSigningKeys createBulkSigningKeys = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> response =
                 api.createBulkSigningKeys(createBulkSigningKeys, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -65,13 +70,17 @@ public class KeyLinkApiTest {
      * <p>Adds a new signing key to the workspace. The added key will be linked to the specific
      * Fireblocks agent user ID. The same user will receive the proof of ownership message to be
      * signed, and upon successful proof, the key will become enabled.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createSigningKeyTest() {
+    public void createSigningKeyTest() throws ApiException {
         CreateSigningKeyDto createSigningKeyDto = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SigningKeyDto>> response =
                 api.createSigningKey(createSigningKeyDto, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -79,13 +88,17 @@ public class KeyLinkApiTest {
      *
      * <p>Adds a new validation key used to validate signing keys. The new validation key will
      * undergo an approval process by the workspace quorum.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createValidationKeyTest() {
+    public void createValidationKeyTest() throws ApiException {
         CreateValidationKeyDto createValidationKeyDto = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> response =
                 api.createValidationKey(createValidationKeyDto, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -94,13 +107,17 @@ public class KeyLinkApiTest {
      * <p>DEPRECATED - Please use &#x60;POST /key_link/validation_keys/{keyId}/revoke&#x60; instead.
      * Allows disabling validation key even if it has not expired yet. It is not allowed to enable
      * the validation key back. Another key has to be used for future validations.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void disableValidationKeyTest() {
+    public void disableValidationKeyTest() throws ApiException {
         ModifyValidationKeyDto modifyValidationKeyDto = null;
         String keyId = null;
         CompletableFuture<ApiResponse<ValidationKeyDto>> response =
                 api.disableValidationKey(modifyValidationKeyDto, keyId);
+
+        // TODO: test validations
     }
 
     /**
@@ -108,45 +125,59 @@ public class KeyLinkApiTest {
      *
      * <p>Returns the progress and outcome of a bulk registration job. &#x60;created +
      * alreadyRegistered&#x60; reaching &#x60;total&#x60; means every submitted key is present.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBulkSigningKeysJobTest() {
+    public void getBulkSigningKeysJobTest() throws ApiException {
         String jobId = null;
         CompletableFuture<ApiResponse<BulkSigningKeyJob>> response =
                 api.getBulkSigningKeysJob(jobId);
+
+        // TODO: test validations
     }
 
     /**
      * Get bulk registration jobs
      *
      * <p>Returns the workspace&#39;s bulk registration jobs, newest first, a page at a time.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBulkSigningKeysJobsTest() {
+    public void getBulkSigningKeysJobsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> response =
                 api.getBulkSigningKeysJobs(pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
      * Get a signing key by &#x60;keyId&#x60;
      *
      * <p>Returns a signing key if it exists, identified by the specified &#x60;keyId&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSigningKeyTest() {
+    public void getSigningKeyTest() throws ApiException {
         String keyId = null;
         CompletableFuture<ApiResponse<SigningKeyDto>> response = api.getSigningKey(keyId);
+
+        // TODO: test validations
     }
 
     /**
      * Get list of signing keys
      *
      * <p>Returns the list of signing keys in the workspace
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSigningKeysListTest() {
+    public void getSigningKeysListTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         String sortBy = null;
@@ -171,17 +202,23 @@ public class KeyLinkApiTest {
                         available,
                         isAssigned,
                         keyPrefix);
+
+        // TODO: test validations
     }
 
     /**
      * Get a validation key by &#x60;keyId&#x60;
      *
      * <p>Returns a validation key if it exists, identified by the specified &#x60;keyId&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getValidationKeyTest() {
+    public void getValidationKeyTest() throws ApiException {
         String keyId = null;
         CompletableFuture<ApiResponse<ValidationKeyDto>> response = api.getValidationKey(keyId);
+
+        // TODO: test validations
     }
 
     /**
@@ -189,9 +226,11 @@ public class KeyLinkApiTest {
      *
      * <p>Returns the list of validation keys in the workspace. By default, revoked keys are
      * filtered out. Use &#x60;includeRevoked&#x3D;true&#x60; to show all keys.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getValidationKeysListTest() {
+    public void getValidationKeysListTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         String sortBy = null;
@@ -199,6 +238,8 @@ public class KeyLinkApiTest {
         Boolean includeRevoked = null;
         CompletableFuture<ApiResponse<GetValidationKeyResponseDto>> response =
                 api.getValidationKeysList(pageCursor, pageSize, sortBy, order, includeRevoked);
+
+        // TODO: test validations
     }
 
     /**
@@ -206,13 +247,17 @@ public class KeyLinkApiTest {
      *
      * <p>Revokes a validation key, making it permanently unusable for validation. Once revoked, a
      * key cannot be un-revoked. Another key has to be used for future validations.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void revokeValidationKeyTest() {
+    public void revokeValidationKeyTest() throws ApiException {
         String keyId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ValidationKeyDto>> response =
                 api.revokeValidationKey(keyId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -221,14 +266,18 @@ public class KeyLinkApiTest {
      * <p>Can modify existing signing key id if the key is not enabled. The change done in
      * background and will be visible once applied. If key is already enabled (after proof of
      * ownership) the user cannot be changed.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setAgentIdTest() {
+    public void setAgentIdTest() throws ApiException {
         ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto = null;
         String keyId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.setAgentId(modifySigningKeyAgentIdDto, keyId);
+
+        // TODO: test validations
     }
 
     /**
@@ -236,12 +285,16 @@ public class KeyLinkApiTest {
      *
      * <p>Allows assigning the signing key to a vault account, if it hasn&#39;t been assigned to any
      * other vault accounts yet.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateSigningKeyTest() {
+    public void updateSigningKeyTest() throws ApiException {
         ModifySigningKeyDto modifySigningKeyDto = null;
         String keyId = null;
         CompletableFuture<ApiResponse<SigningKeyDto>> response =
                 api.updateSigningKey(modifySigningKeyDto, keyId);
+
+        // TODO: test validations
     }
 }

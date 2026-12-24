@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReadOnlyDraftReviewAndValidationResponse {
     public static final String JSON_PROPERTY_DRAFT_RESPONSE = "draftResponse";
     @jakarta.annotation.Nonnull private ReadOnlyDraftResponse draftResponse;
@@ -39,10 +39,8 @@ public class ReadOnlyDraftReviewAndValidationResponse {
 
     @JsonCreator
     public ReadOnlyDraftReviewAndValidationResponse(
-            @JsonProperty(value = JSON_PROPERTY_DRAFT_RESPONSE, required = true)
-                    ReadOnlyDraftResponse draftResponse,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
-                    PolicyValidation validation) {
+            @JsonProperty(JSON_PROPERTY_DRAFT_RESPONSE) ReadOnlyDraftResponse draftResponse,
+            @JsonProperty(JSON_PROPERTY_VALIDATION) PolicyValidation validation) {
         this.draftResponse = draftResponse;
         this.validation = validation;
     }
@@ -59,13 +57,13 @@ public class ReadOnlyDraftReviewAndValidationResponse {
      * @return draftResponse
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DRAFT_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_DRAFT_RESPONSE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReadOnlyDraftResponse getDraftResponse() {
         return draftResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_DRAFT_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_DRAFT_RESPONSE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDraftResponse(@jakarta.annotation.Nonnull ReadOnlyDraftResponse draftResponse) {
         this.draftResponse = draftResponse;
@@ -83,13 +81,13 @@ public class ReadOnlyDraftReviewAndValidationResponse {
      * @return validation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATION)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyValidation getValidation() {
         return validation;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidation(@jakarta.annotation.Nonnull PolicyValidation validation) {
         this.validation = validation;
@@ -132,10 +130,7 @@ public class ReadOnlyDraftReviewAndValidationResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetAutoFuelRequest.JSON_PROPERTY_AUTO_FUEL})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetAutoFuelRequest {
     public static final String JSON_PROPERTY_AUTO_FUEL = "autoFuel";
     @jakarta.annotation.Nullable private Boolean autoFuel;
@@ -42,13 +42,13 @@ public class SetAutoFuelRequest {
      * @return autoFuel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoFuel() {
         return autoFuel;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoFuel(@jakarta.annotation.Nullable Boolean autoFuel) {
         this.autoFuel = autoFuel;
@@ -86,10 +86,7 @@ public class SetAutoFuelRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class SetAutoFuelRequest {
         if (getAutoFuel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoFuel%s=%s",
                             prefix,
                             suffix,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountsTagAttachmentOperationsResponse {
     public static final String JSON_PROPERTY_APPLIED_OPERATIONS = "appliedOperations";
     @jakarta.annotation.Nullable private List<VaultAccountTagAttachmentOperation> appliedOperations;
@@ -68,13 +68,13 @@ public class VaultAccountsTagAttachmentOperationsResponse {
      * @return appliedOperations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPLIED_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_APPLIED_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultAccountTagAttachmentOperation> getAppliedOperations() {
         return appliedOperations;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPLIED_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_APPLIED_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppliedOperations(
             @jakarta.annotation.Nullable
@@ -104,13 +104,13 @@ public class VaultAccountsTagAttachmentOperationsResponse {
      * @return pendingOperations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultAccountTagAttachmentPendingOperation> getPendingOperations() {
         return pendingOperations;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPendingOperations(
             @jakarta.annotation.Nullable
@@ -140,13 +140,13 @@ public class VaultAccountsTagAttachmentOperationsResponse {
      * @return rejectedOperations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REJECTED_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_REJECTED_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultAccountTagAttachmentRejectedOperation> getRejectedOperations() {
         return rejectedOperations;
     }
 
-    @JsonProperty(JSON_PROPERTY_REJECTED_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_REJECTED_OPERATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRejectedOperations(
             @jakarta.annotation.Nullable
@@ -203,10 +203,7 @@ public class VaultAccountsTagAttachmentOperationsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -250,12 +247,14 @@ public class VaultAccountsTagAttachmentOperationsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sappliedOperations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -273,12 +272,14 @@ public class VaultAccountsTagAttachmentOperationsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%spendingOperations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -296,12 +297,14 @@ public class VaultAccountsTagAttachmentOperationsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srejectedOperations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

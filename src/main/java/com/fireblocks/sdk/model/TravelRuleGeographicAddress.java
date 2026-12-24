@@ -43,7 +43,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleGeographicAddress {
     public static final String JSON_PROPERTY_STREET_NAME = "streetName";
     @jakarta.annotation.Nullable private String streetName;
@@ -106,13 +106,13 @@ public class TravelRuleGeographicAddress {
      * @return streetName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStreetName() {
         return streetName;
     }
 
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStreetName(@jakarta.annotation.Nullable String streetName) {
         this.streetName = streetName;
@@ -130,13 +130,13 @@ public class TravelRuleGeographicAddress {
      * @return townName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOWN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TOWN_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTownName() {
         return townName;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOWN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TOWN_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTownName(@jakarta.annotation.Nullable String townName) {
         this.townName = townName;
@@ -153,13 +153,13 @@ public class TravelRuleGeographicAddress {
      * @return country
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCountry(@jakarta.annotation.Nullable String country) {
         this.country = country;
@@ -177,13 +177,13 @@ public class TravelRuleGeographicAddress {
      * @return buildingNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBuildingNumber() {
         return buildingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBuildingNumber(@jakarta.annotation.Nullable String buildingNumber) {
         this.buildingNumber = buildingNumber;
@@ -201,13 +201,13 @@ public class TravelRuleGeographicAddress {
      * @return postCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POST_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POST_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPostCode() {
         return postCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_POST_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POST_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPostCode(@jakarta.annotation.Nullable String postCode) {
         this.postCode = postCode;
@@ -227,13 +227,13 @@ public class TravelRuleGeographicAddress {
      * @return addressType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddressType() {
         return addressType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressType(@jakarta.annotation.Nullable String addressType) {
         this.addressType = addressType;
@@ -251,13 +251,13 @@ public class TravelRuleGeographicAddress {
      * @return department
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEPARTMENT)
+    @JsonProperty(value = JSON_PROPERTY_DEPARTMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDepartment() {
         return department;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPARTMENT)
+    @JsonProperty(value = JSON_PROPERTY_DEPARTMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDepartment(@jakarta.annotation.Nullable String department) {
         this.department = department;
@@ -276,13 +276,13 @@ public class TravelRuleGeographicAddress {
      * @return subDepartment
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_DEPARTMENT)
+    @JsonProperty(value = JSON_PROPERTY_SUB_DEPARTMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSubDepartment() {
         return subDepartment;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_DEPARTMENT)
+    @JsonProperty(value = JSON_PROPERTY_SUB_DEPARTMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubDepartment(@jakarta.annotation.Nullable String subDepartment) {
         this.subDepartment = subDepartment;
@@ -300,13 +300,13 @@ public class TravelRuleGeographicAddress {
      * @return buildingName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BUILDING_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBuildingName() {
         return buildingName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BUILDING_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBuildingName(@jakarta.annotation.Nullable String buildingName) {
         this.buildingName = buildingName;
@@ -323,13 +323,13 @@ public class TravelRuleGeographicAddress {
      * @return floor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FLOOR)
+    @JsonProperty(value = JSON_PROPERTY_FLOOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFloor() {
         return floor;
     }
 
-    @JsonProperty(JSON_PROPERTY_FLOOR)
+    @JsonProperty(value = JSON_PROPERTY_FLOOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFloor(@jakarta.annotation.Nullable String floor) {
         this.floor = floor;
@@ -346,13 +346,13 @@ public class TravelRuleGeographicAddress {
      * @return postBox
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POST_BOX)
+    @JsonProperty(value = JSON_PROPERTY_POST_BOX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPostBox() {
         return postBox;
     }
 
-    @JsonProperty(JSON_PROPERTY_POST_BOX)
+    @JsonProperty(value = JSON_PROPERTY_POST_BOX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPostBox(@jakarta.annotation.Nullable String postBox) {
         this.postBox = postBox;
@@ -369,13 +369,13 @@ public class TravelRuleGeographicAddress {
      * @return room
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ROOM)
+    @JsonProperty(value = JSON_PROPERTY_ROOM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRoom() {
         return room;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROOM)
+    @JsonProperty(value = JSON_PROPERTY_ROOM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRoom(@jakarta.annotation.Nullable String room) {
         this.room = room;
@@ -393,13 +393,13 @@ public class TravelRuleGeographicAddress {
      * @return townLocationName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOWN_LOCATION_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TOWN_LOCATION_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTownLocationName() {
         return townLocationName;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOWN_LOCATION_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TOWN_LOCATION_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTownLocationName(@jakarta.annotation.Nullable String townLocationName) {
         this.townLocationName = townLocationName;
@@ -417,13 +417,13 @@ public class TravelRuleGeographicAddress {
      * @return districtName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISTRICT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISTRICT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDistrictName() {
         return districtName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISTRICT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISTRICT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDistrictName(@jakarta.annotation.Nullable String districtName) {
         this.districtName = districtName;
@@ -442,13 +442,13 @@ public class TravelRuleGeographicAddress {
      * @return countrySubDivision
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_SUB_DIVISION)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_SUB_DIVISION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCountrySubDivision() {
         return countrySubDivision;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY_SUB_DIVISION)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_SUB_DIVISION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCountrySubDivision(@jakarta.annotation.Nullable String countrySubDivision) {
         this.countrySubDivision = countrySubDivision;
@@ -475,13 +475,13 @@ public class TravelRuleGeographicAddress {
      * @return addressLine
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAddressLine() {
         return addressLine;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressLine(@jakarta.annotation.Nullable List<String> addressLine) {
         this.addressLine = addressLine;
@@ -569,10 +569,7 @@ public class TravelRuleGeographicAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -611,6 +608,7 @@ public class TravelRuleGeographicAddress {
         if (getStreetName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstreetName%s=%s",
                             prefix,
                             suffix,
@@ -621,6 +619,7 @@ public class TravelRuleGeographicAddress {
         if (getTownName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stownName%s=%s",
                             prefix,
                             suffix,
@@ -631,6 +630,7 @@ public class TravelRuleGeographicAddress {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -641,6 +641,7 @@ public class TravelRuleGeographicAddress {
         if (getBuildingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbuildingNumber%s=%s",
                             prefix,
                             suffix,
@@ -651,6 +652,7 @@ public class TravelRuleGeographicAddress {
         if (getPostCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostCode%s=%s",
                             prefix,
                             suffix,
@@ -661,6 +663,7 @@ public class TravelRuleGeographicAddress {
         if (getAddressType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressType%s=%s",
                             prefix,
                             suffix,
@@ -671,6 +674,7 @@ public class TravelRuleGeographicAddress {
         if (getDepartment() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdepartment%s=%s",
                             prefix,
                             suffix,
@@ -681,6 +685,7 @@ public class TravelRuleGeographicAddress {
         if (getSubDepartment() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubDepartment%s=%s",
                             prefix,
                             suffix,
@@ -691,6 +696,7 @@ public class TravelRuleGeographicAddress {
         if (getBuildingName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbuildingName%s=%s",
                             prefix,
                             suffix,
@@ -701,6 +707,7 @@ public class TravelRuleGeographicAddress {
         if (getFloor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfloor%s=%s",
                             prefix,
                             suffix,
@@ -711,6 +718,7 @@ public class TravelRuleGeographicAddress {
         if (getPostBox() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostBox%s=%s",
                             prefix,
                             suffix,
@@ -721,6 +729,7 @@ public class TravelRuleGeographicAddress {
         if (getRoom() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroom%s=%s",
                             prefix,
                             suffix,
@@ -731,6 +740,7 @@ public class TravelRuleGeographicAddress {
         if (getTownLocationName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stownLocationName%s=%s",
                             prefix,
                             suffix,
@@ -741,6 +751,7 @@ public class TravelRuleGeographicAddress {
         if (getDistrictName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdistrictName%s=%s",
                             prefix,
                             suffix,
@@ -751,6 +762,7 @@ public class TravelRuleGeographicAddress {
         if (getCountrySubDivision() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountrySubDivision%s=%s",
                             prefix,
                             suffix,
@@ -762,13 +774,18 @@ public class TravelRuleGeographicAddress {
             for (int i = 0; i < getAddressLine().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%saddressLine%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAddressLine().get(i)))));
             }

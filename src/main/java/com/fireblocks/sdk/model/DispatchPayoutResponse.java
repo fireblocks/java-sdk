@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DispatchPayoutResponse.JSON_PROPERTY_PAYOUT_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DispatchPayoutResponse {
     public static final String JSON_PROPERTY_PAYOUT_ID = "payoutId";
     @jakarta.annotation.Nonnull private String payoutId;
@@ -33,8 +33,7 @@ public class DispatchPayoutResponse {
     public DispatchPayoutResponse() {}
 
     @JsonCreator
-    public DispatchPayoutResponse(
-            @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true) String payoutId) {
+    public DispatchPayoutResponse(@JsonProperty(JSON_PROPERTY_PAYOUT_ID) String payoutId) {
         this.payoutId = payoutId;
     }
 
@@ -49,13 +48,13 @@ public class DispatchPayoutResponse {
      * @return payoutId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPayoutId() {
         return payoutId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayoutId(@jakarta.annotation.Nonnull String payoutId) {
         this.payoutId = payoutId;
@@ -93,10 +92,7 @@ public class DispatchPayoutResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class DispatchPayoutResponse {
         if (getPayoutId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spayoutId%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EffectiveUtxoSelectionConfig {
     public static final String JSON_PROPERTY_STRATEGY = "strategy";
     @jakarta.annotation.Nonnull private UtxoSelectionStrategyEnum strategy;
@@ -40,10 +40,8 @@ public class EffectiveUtxoSelectionConfig {
 
     @JsonCreator
     public EffectiveUtxoSelectionConfig(
-            @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
-                    UtxoSelectionStrategyEnum strategy,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
-                    UtxoSelectionConfigSourceEnum source) {
+            @JsonProperty(JSON_PROPERTY_STRATEGY) UtxoSelectionStrategyEnum strategy,
+            @JsonProperty(JSON_PROPERTY_SOURCE) UtxoSelectionConfigSourceEnum source) {
         this.strategy = strategy;
         this.source = source;
     }
@@ -60,13 +58,13 @@ public class EffectiveUtxoSelectionConfig {
      * @return strategy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UtxoSelectionStrategyEnum getStrategy() {
         return strategy;
     }
 
-    @JsonProperty(JSON_PROPERTY_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStrategy(@jakarta.annotation.Nonnull UtxoSelectionStrategyEnum strategy) {
         this.strategy = strategy;
@@ -84,13 +82,13 @@ public class EffectiveUtxoSelectionConfig {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UtxoSelectionConfigSourceEnum getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull UtxoSelectionConfigSourceEnum source) {
         this.source = source;
@@ -131,10 +129,7 @@ public class EffectiveUtxoSelectionConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +168,7 @@ public class EffectiveUtxoSelectionConfig {
         if (getStrategy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstrategy%s=%s",
                             prefix,
                             suffix,
@@ -183,6 +179,7 @@ public class EffectiveUtxoSelectionConfig {
         if (getSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssource%s=%s",
                             prefix,
                             suffix,

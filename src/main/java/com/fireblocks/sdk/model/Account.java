@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({Account.JSON_PROPERTY_ACCOUNT_ID, Account.JSON_PROPERTY_ACCOUNT_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Account {
     public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
     @jakarta.annotation.Nonnull private String accountId;
@@ -37,9 +37,8 @@ public class Account {
 
     @JsonCreator
     public Account(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
-                    AccountType accountType) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE) AccountType accountType) {
         this.accountId = accountId;
         this.accountType = accountType;
     }
@@ -55,13 +54,13 @@ public class Account {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -78,13 +77,13 @@ public class Account {
      * @return accountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountType getAccountType() {
         return accountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountType(@jakarta.annotation.Nonnull AccountType accountType) {
         this.accountType = accountType;
@@ -124,10 +123,7 @@ public class Account {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +162,7 @@ public class Account {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +173,7 @@ public class Account {
         if (getAccountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountType%s=%s",
                             prefix,
                             suffix,

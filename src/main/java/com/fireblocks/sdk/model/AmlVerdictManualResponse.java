@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmlVerdictManualResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nonnull private Boolean success;
@@ -40,8 +40,8 @@ public class AmlVerdictManualResponse {
 
     @JsonCreator
     public AmlVerdictManualResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true) Boolean success,
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message) {
+            @JsonProperty(JSON_PROPERTY_SUCCESS) Boolean success,
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message) {
         this.success = success;
         this.message = message;
     }
@@ -57,13 +57,13 @@ public class AmlVerdictManualResponse {
      * @return success
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
@@ -80,13 +80,13 @@ public class AmlVerdictManualResponse {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -126,10 +126,7 @@ public class AmlVerdictManualResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class AmlVerdictManualResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class AmlVerdictManualResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,

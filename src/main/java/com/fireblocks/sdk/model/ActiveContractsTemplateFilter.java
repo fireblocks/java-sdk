@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsTemplateFilter.JSON_PROPERTY_TEMPLATE_FILTER})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsTemplateFilter {
     public static final String JSON_PROPERTY_TEMPLATE_FILTER = "TemplateFilter";
     @jakarta.annotation.Nonnull private ActiveContractsTemplateFilterBody templateFilter;
@@ -33,7 +33,7 @@ public class ActiveContractsTemplateFilter {
 
     @JsonCreator
     public ActiveContractsTemplateFilter(
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_FILTER, required = true)
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_FILTER)
                     ActiveContractsTemplateFilterBody templateFilter) {
         this.templateFilter = templateFilter;
     }
@@ -50,13 +50,13 @@ public class ActiveContractsTemplateFilter {
      * @return templateFilter
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsTemplateFilterBody getTemplateFilter() {
         return templateFilter;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_FILTER)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_FILTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateFilter(
             @jakarta.annotation.Nonnull ActiveContractsTemplateFilterBody templateFilter) {
@@ -96,10 +96,7 @@ public class ActiveContractsTemplateFilter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

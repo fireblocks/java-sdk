@@ -16,7 +16,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addExchangeAccount
 
-> CompletableFuture<ApiResponse<AddExchangeAccountResponse>> addExchangeAccount addExchangeAccount(addExchangeAccountRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddExchangeAccountResponse>> addExchangeAccount(addExchangeAccountRequest, idempotencyKey)
 
 Add an exchange account
 
@@ -95,7 +95,7 @@ No authorization required
 
 ## convertAssets
 
-> CompletableFuture<ApiResponse<ConvertAssetsResponse>> convertAssets convertAssets(exchangeAccountId, convertAssetsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ConvertAssetsResponse>> convertAssets(exchangeAccountId, convertAssetsRequest, idempotencyKey)
 
 Convert exchange account funds
 
@@ -176,7 +176,7 @@ No authorization required
 
 ## getExchangeAccount
 
-> CompletableFuture<ApiResponse<ExchangeAccount>> getExchangeAccount getExchangeAccount(exchangeAccountId)
+> CompletableFuture<ApiResponse<ExchangeAccount>> getExchangeAccount(exchangeAccountId)
 
 Get a specific exchange account
 
@@ -253,7 +253,7 @@ No authorization required
 
 ## getExchangeAccountAsset
 
-> CompletableFuture<ApiResponse<ExchangeAsset>> getExchangeAccountAsset getExchangeAccountAsset(exchangeAccountId, assetId)
+> CompletableFuture<ApiResponse<ExchangeAsset>> getExchangeAccountAsset(exchangeAccountId, assetId)
 
 Get an asset for an exchange account
 
@@ -332,7 +332,7 @@ No authorization required
 
 ## getExchangeAccountsCredentialsPublicKey
 
-> CompletableFuture<ApiResponse<GetExchangeAccountsCredentialsPublicKeyResponse>> getExchangeAccountsCredentialsPublicKey getExchangeAccountsCredentialsPublicKey()
+> CompletableFuture<ApiResponse<GetExchangeAccountsCredentialsPublicKeyResponse>> getExchangeAccountsCredentialsPublicKey()
 
 Get public key to encrypt exchange credentials
 
@@ -405,7 +405,7 @@ No authorization required
 
 ## getPagedExchangeAccounts
 
-> CompletableFuture<ApiResponse<GetPagedExchangeAccountsResponse>> getPagedExchangeAccounts getPagedExchangeAccounts(limit, before, after)
+> CompletableFuture<ApiResponse<GetPagedExchangeAccountsResponse>> getPagedExchangeAccounts(limit, before, after)
 
 List connected exchange accounts
 
@@ -486,7 +486,7 @@ No authorization required
 
 ## internalTransfer
 
-> CompletableFuture<ApiResponse<InternalTransferResponse>> internalTransfer internalTransfer(exchangeAccountId, createInternalTransferRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<InternalTransferResponse>> internalTransfer(exchangeAccountId, createInternalTransferRequest, idempotencyKey)
 
 Internal transfer for exchange accounts
 

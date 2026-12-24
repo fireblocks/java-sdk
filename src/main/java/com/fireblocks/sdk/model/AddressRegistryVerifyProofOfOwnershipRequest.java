@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryVerifyProofOfOwnershipRequest {
     public static final String JSON_PROPERTY_EXPORT_ID = "exportId";
     @jakarta.annotation.Nonnull private UUID exportId;
@@ -49,10 +49,9 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
 
     @JsonCreator
     public AddressRegistryVerifyProofOfOwnershipRequest(
-            @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true) UUID exportId,
-            @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
-                    String verificationHash,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address) {
+            @JsonProperty(JSON_PROPERTY_EXPORT_ID) UUID exportId,
+            @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH) String verificationHash,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address) {
         this.exportId = exportId;
         this.verificationHash = verificationHash;
         this.address = address;
@@ -70,13 +69,13 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
      * @return exportId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getExportId() {
         return exportId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExportId(@jakarta.annotation.Nonnull UUID exportId) {
         this.exportId = exportId;
@@ -94,13 +93,13 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
      * @return verificationHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVerificationHash() {
         return verificationHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerificationHash(@jakarta.annotation.Nonnull String verificationHash) {
         this.verificationHash = verificationHash;
@@ -118,13 +117,13 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -144,13 +143,13 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
      * @return expiresAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAt(@jakarta.annotation.Nullable String expiresAt) {
         this.expiresAt = expiresAt;
@@ -199,10 +198,7 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -241,6 +237,7 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
         if (getExportId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexportId%s=%s",
                             prefix,
                             suffix,
@@ -251,6 +248,7 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
         if (getVerificationHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverificationHash%s=%s",
                             prefix,
                             suffix,
@@ -261,6 +259,7 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -271,6 +270,7 @@ public class AddressRegistryVerifyProofOfOwnershipRequest {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,

@@ -18,7 +18,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createInternalWallet
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> createInternalWallet createInternalWallet(createWalletRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> createInternalWallet(createWalletRequest, idempotencyKey)
 
 Create an internal wallet
 
@@ -97,7 +97,7 @@ No authorization required
 
 ## createInternalWalletAsset
 
-> CompletableFuture<ApiResponse<WalletAsset>> createInternalWalletAsset createInternalWalletAsset(walletId, assetId, createInternalWalletAssetRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<WalletAsset>> createInternalWalletAsset(walletId, assetId, createInternalWalletAssetRequest, idempotencyKey)
 
 Add an asset to an internal wallet
 
@@ -180,7 +180,7 @@ No authorization required
 
 ## deleteInternalWallet
 
-> CompletableFuture<ApiResponse<Void>> deleteInternalWallet deleteInternalWallet(walletId)
+> CompletableFuture<ApiResponse<Void>> deleteInternalWallet(walletId)
 
 Delete an internal wallet
 
@@ -256,7 +256,7 @@ No authorization required
 
 ## deleteInternalWalletAsset
 
-> CompletableFuture<ApiResponse<Void>> deleteInternalWalletAsset deleteInternalWalletAsset(walletId, assetId)
+> CompletableFuture<ApiResponse<Void>> deleteInternalWalletAsset(walletId, assetId)
 
 Delete a whitelisted address
 
@@ -334,7 +334,7 @@ No authorization required
 
 ## getInternalWallet
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> getInternalWallet getInternalWallet(walletId)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> getInternalWallet(walletId)
 
 Get assets for internal wallet
 
@@ -411,7 +411,7 @@ No authorization required
 
 ## getInternalWalletAsset
 
-> CompletableFuture<ApiResponse<WalletAsset>> getInternalWalletAsset getInternalWalletAsset(walletId, assetId)
+> CompletableFuture<ApiResponse<WalletAsset>> getInternalWalletAsset(walletId, assetId)
 
 Get an asset from an internal wallet
 
@@ -490,7 +490,7 @@ No authorization required
 
 ## getInternalWalletAssetsPaginated
 
-> CompletableFuture<ApiResponse<PaginatedAssetsResponse>> getInternalWalletAssetsPaginated getInternalWalletAssetsPaginated(walletId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<PaginatedAssetsResponse>> getInternalWalletAssetsPaginated(walletId, pageSize, pageCursor)
 
 List assets in an internal wallet (Paginated)
 
@@ -571,7 +571,7 @@ No authorization required
 
 ## getInternalWallets
 
-> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getInternalWallets getInternalWallets()
+> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getInternalWallets()
 
 List internal wallets
 
@@ -644,7 +644,7 @@ No authorization required
 
 ## setCustomerRefIdForInternalWallet
 
-> CompletableFuture<ApiResponse<Void>> setCustomerRefIdForInternalWallet setCustomerRefIdForInternalWallet(setCustomerRefIdRequest, walletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> setCustomerRefIdForInternalWallet(setCustomerRefIdRequest, walletId, idempotencyKey)
 
 Set an AML/KYT customer reference ID for internal wallet
 

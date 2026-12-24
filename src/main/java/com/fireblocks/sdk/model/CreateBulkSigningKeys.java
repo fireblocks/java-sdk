@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateBulkSigningKeys {
     public static final String JSON_PROPERTY_VALIDATION_KEY_ID = "validationKeyId";
     @jakarta.annotation.Nonnull private String validationKeyId;
@@ -42,9 +42,8 @@ public class CreateBulkSigningKeys {
 
     @JsonCreator
     public CreateBulkSigningKeys(
-            @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY_ID, required = true)
-                    String validationKeyId,
-            @JsonProperty(value = JSON_PROPERTY_KEYS, required = true) List<BulkSigningKey> keys) {
+            @JsonProperty(JSON_PROPERTY_VALIDATION_KEY_ID) String validationKeyId,
+            @JsonProperty(JSON_PROPERTY_KEYS) List<BulkSigningKey> keys) {
         this.validationKeyId = validationKeyId;
         this.keys = keys;
     }
@@ -62,13 +61,13 @@ public class CreateBulkSigningKeys {
      * @return validationKeyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATION_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValidationKeyId() {
         return validationKeyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidationKeyId(@jakarta.annotation.Nonnull String validationKeyId) {
         this.validationKeyId = validationKeyId;
@@ -93,13 +92,13 @@ public class CreateBulkSigningKeys {
      * @return keys
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<BulkSigningKey> getKeys() {
         return keys;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeys(@jakarta.annotation.Nonnull List<BulkSigningKey> keys) {
         this.keys = keys;
@@ -139,10 +138,7 @@ public class CreateBulkSigningKeys {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -181,6 +177,7 @@ public class CreateBulkSigningKeys {
         if (getValidationKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationKeyId%s=%s",
                             prefix,
                             suffix,
@@ -196,12 +193,14 @@ public class CreateBulkSigningKeys {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%skeys%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

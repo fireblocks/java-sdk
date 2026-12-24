@@ -47,7 +47,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OrderDetails {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -110,17 +110,15 @@ public class OrderDetails {
 
     @JsonCreator
     public OrderDetails(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_VIA, required = true) AccessTypeResponse via,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) OrderStatus status,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt,
-            @JsonProperty(value = JSON_PROPERTY_EXECUTION_STEPS, required = true)
-                    List<OrderExecutionStep> executionSteps,
-            @JsonProperty(value = JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_VIA) AccessTypeResponse via,
+            @JsonProperty(JSON_PROPERTY_STATUS) OrderStatus status,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+            @JsonProperty(JSON_PROPERTY_EXECUTION_STEPS) List<OrderExecutionStep> executionSteps,
+            @JsonProperty(JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS)
                     ExecutionResponseDetails executionResponseDetails,
-            @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true) Settlement settlement,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_BY, required = true) String createdBy) {
+            @JsonProperty(JSON_PROPERTY_SETTLEMENT) Settlement settlement,
+            @JsonProperty(JSON_PROPERTY_CREATED_BY) String createdBy) {
         this.id = id;
         this.via = via;
         this.status = status;
@@ -142,13 +140,13 @@ public class OrderDetails {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -165,13 +163,13 @@ public class OrderDetails {
      * @return via
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccessTypeResponse getVia() {
         return via;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVia(@jakarta.annotation.Nonnull AccessTypeResponse via) {
         this.via = via;
@@ -188,13 +186,13 @@ public class OrderDetails {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OrderStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull OrderStatus status) {
         this.status = status;
@@ -211,13 +209,13 @@ public class OrderDetails {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -234,13 +232,13 @@ public class OrderDetails {
      * @return updatedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUpdatedAt(@jakarta.annotation.Nullable OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -257,13 +255,13 @@ public class OrderDetails {
      * @return receipt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RECEIPT)
+    @JsonProperty(value = JSON_PROPERTY_RECEIPT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferReceipt getReceipt() {
         return receipt;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECEIPT)
+    @JsonProperty(value = JSON_PROPERTY_RECEIPT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReceipt(@jakarta.annotation.Nullable TransferReceipt receipt) {
         this.receipt = receipt;
@@ -288,13 +286,13 @@ public class OrderDetails {
      * @return generalFees
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GENERAL_FEES)
+    @JsonProperty(value = JSON_PROPERTY_GENERAL_FEES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Fee> getGeneralFees() {
         return generalFees;
     }
 
-    @JsonProperty(JSON_PROPERTY_GENERAL_FEES)
+    @JsonProperty(value = JSON_PROPERTY_GENERAL_FEES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGeneralFees(@jakarta.annotation.Nullable List<Fee> generalFees) {
         this.generalFees = generalFees;
@@ -320,13 +318,13 @@ public class OrderDetails {
      * @return executionSteps
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXECUTION_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OrderExecutionStep> getExecutionSteps() {
         return executionSteps;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExecutionSteps(
             @jakarta.annotation.Nonnull List<OrderExecutionStep> executionSteps) {
@@ -345,13 +343,13 @@ public class OrderDetails {
      * @return executionResponseDetails
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionResponseDetails getExecutionResponseDetails() {
         return executionResponseDetails;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_RESPONSE_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExecutionResponseDetails(
             @jakarta.annotation.Nonnull ExecutionResponseDetails executionResponseDetails) {
@@ -369,13 +367,13 @@ public class OrderDetails {
      * @return settlement
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Settlement getSettlement() {
         return settlement;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSettlement(@jakarta.annotation.Nonnull Settlement settlement) {
         this.settlement = settlement;
@@ -393,13 +391,13 @@ public class OrderDetails {
      * @return participantsIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentification getParticipantsIdentification() {
         return participantsIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentification(
             @jakarta.annotation.Nullable ParticipantsIdentification participantsIdentification) {
@@ -426,13 +424,13 @@ public class OrderDetails {
      * @return paymentInstructions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_INSTRUCTIONS)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_INSTRUCTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<PaymentInstructions> getPaymentInstructions() {
         return paymentInstructions;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_INSTRUCTIONS)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_INSTRUCTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentInstructions(
             @jakarta.annotation.Nullable List<PaymentInstructions> paymentInstructions) {
@@ -450,13 +448,13 @@ public class OrderDetails {
      * @return createdBy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_BY)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedBy() {
         return createdBy;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedBy(@jakarta.annotation.Nonnull String createdBy) {
         this.createdBy = createdBy;
@@ -474,13 +472,13 @@ public class OrderDetails {
      * @return customerInternalReferenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerInternalReferenceId() {
         return customerInternalReferenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerInternalReferenceId(
             @jakarta.annotation.Nullable String customerInternalReferenceId) {
@@ -498,13 +496,13 @@ public class OrderDetails {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -521,13 +519,13 @@ public class OrderDetails {
      * @return expiresAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAt(@jakarta.annotation.Nullable OffsetDateTime expiresAt) {
         this.expiresAt = expiresAt;
@@ -544,13 +542,13 @@ public class OrderDetails {
      * @return failure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Failure getFailure() {
         return failure;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailure(@jakarta.annotation.Nullable Failure failure) {
         this.failure = failure;
@@ -567,13 +565,13 @@ public class OrderDetails {
      * @return providerOrderId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ORDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ORDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProviderOrderId() {
         return providerOrderId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ORDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ORDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderOrderId(@jakarta.annotation.Nullable String providerOrderId) {
         this.providerOrderId = providerOrderId;
@@ -674,10 +672,7 @@ public class OrderDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -716,8 +711,11 @@ public class OrderDetails {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `via` to the URL query string
@@ -729,6 +727,7 @@ public class OrderDetails {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -739,6 +738,7 @@ public class OrderDetails {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -749,6 +749,7 @@ public class OrderDetails {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -769,12 +770,14 @@ public class OrderDetails {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgeneralFees%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -792,12 +795,14 @@ public class OrderDetails {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sexecutionSteps%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -834,12 +839,14 @@ public class OrderDetails {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%spaymentInstructions%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -852,6 +859,7 @@ public class OrderDetails {
         if (getCreatedBy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedBy%s=%s",
                             prefix,
                             suffix,
@@ -862,6 +870,7 @@ public class OrderDetails {
         if (getCustomerInternalReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerInternalReferenceId%s=%s",
                             prefix,
                             suffix,
@@ -873,6 +882,7 @@ public class OrderDetails {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -883,6 +893,7 @@ public class OrderDetails {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,
@@ -898,6 +909,7 @@ public class OrderDetails {
         if (getProviderOrderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderOrderId%s=%s",
                             prefix,
                             suffix,

@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OrderExecutionStep {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private ExecutionStepType type;
@@ -56,9 +56,8 @@ public class OrderExecutionStep {
 
     @JsonCreator
     public OrderExecutionStep(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) ExecutionStepType type,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ExecutionStepStatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_TYPE) ExecutionStepType type,
+            @JsonProperty(JSON_PROPERTY_STATUS) ExecutionStepStatusEnum status) {
         this.type = type;
         this.status = status;
     }
@@ -74,13 +73,13 @@ public class OrderExecutionStep {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionStepType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull ExecutionStepType type) {
         this.type = type;
@@ -97,13 +96,13 @@ public class OrderExecutionStep {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionStepStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ExecutionStepStatusEnum status) {
         this.status = status;
@@ -120,13 +119,13 @@ public class OrderExecutionStep {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Fee getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable Fee fee) {
         this.fee = fee;
@@ -143,13 +142,13 @@ public class OrderExecutionStep {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxId(@jakarta.annotation.Nullable String txId) {
         this.txId = txId;
@@ -166,13 +165,13 @@ public class OrderExecutionStep {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -189,13 +188,13 @@ public class OrderExecutionStep {
      * @return error
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExecutionStepError getError() {
         return error;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setError(@jakarta.annotation.Nullable ExecutionStepError error) {
         this.error = error;
@@ -243,10 +242,7 @@ public class OrderExecutionStep {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -285,6 +281,7 @@ public class OrderExecutionStep {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +292,7 @@ public class OrderExecutionStep {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -310,6 +308,7 @@ public class OrderExecutionStep {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -320,6 +319,7 @@ public class OrderExecutionStep {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -330,6 +330,7 @@ public class OrderExecutionStep {
         if (getError() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serror%s=%s",
                             prefix,
                             suffix,

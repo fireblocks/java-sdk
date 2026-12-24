@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WithdrawRequest {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -51,7 +51,7 @@ public class WithdrawRequest {
     public WithdrawRequest() {}
 
     @JsonCreator
-    public WithdrawRequest(@JsonProperty(value = JSON_PROPERTY_ID, required = true) String id) {
+    public WithdrawRequest(@JsonProperty(JSON_PROPERTY_ID) String id) {
         this.id = id;
     }
 
@@ -66,13 +66,13 @@ public class WithdrawRequest {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -90,13 +90,13 @@ public class WithdrawRequest {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -113,13 +113,13 @@ public class WithdrawRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevel getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevel feeLevel) {
         this.feeLevel = feeLevel;
@@ -136,13 +136,13 @@ public class WithdrawRequest {
      * @return txNote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxNote() {
         return txNote;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxNote(@jakarta.annotation.Nullable String txNote) {
         this.txNote = txNote;
@@ -163,13 +163,13 @@ public class WithdrawRequest {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -215,10 +215,7 @@ public class WithdrawRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -257,14 +254,18 @@ public class WithdrawRequest {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `fee` to the URL query string
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -275,6 +276,7 @@ public class WithdrawRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -285,6 +287,7 @@ public class WithdrawRequest {
         if (getTxNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxNote%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +298,7 @@ public class WithdrawRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

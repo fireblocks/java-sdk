@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryRemoveVaultOptOutResponse.JSON_PROPERTY_OPTED_OUT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryRemoveVaultOptOutResponse {
     public static final String JSON_PROPERTY_OPTED_OUT = "optedOut";
     @jakarta.annotation.Nonnull private Boolean optedOut;
@@ -37,7 +37,7 @@ public class AddressRegistryRemoveVaultOptOutResponse {
 
     @JsonCreator
     public AddressRegistryRemoveVaultOptOutResponse(
-            @JsonProperty(value = JSON_PROPERTY_OPTED_OUT, required = true) Boolean optedOut) {
+            @JsonProperty(JSON_PROPERTY_OPTED_OUT) Boolean optedOut) {
         this.optedOut = optedOut;
     }
 
@@ -53,13 +53,13 @@ public class AddressRegistryRemoveVaultOptOutResponse {
      * @return optedOut
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPTED_OUT)
+    @JsonProperty(value = JSON_PROPERTY_OPTED_OUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getOptedOut() {
         return optedOut;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPTED_OUT)
+    @JsonProperty(value = JSON_PROPERTY_OPTED_OUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOptedOut(@jakarta.annotation.Nonnull Boolean optedOut) {
         this.optedOut = optedOut;
@@ -98,10 +98,7 @@ public class AddressRegistryRemoveVaultOptOutResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -140,6 +137,7 @@ public class AddressRegistryRemoveVaultOptOutResponse {
         if (getOptedOut() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soptedOut%s=%s",
                             prefix,
                             suffix,

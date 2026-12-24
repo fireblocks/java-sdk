@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DirectAccess.JSON_PROPERTY_TYPE, DirectAccess.JSON_PROPERTY_PROVIDER_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DirectAccess {
     /** Indicates this uses direct provider access */
     public enum TypeEnum {
@@ -69,8 +69,8 @@ public class DirectAccess {
 
     @JsonCreator
     public DirectAccess(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true) String providerId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) String providerId) {
         this.type = type;
         this.providerId = providerId;
     }
@@ -86,13 +86,13 @@ public class DirectAccess {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -109,13 +109,13 @@ public class DirectAccess {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull String providerId) {
         this.providerId = providerId;
@@ -155,10 +155,7 @@ public class DirectAccess {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,6 +194,7 @@ public class DirectAccess {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -207,6 +205,7 @@ public class DirectAccess {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,

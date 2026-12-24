@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountInfo {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -57,13 +57,13 @@ public class AmountInfo {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -80,13 +80,13 @@ public class AmountInfo {
      * @return requestedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUESTED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REQUESTED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRequestedAmount() {
         return requestedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUESTED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REQUESTED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequestedAmount(@jakarta.annotation.Nullable String requestedAmount) {
         this.requestedAmount = requestedAmount;
@@ -103,13 +103,13 @@ public class AmountInfo {
      * @return netAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NET_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_NET_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetAmount() {
         return netAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_NET_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_NET_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetAmount(@jakarta.annotation.Nullable String netAmount) {
         this.netAmount = netAmount;
@@ -126,13 +126,13 @@ public class AmountInfo {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmountUSD() {
         return amountUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUSD(@jakarta.annotation.Nullable String amountUSD) {
         this.amountUSD = amountUSD;
@@ -176,10 +176,7 @@ public class AmountInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +215,7 @@ public class AmountInfo {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -228,6 +226,7 @@ public class AmountInfo {
         if (getRequestedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestedAmount%s=%s",
                             prefix,
                             suffix,
@@ -238,6 +237,7 @@ public class AmountInfo {
         if (getNetAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetAmount%s=%s",
                             prefix,
                             suffix,
@@ -248,6 +248,7 @@ public class AmountInfo {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,

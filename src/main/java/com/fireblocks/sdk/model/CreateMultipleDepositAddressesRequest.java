@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateMultipleDepositAddressesRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private Integer vaultAccountId;
@@ -60,10 +60,9 @@ public class CreateMultipleDepositAddressesRequest {
 
     @JsonCreator
     public CreateMultipleDepositAddressesRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    Integer vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_COUNT, required = true) Integer count) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) Integer vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_COUNT) Integer count) {
         this.vaultAccountId = vaultAccountId;
         this.assetId = assetId;
         this.count = count;
@@ -81,13 +80,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull Integer vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -105,13 +104,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -128,13 +127,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return count
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCount() {
         return count;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCount(@jakarta.annotation.Nonnull Integer count) {
         this.count = count;
@@ -160,13 +159,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return descriptions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getDescriptions() {
         return descriptions;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescriptions(@jakarta.annotation.Nullable List<String> descriptions) {
         this.descriptions = descriptions;
@@ -185,13 +184,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return vaultAccountToCopyDescFrom
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getVaultAccountToCopyDescFrom() {
         return vaultAccountToCopyDescFrom;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountToCopyDescFrom(
             @jakarta.annotation.Nullable Integer vaultAccountToCopyDescFrom) {
@@ -210,13 +209,13 @@ public class CreateMultipleDepositAddressesRequest {
      * @return vaultAccountToCopyDescFromIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getVaultAccountToCopyDescFromIndex() {
         return vaultAccountToCopyDescFromIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_TO_COPY_DESC_FROM_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountToCopyDescFromIndex(
             @jakarta.annotation.Nullable Integer vaultAccountToCopyDescFromIndex) {
@@ -282,10 +281,7 @@ public class CreateMultipleDepositAddressesRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -324,6 +320,7 @@ public class CreateMultipleDepositAddressesRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -334,6 +331,7 @@ public class CreateMultipleDepositAddressesRequest {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -344,6 +342,7 @@ public class CreateMultipleDepositAddressesRequest {
         if (getCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scount%s=%s",
                             prefix,
                             suffix,
@@ -355,13 +354,18 @@ public class CreateMultipleDepositAddressesRequest {
             for (int i = 0; i < getDescriptions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdescriptions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getDescriptions().get(i)))));
             }
@@ -371,6 +375,7 @@ public class CreateMultipleDepositAddressesRequest {
         if (getVaultAccountToCopyDescFrom() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountToCopyDescFrom%s=%s",
                             prefix,
                             suffix,
@@ -382,6 +387,7 @@ public class CreateMultipleDepositAddressesRequest {
         if (getVaultAccountToCopyDescFromIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountToCopyDescFromIndex%s=%s",
                             prefix,
                             suffix,

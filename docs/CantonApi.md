@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createCantonCall
 
-> CompletableFuture<ApiResponse<CallAccepted>> createCantonCall createCantonCall(cantonCall, idempotencyKey)
+> CompletableFuture<ApiResponse<CallAccepted>> createCantonCall(cantonCall, idempotencyKey)
 
 Make a Canton call
 
@@ -97,7 +97,7 @@ No authorization required
 
 ## getCantonActiveContracts
 
-> CompletableFuture<ApiResponse<ActiveContractsResponse>> getCantonActiveContracts getCantonActiveContracts(activeContractsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ActiveContractsResponse>> getCantonActiveContracts(activeContractsRequest, idempotencyKey)
 
 Get active Canton contracts
 
@@ -180,7 +180,7 @@ No authorization required
 
 ## respondToCantonOffer
 
-> CompletableFuture<ApiResponse<OfferResponseAccepted>> respondToCantonOffer respondToCantonOffer(offerResponse, offerId, idempotencyKey)
+> CompletableFuture<ApiResponse<OfferResponseAccepted>> respondToCantonOffer(offerResponse, offerId, idempotencyKey)
 
 Answer an offer
 

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EmbeddedWallet.JSON_PROPERTY_WALLET_ID, EmbeddedWallet.JSON_PROPERTY_ENABLED})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWallet {
     public static final String JSON_PROPERTY_WALLET_ID = "walletId";
     @jakarta.annotation.Nonnull private String walletId;
@@ -37,8 +37,8 @@ public class EmbeddedWallet {
 
     @JsonCreator
     public EmbeddedWallet(
-            @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true) String walletId,
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled) {
+            @JsonProperty(JSON_PROPERTY_WALLET_ID) String walletId,
+            @JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled) {
         this.walletId = walletId;
         this.enabled = enabled;
     }
@@ -54,13 +54,13 @@ public class EmbeddedWallet {
      * @return walletId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWalletId() {
         return walletId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWalletId(@jakarta.annotation.Nonnull String walletId) {
         this.walletId = walletId;
@@ -77,13 +77,13 @@ public class EmbeddedWallet {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -123,10 +123,7 @@ public class EmbeddedWallet {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -165,6 +162,7 @@ public class EmbeddedWallet {
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,
@@ -175,6 +173,7 @@ public class EmbeddedWallet {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,

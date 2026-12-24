@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolanaInstruction {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -51,12 +51,10 @@ public class SolanaInstruction {
 
     @JsonCreator
     public SolanaInstruction(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DISCRIMINATOR, required = true)
-                    List<BigDecimal> discriminator,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
-                    List<SOLAccount> accounts,
-            @JsonProperty(value = JSON_PROPERTY_ARGS, required = true) List<SolParameter> args) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DISCRIMINATOR) List<BigDecimal> discriminator,
+            @JsonProperty(JSON_PROPERTY_ACCOUNTS) List<SOLAccount> accounts,
+            @JsonProperty(JSON_PROPERTY_ARGS) List<SolParameter> args) {
         this.name = name;
         this.discriminator = discriminator;
         this.accounts = accounts;
@@ -74,13 +72,13 @@ public class SolanaInstruction {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -106,13 +104,13 @@ public class SolanaInstruction {
      * @return discriminator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISCRIMINATOR)
+    @JsonProperty(value = JSON_PROPERTY_DISCRIMINATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<BigDecimal> getDiscriminator() {
         return discriminator;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISCRIMINATOR)
+    @JsonProperty(value = JSON_PROPERTY_DISCRIMINATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDiscriminator(@jakarta.annotation.Nonnull List<BigDecimal> discriminator) {
         this.discriminator = discriminator;
@@ -137,13 +135,13 @@ public class SolanaInstruction {
      * @return accounts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<SOLAccount> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccounts(@jakarta.annotation.Nonnull List<SOLAccount> accounts) {
         this.accounts = accounts;
@@ -168,13 +166,13 @@ public class SolanaInstruction {
      * @return args
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ARGS)
+    @JsonProperty(value = JSON_PROPERTY_ARGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<SolParameter> getArgs() {
         return args;
     }
 
-    @JsonProperty(JSON_PROPERTY_ARGS)
+    @JsonProperty(value = JSON_PROPERTY_ARGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setArgs(@jakarta.annotation.Nonnull List<SolParameter> args) {
         this.args = args;
@@ -218,10 +216,7 @@ public class SolanaInstruction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -260,6 +255,7 @@ public class SolanaInstruction {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -272,13 +268,18 @@ public class SolanaInstruction {
                 if (getDiscriminator().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sdiscriminator%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getDiscriminator().get(i)))));
                 }
@@ -294,12 +295,14 @@ public class SolanaInstruction {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -317,12 +320,14 @@ public class SolanaInstruction {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sargs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

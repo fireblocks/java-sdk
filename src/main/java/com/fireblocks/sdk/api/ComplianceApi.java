@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -63,6 +64,8 @@ import com.fireblocks.sdk.model.ScreeningProviderRulesConfigurationResponse;
 import com.fireblocks.sdk.model.ScreeningUpdateConfigurations;
 import com.fireblocks.sdk.model.UpdateCounterpartyGroupRequest;
 import com.fireblocks.sdk.model.UpdateLegalEntityRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -72,6 +75,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -83,19 +87,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ComplianceApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ComplianceApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ComplianceApi(ApiClient apiClient) {
@@ -118,11 +143,22 @@ public class ComplianceApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -158,6 +194,61 @@ public class ComplianceApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Activate ARS (Address Registry Screening) Activates ARS (Address Registry Screening) for the
      * authenticated tenant (sets config.active to true). Once activated, ARS screening applies to
      * matching transactions.
@@ -169,16 +260,34 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ArsConfigResponse>> activateArsConfig(
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return activateArsConfig(idempotencyKey, null);
+    }
+
+    /**
+     * Activate ARS (Address Registry Screening) Activates ARS (Address Registry Screening) for the
+     * authenticated tenant (sets config.active to true). Once activated, ARS screening applies to
+     * matching transactions.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ArsConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ArsConfigResponse>> activateArsConfig(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    activateArsConfigRequestBuilder(idempotencyKey))
+                                    activateArsConfigRequestBuilder(idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return activateArsConfigRequestBuilder(idempotencyKey);
+                                            return activateArsConfigRequestBuilder(
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -189,7 +298,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -207,17 +321,39 @@ public class ComplianceApi {
                                             getApiException("activateArsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ArsConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ArsConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ArsConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ArsConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ArsConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ArsConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -235,7 +371,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder activateArsConfigRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder activateArsConfigRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -253,11 +390,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Activate BYORK Light Activates BYORK Light for the authenticated tenant (sets config.active
      * to true). Once activated, BYORK screening applies to matching transactions. Requires BYORK
@@ -270,17 +411,34 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ByorkConfigResponse>> activateByorkConfig(
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return activateByorkConfig(idempotencyKey, null);
+    }
+
+    /**
+     * Activate BYORK Light Activates BYORK Light for the authenticated tenant (sets config.active
+     * to true). Once activated, BYORK screening applies to matching transactions. Requires BYORK
+     * Light to be enabled for the tenant (contact your CSM to enable).
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ByorkConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ByorkConfigResponse>> activateByorkConfig(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    activateByorkConfigRequestBuilder(idempotencyKey))
+                                    activateByorkConfigRequestBuilder(idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return activateByorkConfigRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -291,7 +449,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -310,17 +473,39 @@ public class ComplianceApi {
                                                     "activateByorkConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ByorkConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ByorkConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ByorkConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ByorkConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ByorkConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ByorkConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -338,7 +523,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder activateByorkConfigRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder activateByorkConfigRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -356,11 +542,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Add vault accounts to the address registry opt-out list Adds one or more vault account ids to
      * the workspace opt-out list for the address registry.
@@ -374,20 +564,48 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryAddVaultOptOutsResponse>>
             addAddressRegistryVaultOptOuts(
-                    AddressRegistryAddVaultOptOutsRequest addressRegistryAddVaultOptOutsRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryAddVaultOptOutsRequest
+                                    addressRegistryAddVaultOptOutsRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return addAddressRegistryVaultOptOuts(
+                addressRegistryAddVaultOptOutsRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Add vault accounts to the address registry opt-out list Adds one or more vault account ids to
+     * the workspace opt-out list for the address registry.
+     *
+     * @param addressRegistryAddVaultOptOutsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryAddVaultOptOutsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryAddVaultOptOutsResponse>>
+            addAddressRegistryVaultOptOuts(
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryAddVaultOptOutsRequest
+                                    addressRegistryAddVaultOptOutsRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     addAddressRegistryVaultOptOutsRequestBuilder(
-                                            addressRegistryAddVaultOptOutsRequest, idempotencyKey))
+                                            addressRegistryAddVaultOptOutsRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return addAddressRegistryVaultOptOutsRequestBuilder(
                                                     addressRegistryAddVaultOptOutsRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -398,7 +616,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -418,17 +641,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryAddVaultOptOutsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryAddVaultOptOutsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryAddVaultOptOutsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryAddVaultOptOutsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryAddVaultOptOutsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryAddVaultOptOutsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -450,8 +697,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder addAddressRegistryVaultOptOutsRequestBuilder(
-            AddressRegistryAddVaultOptOutsRequest addressRegistryAddVaultOptOutsRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    AddressRegistryAddVaultOptOutsRequest addressRegistryAddVaultOptOutsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "addAddressRegistryVaultOptOuts",
@@ -481,11 +730,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Assign vault accounts to a legal entity Assigns one or more vault accounts to a specific
      * legal entity registration. Explicitly mapped vault accounts take precedence over the
@@ -501,9 +754,35 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AssignVaultsToLegalEntityResponse>>
             assignVaultsToLegalEntity(
-                    AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest,
-                    UUID legalEntityId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest,
+                    @jakarta.annotation.Nonnull UUID legalEntityId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return assignVaultsToLegalEntity(
+                assignVaultsToLegalEntityRequest, legalEntityId, idempotencyKey, null);
+    }
+
+    /**
+     * Assign vault accounts to a legal entity Assigns one or more vault accounts to a specific
+     * legal entity registration. Explicitly mapped vault accounts take precedence over the
+     * workspace default legal entity. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param assignVaultsToLegalEntityRequest (required)
+     * @param legalEntityId The unique ID of the legal entity registration (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AssignVaultsToLegalEntityResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AssignVaultsToLegalEntityResponse>>
+            assignVaultsToLegalEntity(
+                    @jakarta.annotation.Nonnull
+                            AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest,
+                    @jakarta.annotation.Nonnull UUID legalEntityId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -511,14 +790,16 @@ public class ComplianceApi {
                                     assignVaultsToLegalEntityRequestBuilder(
                                             assignVaultsToLegalEntityRequest,
                                             legalEntityId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return assignVaultsToLegalEntityRequestBuilder(
                                                     assignVaultsToLegalEntityRequest,
                                                     legalEntityId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -529,7 +810,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -548,17 +834,40 @@ public class ComplianceApi {
                                                     "assignVaultsToLegalEntity", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AssignVaultsToLegalEntityResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AssignVaultsToLegalEntityResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AssignVaultsToLegalEntityResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AssignVaultsToLegalEntityResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AssignVaultsToLegalEntityResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AssignVaultsToLegalEntityResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -580,9 +889,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder assignVaultsToLegalEntityRequestBuilder(
-            AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest,
-            UUID legalEntityId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest,
+            @jakarta.annotation.Nonnull UUID legalEntityId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "assignVaultsToLegalEntity",
@@ -616,11 +927,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a Proof of Ownership PDF for an address Creates a Proof of Ownership PDF for a
      * blockchain address owned by the authenticated workspace — for example, to share with a
@@ -640,22 +955,54 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryCreateProofOfOwnershipResponse>>
             createAddressRegistryProofOfOwnership(
-                    AddressRegistryCreateProofOfOwnershipRequest
-                            addressRegistryCreateProofOfOwnershipRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryCreateProofOfOwnershipRequest
+                                    addressRegistryCreateProofOfOwnershipRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return createAddressRegistryProofOfOwnership(
+                addressRegistryCreateProofOfOwnershipRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a Proof of Ownership PDF for an address Creates a Proof of Ownership PDF for a
+     * blockchain address owned by the authenticated workspace — for example, to share with a
+     * counterparty or bank as compliance evidence. Recipients can confirm it with &#x60;POST
+     * /v1/address_registry/proof_of_ownership_exports/verify&#x60;. Check
+     * &#x60;proofOfOwnershipAvailable&#x60; on &#x60;GET
+     * /v1/address_registry/legal_entities/{address}&#x60; first if you want to know whether create
+     * is likely to succeed.
+     *
+     * @param addressRegistryCreateProofOfOwnershipRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;AddressRegistryCreateProofOfOwnershipResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryCreateProofOfOwnershipResponse>>
+            createAddressRegistryProofOfOwnership(
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryCreateProofOfOwnershipRequest
+                                    addressRegistryCreateProofOfOwnershipRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createAddressRegistryProofOfOwnershipRequestBuilder(
                                             addressRegistryCreateProofOfOwnershipRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createAddressRegistryProofOfOwnershipRequestBuilder(
                                                     addressRegistryCreateProofOfOwnershipRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -666,7 +1013,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -686,18 +1038,42 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryCreateProofOfOwnershipResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryCreateProofOfOwnershipResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryCreateProofOfOwnershipResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryCreateProofOfOwnershipResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                AddressRegistryCreateProofOfOwnershipResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryCreateProofOfOwnershipResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -719,9 +1095,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder createAddressRegistryProofOfOwnershipRequestBuilder(
-            AddressRegistryCreateProofOfOwnershipRequest
-                    addressRegistryCreateProofOfOwnershipRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    AddressRegistryCreateProofOfOwnershipRequest
+                            addressRegistryCreateProofOfOwnershipRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createAddressRegistryProofOfOwnership",
@@ -752,11 +1130,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a counterparty group Creates a new counterparty group. **Endpoint Permissions:**
      * Admin, Non-Signing Admin.
@@ -769,18 +1151,44 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CounterpartyGroup>> createCounterpartyGroup(
-            CreateCounterpartyGroupRequest createCounterpartyGroupRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    CreateCounterpartyGroupRequest createCounterpartyGroupRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createCounterpartyGroup(createCounterpartyGroupRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a counterparty group Creates a new counterparty group. **Endpoint Permissions:**
+     * Admin, Non-Signing Admin.
+     *
+     * @param createCounterpartyGroupRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CounterpartyGroup&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CounterpartyGroup>> createCounterpartyGroup(
+            @jakarta.annotation.Nonnull
+                    CreateCounterpartyGroupRequest createCounterpartyGroupRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createCounterpartyGroupRequestBuilder(
-                                            createCounterpartyGroupRequest, idempotencyKey))
+                                            createCounterpartyGroupRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createCounterpartyGroupRequestBuilder(
-                                                    createCounterpartyGroupRequest, idempotencyKey);
+                                                    createCounterpartyGroupRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -791,7 +1199,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -810,17 +1223,39 @@ public class ComplianceApi {
                                                     "createCounterpartyGroup", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CounterpartyGroup>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CounterpartyGroup>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CounterpartyGroup>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CounterpartyGroup responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CounterpartyGroup>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CounterpartyGroup>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -839,7 +1274,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder createCounterpartyGroupRequestBuilder(
-            CreateCounterpartyGroupRequest createCounterpartyGroupRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    CreateCounterpartyGroupRequest createCounterpartyGroupRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createCounterpartyGroup",
@@ -869,11 +1307,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Deactivate ARS (Address Registry Screening) Deactivates ARS (Address Registry Screening) for
      * the authenticated tenant (sets config.active to false). Once deactivated, ARS screening no
@@ -886,17 +1328,34 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ArsConfigResponse>> deactivateArsConfig(
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return deactivateArsConfig(idempotencyKey, null);
+    }
+
+    /**
+     * Deactivate ARS (Address Registry Screening) Deactivates ARS (Address Registry Screening) for
+     * the authenticated tenant (sets config.active to false). Once deactivated, ARS screening no
+     * longer applies until activated again.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ArsConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ArsConfigResponse>> deactivateArsConfig(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deactivateArsConfigRequestBuilder(idempotencyKey))
+                                    deactivateArsConfigRequestBuilder(idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deactivateArsConfigRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -907,7 +1366,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -926,17 +1390,39 @@ public class ComplianceApi {
                                                     "deactivateArsConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ArsConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ArsConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ArsConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ArsConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ArsConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ArsConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -954,7 +1440,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder deactivateArsConfigRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder deactivateArsConfigRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -972,11 +1459,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Deactivate BYORK Light Deactivates BYORK Light for the authenticated tenant (sets
      * config.active to false). Once deactivated, BYORK screening no longer applies until activated
@@ -989,17 +1480,34 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ByorkConfigResponse>> deactivateByorkConfig(
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return deactivateByorkConfig(idempotencyKey, null);
+    }
+
+    /**
+     * Deactivate BYORK Light Deactivates BYORK Light for the authenticated tenant (sets
+     * config.active to false). Once deactivated, BYORK screening no longer applies until activated
+     * again. Requires BYORK Light to be enabled for the tenant (contact your CSM to enable).
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ByorkConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ByorkConfigResponse>> deactivateByorkConfig(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deactivateByorkConfigRequestBuilder(idempotencyKey))
+                                    deactivateByorkConfigRequestBuilder(idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deactivateByorkConfigRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1010,7 +1518,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1029,17 +1542,39 @@ public class ComplianceApi {
                                                     "deactivateByorkConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ByorkConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ByorkConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ByorkConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ByorkConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ByorkConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ByorkConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1057,7 +1592,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder deactivateByorkConfigRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder deactivateByorkConfigRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1075,11 +1611,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a counterparty group Permanently deletes a counterparty group. **Endpoint
      * Permissions:** Admin, Non-Signing Admin.
@@ -1088,16 +1628,32 @@ public class ComplianceApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteCounterpartyGroup(UUID groupId) {
+    public CompletableFuture<ApiResponse<Void>> deleteCounterpartyGroup(
+            @jakarta.annotation.Nonnull UUID groupId) {
+        return deleteCounterpartyGroup(groupId, null);
+    }
+
+    /**
+     * Delete a counterparty group Permanently deletes a counterparty group. **Endpoint
+     * Permissions:** Admin, Non-Signing Admin.
+     *
+     * @param groupId The unique identifier of the counterparty group (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteCounterpartyGroup(
+            @jakarta.annotation.Nonnull UUID groupId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteCounterpartyGroupRequestBuilder(groupId))
+                                    deleteCounterpartyGroupRequestBuilder(groupId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteCounterpartyGroupRequestBuilder(groupId);
+                                            return deleteCounterpartyGroupRequestBuilder(
+                                                    groupId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1108,7 +1664,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1126,11 +1687,26 @@ public class ComplianceApi {
                                             getApiException(
                                                     "deleteCounterpartyGroup", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1144,7 +1720,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder deleteCounterpartyGroupRequestBuilder(UUID groupId)
+    private HttpRequest.Builder deleteCounterpartyGroupRequestBuilder(
+            @jakarta.annotation.Nonnull UUID groupId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteCounterpartyGroup", "groupId", groupId.toString());
@@ -1163,11 +1740,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a legal entity Delete a legal entity will change the status of a legal entity
      * registration to REVOKED. Endpoint Permission: Admin, Non-Signing Admin.
@@ -1176,16 +1757,32 @@ public class ComplianceApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteLegalEntity(UUID legalEntityId) {
+    public CompletableFuture<ApiResponse<Void>> deleteLegalEntity(
+            @jakarta.annotation.Nonnull UUID legalEntityId) {
+        return deleteLegalEntity(legalEntityId, null);
+    }
+
+    /**
+     * Delete a legal entity Delete a legal entity will change the status of a legal entity
+     * registration to REVOKED. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param legalEntityId The unique ID of the legal entity registration to delete (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteLegalEntity(
+            @jakarta.annotation.Nonnull UUID legalEntityId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteLegalEntityRequestBuilder(legalEntityId))
+                                    deleteLegalEntityRequestBuilder(legalEntityId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteLegalEntityRequestBuilder(legalEntityId);
+                                            return deleteLegalEntityRequestBuilder(
+                                                    legalEntityId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1196,7 +1793,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1213,11 +1815,26 @@ public class ComplianceApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("deleteLegalEntity", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1231,7 +1848,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder deleteLegalEntityRequestBuilder(UUID legalEntityId)
+    private HttpRequest.Builder deleteLegalEntityRequestBuilder(
+            @jakarta.annotation.Nonnull UUID legalEntityId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteLegalEntity", "legalEntityId", legalEntityId.toString());
@@ -1250,11 +1868,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get your customer&#39;s address registry default Read your customer&#39;s organization-wide
      * address registry setting. Workspaces without their own choice use this as the default.
@@ -1266,15 +1888,32 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
             getAddressRegistryCustomerParticipationStatus() {
+        return getAddressRegistryCustomerParticipationStatus(null);
+    }
+
+    /**
+     * Get your customer&#39;s address registry default Read your customer&#39;s organization-wide
+     * address registry setting. Workspaces without their own choice use this as the default.
+     * Returns &#x60;NOT_SET&#x60; when no choice has been made yet, or &#x60;OPTED_IN&#x60; /
+     * &#x60;OPTED_OUT&#x60; when one has.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryCustomerRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
+            getAddressRegistryCustomerParticipationStatus(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAddressRegistryCustomerParticipationStatusRequestBuilder())
+                                    getAddressRegistryCustomerParticipationStatusRequestBuilder(
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getAddressRegistryCustomerParticipationStatusRequestBuilder();
+                                            return getAddressRegistryCustomerParticipationStatusRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1285,7 +1924,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1305,18 +1949,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryCustomerRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryCustomerRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryCustomerRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryCustomerRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryCustomerRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryCustomerRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1337,8 +2004,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getAddressRegistryCustomerParticipationStatusRequestBuilder()
-            throws ApiException {
+    private HttpRequest.Builder getAddressRegistryCustomerParticipationStatusRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1352,11 +2019,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get address registry status for this workspace Check whether this workspace uses the address
      * registry. The response is &#x60;OPTED_IN&#x60; or &#x60;OPTED_OUT&#x60;. If this workspace
@@ -1369,15 +2040,33 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
             getAddressRegistryTenantParticipationStatus() {
+        return getAddressRegistryTenantParticipationStatus(null);
+    }
+
+    /**
+     * Get address registry status for this workspace Check whether this workspace uses the address
+     * registry. The response is &#x60;OPTED_IN&#x60; or &#x60;OPTED_OUT&#x60;. If this workspace
+     * has not been configured yet, it follows your customer&#39;s default (see &#x60;GET
+     * /v1/address_registry/customer&#x60;) when that default is &#x60;OPTED_IN&#x60; or
+     * &#x60;OPTED_OUT&#x60;; otherwise the workspace is opted in by default.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryTenantRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
+            getAddressRegistryTenantParticipationStatus(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAddressRegistryTenantParticipationStatusRequestBuilder())
+                                    getAddressRegistryTenantParticipationStatusRequestBuilder(
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getAddressRegistryTenantParticipationStatusRequestBuilder();
+                                            return getAddressRegistryTenantParticipationStatusRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1388,7 +2077,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1408,17 +2102,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryTenantRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryTenantRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryTenantRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryTenantRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryTenantRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryTenantRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1439,8 +2157,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getAddressRegistryTenantParticipationStatusRequestBuilder()
-            throws ApiException {
+    private HttpRequest.Builder getAddressRegistryTenantParticipationStatusRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1454,11 +2172,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get whether a vault account is opted out of the address registry Returns whether this vault
      * account is on the workspace opt-out list (&#x60;optedOut&#x60; true or false). List, add, and
@@ -1470,17 +2192,36 @@ public class ComplianceApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressRegistryGetVaultOptOutResponse>>
-            getAddressRegistryVaultOptOut(Integer vaultAccountId) {
+            getAddressRegistryVaultOptOut(@jakarta.annotation.Nonnull Integer vaultAccountId) {
+        return getAddressRegistryVaultOptOut(vaultAccountId, null);
+    }
+
+    /**
+     * Get whether a vault account is opted out of the address registry Returns whether this vault
+     * account is on the workspace opt-out list (&#x60;optedOut&#x60; true or false). List, add, and
+     * clear-all are available on &#x60;/v1/address_registry/vaults&#x60;; this path reads or
+     * removes one vault.
+     *
+     * @param vaultAccountId Vault account id (non-negative integer). (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryGetVaultOptOutResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryGetVaultOptOutResponse>>
+            getAddressRegistryVaultOptOut(
+                    @jakarta.annotation.Nonnull Integer vaultAccountId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAddressRegistryVaultOptOutRequestBuilder(vaultAccountId))
+                                    getAddressRegistryVaultOptOutRequestBuilder(
+                                            vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getAddressRegistryVaultOptOutRequestBuilder(
-                                                    vaultAccountId);
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1491,7 +2232,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1511,17 +2257,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryGetVaultOptOutResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryGetVaultOptOutResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryGetVaultOptOutResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryGetVaultOptOutResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryGetVaultOptOutResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryGetVaultOptOutResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1542,7 +2312,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getAddressRegistryVaultOptOutRequestBuilder(Integer vaultAccountId)
+    private HttpRequest.Builder getAddressRegistryVaultOptOutRequestBuilder(
+            @jakarta.annotation.Nonnull Integer vaultAccountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "getAddressRegistryVaultOptOut", "vaultAccountId", vaultAccountId);
@@ -1562,11 +2333,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * AML - View Post-Screening Policy Get the post-screening policy for AML.
      *
@@ -1574,15 +2349,27 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getAmlPostScreeningPolicy() {
+        return getAmlPostScreeningPolicy(null);
+    }
+
+    /**
+     * AML - View Post-Screening Policy Get the post-screening policy for AML.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ScreeningPolicyResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getAmlPostScreeningPolicy(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAmlPostScreeningPolicyRequestBuilder())
+                                    getAmlPostScreeningPolicyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getAmlPostScreeningPolicyRequestBuilder();
+                                            return getAmlPostScreeningPolicyRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1593,7 +2380,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1612,17 +2404,39 @@ public class ComplianceApi {
                                                     "getAmlPostScreeningPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ScreeningPolicyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningPolicyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ScreeningPolicyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningPolicyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningPolicyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ScreeningPolicyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1642,7 +2456,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getAmlPostScreeningPolicyRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getAmlPostScreeningPolicyRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1656,11 +2471,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * AML - View Screening Policy Get the screening policy for AML.
      *
@@ -1670,15 +2489,28 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>>
             getAmlScreeningPolicy() {
+        return getAmlScreeningPolicy(null);
+    }
+
+    /**
+     * AML - View Screening Policy Get the screening policy for AML.
+     *
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;ScreeningProviderRulesConfigurationResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>>
+            getAmlScreeningPolicy(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAmlScreeningPolicyRequestBuilder())
+                                    getAmlScreeningPolicyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getAmlScreeningPolicyRequestBuilder();
+                                            return getAmlScreeningPolicyRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1689,7 +2521,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1708,18 +2545,41 @@ public class ComplianceApi {
                                                     "getAmlScreeningPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    ScreeningProviderRulesConfigurationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningProviderRulesConfigurationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ScreeningProviderRulesConfigurationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningProviderRulesConfigurationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningProviderRulesConfigurationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ScreeningProviderRulesConfigurationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1740,7 +2600,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getAmlScreeningPolicyRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getAmlScreeningPolicyRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1754,11 +2615,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get BYORK Light configuration Retrieves BYORK Light configuration for the authenticated
      * tenant (timeouts, active flag, allowed timeout ranges). Returns default config when none
@@ -1768,14 +2633,29 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ByorkConfigResponse>> getByorkConfig() {
+        return getByorkConfig(null);
+    }
+
+    /**
+     * Get BYORK Light configuration Retrieves BYORK Light configuration for the authenticated
+     * tenant (timeouts, active flag, allowed timeout ranges). Returns default config when none
+     * exists. Requires BYORK Light to be enabled for the tenant.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ByorkConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ByorkConfigResponse>> getByorkConfig(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getByorkConfigRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getByorkConfigRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getByorkConfigRequestBuilder();
+                                            return getByorkConfigRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1786,7 +2666,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1804,17 +2689,39 @@ public class ComplianceApi {
                                             getApiException("getByorkConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ByorkConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ByorkConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ByorkConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ByorkConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ByorkConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ByorkConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1832,7 +2739,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getByorkConfigRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getByorkConfigRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1846,11 +2754,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get BYORK Light verdict Returns the current BYORK verdict and status for a transaction.
      * Status can be PRE_ACCEPTED, PENDING, RECEIVED (verdict is final but processing not yet
@@ -1861,15 +2773,33 @@ public class ComplianceApi {
      * @return CompletableFuture&lt;ApiResponse&lt;GetByorkVerdictResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<GetByorkVerdictResponse>> getByorkVerdict(String txId) {
+    public CompletableFuture<ApiResponse<GetByorkVerdictResponse>> getByorkVerdict(
+            @jakarta.annotation.Nonnull String txId) {
+        return getByorkVerdict(txId, null);
+    }
+
+    /**
+     * Get BYORK Light verdict Returns the current BYORK verdict and status for a transaction.
+     * Status can be PRE_ACCEPTED, PENDING, RECEIVED (verdict is final but processing not yet
+     * complete), or COMPLETED. Requires BYORK Light to be enabled for the tenant. Returns 404 if no
+     * BYORK verdict is found for the transaction.
+     *
+     * @param txId Transaction ID (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetByorkVerdictResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetByorkVerdictResponse>> getByorkVerdict(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getByorkVerdictRequestBuilder(txId))
+                            ? CompletableFuture.completedFuture(
+                                    getByorkVerdictRequestBuilder(txId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getByorkVerdictRequestBuilder(txId);
+                                            return getByorkVerdictRequestBuilder(txId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1880,7 +2810,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1898,17 +2833,39 @@ public class ComplianceApi {
                                             getApiException("getByorkVerdict", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetByorkVerdictResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetByorkVerdictResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetByorkVerdictResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetByorkVerdictResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetByorkVerdictResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetByorkVerdictResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1928,7 +2885,9 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getByorkVerdictRequestBuilder(String txId) throws ApiException {
+    private HttpRequest.Builder getByorkVerdictRequestBuilder(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getByorkVerdict", "txId", txId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1959,11 +2918,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a counterparty group Returns the details of a specific counterparty group. **Endpoint
      * Permissions:** Admin, Non-Signing Admin, Viewer.
@@ -1972,16 +2935,32 @@ public class ComplianceApi {
      * @return CompletableFuture&lt;ApiResponse&lt;CounterpartyGroup&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<CounterpartyGroup>> getCounterpartyGroup(UUID groupId) {
+    public CompletableFuture<ApiResponse<CounterpartyGroup>> getCounterpartyGroup(
+            @jakarta.annotation.Nonnull UUID groupId) {
+        return getCounterpartyGroup(groupId, null);
+    }
+
+    /**
+     * Get a counterparty group Returns the details of a specific counterparty group. **Endpoint
+     * Permissions:** Admin, Non-Signing Admin, Viewer.
+     *
+     * @param groupId The unique identifier of the counterparty group (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CounterpartyGroup&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CounterpartyGroup>> getCounterpartyGroup(
+            @jakarta.annotation.Nonnull UUID groupId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCounterpartyGroupRequestBuilder(groupId))
+                                    getCounterpartyGroupRequestBuilder(groupId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getCounterpartyGroupRequestBuilder(groupId);
+                                            return getCounterpartyGroupRequestBuilder(
+                                                    groupId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1992,7 +2971,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2011,17 +2995,39 @@ public class ComplianceApi {
                                                     "getCounterpartyGroup", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CounterpartyGroup>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CounterpartyGroup>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CounterpartyGroup>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CounterpartyGroup responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CounterpartyGroup>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CounterpartyGroup>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2039,7 +3045,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getCounterpartyGroupRequestBuilder(UUID groupId)
+    private HttpRequest.Builder getCounterpartyGroupRequestBuilder(
+            @jakarta.annotation.Nonnull UUID groupId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCounterpartyGroup", "groupId", groupId.toString());
@@ -2058,11 +3065,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a legal entity Returns details of a specific legal entity registration, including GLEIF
      * data when available. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -2073,16 +3084,32 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<LegalEntityRegistration>> getLegalEntity(
-            UUID legalEntityId) {
+            @jakarta.annotation.Nonnull UUID legalEntityId) {
+        return getLegalEntity(legalEntityId, null);
+    }
+
+    /**
+     * Get a legal entity Returns details of a specific legal entity registration, including GLEIF
+     * data when available. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param legalEntityId The unique ID of the legal entity registration (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;LegalEntityRegistration&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<LegalEntityRegistration>> getLegalEntity(
+            @jakarta.annotation.Nonnull UUID legalEntityId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getLegalEntityRequestBuilder(legalEntityId))
+                                    getLegalEntityRequestBuilder(legalEntityId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getLegalEntityRequestBuilder(legalEntityId);
+                                            return getLegalEntityRequestBuilder(
+                                                    legalEntityId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2093,7 +3120,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2111,17 +3143,39 @@ public class ComplianceApi {
                                             getApiException("getLegalEntity", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<LegalEntityRegistration>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            LegalEntityRegistration>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<LegalEntityRegistration>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        LegalEntityRegistration responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        LegalEntityRegistration>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<LegalEntityRegistration>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2141,7 +3195,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getLegalEntityRequestBuilder(UUID legalEntityId)
+    private HttpRequest.Builder getLegalEntityRequestBuilder(
+            @jakarta.annotation.Nonnull UUID legalEntityId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getLegalEntity", "legalEntityId", legalEntityId.toString());
@@ -2160,11 +3215,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Look up legal entity by blockchain address Returns legal entity information for the given
      * blockchain address (LEI data availability, LEI identifier, Travel Rule providers, contact
@@ -2176,16 +3235,33 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressRegistryLegalEntity>> getLegalEntityForAddress(
-            String address) {
+            @jakarta.annotation.Nonnull String address) {
+        return getLegalEntityForAddress(address, null);
+    }
+
+    /**
+     * Look up legal entity by blockchain address Returns legal entity information for the given
+     * blockchain address (LEI data availability, LEI identifier, Travel Rule providers, contact
+     * email, and related fields — see response schema). URL-encode &#x60;{address}&#x60; when
+     * required.
+     *
+     * @param address Blockchain address to look up (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryLegalEntity&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryLegalEntity>> getLegalEntityForAddress(
+            @jakarta.annotation.Nonnull String address, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getLegalEntityForAddressRequestBuilder(address))
+                                    getLegalEntityForAddressRequestBuilder(address, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getLegalEntityForAddressRequestBuilder(address);
+                                            return getLegalEntityForAddressRequestBuilder(
+                                                    address, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2196,7 +3272,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2215,17 +3296,39 @@ public class ComplianceApi {
                                                     "getLegalEntityForAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryLegalEntity>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryLegalEntity>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddressRegistryLegalEntity>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryLegalEntity responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryLegalEntity>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddressRegistryLegalEntity>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2245,7 +3348,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getLegalEntityForAddressRequestBuilder(String address)
+    private HttpRequest.Builder getLegalEntityForAddressRequestBuilder(
+            @jakarta.annotation.Nonnull String address, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getLegalEntityForAddress", "address", address);
@@ -2264,11 +3368,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Travel Rule - View Post-Screening Policy Get the post-screening policy for Travel Rule.
      *
@@ -2276,15 +3384,27 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getPostScreeningPolicy() {
+        return getPostScreeningPolicy(null);
+    }
+
+    /**
+     * Travel Rule - View Post-Screening Policy Get the post-screening policy for Travel Rule.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ScreeningPolicyResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getPostScreeningPolicy(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getPostScreeningPolicyRequestBuilder())
+                                    getPostScreeningPolicyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getPostScreeningPolicyRequestBuilder();
+                                            return getPostScreeningPolicyRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2295,7 +3415,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2314,17 +3439,39 @@ public class ComplianceApi {
                                                     "getPostScreeningPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ScreeningPolicyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningPolicyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ScreeningPolicyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningPolicyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningPolicyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ScreeningPolicyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2344,7 +3491,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getPostScreeningPolicyRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getPostScreeningPolicyRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2358,11 +3506,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Provides all the compliance details for the given screened transaction. Provides all the
      * compliance details for the given screened transaction.
@@ -2372,16 +3524,31 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ComplianceResultFullPayload>> getScreeningFullDetails(
-            String txId) {
+            @jakarta.annotation.Nonnull String txId) {
+        return getScreeningFullDetails(txId, null);
+    }
+
+    /**
+     * Provides all the compliance details for the given screened transaction. Provides all the
+     * compliance details for the given screened transaction.
+     *
+     * @param txId Fireblocks transaction ID of the screened transaction (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ComplianceResultFullPayload&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ComplianceResultFullPayload>> getScreeningFullDetails(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getScreeningFullDetailsRequestBuilder(txId))
+                                    getScreeningFullDetailsRequestBuilder(txId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getScreeningFullDetailsRequestBuilder(txId);
+                                            return getScreeningFullDetailsRequestBuilder(
+                                                    txId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2392,7 +3559,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2411,17 +3583,39 @@ public class ComplianceApi {
                                                     "getScreeningFullDetails", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ComplianceResultFullPayload>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ComplianceResultFullPayload>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ComplianceResultFullPayload>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ComplianceResultFullPayload responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ComplianceResultFullPayload>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ComplianceResultFullPayload>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2441,7 +3635,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getScreeningFullDetailsRequestBuilder(String txId)
+    private HttpRequest.Builder getScreeningFullDetailsRequestBuilder(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getScreeningFullDetails", "txId", txId);
 
@@ -2459,11 +3654,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Travel Rule - View Screening Policy Get the screening policy for Travel Rule.
      *
@@ -2473,14 +3672,28 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>>
             getScreeningPolicy() {
+        return getScreeningPolicy(null);
+    }
+
+    /**
+     * Travel Rule - View Screening Policy Get the screening policy for Travel Rule.
+     *
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;ScreeningProviderRulesConfigurationResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>>
+            getScreeningPolicy(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getScreeningPolicyRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getScreeningPolicyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getScreeningPolicyRequestBuilder();
+                                            return getScreeningPolicyRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2491,7 +3704,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2510,18 +3728,41 @@ public class ComplianceApi {
                                                     "getScreeningPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    ScreeningProviderRulesConfigurationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningProviderRulesConfigurationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ScreeningProviderRulesConfigurationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningProviderRulesConfigurationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningProviderRulesConfigurationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ScreeningProviderRulesConfigurationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2542,7 +3783,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder getScreeningPolicyRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getScreeningPolicyRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2556,11 +3798,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List vault-level address registry opt-outs (paginated) Lists vault accounts that are opted
      * out of the address registry for this workspace. Pagination uses &#x60;next&#x60; and
@@ -2578,18 +3824,45 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryListVaultOptOutsResponse>>
             listAddressRegistryVaultOptOuts(
-                    String pageCursor, Integer pageSize, AddressRegistryVaultListOrder order) {
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable AddressRegistryVaultListOrder order) {
+        return listAddressRegistryVaultOptOuts(pageCursor, pageSize, order, null);
+    }
+
+    /**
+     * List vault-level address registry opt-outs (paginated) Lists vault accounts that are opted
+     * out of the address registry for this workspace. Pagination uses &#x60;next&#x60; and
+     * &#x60;prev&#x60; cursors from the response. If &#x60;pageSize&#x60; is omitted, **50** items
+     * are returned per page; allowed range is **1–100** per request.
+     *
+     * @param pageCursor Opaque cursor from a previous response (&#x60;next&#x60; or
+     *     &#x60;prev&#x60;). Omit for the first page. (optional)
+     * @param pageSize Page size. Default **50** if omitted; must be between **1** and **100**.
+     *     (optional, default to 50)
+     * @param order Sort direction by vault account id. Omit for ascending; use the enum value for
+     *     descending. (optional, default to VAULT_OPT_OUT_LIST_ORDER_ASC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryListVaultOptOutsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryListVaultOptOutsResponse>>
+            listAddressRegistryVaultOptOuts(
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable AddressRegistryVaultListOrder order,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     listAddressRegistryVaultOptOutsRequestBuilder(
-                                            pageCursor, pageSize, order))
+                                            pageCursor, pageSize, order, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listAddressRegistryVaultOptOutsRequestBuilder(
-                                                    pageCursor, pageSize, order);
+                                                    pageCursor, pageSize, order, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2600,7 +3873,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2620,18 +3898,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryListVaultOptOutsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryListVaultOptOutsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryListVaultOptOutsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryListVaultOptOutsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryListVaultOptOutsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryListVaultOptOutsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2653,7 +3954,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder listAddressRegistryVaultOptOutsRequestBuilder(
-            String pageCursor, Integer pageSize, AddressRegistryVaultListOrder order)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable AddressRegistryVaultListOrder order,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -2688,11 +3992,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List counterparty groups Returns a paginated list of counterparty groups. **Endpoint
      * Permissions:** Admin, Non-Signing Admin, Viewer.
@@ -2703,17 +4011,38 @@ public class ComplianceApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CounterpartyGroupsPaginatedResponse>>
-            listCounterpartyGroups(String pageCursor, Integer pageSize) {
+            listCounterpartyGroups(
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize) {
+        return listCounterpartyGroups(pageCursor, pageSize, null);
+    }
+
+    /**
+     * List counterparty groups Returns a paginated list of counterparty groups. **Endpoint
+     * Permissions:** Admin, Non-Signing Admin, Viewer.
+     *
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 50)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CounterpartyGroupsPaginatedResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CounterpartyGroupsPaginatedResponse>>
+            listCounterpartyGroups(
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    listCounterpartyGroupsRequestBuilder(pageCursor, pageSize))
+                                    listCounterpartyGroupsRequestBuilder(
+                                            pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listCounterpartyGroupsRequestBuilder(
-                                                    pageCursor, pageSize);
+                                                    pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2724,7 +4053,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2743,17 +4077,41 @@ public class ComplianceApi {
                                                     "listCounterpartyGroups", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CounterpartyGroupsPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CounterpartyGroupsPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            CounterpartyGroupsPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CounterpartyGroupsPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CounterpartyGroupsPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        CounterpartyGroupsPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2775,7 +4133,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder listCounterpartyGroupsRequestBuilder(
-            String pageCursor, Integer pageSize) throws ApiException {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2807,11 +4168,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List legal entities (Paginated) Returns legal entity registrations for the workspace with
      * cursor-based pagination. If query parameter vaultAccountId is used it returns the legal
@@ -2830,18 +4195,46 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListLegalEntitiesResponse>> listLegalEntities(
-            String vaultAccountId, String pageCursor, Integer pageSize) {
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize) {
+        return listLegalEntities(vaultAccountId, pageCursor, pageSize, null);
+    }
+
+    /**
+     * List legal entities (Paginated) Returns legal entity registrations for the workspace with
+     * cursor-based pagination. If query parameter vaultAccountId is used it returns the legal
+     * entity registration associated with a specific vault account. If no explicit mapping exists
+     * for the vault, the workspace default legal entity is returned. Returns an empty response if
+     * neither a vault mapping nor a default legal entity is configured. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account. When provided, returns the legal entity
+     *     associated with that vault account and pagination parameters are ignored. (optional)
+     * @param pageCursor Cursor string returned in &#x60;next&#x60; or &#x60;prev&#x60; of a
+     *     previous response. Ignored when &#x60;vaultAccountId&#x60; is provided. (optional)
+     * @param pageSize Maximum number of registrations to return. Ignored when
+     *     &#x60;vaultAccountId&#x60; is provided. (optional, default to 50)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListLegalEntitiesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListLegalEntitiesResponse>> listLegalEntities(
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     listLegalEntitiesRequestBuilder(
-                                            vaultAccountId, pageCursor, pageSize))
+                                            vaultAccountId, pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listLegalEntitiesRequestBuilder(
-                                                    vaultAccountId, pageCursor, pageSize);
+                                                    vaultAccountId, pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2852,7 +4245,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2870,17 +4268,39 @@ public class ComplianceApi {
                                             getApiException("listLegalEntities", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListLegalEntitiesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListLegalEntitiesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListLegalEntitiesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListLegalEntitiesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListLegalEntitiesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListLegalEntitiesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2901,7 +4321,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder listLegalEntitiesRequestBuilder(
-            String vaultAccountId, String pageCursor, Integer pageSize) throws ApiException {
+            @jakarta.annotation.Nullable String vaultAccountId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2935,11 +4359,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List vault accounts for a legal entity (Paginated) Returns vault account IDs explicitly
      * assigned to a specific legal entity registration, with cursor-based pagination. Endpoint
@@ -2953,18 +4381,43 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListVaultsForRegistrationResponse>>
-            listVaultsForLegalEntity(UUID legalEntityId, String pageCursor, Integer pageSize) {
+            listVaultsForLegalEntity(
+                    @jakarta.annotation.Nonnull UUID legalEntityId,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize) {
+        return listVaultsForLegalEntity(legalEntityId, pageCursor, pageSize, null);
+    }
+
+    /**
+     * List vault accounts for a legal entity (Paginated) Returns vault account IDs explicitly
+     * assigned to a specific legal entity registration, with cursor-based pagination. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param legalEntityId The unique ID of the legal entity registration (required)
+     * @param pageCursor Cursor string returned in &#x60;next&#x60; or &#x60;prev&#x60; of a
+     *     previous response (optional)
+     * @param pageSize Maximum number of registrations to return (optional, default to 50)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListVaultsForRegistrationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListVaultsForRegistrationResponse>>
+            listVaultsForLegalEntity(
+                    @jakarta.annotation.Nonnull UUID legalEntityId,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     listVaultsForLegalEntityRequestBuilder(
-                                            legalEntityId, pageCursor, pageSize))
+                                            legalEntityId, pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listVaultsForLegalEntityRequestBuilder(
-                                                    legalEntityId, pageCursor, pageSize);
+                                                    legalEntityId, pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2975,7 +4428,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2994,17 +4452,40 @@ public class ComplianceApi {
                                                     "listVaultsForLegalEntity", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListVaultsForRegistrationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListVaultsForRegistrationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ListVaultsForRegistrationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListVaultsForRegistrationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListVaultsForRegistrationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListVaultsForRegistrationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3026,7 +4507,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder listVaultsForLegalEntityRequestBuilder(
-            UUID legalEntityId, String pageCursor, Integer pageSize) throws ApiException {
+            @jakarta.annotation.Nonnull UUID legalEntityId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "listVaultsForLegalEntity", "legalEntityId", legalEntityId.toString());
 
@@ -3062,11 +4547,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Opt your customer in to the address registry Set your customer&#39;s default to opted in.
      * Workspaces without their own setting will follow this default. No request body. Returns
@@ -3080,17 +4569,38 @@ public class ComplianceApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
-            optInAddressRegistryCustomer(String idempotencyKey) {
+            optInAddressRegistryCustomer(@jakarta.annotation.Nullable String idempotencyKey) {
+        return optInAddressRegistryCustomer(idempotencyKey, null);
+    }
+
+    /**
+     * Opt your customer in to the address registry Set your customer&#39;s default to opted in.
+     * Workspaces without their own setting will follow this default. No request body. Returns
+     * &#x60;OPTED_IN&#x60;. If the customer for this workspace cannot be determined, returns HTTP
+     * 404 with error code **2147**.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryCustomerRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
+            optInAddressRegistryCustomer(
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    optInAddressRegistryCustomerRequestBuilder(idempotencyKey))
+                                    optInAddressRegistryCustomerRequestBuilder(
+                                            idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return optInAddressRegistryCustomerRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3101,7 +4611,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3121,18 +4636,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryCustomerRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryCustomerRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryCustomerRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryCustomerRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryCustomerRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryCustomerRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3153,7 +4691,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder optInAddressRegistryCustomerRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder optInAddressRegistryCustomerRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -3171,11 +4710,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Opt this workspace in to the address registry Turn on the address registry for this
      * workspace. No request body. Returns &#x60;OPTED_IN&#x60;.
@@ -3187,17 +4730,36 @@ public class ComplianceApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
-            optInAddressRegistryTenant(String idempotencyKey) {
+            optInAddressRegistryTenant(@jakarta.annotation.Nullable String idempotencyKey) {
+        return optInAddressRegistryTenant(idempotencyKey, null);
+    }
+
+    /**
+     * Opt this workspace in to the address registry Turn on the address registry for this
+     * workspace. No request body. Returns &#x60;OPTED_IN&#x60;.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryTenantRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
+            optInAddressRegistryTenant(
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    optInAddressRegistryTenantRequestBuilder(idempotencyKey))
+                                    optInAddressRegistryTenantRequestBuilder(
+                                            idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return optInAddressRegistryTenantRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3208,7 +4770,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3228,17 +4795,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryTenantRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryTenantRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryTenantRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryTenantRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryTenantRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryTenantRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3259,7 +4850,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder optInAddressRegistryTenantRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder optInAddressRegistryTenantRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -3277,11 +4869,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Opt your customer out of the address registry Set your customer&#39;s default to opted out.
      * Workspaces without their own setting will follow this default. No request body. Returns
@@ -3293,15 +4889,31 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
             optOutAddressRegistryCustomer() {
+        return optOutAddressRegistryCustomer(null);
+    }
+
+    /**
+     * Opt your customer out of the address registry Set your customer&#39;s default to opted out.
+     * Workspaces without their own setting will follow this default. No request body. Returns
+     * &#x60;OPTED_OUT&#x60;. If the customer for this workspace cannot be determined, returns HTTP
+     * 404 with error code **2147**.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryCustomerRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>>
+            optOutAddressRegistryCustomer(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    optOutAddressRegistryCustomerRequestBuilder())
+                                    optOutAddressRegistryCustomerRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return optOutAddressRegistryCustomerRequestBuilder();
+                                            return optOutAddressRegistryCustomerRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3312,7 +4924,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3332,18 +4949,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryCustomerRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryCustomerRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryCustomerRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryCustomerRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryCustomerRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryCustomerRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3364,7 +5004,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder optOutAddressRegistryCustomerRequestBuilder() throws ApiException {
+    private HttpRequest.Builder optOutAddressRegistryCustomerRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3378,11 +5019,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Opt this workspace out of the address registry Turn off the address registry for this
      * workspace. No request body. Returns &#x60;OPTED_OUT&#x60;.
@@ -3392,15 +5037,29 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
             optOutAddressRegistryTenant() {
+        return optOutAddressRegistryTenant(null);
+    }
+
+    /**
+     * Opt this workspace out of the address registry Turn off the address registry for this
+     * workspace. No request body. Returns &#x60;OPTED_OUT&#x60;.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryTenantRegistryResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>>
+            optOutAddressRegistryTenant(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    optOutAddressRegistryTenantRequestBuilder())
+                                    optOutAddressRegistryTenantRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return optOutAddressRegistryTenantRequestBuilder();
+                                            return optOutAddressRegistryTenantRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3411,7 +5070,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3431,17 +5095,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressRegistryTenantRegistryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryTenantRegistryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryTenantRegistryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryTenantRegistryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryTenantRegistryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryTenantRegistryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3462,7 +5150,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder optOutAddressRegistryTenantRequestBuilder() throws ApiException {
+    private HttpRequest.Builder optOutAddressRegistryTenantRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3476,11 +5165,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Register a new legal entity Registers a new legal entity for the workspace using its LEI
      * (Legal Entity Identifier) code. The LEI is validated against the GLEIF registry. Each
@@ -3495,18 +5188,42 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<LegalEntityRegistration>> registerLegalEntity(
-            RegisterLegalEntityRequest registerLegalEntityRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull RegisterLegalEntityRequest registerLegalEntityRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return registerLegalEntity(registerLegalEntityRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Register a new legal entity Registers a new legal entity for the workspace using its LEI
+     * (Legal Entity Identifier) code. The LEI is validated against the GLEIF registry. Each
+     * workspace can register multiple legal entities. Endpoint Permission: Admin, Non-Signing
+     * Admin.
+     *
+     * @param registerLegalEntityRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;LegalEntityRegistration&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<LegalEntityRegistration>> registerLegalEntity(
+            @jakarta.annotation.Nonnull RegisterLegalEntityRequest registerLegalEntityRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     registerLegalEntityRequestBuilder(
-                                            registerLegalEntityRequest, idempotencyKey))
+                                            registerLegalEntityRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return registerLegalEntityRequestBuilder(
-                                                    registerLegalEntityRequest, idempotencyKey);
+                                                    registerLegalEntityRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3517,7 +5234,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3536,17 +5258,39 @@ public class ComplianceApi {
                                                     "registerLegalEntity", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<LegalEntityRegistration>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            LegalEntityRegistration>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<LegalEntityRegistration>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        LegalEntityRegistration responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        LegalEntityRegistration>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<LegalEntityRegistration>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3567,7 +5311,9 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder registerLegalEntityRequestBuilder(
-            RegisterLegalEntityRequest registerLegalEntityRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull RegisterLegalEntityRequest registerLegalEntityRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "registerLegalEntity", "registerLegalEntityRequest", registerLegalEntityRequest);
@@ -3595,11 +5341,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove a single vault account from the address registry opt-out list Removes this vault
      * account id from the workspace opt-out list if it is present; otherwise the call still
@@ -3611,17 +5361,36 @@ public class ComplianceApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressRegistryRemoveVaultOptOutResponse>>
-            removeAddressRegistryVaultOptOut(Integer vaultAccountId) {
+            removeAddressRegistryVaultOptOut(@jakarta.annotation.Nonnull Integer vaultAccountId) {
+        return removeAddressRegistryVaultOptOut(vaultAccountId, null);
+    }
+
+    /**
+     * Remove a single vault account from the address registry opt-out list Removes this vault
+     * account id from the workspace opt-out list if it is present; otherwise the call still
+     * succeeds. Response body matches GET (&#x60;optedOut&#x60; is &#x60;false&#x60; after
+     * success). To clear the whole list, use &#x60;DELETE /v1/address_registry/vaults&#x60;.
+     *
+     * @param vaultAccountId Vault account id (non-negative integer). (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressRegistryRemoveVaultOptOutResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryRemoveVaultOptOutResponse>>
+            removeAddressRegistryVaultOptOut(
+                    @jakarta.annotation.Nonnull Integer vaultAccountId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    removeAddressRegistryVaultOptOutRequestBuilder(vaultAccountId))
+                                    removeAddressRegistryVaultOptOutRequestBuilder(
+                                            vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return removeAddressRegistryVaultOptOutRequestBuilder(
-                                                    vaultAccountId);
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3632,7 +5401,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3652,18 +5426,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryRemoveVaultOptOutResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryRemoveVaultOptOutResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryRemoveVaultOptOutResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryRemoveVaultOptOutResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryRemoveVaultOptOutResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryRemoveVaultOptOutResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3685,7 +5482,8 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder removeAddressRegistryVaultOptOutRequestBuilder(
-            Integer vaultAccountId) throws ApiException {
+            @jakarta.annotation.Nonnull Integer vaultAccountId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "removeAddressRegistryVaultOptOut", "vaultAccountId", vaultAccountId);
 
@@ -3704,11 +5502,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove all vault-level address registry opt-outs for the workspace Removes all vault accounts
      * from the workspace opt-out list.
@@ -3719,15 +5521,30 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryRemoveAllVaultOptOutsResponse>>
             removeAllAddressRegistryVaultOptOuts() {
+        return removeAllAddressRegistryVaultOptOuts(null);
+    }
+
+    /**
+     * Remove all vault-level address registry opt-outs for the workspace Removes all vault accounts
+     * from the workspace opt-out list.
+     *
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;AddressRegistryRemoveAllVaultOptOutsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryRemoveAllVaultOptOutsResponse>>
+            removeAllAddressRegistryVaultOptOuts(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    removeAllAddressRegistryVaultOptOutsRequestBuilder())
+                                    removeAllAddressRegistryVaultOptOutsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return removeAllAddressRegistryVaultOptOutsRequestBuilder();
+                                            return removeAllAddressRegistryVaultOptOutsRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3738,7 +5555,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3758,18 +5580,41 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryRemoveAllVaultOptOutsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryRemoveAllVaultOptOutsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryRemoveAllVaultOptOutsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryRemoveAllVaultOptOutsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressRegistryRemoveAllVaultOptOutsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryRemoveAllVaultOptOutsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3790,8 +5635,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder removeAllAddressRegistryVaultOptOutsRequestBuilder()
-            throws ApiException {
+    private HttpRequest.Builder removeAllAddressRegistryVaultOptOutsRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3805,11 +5650,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Rescreen a rejected transaction Re-runs compliance screening on an incoming transaction that
      * was rejected or failed by screening checks, moving it back to pending screening. This
@@ -3825,22 +5674,49 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RescreenTransactionResponse>> rescreenRejectedTransaction(
-            String txId,
-            RescreenTransactionRequest rescreenTransactionRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable RescreenTransactionRequest rescreenTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return rescreenRejectedTransaction(txId, rescreenTransactionRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Rescreen a rejected transaction Re-runs compliance screening on an incoming transaction that
+     * was rejected or failed by screening checks, moving it back to pending screening. This
+     * endpoint is only applicable to incoming transactions with a rejected/failed AML screening
+     * status.
+     *
+     * @param txId The transaction id that was rejected by screening checks (required)
+     * @param rescreenTransactionRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RescreenTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RescreenTransactionResponse>> rescreenRejectedTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable RescreenTransactionRequest rescreenTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     rescreenRejectedTransactionRequestBuilder(
-                                            txId, rescreenTransactionRequest, idempotencyKey))
+                                            txId,
+                                            rescreenTransactionRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return rescreenRejectedTransactionRequestBuilder(
                                                     txId,
                                                     rescreenTransactionRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3851,7 +5727,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3871,17 +5752,39 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RescreenTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RescreenTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RescreenTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RescreenTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RescreenTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RescreenTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3902,9 +5805,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder rescreenRejectedTransactionRequestBuilder(
-            String txId,
-            RescreenTransactionRequest rescreenTransactionRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable RescreenTransactionRequest rescreenTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("rescreenRejectedTransaction", "txId", txId);
 
@@ -3933,11 +5837,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Bypass Screening Policy Triggers a new transaction, with the API user as the initiator,
      * bypassing the screening policy checks. This endpoint is restricted to Admin API users and is
@@ -3951,18 +5859,41 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateTransactionResponse>>
-            retryRejectedTransactionBypassScreeningChecks(String txId, String idempotencyKey) {
+            retryRejectedTransactionBypassScreeningChecks(
+                    @jakarta.annotation.Nonnull String txId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return retryRejectedTransactionBypassScreeningChecks(txId, idempotencyKey, null);
+    }
+
+    /**
+     * Bypass Screening Policy Triggers a new transaction, with the API user as the initiator,
+     * bypassing the screening policy checks. This endpoint is restricted to Admin API users and is
+     * only applicable to outgoing transactions.
+     *
+     * @param txId The transaction id that was rejected by screening checks (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateTransactionResponse>>
+            retryRejectedTransactionBypassScreeningChecks(
+                    @jakarta.annotation.Nonnull String txId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     retryRejectedTransactionBypassScreeningChecksRequestBuilder(
-                                            txId, idempotencyKey))
+                                            txId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return retryRejectedTransactionBypassScreeningChecksRequestBuilder(
-                                                    txId, idempotencyKey);
+                                                    txId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3973,7 +5904,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3993,17 +5929,39 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4024,7 +5982,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder retryRejectedTransactionBypassScreeningChecksRequestBuilder(
-            String txId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "retryRejectedTransactionBypassScreeningChecks", "txId", txId);
 
@@ -4045,11 +6006,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set AML Verdict (BYORK Super Light) Set AML verdict for incoming transactions when **BYORK
      * Super Light** (Manual Screening Verdict) is enabled. This endpoint is for Super Light only.
@@ -4064,18 +6029,42 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AmlVerdictManualResponse>> setAmlVerdict(
-            AmlVerdictManualRequest amlVerdictManualRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull AmlVerdictManualRequest amlVerdictManualRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setAmlVerdict(amlVerdictManualRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set AML Verdict (BYORK Super Light) Set AML verdict for incoming transactions when **BYORK
+     * Super Light** (Manual Screening Verdict) is enabled. This endpoint is for Super Light only.
+     * For **BYORK Light**, use POST /screening/byork/verdict instead. When Super Light is retired,
+     * this endpoint will be deprecated; use the BYORK Light verdict API for new integrations.
+     *
+     * @param amlVerdictManualRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AmlVerdictManualResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AmlVerdictManualResponse>> setAmlVerdict(
+            @jakarta.annotation.Nonnull AmlVerdictManualRequest amlVerdictManualRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setAmlVerdictRequestBuilder(
-                                            amlVerdictManualRequest, idempotencyKey))
+                                            amlVerdictManualRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setAmlVerdictRequestBuilder(
-                                                    amlVerdictManualRequest, idempotencyKey);
+                                                    amlVerdictManualRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4086,7 +6075,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4104,17 +6098,39 @@ public class ComplianceApi {
                                             getApiException("setAmlVerdict", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AmlVerdictManualResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AmlVerdictManualResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AmlVerdictManualResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AmlVerdictManualResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AmlVerdictManualResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AmlVerdictManualResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4135,7 +6151,9 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder setAmlVerdictRequestBuilder(
-            AmlVerdictManualRequest amlVerdictManualRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull AmlVerdictManualRequest amlVerdictManualRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setAmlVerdict", "amlVerdictManualRequest", amlVerdictManualRequest);
@@ -4163,11 +6181,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set BYORK Light timeouts Updates timeout values for BYORK wait-for-response (incoming and/or
      * outgoing). At least one of incomingTimeoutSeconds or outgoingTimeoutSeconds is required.
@@ -4183,18 +6205,43 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ByorkConfigResponse>> setByorkTimeouts(
-            ByorkSetTimeoutsRequest byorkSetTimeoutsRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull ByorkSetTimeoutsRequest byorkSetTimeoutsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setByorkTimeouts(byorkSetTimeoutsRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set BYORK Light timeouts Updates timeout values for BYORK wait-for-response (incoming and/or
+     * outgoing). At least one of incomingTimeoutSeconds or outgoingTimeoutSeconds is required.
+     * Values must be within the ranges returned in GET config (timeoutRangeIncoming for
+     * incomingTimeoutSeconds, timeoutRangeOutgoing for outgoingTimeoutSeconds). Requires BYORK
+     * Light to be enabled for the tenant (contact your CSM to enable).
+     *
+     * @param byorkSetTimeoutsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ByorkConfigResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ByorkConfigResponse>> setByorkTimeouts(
+            @jakarta.annotation.Nonnull ByorkSetTimeoutsRequest byorkSetTimeoutsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setByorkTimeoutsRequestBuilder(
-                                            byorkSetTimeoutsRequest, idempotencyKey))
+                                            byorkSetTimeoutsRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setByorkTimeoutsRequestBuilder(
-                                                    byorkSetTimeoutsRequest, idempotencyKey);
+                                                    byorkSetTimeoutsRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4205,7 +6252,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4223,17 +6275,39 @@ public class ComplianceApi {
                                             getApiException("setByorkTimeouts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ByorkConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ByorkConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ByorkConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ByorkConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ByorkConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ByorkConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4252,7 +6326,9 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder setByorkTimeoutsRequestBuilder(
-            ByorkSetTimeoutsRequest byorkSetTimeoutsRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull ByorkSetTimeoutsRequest byorkSetTimeoutsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setByorkTimeouts", "byorkSetTimeoutsRequest", byorkSetTimeoutsRequest);
@@ -4280,11 +6356,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set BYORK Light verdict Submit verdict (ACCEPT or REJECT) for a transaction in the BYORK
      * Light flow. If the transaction is awaiting your decision, the verdict is applied immediately
@@ -4300,18 +6380,41 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ByorkVerdictResponse>> setByorkVerdict(
-            ByorkVerdictRequest byorkVerdictRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull ByorkVerdictRequest byorkVerdictRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setByorkVerdict(byorkVerdictRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set BYORK Light verdict Submit verdict (ACCEPT or REJECT) for a transaction in the BYORK
+     * Light flow. If the transaction is awaiting your decision, the verdict is applied immediately
+     * (response status COMPLETED). If processing has not yet reached that point, the verdict is
+     * stored and applied when it does (response status PRE_ACCEPTED). Requires BYORK Light to be
+     * enabled for the tenant.
+     *
+     * @param byorkVerdictRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ByorkVerdictResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ByorkVerdictResponse>> setByorkVerdict(
+            @jakarta.annotation.Nonnull ByorkVerdictRequest byorkVerdictRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setByorkVerdictRequestBuilder(
-                                            byorkVerdictRequest, idempotencyKey))
+                                            byorkVerdictRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setByorkVerdictRequestBuilder(
-                                                    byorkVerdictRequest, idempotencyKey);
+                                                    byorkVerdictRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4322,7 +6425,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4340,17 +6448,39 @@ public class ComplianceApi {
                                             getApiException("setByorkVerdict", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ByorkVerdictResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ByorkVerdictResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ByorkVerdictResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ByorkVerdictResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ByorkVerdictResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ByorkVerdictResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4371,7 +6501,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder setByorkVerdictRequestBuilder(
-            ByorkVerdictRequest byorkVerdictRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull ByorkVerdictRequest byorkVerdictRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "setByorkVerdict", "byorkVerdictRequest", byorkVerdictRequest);
 
@@ -4397,11 +6530,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update AML Configuration Updates bypass screening, inbound delay, or outbound delay
      * configurations for AML.
@@ -4413,17 +6550,36 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>>
-            updateAmlScreeningConfiguration(String idempotencyKey) {
+            updateAmlScreeningConfiguration(@jakarta.annotation.Nullable String idempotencyKey) {
+        return updateAmlScreeningConfiguration(idempotencyKey, null);
+    }
+
+    /**
+     * Update AML Configuration Updates bypass screening, inbound delay, or outbound delay
+     * configurations for AML.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ScreeningConfigurationsRequest&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>>
+            updateAmlScreeningConfiguration(
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateAmlScreeningConfigurationRequestBuilder(idempotencyKey))
+                                    updateAmlScreeningConfigurationRequestBuilder(
+                                            idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateAmlScreeningConfigurationRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4434,7 +6590,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4454,17 +6615,39 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ScreeningConfigurationsRequest>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningConfigurationsRequest>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ScreeningConfigurationsRequest>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningConfigurationsRequest responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningConfigurationsRequest>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ScreeningConfigurationsRequest>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4484,7 +6667,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder updateAmlScreeningConfigurationRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder updateAmlScreeningConfigurationRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -4502,11 +6686,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update a counterparty group Updates an existing counterparty group. **Endpoint Permissions:**
      * Admin, Non-Signing Admin.
@@ -4520,9 +6708,33 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CounterpartyGroup>> updateCounterpartyGroup(
-            UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest,
-            UUID groupId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest,
+            @jakarta.annotation.Nonnull UUID groupId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateCounterpartyGroup(
+                updateCounterpartyGroupRequest, groupId, idempotencyKey, null);
+    }
+
+    /**
+     * Update a counterparty group Updates an existing counterparty group. **Endpoint Permissions:**
+     * Admin, Non-Signing Admin.
+     *
+     * @param updateCounterpartyGroupRequest (required)
+     * @param groupId The unique identifier of the counterparty group (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CounterpartyGroup&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CounterpartyGroup>> updateCounterpartyGroup(
+            @jakarta.annotation.Nonnull
+                    UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest,
+            @jakarta.annotation.Nonnull UUID groupId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -4530,14 +6742,16 @@ public class ComplianceApi {
                                     updateCounterpartyGroupRequestBuilder(
                                             updateCounterpartyGroupRequest,
                                             groupId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateCounterpartyGroupRequestBuilder(
                                                     updateCounterpartyGroupRequest,
                                                     groupId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4548,7 +6762,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4567,17 +6786,39 @@ public class ComplianceApi {
                                                     "updateCounterpartyGroup", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CounterpartyGroup>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CounterpartyGroup>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CounterpartyGroup>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CounterpartyGroup responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CounterpartyGroup>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CounterpartyGroup>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4596,9 +6837,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder updateCounterpartyGroupRequestBuilder(
-            UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest,
-            UUID groupId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest,
+            @jakarta.annotation.Nonnull UUID groupId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateCounterpartyGroup",
@@ -4632,11 +6875,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update legal entity Updates the status of a legal entity registration. Setting isDefault to
      * true marks the registration as the workspace default, which is applied to vault accounts that
@@ -4651,9 +6898,31 @@ public class ComplianceApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<LegalEntityRegistration>> updateLegalEntity(
-            UpdateLegalEntityRequest updateLegalEntityRequest,
-            UUID legalEntityId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateLegalEntityRequest updateLegalEntityRequest,
+            @jakarta.annotation.Nonnull UUID legalEntityId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateLegalEntity(updateLegalEntityRequest, legalEntityId, idempotencyKey, null);
+    }
+
+    /**
+     * Update legal entity Updates the status of a legal entity registration. Setting isDefault to
+     * true marks the registration as the workspace default, which is applied to vault accounts that
+     * have no explicit legal entity mapping. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param updateLegalEntityRequest (required)
+     * @param legalEntityId The unique ID of the legal entity registration (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;LegalEntityRegistration&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<LegalEntityRegistration>> updateLegalEntity(
+            @jakarta.annotation.Nonnull UpdateLegalEntityRequest updateLegalEntityRequest,
+            @jakarta.annotation.Nonnull UUID legalEntityId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -4661,14 +6930,16 @@ public class ComplianceApi {
                                     updateLegalEntityRequestBuilder(
                                             updateLegalEntityRequest,
                                             legalEntityId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateLegalEntityRequestBuilder(
                                                     updateLegalEntityRequest,
                                                     legalEntityId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4679,7 +6950,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4697,17 +6973,39 @@ public class ComplianceApi {
                                             getApiException("updateLegalEntity", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<LegalEntityRegistration>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            LegalEntityRegistration>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<LegalEntityRegistration>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        LegalEntityRegistration responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        LegalEntityRegistration>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<LegalEntityRegistration>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4728,9 +7026,10 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder updateLegalEntityRequestBuilder(
-            UpdateLegalEntityRequest updateLegalEntityRequest,
-            UUID legalEntityId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull UpdateLegalEntityRequest updateLegalEntityRequest,
+            @jakarta.annotation.Nonnull UUID legalEntityId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateLegalEntity", "updateLegalEntityRequest", updateLegalEntityRequest);
@@ -4762,11 +7061,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Tenant - Screening Configuration Update tenant screening configuration.
      *
@@ -4779,19 +7082,42 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<ScreeningUpdateConfigurations>>
             updateScreeningConfiguration(
-                    ScreeningUpdateConfigurations screeningUpdateConfigurations,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            ScreeningUpdateConfigurations screeningUpdateConfigurations,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateScreeningConfiguration(screeningUpdateConfigurations, idempotencyKey, null);
+    }
+
+    /**
+     * Tenant - Screening Configuration Update tenant screening configuration.
+     *
+     * @param screeningUpdateConfigurations (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ScreeningUpdateConfigurations&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningUpdateConfigurations>>
+            updateScreeningConfiguration(
+                    @jakarta.annotation.Nonnull
+                            ScreeningUpdateConfigurations screeningUpdateConfigurations,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateScreeningConfigurationRequestBuilder(
-                                            screeningUpdateConfigurations, idempotencyKey))
+                                            screeningUpdateConfigurations, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateScreeningConfigurationRequestBuilder(
-                                                    screeningUpdateConfigurations, idempotencyKey);
+                                                    screeningUpdateConfigurations,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4802,7 +7128,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4822,17 +7153,39 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ScreeningUpdateConfigurations>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningUpdateConfigurations>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ScreeningUpdateConfigurations>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningUpdateConfigurations responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningUpdateConfigurations>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ScreeningUpdateConfigurations>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4853,7 +7206,9 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder updateScreeningConfigurationRequestBuilder(
-            ScreeningUpdateConfigurations screeningUpdateConfigurations, String idempotencyKey)
+            @jakarta.annotation.Nonnull ScreeningUpdateConfigurations screeningUpdateConfigurations,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateScreeningConfiguration",
@@ -4883,11 +7238,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update Travel Rule Configuration Updates bypass screening, inbound delay, or outbound delay
      * configurations for Travel Rule.
@@ -4899,17 +7258,33 @@ public class ComplianceApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateTravelRuleConfig(
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTravelRuleConfig(idempotencyKey, null);
+    }
+
+    /**
+     * Update Travel Rule Configuration Updates bypass screening, inbound delay, or outbound delay
+     * configurations for Travel Rule.
+     *
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ScreeningConfigurationsRequest&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateTravelRuleConfig(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateTravelRuleConfigRequestBuilder(idempotencyKey))
+                                    updateTravelRuleConfigRequestBuilder(idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateTravelRuleConfigRequestBuilder(
-                                                    idempotencyKey);
+                                                    idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4920,7 +7295,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4939,17 +7319,39 @@ public class ComplianceApi {
                                                     "updateTravelRuleConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ScreeningConfigurationsRequest>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ScreeningConfigurationsRequest>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ScreeningConfigurationsRequest>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ScreeningConfigurationsRequest responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ScreeningConfigurationsRequest>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ScreeningConfigurationsRequest>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4969,7 +7371,8 @@ public class ComplianceApi {
         }
     }
 
-    private HttpRequest.Builder updateTravelRuleConfigRequestBuilder(String idempotencyKey)
+    private HttpRequest.Builder updateTravelRuleConfigRequestBuilder(
+            @jakarta.annotation.Nullable String idempotencyKey, Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -4987,11 +7390,15 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Verify a Proof of Ownership export Verifies a Proof of Ownership export against the record
      * Fireblocks stored at creation. Returns &#x60;valid: false&#x60; (not 404) for an unknown,
@@ -5008,22 +7415,51 @@ public class ComplianceApi {
      */
     public CompletableFuture<ApiResponse<AddressRegistryVerifyProofOfOwnershipResponse>>
             verifyAddressRegistryProofOfOwnership(
-                    AddressRegistryVerifyProofOfOwnershipRequest
-                            addressRegistryVerifyProofOfOwnershipRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryVerifyProofOfOwnershipRequest
+                                    addressRegistryVerifyProofOfOwnershipRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return verifyAddressRegistryProofOfOwnership(
+                addressRegistryVerifyProofOfOwnershipRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Verify a Proof of Ownership export Verifies a Proof of Ownership export against the record
+     * Fireblocks stored at creation. Returns &#x60;valid: false&#x60; (not 404) for an unknown,
+     * expired, or mismatched export. Available to any authenticated Fireblocks workspace, not just
+     * the export&#39;s original owner.
+     *
+     * @param addressRegistryVerifyProofOfOwnershipRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;AddressRegistryVerifyProofOfOwnershipResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressRegistryVerifyProofOfOwnershipResponse>>
+            verifyAddressRegistryProofOfOwnership(
+                    @jakarta.annotation.Nonnull
+                            AddressRegistryVerifyProofOfOwnershipRequest
+                                    addressRegistryVerifyProofOfOwnershipRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     verifyAddressRegistryProofOfOwnershipRequestBuilder(
                                             addressRegistryVerifyProofOfOwnershipRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return verifyAddressRegistryProofOfOwnershipRequestBuilder(
                                                     addressRegistryVerifyProofOfOwnershipRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5034,7 +7470,12 @@ public class ComplianceApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5054,18 +7495,42 @@ public class ComplianceApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    AddressRegistryVerifyProofOfOwnershipResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressRegistryVerifyProofOfOwnershipResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AddressRegistryVerifyProofOfOwnershipResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressRegistryVerifyProofOfOwnershipResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                AddressRegistryVerifyProofOfOwnershipResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AddressRegistryVerifyProofOfOwnershipResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5087,9 +7552,11 @@ public class ComplianceApi {
     }
 
     private HttpRequest.Builder verifyAddressRegistryProofOfOwnershipRequestBuilder(
-            AddressRegistryVerifyProofOfOwnershipRequest
-                    addressRegistryVerifyProofOfOwnershipRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    AddressRegistryVerifyProofOfOwnershipRequest
+                            addressRegistryVerifyProofOfOwnershipRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "verifyAddressRegistryProofOfOwnership",
@@ -5120,6 +7587,9 @@ public class ComplianceApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

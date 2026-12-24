@@ -19,7 +19,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getNFT
 
-> CompletableFuture<ApiResponse<TokenResponse>> getNFT getNFT(id)
+> CompletableFuture<ApiResponse<TokenResponse>> getNFT(id)
 
 List token data by ID
 
@@ -95,7 +95,7 @@ No authorization required
 
 ## getNFTs
 
-> CompletableFuture<ApiResponse<GetNFTsResponse>> getNFTs getNFTs(ids, pageCursor, pageSize, sort, order)
+> CompletableFuture<ApiResponse<GetNFTsResponse>> getNFTs(ids, pageCursor, pageSize, sort, order)
 
 List tokens by IDs
 
@@ -179,7 +179,7 @@ No authorization required
 
 ## getOwnershipTokens
 
-> CompletableFuture<ApiResponse<GetOwnershipTokensResponse>> getOwnershipTokens getOwnershipTokens(blockchainDescriptor, vaultAccountIds, ncwId, ncwAccountIds, walletType, ids, collectionIds, pageCursor, pageSize, sort, order, status, search, spam)
+> CompletableFuture<ApiResponse<GetOwnershipTokensResponse>> getOwnershipTokens(blockchainDescriptor, vaultAccountIds, ncwId, ncwAccountIds, walletType, ids, collectionIds, pageCursor, pageSize, sort, order, status, search, spam)
 
 List all owned tokens (paginated)
 
@@ -281,7 +281,7 @@ No authorization required
 
 ## listOwnedCollections
 
-> CompletableFuture<ApiResponse<ListOwnedCollectionsResponse>> listOwnedCollections listOwnedCollections(ncwId, walletType, search, pageCursor, pageSize, sort, order, status)
+> CompletableFuture<ApiResponse<ListOwnedCollectionsResponse>> listOwnedCollections(ncwId, walletType, search, pageCursor, pageSize, sort, order, status)
 
 List owned collections (paginated)
 
@@ -371,7 +371,7 @@ No authorization required
 
 ## listOwnedTokens
 
-> CompletableFuture<ApiResponse<ListOwnedTokensResponse>> listOwnedTokens listOwnedTokens(ncwId, walletType, pageCursor, pageSize, sort, order, status, search, spam)
+> CompletableFuture<ApiResponse<ListOwnedTokensResponse>> listOwnedTokens(ncwId, walletType, pageCursor, pageSize, sort, order, status, search, spam)
 
 List all distinct owned tokens (paginated)
 
@@ -463,7 +463,7 @@ No authorization required
 
 ## refreshNFTMetadata
 
-> CompletableFuture<ApiResponse<Void>> refreshNFTMetadata refreshNFTMetadata(id, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> refreshNFTMetadata(id, xEndUserWalletId, idempotencyKey)
 
 Refresh token metadata
 
@@ -542,7 +542,7 @@ No authorization required
 
 ## updateOwnershipTokens
 
-> CompletableFuture<ApiResponse<Void>> updateOwnershipTokens updateOwnershipTokens(blockchainDescriptor, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateOwnershipTokens(blockchainDescriptor, vaultAccountId, idempotencyKey)
 
 Refresh vault account tokens
 
@@ -621,7 +621,7 @@ No authorization required
 
 ## updateTokenOwnershipStatus
 
-> CompletableFuture<ApiResponse<Void>> updateTokenOwnershipStatus updateTokenOwnershipStatus(updateTokenOwnershipStatusDto, id, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateTokenOwnershipStatus(updateTokenOwnershipStatusDto, id, xEndUserWalletId, idempotencyKey)
 
 Update token ownership status
 
@@ -702,7 +702,7 @@ No authorization required
 
 ## updateTokensOwnershipSpam
 
-> CompletableFuture<ApiResponse<Void>> updateTokensOwnershipSpam updateTokensOwnershipSpam(tokenOwnershipSpamUpdatePayload, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateTokensOwnershipSpam(tokenOwnershipSpamUpdatePayload, xEndUserWalletId, idempotencyKey)
 
 Update tokens ownership spam property
 
@@ -783,7 +783,7 @@ No authorization required
 
 ## updateTokensOwnershipStatus
 
-> CompletableFuture<ApiResponse<Void>> updateTokensOwnershipStatus updateTokensOwnershipStatus(tokenOwnershipStatusUpdatePayload, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateTokensOwnershipStatus(tokenOwnershipStatusUpdatePayload, xEndUserWalletId, idempotencyKey)
 
 Update tokens ownership status
 

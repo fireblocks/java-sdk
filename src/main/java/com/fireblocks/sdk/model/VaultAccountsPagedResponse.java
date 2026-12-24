@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountsPagedResponse {
     public static final String JSON_PROPERTY_ACCOUNTS = "accounts";
     @jakarta.annotation.Nullable private List<VaultAccount> accounts;
@@ -67,13 +67,13 @@ public class VaultAccountsPagedResponse {
      * @return accounts
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultAccount> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccounts(@jakarta.annotation.Nullable List<VaultAccount> accounts) {
         this.accounts = accounts;
@@ -91,13 +91,13 @@ public class VaultAccountsPagedResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VaultAccountsPagedResponsePaging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable VaultAccountsPagedResponsePaging paging) {
         this.paging = paging;
@@ -114,13 +114,13 @@ public class VaultAccountsPagedResponse {
      * @return previousUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREVIOUS_URL)
+    @JsonProperty(value = JSON_PROPERTY_PREVIOUS_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPreviousUrl() {
         return previousUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREVIOUS_URL)
+    @JsonProperty(value = JSON_PROPERTY_PREVIOUS_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPreviousUrl(@jakarta.annotation.Nullable String previousUrl) {
         this.previousUrl = previousUrl;
@@ -137,13 +137,13 @@ public class VaultAccountsPagedResponse {
      * @return nextUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT_URL)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNextUrl() {
         return nextUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT_URL)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNextUrl(@jakarta.annotation.Nullable String nextUrl) {
         this.nextUrl = nextUrl;
@@ -187,10 +187,7 @@ public class VaultAccountsPagedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -234,12 +231,14 @@ public class VaultAccountsPagedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -257,6 +256,7 @@ public class VaultAccountsPagedResponse {
         if (getPreviousUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spreviousUrl%s=%s",
                             prefix,
                             suffix,
@@ -267,6 +267,7 @@ public class VaultAccountsPagedResponse {
         if (getNextUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snextUrl%s=%s",
                             prefix,
                             suffix,

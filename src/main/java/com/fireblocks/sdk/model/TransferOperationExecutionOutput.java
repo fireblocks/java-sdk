@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferOperationExecutionOutput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -39,8 +39,8 @@ public class TransferOperationExecutionOutput {
 
     @JsonCreator
     public TransferOperationExecutionOutput(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee) {
         this.amount = amount;
         this.fee = fee;
     }
@@ -56,13 +56,13 @@ public class TransferOperationExecutionOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -79,13 +79,13 @@ public class TransferOperationExecutionOutput {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -126,10 +126,7 @@ public class TransferOperationExecutionOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

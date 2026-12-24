@@ -28,7 +28,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## approveDvPTicketTerm
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> approveDvPTicketTerm approveDvPTicketTerm(smartTransferApproveTerm, ticketId, termId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> approveDvPTicketTerm(smartTransferApproveTerm, ticketId, termId, idempotencyKey)
 
 Set funding source and approval
 
@@ -113,7 +113,7 @@ No authorization required
 
 ## cancelTicket
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> cancelTicket cancelTicket(ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> cancelTicket(ticketId, idempotencyKey)
 
 Cancel Ticket
 
@@ -194,7 +194,7 @@ No authorization required
 
 ## createTicket
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> createTicket createTicket(smartTransferCreateTicket, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> createTicket(smartTransferCreateTicket, idempotencyKey)
 
 Create Ticket
 
@@ -274,7 +274,7 @@ No authorization required
 
 ## createTicketTerm
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> createTicketTerm createTicketTerm(smartTransferCreateTicketTerm, ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> createTicketTerm(smartTransferCreateTicketTerm, ticketId, idempotencyKey)
 
 Create leg (term)
 
@@ -356,7 +356,7 @@ No authorization required
 
 ## findTicketById
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> findTicketById findTicketById(ticketId)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> findTicketById(ticketId)
 
 Search Ticket by ID
 
@@ -434,7 +434,7 @@ No authorization required
 
 ## findTicketTermById
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> findTicketTermById findTicketTermById(ticketId, termId)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> findTicketTermById(ticketId, termId)
 
 Get Smart Transfer ticket term
 
@@ -514,7 +514,7 @@ No authorization required
 
 ## fulfillTicket
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fulfillTicket fulfillTicket(ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fulfillTicket(ticketId, idempotencyKey)
 
 Fund ticket manually
 
@@ -595,7 +595,7 @@ No authorization required
 
 ## fundDvpTicket
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fundDvpTicket fundDvpTicket(smartTransferFundDvpTicket, ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fundDvpTicket(smartTransferFundDvpTicket, ticketId, idempotencyKey)
 
 Fund dvp ticket
 
@@ -678,7 +678,7 @@ No authorization required
 
 ## fundTicketTerm
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> fundTicketTerm fundTicketTerm(smartTransferFundTerm, ticketId, termId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> fundTicketTerm(smartTransferFundTerm, ticketId, termId, idempotencyKey)
 
 Define funding source
 
@@ -763,7 +763,7 @@ No authorization required
 
 ## getSmartTransferStatistic
 
-> CompletableFuture<ApiResponse<SmartTransferStatistic>> getSmartTransferStatistic getSmartTransferStatistic()
+> CompletableFuture<ApiResponse<SmartTransferStatistic>> getSmartTransferStatistic()
 
 Get smart transfers statistic
 
@@ -837,7 +837,7 @@ No authorization required
 
 ## getSmartTransferUserGroups
 
-> CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> getSmartTransferUserGroups getSmartTransferUserGroups()
+> CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> getSmartTransferUserGroups()
 
 Get user group
 
@@ -911,7 +911,7 @@ No authorization required
 
 ## manuallyFundTicketTerm
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> manuallyFundTicketTerm manuallyFundTicketTerm(smartTransferManuallyFundTerm, ticketId, termId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> manuallyFundTicketTerm(smartTransferManuallyFundTerm, ticketId, termId, idempotencyKey)
 
 Manually add term transaction
 
@@ -996,7 +996,7 @@ No authorization required
 
 ## removeTicketTerm
 
-> CompletableFuture<ApiResponse<Void>> removeTicketTerm removeTicketTerm(ticketId, termId)
+> CompletableFuture<ApiResponse<Void>> removeTicketTerm(ticketId, termId)
 
 Delete ticket leg (term)
 
@@ -1075,7 +1075,7 @@ No authorization required
 
 ## searchTickets
 
-> CompletableFuture<ApiResponse<SmartTransferTicketFilteredResponse>> searchTickets searchTickets(q, statuses, networkId, createdByMe, expiresAfter, expiresBefore, type, externalRefId, after, limit, sortBy, order)
+> CompletableFuture<ApiResponse<SmartTransferTicketFilteredResponse>> searchTickets(q, statuses, networkId, createdByMe, expiresAfter, expiresBefore, type, externalRefId, after, limit, sortBy, order)
 
 Find Ticket
 
@@ -1174,7 +1174,7 @@ No authorization required
 
 ## setExternalRefId
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setExternalRefId setExternalRefId(smartTransferSetTicketExternalId, ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setExternalRefId(smartTransferSetTicketExternalId, ticketId, idempotencyKey)
 
 Add external ref. ID
 
@@ -1257,7 +1257,7 @@ No authorization required
 
 ## setTicketExpiration
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setTicketExpiration setTicketExpiration(smartTransferSetTicketExpiration, ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setTicketExpiration(smartTransferSetTicketExpiration, ticketId, idempotencyKey)
 
 Set expiration
 
@@ -1340,7 +1340,7 @@ No authorization required
 
 ## setUserGroups
 
-> CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> setUserGroups setUserGroups(smartTransferSetUserGroups, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> setUserGroups(smartTransferSetUserGroups, idempotencyKey)
 
 Set user group
 
@@ -1420,7 +1420,7 @@ No authorization required
 
 ## submitTicket
 
-> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> submitTicket submitTicket(smartTransferSubmitTicket, ticketId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketResponse>> submitTicket(smartTransferSubmitTicket, ticketId, idempotencyKey)
 
 Submit ticket
 
@@ -1503,7 +1503,7 @@ No authorization required
 
 ## updateTicketTerm
 
-> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> updateTicketTerm updateTicketTerm(smartTransferUpdateTicketTerm, ticketId, termId, idempotencyKey)
+> CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> updateTicketTerm(smartTransferUpdateTicketTerm, ticketId, termId, idempotencyKey)
 
 Update ticket leg (term)
 

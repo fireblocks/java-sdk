@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RoleGrantee {
     public static final String JSON_PROPERTY_ACCOUNT_ADDRESS = "accountAddress";
     @jakarta.annotation.Nonnull private String accountAddress;
@@ -41,10 +41,8 @@ public class RoleGrantee {
 
     @JsonCreator
     public RoleGrantee(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
-                    String accountAddress,
-            @JsonProperty(value = JSON_PROPERTY_DATE_OF_GRANT, required = true)
-                    OffsetDateTime dateOfGrant) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS) String accountAddress,
+            @JsonProperty(JSON_PROPERTY_DATE_OF_GRANT) OffsetDateTime dateOfGrant) {
         this.accountAddress = accountAddress;
         this.dateOfGrant = dateOfGrant;
     }
@@ -60,13 +58,13 @@ public class RoleGrantee {
      * @return accountAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountAddress() {
         return accountAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountAddress(@jakarta.annotation.Nonnull String accountAddress) {
         this.accountAddress = accountAddress;
@@ -83,13 +81,13 @@ public class RoleGrantee {
      * @return dateOfGrant
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_OF_GRANT)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_GRANT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateOfGrant() {
         return dateOfGrant;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_OF_GRANT)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_GRANT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateOfGrant(@jakarta.annotation.Nonnull OffsetDateTime dateOfGrant) {
         this.dateOfGrant = dateOfGrant;
@@ -129,10 +127,7 @@ public class RoleGrantee {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +166,7 @@ public class RoleGrantee {
         if (getAccountAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountAddress%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +177,7 @@ public class RoleGrantee {
         if (getDateOfGrant() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateOfGrant%s=%s",
                             prefix,
                             suffix,

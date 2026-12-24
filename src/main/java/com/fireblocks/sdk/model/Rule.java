@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * A single rule within a rule set. The first rule whose conditions match wins, and its
@@ -35,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Rule {
     public static final String JSON_PROPERTY_RULE_ID = "ruleId";
     @jakarta.annotation.Nullable private String ruleId;
@@ -50,7 +53,7 @@ public class Rule {
     @jakarta.annotation.Nullable private Integer order;
 
     public static final String JSON_PROPERTY_TITLE = "title";
-    @jakarta.annotation.Nullable private String title;
+    private JsonNullable<String> title = JsonNullable.<String>undefined();
 
     public Rule() {}
 
@@ -65,13 +68,13 @@ public class Rule {
      * @return ruleId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRuleId() {
         return ruleId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRuleId(@jakarta.annotation.Nullable String ruleId) {
         this.ruleId = ruleId;
@@ -96,13 +99,13 @@ public class Rule {
      * @return conditions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONDITIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<RuleCondition> getConditions() {
         return conditions;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONDITIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONDITIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConditions(@jakarta.annotation.Nullable List<RuleCondition> conditions) {
         this.conditions = conditions;
@@ -119,13 +122,13 @@ public class Rule {
      * @return ruleAction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RULE_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RuleActionEnum getRuleAction() {
         return ruleAction;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULE_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRuleAction(@jakarta.annotation.Nullable RuleActionEnum ruleAction) {
         this.ruleAction = ruleAction;
@@ -142,20 +145,20 @@ public class Rule {
      * @return order
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getOrder() {
         return order;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOrder(@jakarta.annotation.Nullable Integer order) {
         this.order = order;
     }
 
     public Rule title(@jakarta.annotation.Nullable String title) {
-        this.title = title;
+        this.title = JsonNullable.<String>of(title);
         return this;
     }
 
@@ -165,16 +168,24 @@ public class Rule {
      * @return title
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TITLE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTitle() {
+        return title.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTitle_JsonNullable() {
         return title;
     }
 
     @JsonProperty(JSON_PROPERTY_TITLE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTitle(@jakarta.annotation.Nullable String title) {
+    public void setTitle_JsonNullable(JsonNullable<String> title) {
         this.title = title;
+    }
+
+    public void setTitle(@jakarta.annotation.Nullable String title) {
+        this.title = JsonNullable.<String>of(title);
     }
 
     /** Return true if this Rule object is equal to o. */
@@ -191,12 +202,28 @@ public class Rule {
                 && Objects.equals(this.conditions, rule.conditions)
                 && Objects.equals(this.ruleAction, rule.ruleAction)
                 && Objects.equals(this.order, rule.order)
-                && Objects.equals(this.title, rule.title);
+                && equalsNullable(this.title, rule.title);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(ruleId, conditions, ruleAction, order, title);
+        return Objects.hash(ruleId, conditions, ruleAction, order, hashCodeNullable(title));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -217,10 +244,7 @@ public class Rule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -259,6 +283,7 @@ public class Rule {
         if (getRuleId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sruleId%s=%s",
                             prefix,
                             suffix,
@@ -274,12 +299,14 @@ public class Rule {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sconditions%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -292,6 +319,7 @@ public class Rule {
         if (getRuleAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sruleAction%s=%s",
                             prefix,
                             suffix,
@@ -302,6 +330,7 @@ public class Rule {
         if (getOrder() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sorder%s=%s",
                             prefix,
                             suffix,
@@ -312,6 +341,7 @@ public class Rule {
         if (getTitle() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stitle%s=%s",
                             prefix,
                             suffix,

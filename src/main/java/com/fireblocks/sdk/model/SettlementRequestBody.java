@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SettlementRequestBody.JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SettlementRequestBody {
     public static final String JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID = "mainExchangeAccountId";
     @jakarta.annotation.Nullable private String mainExchangeAccountId;
@@ -43,13 +43,13 @@ public class SettlementRequestBody {
      * @return mainExchangeAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMainExchangeAccountId() {
         return mainExchangeAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_EXCHANGE_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMainExchangeAccountId(
             @jakarta.annotation.Nullable String mainExchangeAccountId) {
@@ -91,10 +91,7 @@ public class SettlementRequestBody {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -133,6 +130,7 @@ public class SettlementRequestBody {
         if (getMainExchangeAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smainExchangeAccountId%s=%s",
                             prefix,
                             suffix,

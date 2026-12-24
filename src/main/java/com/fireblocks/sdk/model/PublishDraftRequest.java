@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PublishDraftRequest {
     public static final String JSON_PROPERTY_POLICY_TYPES = "policyTypes";
     @jakarta.annotation.Nonnull private List<PolicyType> policyTypes;
@@ -42,9 +42,8 @@ public class PublishDraftRequest {
 
     @JsonCreator
     public PublishDraftRequest(
-            @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
-                    List<PolicyType> policyTypes,
-            @JsonProperty(value = JSON_PROPERTY_DRAFT_ID, required = true) String draftId) {
+            @JsonProperty(JSON_PROPERTY_POLICY_TYPES) List<PolicyType> policyTypes,
+            @JsonProperty(JSON_PROPERTY_DRAFT_ID) String draftId) {
         this.policyTypes = policyTypes;
         this.draftId = draftId;
     }
@@ -69,13 +68,13 @@ public class PublishDraftRequest {
      * @return policyTypes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POLICY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyType> getPolicyTypes() {
         return policyTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPolicyTypes(@jakarta.annotation.Nonnull List<PolicyType> policyTypes) {
         this.policyTypes = policyTypes;
@@ -92,13 +91,13 @@ public class PublishDraftRequest {
      * @return draftId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DRAFT_ID)
+    @JsonProperty(value = JSON_PROPERTY_DRAFT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDraftId() {
         return draftId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DRAFT_ID)
+    @JsonProperty(value = JSON_PROPERTY_DRAFT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDraftId(@jakarta.annotation.Nonnull String draftId) {
         this.draftId = draftId;
@@ -138,10 +137,7 @@ public class PublishDraftRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,13 +178,18 @@ public class PublishDraftRequest {
                 if (getPolicyTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%spolicyTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getPolicyTypes().get(i)))));
                 }
@@ -199,6 +200,7 @@ public class PublishDraftRequest {
         if (getDraftId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdraftId%s=%s",
                             prefix,
                             suffix,

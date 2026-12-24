@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getWorkspaceStatus
 
-> CompletableFuture<ApiResponse<GetWorkspaceStatusResponse>> getWorkspaceStatus getWorkspaceStatus()
+> CompletableFuture<ApiResponse<GetWorkspaceStatusResponse>> getWorkspaceStatus()
 
 Returns current workspace status
 

@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkResolveActionData.JSON_PROPERTY_BENEFICIARY_PII})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkResolveActionData {
     public static final String JSON_PROPERTY_BENEFICIARY_PII = "beneficiaryPii";
     @jakarta.annotation.Nullable private TRLinkBeneficiaryPii beneficiaryPii;
@@ -46,13 +46,13 @@ public class TRLinkResolveActionData {
      * @return beneficiaryPii
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_PII)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_PII, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkBeneficiaryPii getBeneficiaryPii() {
         return beneficiaryPii;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_PII)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_PII, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryPii(
             @jakarta.annotation.Nullable TRLinkBeneficiaryPii beneficiaryPii) {
@@ -91,10 +91,7 @@ public class TRLinkResolveActionData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

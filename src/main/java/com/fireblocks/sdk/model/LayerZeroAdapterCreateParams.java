@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LayerZeroAdapterCreateParams {
     public static final String JSON_PROPERTY_TOKEN_LINK_ID = "tokenLinkId";
     @jakarta.annotation.Nonnull private String tokenLinkId;
@@ -48,13 +48,10 @@ public class LayerZeroAdapterCreateParams {
 
     @JsonCreator
     public LayerZeroAdapterCreateParams(
-            @JsonProperty(value = JSON_PROPERTY_TOKEN_LINK_ID, required = true) String tokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_DELEGATE_ADDRESS, required = true)
-                    String delegateAddress,
-            @JsonProperty(value = JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS, required = true)
-                    String defaultAdminAddress,
-            @JsonProperty(value = JSON_PROPERTY_PAUSER_ADDRESS, required = true)
-                    String pauserAddress) {
+            @JsonProperty(JSON_PROPERTY_TOKEN_LINK_ID) String tokenLinkId,
+            @JsonProperty(JSON_PROPERTY_DELEGATE_ADDRESS) String delegateAddress,
+            @JsonProperty(JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS) String defaultAdminAddress,
+            @JsonProperty(JSON_PROPERTY_PAUSER_ADDRESS) String pauserAddress) {
         this.tokenLinkId = tokenLinkId;
         this.delegateAddress = delegateAddress;
         this.defaultAdminAddress = defaultAdminAddress;
@@ -73,13 +70,13 @@ public class LayerZeroAdapterCreateParams {
      * @return tokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTokenLinkId() {
         return tokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTokenLinkId(@jakarta.annotation.Nonnull String tokenLinkId) {
         this.tokenLinkId = tokenLinkId;
@@ -97,13 +94,13 @@ public class LayerZeroAdapterCreateParams {
      * @return delegateAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DELEGATE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DELEGATE_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDelegateAddress() {
         return delegateAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DELEGATE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DELEGATE_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDelegateAddress(@jakarta.annotation.Nonnull String delegateAddress) {
         this.delegateAddress = delegateAddress;
@@ -121,13 +118,13 @@ public class LayerZeroAdapterCreateParams {
      * @return defaultAdminAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDefaultAdminAddress() {
         return defaultAdminAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEFAULT_ADMIN_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDefaultAdminAddress(@jakarta.annotation.Nonnull String defaultAdminAddress) {
         this.defaultAdminAddress = defaultAdminAddress;
@@ -145,13 +142,13 @@ public class LayerZeroAdapterCreateParams {
      * @return pauserAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAUSER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_PAUSER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPauserAddress() {
         return pauserAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAUSER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_PAUSER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPauserAddress(@jakarta.annotation.Nonnull String pauserAddress) {
         this.pauserAddress = pauserAddress;
@@ -200,10 +197,7 @@ public class LayerZeroAdapterCreateParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -242,6 +236,7 @@ public class LayerZeroAdapterCreateParams {
         if (getTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -252,6 +247,7 @@ public class LayerZeroAdapterCreateParams {
         if (getDelegateAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdelegateAddress%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +258,7 @@ public class LayerZeroAdapterCreateParams {
         if (getDefaultAdminAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdefaultAdminAddress%s=%s",
                             prefix,
                             suffix,
@@ -273,6 +270,7 @@ public class LayerZeroAdapterCreateParams {
         if (getPauserAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spauserAddress%s=%s",
                             prefix,
                             suffix,

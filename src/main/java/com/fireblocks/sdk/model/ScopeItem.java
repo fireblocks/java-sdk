@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ScopeItem.JSON_PROPERTY_PROVIDER_ID, ScopeItem.JSON_PROPERTY_ACCOUNT_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScopeItem {
     public static final String JSON_PROPERTY_PROVIDER_ID = "providerId";
     @jakarta.annotation.Nonnull private String providerId;
@@ -36,8 +36,7 @@ public class ScopeItem {
     public ScopeItem() {}
 
     @JsonCreator
-    public ScopeItem(
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true) String providerId) {
+    public ScopeItem(@JsonProperty(JSON_PROPERTY_PROVIDER_ID) String providerId) {
         this.providerId = providerId;
     }
 
@@ -52,13 +51,13 @@ public class ScopeItem {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull String providerId) {
         this.providerId = providerId;
@@ -75,13 +74,13 @@ public class ScopeItem {
      * @return accountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountId(@jakarta.annotation.Nullable String accountId) {
         this.accountId = accountId;
@@ -121,10 +120,7 @@ public class ScopeItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -163,6 +159,7 @@ public class ScopeItem {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -173,6 +170,7 @@ public class ScopeItem {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,

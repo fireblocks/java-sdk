@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonGenericCallDetails {
     public static final String JSON_PROPERTY_VERSION = "version";
     @jakarta.annotation.Nonnull private Integer version;
@@ -69,11 +69,10 @@ public class CantonGenericCallDetails {
 
     @JsonCreator
     public CantonGenericCallDetails(
-            @JsonProperty(value = JSON_PROPERTY_VERSION, required = true) Integer version,
-            @JsonProperty(value = JSON_PROPERTY_COMMAND_TYPE, required = true) String commandType,
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) String templateId,
-            @JsonProperty(value = JSON_PROPERTY_CALL_DATA, required = true)
-                    Map<String, Object> callData) {
+            @JsonProperty(JSON_PROPERTY_VERSION) Integer version,
+            @JsonProperty(JSON_PROPERTY_COMMAND_TYPE) String commandType,
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) String templateId,
+            @JsonProperty(JSON_PROPERTY_CALL_DATA) Map<String, Object> callData) {
         this.version = version;
         this.commandType = commandType;
         this.templateId = templateId;
@@ -91,13 +90,13 @@ public class CantonGenericCallDetails {
      * @return version
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVersion(@jakarta.annotation.Nonnull Integer version) {
         this.version = version;
@@ -115,13 +114,13 @@ public class CantonGenericCallDetails {
      * @return commandType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COMMAND_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCommandType() {
         return commandType;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMMAND_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCommandType(@jakarta.annotation.Nonnull String commandType) {
         this.commandType = commandType;
@@ -138,13 +137,13 @@ public class CantonGenericCallDetails {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -161,13 +160,13 @@ public class CantonGenericCallDetails {
      * @return contractId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractId() {
         return contractId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractId(@jakarta.annotation.Nullable String contractId) {
         this.contractId = contractId;
@@ -184,13 +183,13 @@ public class CantonGenericCallDetails {
      * @return choice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHOICE)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getChoice() {
         return choice;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHOICE)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChoice(@jakarta.annotation.Nullable String choice) {
         this.choice = choice;
@@ -208,13 +207,13 @@ public class CantonGenericCallDetails {
      * @return commandId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMMAND_ID)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCommandId() {
         return commandId;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMMAND_ID)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCommandId(@jakarta.annotation.Nullable String commandId) {
         this.commandId = commandId;
@@ -233,13 +232,13 @@ public class CantonGenericCallDetails {
      * @return updateId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UPDATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_UPDATE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUpdateId() {
         return updateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_UPDATE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUpdateId(@jakarta.annotation.Nullable String updateId) {
         this.updateId = updateId;
@@ -266,13 +265,13 @@ public class CantonGenericCallDetails {
      * @return callData
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CALL_DATA)
+    @JsonProperty(value = JSON_PROPERTY_CALL_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getCallData() {
         return callData;
     }
 
-    @JsonProperty(JSON_PROPERTY_CALL_DATA)
+    @JsonProperty(value = JSON_PROPERTY_CALL_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setCallData(@jakarta.annotation.Nonnull Map<String, Object> callData) {
         this.callData = callData;
@@ -332,10 +331,7 @@ public class CantonGenericCallDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -374,6 +370,7 @@ public class CantonGenericCallDetails {
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,
@@ -384,6 +381,7 @@ public class CantonGenericCallDetails {
         if (getCommandType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scommandType%s=%s",
                             prefix,
                             suffix,
@@ -394,6 +392,7 @@ public class CantonGenericCallDetails {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -404,6 +403,7 @@ public class CantonGenericCallDetails {
         if (getContractId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractId%s=%s",
                             prefix,
                             suffix,
@@ -414,6 +414,7 @@ public class CantonGenericCallDetails {
         if (getChoice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schoice%s=%s",
                             prefix,
                             suffix,
@@ -424,6 +425,7 @@ public class CantonGenericCallDetails {
         if (getCommandId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scommandId%s=%s",
                             prefix,
                             suffix,
@@ -434,6 +436,7 @@ public class CantonGenericCallDetails {
         if (getUpdateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdateId%s=%s",
                             prefix,
                             suffix,
@@ -445,13 +448,18 @@ public class CantonGenericCallDetails {
             for (String _key : getCallData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scallData%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getCallData().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCallData().get(_key)))));

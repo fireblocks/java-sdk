@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationExecution {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nonnull private ConversionOperationConfigParams input;
@@ -53,9 +53,8 @@ public class ConversionOperationExecution {
 
     @JsonCreator
     public ConversionOperationExecution(
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
-                    ConversionOperationConfigParams input,
-            @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true) BigDecimal startedAt) {
+            @JsonProperty(JSON_PROPERTY_INPUT) ConversionOperationConfigParams input,
+            @JsonProperty(JSON_PROPERTY_STARTED_AT) BigDecimal startedAt) {
         this.input = input;
         this.startedAt = startedAt;
     }
@@ -72,13 +71,13 @@ public class ConversionOperationExecution {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConversionOperationConfigParams getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull ConversionOperationConfigParams input) {
         this.input = input;
@@ -96,13 +95,13 @@ public class ConversionOperationExecution {
      * @return output
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionOperationExecutionOutput getOutput() {
         return output;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutput(@jakarta.annotation.Nullable ConversionOperationExecutionOutput output) {
         this.output = output;
@@ -120,13 +119,13 @@ public class ConversionOperationExecution {
      * @return startedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getStartedAt() {
         return startedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStartedAt(@jakarta.annotation.Nonnull BigDecimal startedAt) {
         this.startedAt = startedAt;
@@ -144,13 +143,13 @@ public class ConversionOperationExecution {
      * @return finishedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getFinishedAt() {
         return finishedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFinishedAt(@jakarta.annotation.Nullable BigDecimal finishedAt) {
         this.finishedAt = finishedAt;
@@ -168,13 +167,13 @@ public class ConversionOperationExecution {
      * @return failure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionOperationFailure getFailure() {
         return failure;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailure(@jakarta.annotation.Nullable ConversionOperationFailure failure) {
         this.failure = failure;
@@ -221,10 +220,7 @@ public class ConversionOperationExecution {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -273,6 +269,7 @@ public class ConversionOperationExecution {
         if (getStartedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstartedAt%s=%s",
                             prefix,
                             suffix,
@@ -283,6 +280,7 @@ public class ConversionOperationExecution {
         if (getFinishedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfinishedAt%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetResponse {
     public static final String JSON_PROPERTY_LEGACY_ID = "legacyId";
     @jakarta.annotation.Nonnull private String legacyId;
@@ -86,11 +86,10 @@ public class AssetResponse {
 
     @JsonCreator
     public AssetResponse(
-            @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true) String legacyId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true)
-                    AssetClassEnum assetClass,
-            @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true) AssetOnchain onchain,
-            @JsonProperty(value = JSON_PROPERTY_METADATA, required = true) AssetMetadata metadata) {
+            @JsonProperty(JSON_PROPERTY_LEGACY_ID) String legacyId,
+            @JsonProperty(JSON_PROPERTY_ASSET_CLASS) AssetClassEnum assetClass,
+            @JsonProperty(JSON_PROPERTY_ONCHAIN) AssetOnchain onchain,
+            @JsonProperty(JSON_PROPERTY_METADATA) AssetMetadata metadata) {
         this.legacyId = legacyId;
         this.assetClass = assetClass;
         this.onchain = onchain;
@@ -108,13 +107,13 @@ public class AssetResponse {
      * @return legacyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegacyId() {
         return legacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegacyId(@jakarta.annotation.Nonnull String legacyId) {
         this.legacyId = legacyId;
@@ -131,13 +130,13 @@ public class AssetResponse {
      * @return assetClass
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetClassEnum getAssetClass() {
         return assetClass;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetClass(@jakarta.annotation.Nonnull AssetClassEnum assetClass) {
         this.assetClass = assetClass;
@@ -154,13 +153,13 @@ public class AssetResponse {
      * @return onchain
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetOnchain getOnchain() {
         return onchain;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOnchain(@jakarta.annotation.Nonnull AssetOnchain onchain) {
         this.onchain = onchain;
@@ -177,13 +176,13 @@ public class AssetResponse {
      * @return metadata
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetMetadata getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMetadata(@jakarta.annotation.Nonnull AssetMetadata metadata) {
         this.metadata = metadata;
@@ -227,10 +226,7 @@ public class AssetResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -269,6 +265,7 @@ public class AssetResponse {
         if (getLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyId%s=%s",
                             prefix,
                             suffix,
@@ -279,6 +276,7 @@ public class AssetResponse {
         if (getAssetClass() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetClass%s=%s",
                             prefix,
                             suffix,

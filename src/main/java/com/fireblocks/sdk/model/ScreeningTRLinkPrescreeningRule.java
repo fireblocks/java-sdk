@@ -13,11 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -44,7 +48,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningTRLinkPrescreeningRule {
     public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
     @jakarta.annotation.Nullable private String customerId;
@@ -104,8 +108,7 @@ public class ScreeningTRLinkPrescreeningRule {
 
     @JsonCreator
     public ScreeningTRLinkPrescreeningRule(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TRLinkPreScreeningActionEnum action) {
+            @JsonProperty(JSON_PROPERTY_ACTION) TRLinkPreScreeningActionEnum action) {
         this.action = action;
     }
 
@@ -121,13 +124,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return customerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerId() {
         return customerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerId(@jakarta.annotation.Nullable String customerId) {
         this.customerId = customerId;
@@ -145,13 +148,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleDirectionEnum getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable TravelRuleDirectionEnum direction) {
         this.direction = direction;
@@ -169,13 +172,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return sourceType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum2 getSourceType() {
         return sourceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceType(@jakarta.annotation.Nullable TransferPeerTypeEnum2 sourceType) {
         this.sourceType = sourceType;
@@ -193,13 +196,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return sourceSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getSourceSubType() {
         return sourceSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceSubType(
             @jakarta.annotation.Nullable TransferPeerSubTypeEnum sourceSubType) {
@@ -218,13 +221,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return sourceAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceAddress() {
         return sourceAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceAddress(@jakarta.annotation.Nullable String sourceAddress) {
         this.sourceAddress = sourceAddress;
@@ -242,13 +245,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return destType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum2 getDestType() {
         return destType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestType(@jakarta.annotation.Nullable TransferPeerTypeEnum2 destType) {
         this.destType = destType;
@@ -266,13 +269,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return destSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getDestSubType() {
         return destSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestSubType(@jakarta.annotation.Nullable TransferPeerSubTypeEnum destSubType) {
         this.destSubType = destSubType;
@@ -290,13 +293,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -313,13 +316,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return sourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceId() {
         return sourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
         this.sourceId = sourceId;
@@ -336,13 +339,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return destId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestId() {
         return destId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestId(@jakarta.annotation.Nullable String destId) {
         this.destId = destId;
@@ -359,13 +362,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -383,13 +386,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
         this.baseAsset = baseAsset;
@@ -407,13 +410,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningTRLinkAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable ScreeningTRLinkAmount amount) {
         this.amount = amount;
@@ -431,13 +434,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -455,13 +458,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable TransactionOperationEnum operation) {
         this.operation = operation;
@@ -479,13 +482,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -503,13 +506,13 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return isDefault
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsDefault() {
         return isDefault;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsDefault(@jakarta.annotation.Nullable Boolean isDefault) {
         this.isDefault = isDefault;
@@ -527,16 +530,62 @@ public class ScreeningTRLinkPrescreeningRule {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkPreScreeningActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TRLinkPreScreeningActionEnum action) {
         this.action = action;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public ScreeningTRLinkPrescreeningRule putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this ScreeningTRLinkPrescreeningRule object is equal to o. */
@@ -568,7 +617,10 @@ public class ScreeningTRLinkPrescreeningRule {
                 && Objects.equals(this.operation, screeningTRLinkPrescreeningRule.operation)
                 && Objects.equals(this.description, screeningTRLinkPrescreeningRule.description)
                 && Objects.equals(this.isDefault, screeningTRLinkPrescreeningRule.isDefault)
-                && Objects.equals(this.action, screeningTRLinkPrescreeningRule.action);
+                && Objects.equals(this.action, screeningTRLinkPrescreeningRule.action)
+                && Objects.equals(
+                        this.additionalProperties,
+                        screeningTRLinkPrescreeningRule.additionalProperties);
     }
 
     @Override
@@ -591,7 +643,8 @@ public class ScreeningTRLinkPrescreeningRule {
                 operation,
                 description,
                 isDefault,
-                action);
+                action,
+                additionalProperties);
     }
 
     @Override
@@ -616,6 +669,9 @@ public class ScreeningTRLinkPrescreeningRule {
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
         sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
         sb.append("    action: ").append(toIndentedString(action)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -625,10 +681,7 @@ public class ScreeningTRLinkPrescreeningRule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -667,6 +720,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getCustomerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerId%s=%s",
                             prefix,
                             suffix,
@@ -677,6 +731,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -687,6 +742,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -697,6 +753,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getSourceSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceSubType%s=%s",
                             prefix,
                             suffix,
@@ -707,6 +764,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getSourceAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAddress%s=%s",
                             prefix,
                             suffix,
@@ -717,6 +775,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,
@@ -727,6 +786,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDestSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestSubType%s=%s",
                             prefix,
                             suffix,
@@ -737,6 +797,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -747,6 +808,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -757,6 +819,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestId%s=%s",
                             prefix,
                             suffix,
@@ -767,6 +830,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -777,6 +841,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -792,6 +857,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -802,6 +868,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -812,6 +879,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -822,6 +890,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,
@@ -832,6 +901,7 @@ public class ScreeningTRLinkPrescreeningRule {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BaseProvider {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -52,11 +52,10 @@ public class BaseProvider {
 
     @JsonCreator
     public BaseProvider(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
-                    Boolean accountBased,
-            @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true) Manifest manifest) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED) Boolean accountBased,
+            @JsonProperty(JSON_PROPERTY_MANIFEST) Manifest manifest) {
         this.id = id;
         this.name = name;
         this.accountBased = accountBased;
@@ -74,13 +73,13 @@ public class BaseProvider {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -97,13 +96,13 @@ public class BaseProvider {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -120,13 +119,13 @@ public class BaseProvider {
      * @return logo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLogo() {
         return logo;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogo(@jakarta.annotation.Nullable String logo) {
         this.logo = logo;
@@ -143,13 +142,13 @@ public class BaseProvider {
      * @return accountBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getAccountBased() {
         return accountBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountBased(@jakarta.annotation.Nonnull Boolean accountBased) {
         this.accountBased = accountBased;
@@ -166,13 +165,13 @@ public class BaseProvider {
      * @return manifest
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Manifest getManifest() {
         return manifest;
     }
 
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setManifest(@jakarta.annotation.Nonnull Manifest manifest) {
         this.manifest = manifest;
@@ -218,10 +217,7 @@ public class BaseProvider {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -260,14 +256,18 @@ public class BaseProvider {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +278,7 @@ public class BaseProvider {
         if (getLogo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogo%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +289,7 @@ public class BaseProvider {
         if (getAccountBased() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountBased%s=%s",
                             prefix,
                             suffix,

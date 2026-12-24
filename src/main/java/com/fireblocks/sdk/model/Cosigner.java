@@ -33,7 +33,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Cosigner {
     public static final String JSON_PROPERTY_ARCHIVED = "archived";
     @jakarta.annotation.Nonnull private Boolean archived;
@@ -93,8 +93,8 @@ public class Cosigner {
 
     @JsonCreator
     public Cosigner(
-            @JsonProperty(value = JSON_PROPERTY_ARCHIVED, required = true) Boolean archived,
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id) {
+            @JsonProperty(JSON_PROPERTY_ARCHIVED) Boolean archived,
+            @JsonProperty(JSON_PROPERTY_ID) UUID id) {
         this.archived = archived;
         this.id = id;
     }
@@ -110,13 +110,13 @@ public class Cosigner {
      * @return archived
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ARCHIVED)
+    @JsonProperty(value = JSON_PROPERTY_ARCHIVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getArchived() {
         return archived;
     }
 
-    @JsonProperty(JSON_PROPERTY_ARCHIVED)
+    @JsonProperty(value = JSON_PROPERTY_ARCHIVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setArchived(@jakarta.annotation.Nonnull Boolean archived) {
         this.archived = archived;
@@ -133,13 +133,13 @@ public class Cosigner {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -156,13 +156,13 @@ public class Cosigner {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -179,13 +179,13 @@ public class Cosigner {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -202,13 +202,13 @@ public class Cosigner {
      * @return version
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VersionSummary getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVersion(@jakarta.annotation.Nullable VersionSummary version) {
         this.version = version;
@@ -254,10 +254,7 @@ public class Cosigner {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -296,6 +293,7 @@ public class Cosigner {
         if (getArchived() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sarchived%s=%s",
                             prefix,
                             suffix,
@@ -306,14 +304,18 @@ public class Cosigner {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -324,6 +326,7 @@ public class Cosigner {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

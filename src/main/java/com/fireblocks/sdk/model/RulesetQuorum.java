@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RulesetQuorum {
     /** Discriminator identifying the multi-tier shape. */
     public enum TypeEnum {
@@ -127,12 +127,10 @@ public class RulesetQuorum {
 
     @JsonCreator
     public RulesetQuorum(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_RULESET_MATCH, required = true)
-                    RulesetMatchEnum rulesetMatch,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) QuorumApprovalState status,
-            @JsonProperty(value = JSON_PROPERTY_RULESETS, required = true)
-                    List<QuorumRuleset> rulesets) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_RULESET_MATCH) RulesetMatchEnum rulesetMatch,
+            @JsonProperty(JSON_PROPERTY_STATUS) QuorumApprovalState status,
+            @JsonProperty(JSON_PROPERTY_RULESETS) List<QuorumRuleset> rulesets) {
         this.type = type;
         this.rulesetMatch = rulesetMatch;
         this.status = status;
@@ -150,13 +148,13 @@ public class RulesetQuorum {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -174,13 +172,13 @@ public class RulesetQuorum {
      * @return rulesetMatch
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RULESET_MATCH)
+    @JsonProperty(value = JSON_PROPERTY_RULESET_MATCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RulesetMatchEnum getRulesetMatch() {
         return rulesetMatch;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULESET_MATCH)
+    @JsonProperty(value = JSON_PROPERTY_RULESET_MATCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRulesetMatch(@jakarta.annotation.Nonnull RulesetMatchEnum rulesetMatch) {
         this.rulesetMatch = rulesetMatch;
@@ -197,13 +195,13 @@ public class RulesetQuorum {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumApprovalState getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull QuorumApprovalState status) {
         this.status = status;
@@ -223,13 +221,13 @@ public class RulesetQuorum {
      * @return isMandatoryOwnerApproved
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsMandatoryOwnerApproved() {
         return isMandatoryOwnerApproved;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsMandatoryOwnerApproved(
             @jakarta.annotation.Nullable Boolean isMandatoryOwnerApproved) {
@@ -255,13 +253,13 @@ public class RulesetQuorum {
      * @return rulesets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RULESETS)
+    @JsonProperty(value = JSON_PROPERTY_RULESETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<QuorumRuleset> getRulesets() {
         return rulesets;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULESETS)
+    @JsonProperty(value = JSON_PROPERTY_RULESETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRulesets(@jakarta.annotation.Nonnull List<QuorumRuleset> rulesets) {
         this.rulesets = rulesets;
@@ -310,10 +308,7 @@ public class RulesetQuorum {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -352,6 +347,7 @@ public class RulesetQuorum {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -362,6 +358,7 @@ public class RulesetQuorum {
         if (getRulesetMatch() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srulesetMatch%s=%s",
                             prefix,
                             suffix,
@@ -372,6 +369,7 @@ public class RulesetQuorum {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -382,6 +380,7 @@ public class RulesetQuorum {
         if (getIsMandatoryOwnerApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisMandatoryOwnerApproved%s=%s",
                             prefix,
                             suffix,
@@ -398,12 +397,14 @@ public class RulesetQuorum {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srulesets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

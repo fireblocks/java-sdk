@@ -23,7 +23,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateAssetUserMetadataRequest.JSON_PROPERTY_METADATA})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateAssetUserMetadataRequest {
     public static final String JSON_PROPERTY_METADATA = "metadata";
     @jakarta.annotation.Nullable private AssetMetadataRequest metadata;
@@ -42,13 +42,13 @@ public class UpdateAssetUserMetadataRequest {
      * @return metadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetMetadataRequest getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadata(@jakarta.annotation.Nullable AssetMetadataRequest metadata) {
         this.metadata = metadata;
@@ -87,10 +87,7 @@ public class UpdateAssetUserMetadataRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

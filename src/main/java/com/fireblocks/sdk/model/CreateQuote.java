@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateQuote {
     public static final String JSON_PROPERTY_SCOPE = "scope";
     @jakarta.annotation.Nonnull private List<CreateQuoteScopeInner> scope;
@@ -76,12 +76,10 @@ public class CreateQuote {
 
     @JsonCreator
     public CreateQuote(
-            @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
-                    List<CreateQuoteScopeInner> scope,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true) String baseAmount) {
+            @JsonProperty(JSON_PROPERTY_SCOPE) List<CreateQuoteScopeInner> scope,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_BASE_AMOUNT) String baseAmount) {
         this.scope = scope;
         this.baseAssetId = baseAssetId;
         this.quoteAssetId = quoteAssetId;
@@ -107,13 +105,13 @@ public class CreateQuote {
      * @return scope
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<CreateQuoteScopeInner> getScope() {
         return scope;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScope(@jakarta.annotation.Nonnull List<CreateQuoteScopeInner> scope) {
         this.scope = scope;
@@ -130,13 +128,13 @@ public class CreateQuote {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -153,13 +151,13 @@ public class CreateQuote {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -176,13 +174,13 @@ public class CreateQuote {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -199,13 +197,13 @@ public class CreateQuote {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
@@ -222,13 +220,13 @@ public class CreateQuote {
      * @return baseAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAmount(@jakarta.annotation.Nonnull String baseAmount) {
         this.baseAmount = baseAmount;
@@ -246,13 +244,13 @@ public class CreateQuote {
      * @return slippageBps
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BPS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getSlippageBps() {
         return slippageBps;
     }
 
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BPS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSlippageBps(@jakarta.annotation.Nullable BigDecimal slippageBps) {
         this.slippageBps = slippageBps;
@@ -269,13 +267,13 @@ public class CreateQuote {
      * @return settlement
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DVPSettlement getSettlement() {
         return settlement;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSettlement(@jakarta.annotation.Nullable DVPSettlement settlement) {
         this.settlement = settlement;
@@ -292,13 +290,13 @@ public class CreateQuote {
      * @return side
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PricingSide getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSide(@jakarta.annotation.Nullable PricingSide side) {
         this.side = side;
@@ -316,13 +314,13 @@ public class CreateQuote {
      * @return participantsIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentification getParticipantsIdentification() {
         return participantsIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentification(
             @jakarta.annotation.Nullable ParticipantsIdentification participantsIdentification) {
@@ -392,10 +390,7 @@ public class CreateQuote {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -439,12 +434,14 @@ public class CreateQuote {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sscope%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -457,6 +454,7 @@ public class CreateQuote {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -467,6 +465,7 @@ public class CreateQuote {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -477,6 +476,7 @@ public class CreateQuote {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -487,6 +487,7 @@ public class CreateQuote {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -497,6 +498,7 @@ public class CreateQuote {
         if (getBaseAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAmount%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +509,7 @@ public class CreateQuote {
         if (getSlippageBps() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sslippageBps%s=%s",
                             prefix,
                             suffix,
@@ -522,6 +525,7 @@ public class CreateQuote {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,

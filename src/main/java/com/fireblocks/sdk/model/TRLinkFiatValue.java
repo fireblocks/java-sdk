@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkFiatValue.JSON_PROPERTY_AMOUNT, TRLinkFiatValue.JSON_PROPERTY_CURRENCY})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkFiatValue {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private String amount;
@@ -37,8 +37,8 @@ public class TRLinkFiatValue {
 
     @JsonCreator
     public TRLinkFiatValue(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true) String currency) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_CURRENCY) String currency) {
         this.amount = amount;
         this.currency = currency;
     }
@@ -54,13 +54,13 @@ public class TRLinkFiatValue {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -77,13 +77,13 @@ public class TRLinkFiatValue {
      * @return currency
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrency(@jakarta.annotation.Nonnull String currency) {
         this.currency = currency;
@@ -123,10 +123,7 @@ public class TRLinkFiatValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -165,6 +162,7 @@ public class TRLinkFiatValue {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -175,6 +173,7 @@ public class TRLinkFiatValue {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,

@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** The current status, outcome, per-step results, and audit log for a screening. */
 @JsonPropertyOrder({
@@ -34,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetScreeningResultResponse {
     public static final String JSON_PROPERTY_SCREENING_ID = "screeningId";
     @jakarta.annotation.Nonnull private String screeningId;
@@ -46,7 +49,8 @@ public class GetScreeningResultResponse {
     @jakarta.annotation.Nonnull private ComplianceScreeningStatusEnum screeningStatus;
 
     public static final String JSON_PROPERTY_OUTCOME = "outcome";
-    @jakarta.annotation.Nullable private ScreeningOutcomeEnum outcome;
+    private JsonNullable<ScreeningOutcomeEnum> outcome =
+            JsonNullable.<ScreeningOutcomeEnum>undefined();
 
     public static final String JSON_PROPERTY_STEPS = "steps";
     @jakarta.annotation.Nonnull private List<StepResult> steps;
@@ -58,13 +62,12 @@ public class GetScreeningResultResponse {
 
     @JsonCreator
     public GetScreeningResultResponse(
-            @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true) String screeningId,
-            @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true) String workflowId,
-            @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
+            @JsonProperty(JSON_PROPERTY_SCREENING_ID) String screeningId,
+            @JsonProperty(JSON_PROPERTY_WORKFLOW_ID) String workflowId,
+            @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
                     ComplianceScreeningStatusEnum screeningStatus,
-            @JsonProperty(value = JSON_PROPERTY_STEPS, required = true) List<StepResult> steps,
-            @JsonProperty(value = JSON_PROPERTY_AUDIT_LOG, required = true)
-                    List<AuditLogEntry> auditLog) {
+            @JsonProperty(JSON_PROPERTY_STEPS) List<StepResult> steps,
+            @JsonProperty(JSON_PROPERTY_AUDIT_LOG) List<AuditLogEntry> auditLog) {
         this.screeningId = screeningId;
         this.workflowId = workflowId;
         this.screeningStatus = screeningStatus;
@@ -83,13 +86,13 @@ public class GetScreeningResultResponse {
      * @return screeningId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getScreeningId() {
         return screeningId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScreeningId(@jakarta.annotation.Nonnull String screeningId) {
         this.screeningId = screeningId;
@@ -106,13 +109,13 @@ public class GetScreeningResultResponse {
      * @return workflowId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWorkflowId() {
         return workflowId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWorkflowId(@jakarta.annotation.Nonnull String workflowId) {
         this.workflowId = workflowId;
@@ -130,13 +133,13 @@ public class GetScreeningResultResponse {
      * @return screeningStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ComplianceScreeningStatusEnum getScreeningStatus() {
         return screeningStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScreeningStatus(
             @jakarta.annotation.Nonnull ComplianceScreeningStatusEnum screeningStatus) {
@@ -145,7 +148,7 @@ public class GetScreeningResultResponse {
 
     public GetScreeningResultResponse outcome(
             @jakarta.annotation.Nullable ScreeningOutcomeEnum outcome) {
-        this.outcome = outcome;
+        this.outcome = JsonNullable.<ScreeningOutcomeEnum>of(outcome);
         return this;
     }
 
@@ -155,16 +158,24 @@ public class GetScreeningResultResponse {
      * @return outcome
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public ScreeningOutcomeEnum getOutcome() {
+        return outcome.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<ScreeningOutcomeEnum> getOutcome_JsonNullable() {
         return outcome;
     }
 
     @JsonProperty(JSON_PROPERTY_OUTCOME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOutcome(@jakarta.annotation.Nullable ScreeningOutcomeEnum outcome) {
+    public void setOutcome_JsonNullable(JsonNullable<ScreeningOutcomeEnum> outcome) {
         this.outcome = outcome;
+    }
+
+    public void setOutcome(@jakarta.annotation.Nullable ScreeningOutcomeEnum outcome) {
+        this.outcome = JsonNullable.<ScreeningOutcomeEnum>of(outcome);
     }
 
     public GetScreeningResultResponse steps(@jakarta.annotation.Nonnull List<StepResult> steps) {
@@ -186,13 +197,13 @@ public class GetScreeningResultResponse {
      * @return steps
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<StepResult> getSteps() {
         return steps;
     }
 
-    @JsonProperty(JSON_PROPERTY_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_STEPS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSteps(@jakarta.annotation.Nonnull List<StepResult> steps) {
         this.steps = steps;
@@ -218,13 +229,13 @@ public class GetScreeningResultResponse {
      * @return auditLog
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUDIT_LOG)
+    @JsonProperty(value = JSON_PROPERTY_AUDIT_LOG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AuditLogEntry> getAuditLog() {
         return auditLog;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUDIT_LOG)
+    @JsonProperty(value = JSON_PROPERTY_AUDIT_LOG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAuditLog(@jakarta.annotation.Nonnull List<AuditLogEntry> auditLog) {
         this.auditLog = auditLog;
@@ -243,14 +254,36 @@ public class GetScreeningResultResponse {
         return Objects.equals(this.screeningId, getScreeningResultResponse.screeningId)
                 && Objects.equals(this.workflowId, getScreeningResultResponse.workflowId)
                 && Objects.equals(this.screeningStatus, getScreeningResultResponse.screeningStatus)
-                && Objects.equals(this.outcome, getScreeningResultResponse.outcome)
+                && equalsNullable(this.outcome, getScreeningResultResponse.outcome)
                 && Objects.equals(this.steps, getScreeningResultResponse.steps)
                 && Objects.equals(this.auditLog, getScreeningResultResponse.auditLog);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(screeningId, workflowId, screeningStatus, outcome, steps, auditLog);
+        return Objects.hash(
+                screeningId,
+                workflowId,
+                screeningStatus,
+                hashCodeNullable(outcome),
+                steps,
+                auditLog);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -272,10 +305,7 @@ public class GetScreeningResultResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -314,6 +344,7 @@ public class GetScreeningResultResponse {
         if (getScreeningId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscreeningId%s=%s",
                             prefix,
                             suffix,
@@ -324,6 +355,7 @@ public class GetScreeningResultResponse {
         if (getWorkflowId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sworkflowId%s=%s",
                             prefix,
                             suffix,
@@ -334,6 +366,7 @@ public class GetScreeningResultResponse {
         if (getScreeningStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscreeningStatus%s=%s",
                             prefix,
                             suffix,
@@ -344,6 +377,7 @@ public class GetScreeningResultResponse {
         if (getOutcome() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutcome%s=%s",
                             prefix,
                             suffix,
@@ -359,12 +393,14 @@ public class GetScreeningResultResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssteps%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -382,12 +418,14 @@ public class GetScreeningResultResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sauditLog%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

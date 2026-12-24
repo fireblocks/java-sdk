@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkTestConnectionResponse */
 @JsonPropertyOrder({
@@ -32,30 +35,29 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkTestConnectionResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nonnull private Boolean success;
 
     public static final String JSON_PROPERTY_MESSAGE = "message";
-    @jakarta.annotation.Nullable private String message;
+    private JsonNullable<String> message = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
     @jakarta.annotation.Nonnull private OffsetDateTime timestamp;
 
     public static final String JSON_PROPERTY_PARTNER_IDENT = "partnerIdent";
-    @jakarta.annotation.Nullable private String partnerIdent;
+    private JsonNullable<String> partnerIdent = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_PARTNER_NAME = "partnerName";
-    @jakarta.annotation.Nullable private String partnerName;
+    private JsonNullable<String> partnerName = JsonNullable.<String>undefined();
 
     public TRLinkTestConnectionResponse() {}
 
     @JsonCreator
     public TRLinkTestConnectionResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true) Boolean success,
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
-                    OffsetDateTime timestamp) {
+            @JsonProperty(JSON_PROPERTY_SUCCESS) Boolean success,
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) OffsetDateTime timestamp) {
         this.success = success;
         this.timestamp = timestamp;
     }
@@ -71,20 +73,20 @@ public class TRLinkTestConnectionResponse {
      * @return success
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
     }
 
     public TRLinkTestConnectionResponse message(@jakarta.annotation.Nullable String message) {
-        this.message = message;
+        this.message = JsonNullable.<String>of(message);
         return this;
     }
 
@@ -94,16 +96,24 @@ public class TRLinkTestConnectionResponse {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getMessage() {
+        return message.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getMessage_JsonNullable() {
         return message;
     }
 
     @JsonProperty(JSON_PROPERTY_MESSAGE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMessage(@jakarta.annotation.Nullable String message) {
+    public void setMessage_JsonNullable(JsonNullable<String> message) {
         this.message = message;
+    }
+
+    public void setMessage(@jakarta.annotation.Nullable String message) {
+        this.message = JsonNullable.<String>of(message);
     }
 
     public TRLinkTestConnectionResponse timestamp(
@@ -118,13 +128,13 @@ public class TRLinkTestConnectionResponse {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull OffsetDateTime timestamp) {
         this.timestamp = timestamp;
@@ -132,7 +142,7 @@ public class TRLinkTestConnectionResponse {
 
     public TRLinkTestConnectionResponse partnerIdent(
             @jakarta.annotation.Nullable String partnerIdent) {
-        this.partnerIdent = partnerIdent;
+        this.partnerIdent = JsonNullable.<String>of(partnerIdent);
         return this;
     }
 
@@ -142,21 +152,29 @@ public class TRLinkTestConnectionResponse {
      * @return partnerIdent
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTNER_IDENT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPartnerIdent() {
+        return partnerIdent.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_IDENT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPartnerIdent_JsonNullable() {
         return partnerIdent;
     }
 
     @JsonProperty(JSON_PROPERTY_PARTNER_IDENT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPartnerIdent(@jakarta.annotation.Nullable String partnerIdent) {
+    public void setPartnerIdent_JsonNullable(JsonNullable<String> partnerIdent) {
         this.partnerIdent = partnerIdent;
+    }
+
+    public void setPartnerIdent(@jakarta.annotation.Nullable String partnerIdent) {
+        this.partnerIdent = JsonNullable.<String>of(partnerIdent);
     }
 
     public TRLinkTestConnectionResponse partnerName(
             @jakarta.annotation.Nullable String partnerName) {
-        this.partnerName = partnerName;
+        this.partnerName = JsonNullable.<String>of(partnerName);
         return this;
     }
 
@@ -166,16 +184,24 @@ public class TRLinkTestConnectionResponse {
      * @return partnerName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTNER_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPartnerName() {
+        return partnerName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPartnerName_JsonNullable() {
         return partnerName;
     }
 
     @JsonProperty(JSON_PROPERTY_PARTNER_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPartnerName(@jakarta.annotation.Nullable String partnerName) {
+    public void setPartnerName_JsonNullable(JsonNullable<String> partnerName) {
         this.partnerName = partnerName;
+    }
+
+    public void setPartnerName(@jakarta.annotation.Nullable String partnerName) {
+        this.partnerName = JsonNullable.<String>of(partnerName);
     }
 
     /** Return true if this TRLinkTestConnectionResponse object is equal to o. */
@@ -190,15 +216,36 @@ public class TRLinkTestConnectionResponse {
         TRLinkTestConnectionResponse trLinkTestConnectionResponse =
                 (TRLinkTestConnectionResponse) o;
         return Objects.equals(this.success, trLinkTestConnectionResponse.success)
-                && Objects.equals(this.message, trLinkTestConnectionResponse.message)
+                && equalsNullable(this.message, trLinkTestConnectionResponse.message)
                 && Objects.equals(this.timestamp, trLinkTestConnectionResponse.timestamp)
-                && Objects.equals(this.partnerIdent, trLinkTestConnectionResponse.partnerIdent)
-                && Objects.equals(this.partnerName, trLinkTestConnectionResponse.partnerName);
+                && equalsNullable(this.partnerIdent, trLinkTestConnectionResponse.partnerIdent)
+                && equalsNullable(this.partnerName, trLinkTestConnectionResponse.partnerName);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(success, message, timestamp, partnerIdent, partnerName);
+        return Objects.hash(
+                success,
+                hashCodeNullable(message),
+                timestamp,
+                hashCodeNullable(partnerIdent),
+                hashCodeNullable(partnerName));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -219,10 +266,7 @@ public class TRLinkTestConnectionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -261,6 +305,7 @@ public class TRLinkTestConnectionResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -271,6 +316,7 @@ public class TRLinkTestConnectionResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +327,7 @@ public class TRLinkTestConnectionResponse {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -291,6 +338,7 @@ public class TRLinkTestConnectionResponse {
         if (getPartnerIdent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartnerIdent%s=%s",
                             prefix,
                             suffix,
@@ -301,6 +349,7 @@ public class TRLinkTestConnectionResponse {
         if (getPartnerName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartnerName%s=%s",
                             prefix,
                             suffix,

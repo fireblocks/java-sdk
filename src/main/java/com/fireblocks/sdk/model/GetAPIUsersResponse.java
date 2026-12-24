@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GetAPIUsersResponse.JSON_PROPERTY_USERS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetAPIUsersResponse {
     public static final String JSON_PROPERTY_USERS = "users";
     @jakarta.annotation.Nonnull private List<APIUser> users;
@@ -34,8 +34,7 @@ public class GetAPIUsersResponse {
     public GetAPIUsersResponse() {}
 
     @JsonCreator
-    public GetAPIUsersResponse(
-            @JsonProperty(value = JSON_PROPERTY_USERS, required = true) List<APIUser> users) {
+    public GetAPIUsersResponse(@JsonProperty(JSON_PROPERTY_USERS) List<APIUser> users) {
         this.users = users;
     }
 
@@ -58,13 +57,13 @@ public class GetAPIUsersResponse {
      * @return users
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<APIUser> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUsers(@jakarta.annotation.Nonnull List<APIUser> users) {
         this.users = users;
@@ -102,10 +101,7 @@ public class GetAPIUsersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -149,12 +145,14 @@ public class GetAPIUsersResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%susers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

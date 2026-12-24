@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletDevice {
     public static final String JSON_PROPERTY_DEVICE_ID = "deviceId";
     @jakarta.annotation.Nonnull private String deviceId;
@@ -44,10 +44,9 @@ public class EmbeddedWalletDevice {
 
     @JsonCreator
     public EmbeddedWalletDevice(
-            @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true) String deviceId,
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled,
-            @JsonProperty(value = JSON_PROPERTY_PHYSICAL_DEVICE_ID, required = true)
-                    String physicalDeviceId) {
+            @JsonProperty(JSON_PROPERTY_DEVICE_ID) String deviceId,
+            @JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled,
+            @JsonProperty(JSON_PROPERTY_PHYSICAL_DEVICE_ID) String physicalDeviceId) {
         this.deviceId = deviceId;
         this.enabled = enabled;
         this.physicalDeviceId = physicalDeviceId;
@@ -64,13 +63,13 @@ public class EmbeddedWalletDevice {
      * @return deviceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDeviceId() {
         return deviceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeviceId(@jakarta.annotation.Nonnull String deviceId) {
         this.deviceId = deviceId;
@@ -87,13 +86,13 @@ public class EmbeddedWalletDevice {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -111,13 +110,13 @@ public class EmbeddedWalletDevice {
      * @return physicalDeviceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PHYSICAL_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_PHYSICAL_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPhysicalDeviceId() {
         return physicalDeviceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHYSICAL_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_PHYSICAL_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPhysicalDeviceId(@jakarta.annotation.Nonnull String physicalDeviceId) {
         this.physicalDeviceId = physicalDeviceId;
@@ -159,10 +158,7 @@ public class EmbeddedWalletDevice {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -201,6 +197,7 @@ public class EmbeddedWalletDevice {
         if (getDeviceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeviceId%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +208,7 @@ public class EmbeddedWalletDevice {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,
@@ -221,6 +219,7 @@ public class EmbeddedWalletDevice {
         if (getPhysicalDeviceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sphysicalDeviceId%s=%s",
                             prefix,
                             suffix,

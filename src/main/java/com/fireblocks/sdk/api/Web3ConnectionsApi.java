@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -27,6 +28,8 @@ import com.fireblocks.sdk.model.CreateConnectionResponse;
 import com.fireblocks.sdk.model.GetConnectionsResponse;
 import com.fireblocks.sdk.model.GetFilterParameter;
 import com.fireblocks.sdk.model.RespondToConnectionRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -37,6 +40,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -48,19 +52,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Web3ConnectionsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public Web3ConnectionsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public Web3ConnectionsApi(ApiClient apiClient) {
@@ -83,11 +108,22 @@ public class Web3ConnectionsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -123,6 +159,61 @@ public class Web3ConnectionsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create a new Web3 connection. Initiate a new Web3 connection. * Note: After this succeeds,
      * make a request to &#x60;PUT /v1/connections/wc/{id}&#x60; (below) to approve or reject the
      * new Web3 connection.
@@ -137,9 +228,32 @@ public class Web3ConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateConnectionResponse>> create(
-            CreateConnectionRequest createConnectionRequest,
-            String idempotencyKey,
-            UUID xEndUserWalletId) {
+            @jakarta.annotation.Nonnull CreateConnectionRequest createConnectionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId) {
+        return create(createConnectionRequest, idempotencyKey, xEndUserWalletId, null);
+    }
+
+    /**
+     * Create a new Web3 connection. Initiate a new Web3 connection. * Note: After this succeeds,
+     * make a request to &#x60;PUT /v1/connections/wc/{id}&#x60; (below) to approve or reject the
+     * new Web3 connection.
+     *
+     * @param createConnectionRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateConnectionResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateConnectionResponse>> create(
+            @jakarta.annotation.Nonnull CreateConnectionRequest createConnectionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -147,14 +261,16 @@ public class Web3ConnectionsApi {
                                     createRequestBuilder(
                                             createConnectionRequest,
                                             idempotencyKey,
-                                            xEndUserWalletId))
+                                            xEndUserWalletId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createRequestBuilder(
                                                     createConnectionRequest,
                                                     idempotencyKey,
-                                                    xEndUserWalletId);
+                                                    xEndUserWalletId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -165,7 +281,12 @@ public class Web3ConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -183,17 +304,39 @@ public class Web3ConnectionsApi {
                                             getApiException("create", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateConnectionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateConnectionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateConnectionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateConnectionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateConnectionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateConnectionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -214,9 +357,10 @@ public class Web3ConnectionsApi {
     }
 
     private HttpRequest.Builder createRequestBuilder(
-            CreateConnectionRequest createConnectionRequest,
-            String idempotencyKey,
-            UUID xEndUserWalletId)
+            @jakarta.annotation.Nonnull CreateConnectionRequest createConnectionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "create", "createConnectionRequest", createConnectionRequest);
@@ -247,11 +391,15 @@ public class Web3ConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List all open Web3 connections. Get open Web3 connections.
      *
@@ -266,18 +414,49 @@ public class Web3ConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetConnectionsResponse>> get(
-            UUID xEndUserWalletId,
-            String order,
-            GetFilterParameter filter,
-            String sort,
-            BigDecimal pageSize,
-            String next) {
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable GetFilterParameter filter,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String next) {
+        return get(xEndUserWalletId, order, filter, sort, pageSize, next, null);
+    }
+
+    /**
+     * List all open Web3 connections. Get open Web3 connections.
+     *
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param order List order; ascending or descending. (optional, default to ASC)
+     * @param filter Parsed filter object (optional)
+     * @param sort Property to sort Web3 connections by. (optional, default to createdAt)
+     * @param pageSize Amount of results to return in the next page. (optional, default to 10)
+     * @param next Cursor to the next page (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetConnectionsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetConnectionsResponse>> get(
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable GetFilterParameter filter,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String next,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getRequestBuilder(
-                                            xEndUserWalletId, order, filter, sort, pageSize, next))
+                                            xEndUserWalletId,
+                                            order,
+                                            filter,
+                                            sort,
+                                            pageSize,
+                                            next,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -287,7 +466,8 @@ public class Web3ConnectionsApi {
                                                     filter,
                                                     sort,
                                                     pageSize,
-                                                    next);
+                                                    next,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -298,7 +478,12 @@ public class Web3ConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -316,17 +501,39 @@ public class Web3ConnectionsApi {
                                             getApiException("get", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetConnectionsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetConnectionsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetConnectionsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetConnectionsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetConnectionsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetConnectionsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -347,12 +554,13 @@ public class Web3ConnectionsApi {
     }
 
     private HttpRequest.Builder getRequestBuilder(
-            UUID xEndUserWalletId,
-            String order,
-            GetFilterParameter filter,
-            String sort,
-            BigDecimal pageSize,
-            String next)
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable GetFilterParameter filter,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String next,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -402,11 +610,15 @@ public class Web3ConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove an existing Web3 connection. Remove a Web3 connection
      *
@@ -416,16 +628,36 @@ public class Web3ConnectionsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> remove(String id, UUID xEndUserWalletId) {
+    public CompletableFuture<ApiResponse<Void>> remove(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId) {
+        return remove(id, xEndUserWalletId, null);
+    }
+
+    /**
+     * Remove an existing Web3 connection. Remove a Web3 connection
+     *
+     * @param id The ID of the existing Web3 connection to remove. (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> remove(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    removeRequestBuilder(id, xEndUserWalletId))
+                                    removeRequestBuilder(id, xEndUserWalletId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return removeRequestBuilder(id, xEndUserWalletId);
+                                            return removeRequestBuilder(
+                                                    id, xEndUserWalletId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -436,7 +668,12 @@ public class Web3ConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -453,11 +690,26 @@ public class Web3ConnectionsApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("remove", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -471,7 +723,10 @@ public class Web3ConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder removeRequestBuilder(String id, UUID xEndUserWalletId)
+    private HttpRequest.Builder removeRequestBuilder(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("remove", "id", id);
 
@@ -491,11 +746,15 @@ public class Web3ConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Respond to a pending Web3 connection request. Submit a response to *approve* or *reject* an
      * initiated Web3 connection. * Note: This call is used to complete your &#x60;POST
@@ -513,10 +772,36 @@ public class Web3ConnectionsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> submit(
-            RespondToConnectionRequest respondToConnectionRequest,
-            String id,
-            String idempotencyKey,
-            UUID xEndUserWalletId) {
+            @jakarta.annotation.Nonnull RespondToConnectionRequest respondToConnectionRequest,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId) {
+        return submit(respondToConnectionRequest, id, idempotencyKey, xEndUserWalletId, null);
+    }
+
+    /**
+     * Respond to a pending Web3 connection request. Submit a response to *approve* or *reject* an
+     * initiated Web3 connection. * Note: This call is used to complete your &#x60;POST
+     * /v1/connections/wc/&#x60; request. After this succeeds, your new Web3 connection is created
+     * and functioning.
+     *
+     * @param respondToConnectionRequest (required)
+     * @param id The ID of the initiated Web3 connection to approve. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> submit(
+            @jakarta.annotation.Nonnull RespondToConnectionRequest respondToConnectionRequest,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -525,7 +810,8 @@ public class Web3ConnectionsApi {
                                             respondToConnectionRequest,
                                             id,
                                             idempotencyKey,
-                                            xEndUserWalletId))
+                                            xEndUserWalletId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -533,7 +819,8 @@ public class Web3ConnectionsApi {
                                                     respondToConnectionRequest,
                                                     id,
                                                     idempotencyKey,
-                                                    xEndUserWalletId);
+                                                    xEndUserWalletId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -544,7 +831,12 @@ public class Web3ConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -561,11 +853,26 @@ public class Web3ConnectionsApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("submit", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -580,10 +887,11 @@ public class Web3ConnectionsApi {
     }
 
     private HttpRequest.Builder submitRequestBuilder(
-            RespondToConnectionRequest respondToConnectionRequest,
-            String id,
-            String idempotencyKey,
-            UUID xEndUserWalletId)
+            @jakarta.annotation.Nonnull RespondToConnectionRequest respondToConnectionRequest,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "submit", "respondToConnectionRequest", respondToConnectionRequest);
@@ -616,6 +924,9 @@ public class Web3ConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

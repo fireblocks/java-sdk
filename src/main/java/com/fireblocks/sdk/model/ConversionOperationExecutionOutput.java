@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationExecutionOutput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -44,10 +44,9 @@ public class ConversionOperationExecutionOutput {
 
     @JsonCreator
     public ConversionOperationExecutionOutput(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee,
-            @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
-                    String conversionRate) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee,
+            @JsonProperty(JSON_PROPERTY_CONVERSION_RATE) String conversionRate) {
         this.amount = amount;
         this.fee = fee;
         this.conversionRate = conversionRate;
@@ -65,13 +64,13 @@ public class ConversionOperationExecutionOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -88,13 +87,13 @@ public class ConversionOperationExecutionOutput {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -112,13 +111,13 @@ public class ConversionOperationExecutionOutput {
      * @return conversionRate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONVERSION_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConversionRate() {
         return conversionRate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONVERSION_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CONVERSION_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConversionRate(@jakarta.annotation.Nonnull String conversionRate) {
         this.conversionRate = conversionRate;
@@ -162,10 +161,7 @@ public class ConversionOperationExecutionOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -214,6 +210,7 @@ public class ConversionOperationExecutionOutput {
         if (getConversionRate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconversionRate%s=%s",
                             prefix,
                             suffix,

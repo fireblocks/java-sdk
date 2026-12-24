@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ByorkSetTimeoutsRequest {
     public static final String JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS = "incomingTimeoutSeconds";
     @jakarta.annotation.Nullable private Integer incomingTimeoutSeconds;
@@ -54,13 +54,13 @@ public class ByorkSetTimeoutsRequest {
      * @return incomingTimeoutSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getIncomingTimeoutSeconds() {
         return incomingTimeoutSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncomingTimeoutSeconds(
             @jakarta.annotation.Nullable Integer incomingTimeoutSeconds) {
@@ -80,13 +80,13 @@ public class ByorkSetTimeoutsRequest {
      * @return outgoingTimeoutSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getOutgoingTimeoutSeconds() {
         return outgoingTimeoutSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutgoingTimeoutSeconds(
             @jakarta.annotation.Nullable Integer outgoingTimeoutSeconds) {
@@ -134,10 +134,7 @@ public class ByorkSetTimeoutsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,6 +173,7 @@ public class ByorkSetTimeoutsRequest {
         if (getIncomingTimeoutSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincomingTimeoutSeconds%s=%s",
                             prefix,
                             suffix,
@@ -187,6 +185,7 @@ public class ByorkSetTimeoutsRequest {
         if (getOutgoingTimeoutSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutgoingTimeoutSeconds%s=%s",
                             prefix,
                             suffix,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkRedirectTrmRequest.JSON_PROPERTY_SUBSIDIARY_VASP_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRedirectTrmRequest {
     public static final String JSON_PROPERTY_SUBSIDIARY_VASP_ID = "subsidiaryVaspId";
     @jakarta.annotation.Nonnull private String subsidiaryVaspId;
@@ -34,8 +34,7 @@ public class TRLinkRedirectTrmRequest {
 
     @JsonCreator
     public TRLinkRedirectTrmRequest(
-            @JsonProperty(value = JSON_PROPERTY_SUBSIDIARY_VASP_ID, required = true)
-                    String subsidiaryVaspId) {
+            @JsonProperty(JSON_PROPERTY_SUBSIDIARY_VASP_ID) String subsidiaryVaspId) {
         this.subsidiaryVaspId = subsidiaryVaspId;
     }
 
@@ -51,13 +50,13 @@ public class TRLinkRedirectTrmRequest {
      * @return subsidiaryVaspId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUBSIDIARY_VASP_ID)
+    @JsonProperty(value = JSON_PROPERTY_SUBSIDIARY_VASP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSubsidiaryVaspId() {
         return subsidiaryVaspId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUBSIDIARY_VASP_ID)
+    @JsonProperty(value = JSON_PROPERTY_SUBSIDIARY_VASP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSubsidiaryVaspId(@jakarta.annotation.Nonnull String subsidiaryVaspId) {
         this.subsidiaryVaspId = subsidiaryVaspId;
@@ -95,10 +94,7 @@ public class TRLinkRedirectTrmRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -137,6 +133,7 @@ public class TRLinkRedirectTrmRequest {
         if (getSubsidiaryVaspId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubsidiaryVaspId%s=%s",
                             prefix,
                             suffix,

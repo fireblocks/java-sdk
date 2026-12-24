@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CounterpartyGroupsPaginatedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<CounterpartyGroup> data;
@@ -46,8 +46,7 @@ public class CounterpartyGroupsPaginatedResponse {
 
     @JsonCreator
     public CounterpartyGroupsPaginatedResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<CounterpartyGroup> data) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<CounterpartyGroup> data) {
         this.data = data;
     }
 
@@ -71,13 +70,13 @@ public class CounterpartyGroupsPaginatedResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<CounterpartyGroup> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<CounterpartyGroup> data) {
         this.data = data;
@@ -94,13 +93,13 @@ public class CounterpartyGroupsPaginatedResponse {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable Integer total) {
         this.total = total;
@@ -117,13 +116,13 @@ public class CounterpartyGroupsPaginatedResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
@@ -166,10 +165,7 @@ public class CounterpartyGroupsPaginatedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,12 +209,14 @@ public class CounterpartyGroupsPaginatedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -231,6 +229,7 @@ public class CounterpartyGroupsPaginatedResponse {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -241,6 +240,7 @@ public class CounterpartyGroupsPaginatedResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,

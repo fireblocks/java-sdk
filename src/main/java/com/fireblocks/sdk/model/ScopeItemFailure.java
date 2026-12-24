@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScopeItemFailure {
     public static final String JSON_PROPERTY_PROVIDER_ID = "providerId";
     @jakarta.annotation.Nonnull private String providerId;
@@ -44,8 +44,8 @@ public class ScopeItemFailure {
 
     @JsonCreator
     public ScopeItemFailure(
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true) String providerId,
-            @JsonProperty(value = JSON_PROPERTY_ERROR, required = true) TradingErrorSchema error) {
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) String providerId,
+            @JsonProperty(JSON_PROPERTY_ERROR) TradingErrorSchema error) {
         this.providerId = providerId;
         this.error = error;
     }
@@ -61,13 +61,13 @@ public class ScopeItemFailure {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull String providerId) {
         this.providerId = providerId;
@@ -84,13 +84,13 @@ public class ScopeItemFailure {
      * @return accountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountId(@jakarta.annotation.Nullable String accountId) {
         this.accountId = accountId;
@@ -107,13 +107,13 @@ public class ScopeItemFailure {
      * @return error
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TradingErrorSchema getError() {
         return error;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setError(@jakarta.annotation.Nonnull TradingErrorSchema error) {
         this.error = error;
@@ -155,10 +155,7 @@ public class ScopeItemFailure {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,6 +194,7 @@ public class ScopeItemFailure {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -207,6 +205,7 @@ public class ScopeItemFailure {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,

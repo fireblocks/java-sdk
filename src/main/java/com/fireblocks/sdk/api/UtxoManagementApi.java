@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -27,6 +28,8 @@ import com.fireblocks.sdk.model.AttachDetachUtxoLabelsResponse;
 import com.fireblocks.sdk.model.ListUtxosResponse;
 import com.fireblocks.sdk.model.UpsertUtxoSelectionConfigRequest;
 import com.fireblocks.sdk.model.UtxoSelectionConfigResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -36,6 +39,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -47,19 +51,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoManagementApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public UtxoManagementApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public UtxoManagementApi(ApiClient apiClient) {
@@ -82,11 +107,22 @@ public class UtxoManagementApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -122,6 +158,61 @@ public class UtxoManagementApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Get UTXO selection config Returns the workspace-level configured selection strategy and the
      * effective strategy after runtime resolution. &#x60;ADAPTIVE&#x60; is the recommended
      * strategy. When no row is stored (source &#x60;DEFAULT&#x60;), &#x60;effective&#x60; is
@@ -133,15 +224,32 @@ public class UtxoManagementApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getUtxoSelectionConfig() {
+        return getUtxoSelectionConfig(null);
+    }
+
+    /**
+     * Get UTXO selection config Returns the workspace-level configured selection strategy and the
+     * effective strategy after runtime resolution. &#x60;ADAPTIVE&#x60; is the recommended
+     * strategy. When no row is stored (source &#x60;DEFAULT&#x60;), &#x60;effective&#x60; is
+     * &#x60;ADAPTIVE&#x60; if adaptive selection is serving for this workspace, otherwise
+     * &#x60;ASC&#x60;. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoSelectionConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> getUtxoSelectionConfig(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getUtxoSelectionConfigRequestBuilder())
+                                    getUtxoSelectionConfigRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getUtxoSelectionConfigRequestBuilder();
+                                            return getUtxoSelectionConfigRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -152,7 +260,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -171,17 +284,39 @@ public class UtxoManagementApi {
                                                     "getUtxoSelectionConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UtxoSelectionConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UtxoSelectionConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UtxoSelectionConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UtxoSelectionConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UtxoSelectionConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UtxoSelectionConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -201,7 +336,8 @@ public class UtxoManagementApi {
         }
     }
 
-    private HttpRequest.Builder getUtxoSelectionConfigRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getUtxoSelectionConfigRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -215,11 +351,15 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List unspent outputs (UTXOs) Returns a paginated list of unspent transaction outputs (UTXOs)
      * for a UTXO-based asset in a vault account, with optional filters for labels, statuses,
@@ -233,10 +373,10 @@ public class UtxoManagementApi {
      * @param sort Field to sort by (optional)
      * @param order Sort order (optional)
      * @param includeAllLabels Only return UTXOs that have ALL of these labels (AND logic).
-     *     (optional
-     * @param includeAnyLabels Return UTXOs that have ANY of these labels (OR logic). (optional
-     * @param excludeAnyLabels Exclude UTXOs that have ANY of these labels. (optional
-     * @param includeStatuses Filter by UTXO statuses to include. (optional
+     *     (optional)
+     * @param includeAnyLabels Return UTXOs that have ANY of these labels (OR logic). (optional)
+     * @param excludeAnyLabels Exclude UTXOs that have ANY of these labels. (optional)
+     * @param includeStatuses Filter by UTXO statuses to include. (optional)
      * @param address Filter by address (optional)
      * @param txHash Filter by the on-chain hash of the transaction that created the UTXOs. Returns
      *     all UTXOs originating from that transaction. (optional)
@@ -247,21 +387,84 @@ public class UtxoManagementApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListUtxosResponse>> getUtxos(
-            String vaultAccountId,
-            String assetId,
-            String pageCursor,
-            Integer pageSize,
-            String sort,
-            String order,
-            List<String> includeAllLabels,
-            List<String> includeAnyLabels,
-            List<String> excludeAnyLabels,
-            List<String> includeStatuses,
-            String address,
-            String txHash,
-            UUID txId,
-            String minAmount,
-            String maxAmount) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable List<String> includeStatuses,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable UUID txId,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount) {
+        return getUtxos(
+                vaultAccountId,
+                assetId,
+                pageCursor,
+                pageSize,
+                sort,
+                order,
+                includeAllLabels,
+                includeAnyLabels,
+                excludeAnyLabels,
+                includeStatuses,
+                address,
+                txHash,
+                txId,
+                minAmount,
+                maxAmount,
+                null);
+    }
+
+    /**
+     * List unspent outputs (UTXOs) Returns a paginated list of unspent transaction outputs (UTXOs)
+     * for a UTXO-based asset in a vault account, with optional filters for labels, statuses,
+     * amounts, and more. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param pageCursor Cursor for the next page of results (optional)
+     * @param pageSize Number of results per page (max 250, default 50) (optional, default to 50)
+     * @param sort Field to sort by (optional)
+     * @param order Sort order (optional)
+     * @param includeAllLabels Only return UTXOs that have ALL of these labels (AND logic).
+     *     (optional)
+     * @param includeAnyLabels Return UTXOs that have ANY of these labels (OR logic). (optional)
+     * @param excludeAnyLabels Exclude UTXOs that have ANY of these labels. (optional)
+     * @param includeStatuses Filter by UTXO statuses to include. (optional)
+     * @param address Filter by address (optional)
+     * @param txHash Filter by the on-chain hash of the transaction that created the UTXOs. Returns
+     *     all UTXOs originating from that transaction. (optional)
+     * @param txId Filter by the Fireblocks transaction ID that created the UTXOs. (optional)
+     * @param minAmount Minimum amount filter (optional)
+     * @param maxAmount Maximum amount filter (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListUtxosResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListUtxosResponse>> getUtxos(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable List<String> includeStatuses,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable UUID txId,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -281,7 +484,8 @@ public class UtxoManagementApi {
                                             txHash,
                                             txId,
                                             minAmount,
-                                            maxAmount))
+                                            maxAmount,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -300,7 +504,8 @@ public class UtxoManagementApi {
                                                     txHash,
                                                     txId,
                                                     minAmount,
-                                                    maxAmount);
+                                                    maxAmount,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -311,7 +516,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -329,17 +539,39 @@ public class UtxoManagementApi {
                                             getApiException("getUtxos", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListUtxosResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListUtxosResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListUtxosResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListUtxosResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListUtxosResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListUtxosResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -358,21 +590,22 @@ public class UtxoManagementApi {
     }
 
     private HttpRequest.Builder getUtxosRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            String pageCursor,
-            Integer pageSize,
-            String sort,
-            String order,
-            List<String> includeAllLabels,
-            List<String> includeAnyLabels,
-            List<String> excludeAnyLabels,
-            List<String> includeStatuses,
-            String address,
-            String txHash,
-            UUID txId,
-            String minAmount,
-            String maxAmount)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable List<String> includeStatuses,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable UUID txId,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getUtxos", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty("getUtxos", "assetId", assetId);
@@ -436,11 +669,15 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get vault and asset UTXO selection config Returns the config stored at this vault-and-asset
      * scope, if any, and the effective strategy after workspace fallback and runtime resolution.
@@ -456,18 +693,43 @@ public class UtxoManagementApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>>
-            getVaultAssetUtxoSelectionConfig(String vaultAccountId, String assetId) {
+            getVaultAssetUtxoSelectionConfig(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId) {
+        return getVaultAssetUtxoSelectionConfig(vaultAccountId, assetId, null);
+    }
+
+    /**
+     * Get vault and asset UTXO selection config Returns the config stored at this vault-and-asset
+     * scope, if any, and the effective strategy after workspace fallback and runtime resolution.
+     * &#x60;ADAPTIVE&#x60; is the recommended strategy. When no row is stored at this scope and
+     * none is inherited from the workspace (source &#x60;DEFAULT&#x60;), &#x60;effective&#x60; is
+     * &#x60;ADAPTIVE&#x60; if adaptive selection is serving for this scope, otherwise
+     * &#x60;ASC&#x60;. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account. (required)
+     * @param assetId The ID of the asset (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoSelectionConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>>
+            getVaultAssetUtxoSelectionConfig(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getVaultAssetUtxoSelectionConfigRequestBuilder(
-                                            vaultAccountId, assetId))
+                                            vaultAccountId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getVaultAssetUtxoSelectionConfigRequestBuilder(
-                                                    vaultAccountId, assetId);
+                                                    vaultAccountId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -478,7 +740,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -498,17 +765,39 @@ public class UtxoManagementApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UtxoSelectionConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UtxoSelectionConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UtxoSelectionConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UtxoSelectionConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UtxoSelectionConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UtxoSelectionConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -529,7 +818,10 @@ public class UtxoManagementApi {
     }
 
     private HttpRequest.Builder getVaultAssetUtxoSelectionConfigRequestBuilder(
-            String vaultAccountId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaultAssetUtxoSelectionConfig", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -550,11 +842,15 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Attach or detach labels to/from UTXOs Attach or detach labels to/from UTXOs in a vault
      * account. Labels can be used for organizing and filtering UTXOs. Labels are applied additively
@@ -580,10 +876,45 @@ public class UtxoManagementApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AttachDetachUtxoLabelsResponse>> updateUtxoLabels(
-            AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest,
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateUtxoLabels(
+                attachDetachUtxoLabelsRequest, vaultAccountId, assetId, idempotencyKey, null);
+    }
+
+    /**
+     * Attach or detach labels to/from UTXOs Attach or detach labels to/from UTXOs in a vault
+     * account. Labels can be used for organizing and filtering UTXOs. Labels are applied additively
+     * — &#x60;labelsToAttach&#x60; adds to the existing label set and &#x60;labelsToDetach&#x60;
+     * removes from it. Neither operation replaces the full set. The request is all-or-nothing: if
+     * any identifier cannot be labelled, no UTXO is labelled and the request fails with
+     * &#x60;400&#x60;. The response lists every failed identifier in &#x60;failures&#x60;, each
+     * with its own &#x60;reason&#x60; — use it, not the status, to decide what to do: -
+     * &#x60;NOT_FOUND&#x60; — not found in this vault and asset. - &#x60;NOT_LABELLABLE&#x60; —
+     * spent, or removed, and can no longer be labelled. A UTXO removed within the last hour is
+     * reported as &#x60;NOT_FOUND&#x60; with &#x60;utxoStatus: REMOVED&#x60;; if it does not
+     * reappear, it becomes &#x60;NOT_LABELLABLE&#x60; after about an hour. A &#x60;400&#x60;
+     * without &#x60;failures&#x60; means the request itself is malformed. Endpoint Permission:
+     * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param attachDetachUtxoLabelsRequest (required)
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AttachDetachUtxoLabelsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AttachDetachUtxoLabelsResponse>> updateUtxoLabels(
+            @jakarta.annotation.Nonnull AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -592,7 +923,8 @@ public class UtxoManagementApi {
                                             attachDetachUtxoLabelsRequest,
                                             vaultAccountId,
                                             assetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -600,7 +932,8 @@ public class UtxoManagementApi {
                                                     attachDetachUtxoLabelsRequest,
                                                     vaultAccountId,
                                                     assetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -611,7 +944,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -629,17 +967,39 @@ public class UtxoManagementApi {
                                             getApiException("updateUtxoLabels", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AttachDetachUtxoLabelsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AttachDetachUtxoLabelsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AttachDetachUtxoLabelsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AttachDetachUtxoLabelsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AttachDetachUtxoLabelsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AttachDetachUtxoLabelsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -660,10 +1020,11 @@ public class UtxoManagementApi {
     }
 
     private HttpRequest.Builder updateUtxoLabelsRequestBuilder(
-            AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest,
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateUtxoLabels", "attachDetachUtxoLabelsRequest", attachDetachUtxoLabelsRequest);
@@ -697,11 +1058,15 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Upsert UTXO selection config Creates or updates the workspace-level UTXO selection strategy.
      * &#x60;ADAPTIVE&#x60; is recommended. Endpoint Permission: Admin, Non-Signing Admin.
@@ -714,20 +1079,44 @@ public class UtxoManagementApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertUtxoSelectionConfig(
-            UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return upsertUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Upsert UTXO selection config Creates or updates the workspace-level UTXO selection strategy.
+     * &#x60;ADAPTIVE&#x60; is recommended. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param upsertUtxoSelectionConfigRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoSelectionConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> upsertUtxoSelectionConfig(
+            @jakarta.annotation.Nonnull
+                    UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     upsertUtxoSelectionConfigRequestBuilder(
-                                            upsertUtxoSelectionConfigRequest, idempotencyKey))
+                                            upsertUtxoSelectionConfigRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return upsertUtxoSelectionConfigRequestBuilder(
                                                     upsertUtxoSelectionConfigRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -738,7 +1127,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -757,17 +1151,39 @@ public class UtxoManagementApi {
                                                     "upsertUtxoSelectionConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UtxoSelectionConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UtxoSelectionConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UtxoSelectionConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UtxoSelectionConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UtxoSelectionConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UtxoSelectionConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -788,8 +1204,10 @@ public class UtxoManagementApi {
     }
 
     private HttpRequest.Builder upsertUtxoSelectionConfigRequestBuilder(
-            UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "upsertUtxoSelectionConfig",
@@ -819,11 +1237,15 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Upsert vault and asset UTXO selection config Creates or updates the UTXO selection strategy
      * for this vault account and asset. &#x60;ADAPTIVE&#x60; is recommended. Endpoint Permission:
@@ -840,10 +1262,38 @@ public class UtxoManagementApi {
      */
     public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>>
             upsertVaultAssetUtxoSelectionConfig(
-                    UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
-                    String vaultAccountId,
-                    String assetId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return upsertVaultAssetUtxoSelectionConfig(
+                upsertUtxoSelectionConfigRequest, vaultAccountId, assetId, idempotencyKey, null);
+    }
+
+    /**
+     * Upsert vault and asset UTXO selection config Creates or updates the UTXO selection strategy
+     * for this vault account and asset. &#x60;ADAPTIVE&#x60; is recommended. Endpoint Permission:
+     * Admin, Non-Signing Admin.
+     *
+     * @param upsertUtxoSelectionConfigRequest (required)
+     * @param vaultAccountId The ID of the vault account. (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoSelectionConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>>
+            upsertVaultAssetUtxoSelectionConfig(
+                    @jakarta.annotation.Nonnull
+                            UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -852,7 +1302,8 @@ public class UtxoManagementApi {
                                             upsertUtxoSelectionConfigRequest,
                                             vaultAccountId,
                                             assetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -860,7 +1311,8 @@ public class UtxoManagementApi {
                                                     upsertUtxoSelectionConfigRequest,
                                                     vaultAccountId,
                                                     assetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -871,7 +1323,12 @@ public class UtxoManagementApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -891,17 +1348,39 @@ public class UtxoManagementApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UtxoSelectionConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UtxoSelectionConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UtxoSelectionConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UtxoSelectionConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UtxoSelectionConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UtxoSelectionConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -922,10 +1401,12 @@ public class UtxoManagementApi {
     }
 
     private HttpRequest.Builder upsertVaultAssetUtxoSelectionConfigRequestBuilder(
-            UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "upsertVaultAssetUtxoSelectionConfig",
@@ -962,6 +1443,9 @@ public class UtxoManagementApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

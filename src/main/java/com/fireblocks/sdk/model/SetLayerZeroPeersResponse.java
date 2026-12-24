@@ -28,7 +28,7 @@ import java.util.UUID;
 @JsonPropertyOrder({SetLayerZeroPeersResponse.JSON_PROPERTY_TXN_IDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetLayerZeroPeersResponse {
     public static final String JSON_PROPERTY_TXN_IDS = "txnIds";
     @jakarta.annotation.Nonnull private List<UUID> txnIds;
@@ -36,8 +36,7 @@ public class SetLayerZeroPeersResponse {
     public SetLayerZeroPeersResponse() {}
 
     @JsonCreator
-    public SetLayerZeroPeersResponse(
-            @JsonProperty(value = JSON_PROPERTY_TXN_IDS, required = true) List<UUID> txnIds) {
+    public SetLayerZeroPeersResponse(@JsonProperty(JSON_PROPERTY_TXN_IDS) List<UUID> txnIds) {
         this.txnIds = txnIds;
     }
 
@@ -61,13 +60,13 @@ public class SetLayerZeroPeersResponse {
      * @return txnIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TXN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TXN_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getTxnIds() {
         return txnIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TXN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TXN_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxnIds(@jakarta.annotation.Nonnull List<UUID> txnIds) {
         this.txnIds = txnIds;
@@ -105,10 +104,7 @@ public class SetLayerZeroPeersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -149,13 +145,18 @@ public class SetLayerZeroPeersResponse {
                 if (getTxnIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stxnIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getTxnIds().get(i)))));
                 }

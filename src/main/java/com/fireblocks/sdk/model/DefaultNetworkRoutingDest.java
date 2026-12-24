@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DefaultNetworkRoutingDest.JSON_PROPERTY_SCHEME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DefaultNetworkRoutingDest {
     /** The network routing logic. */
     public enum SchemeEnum {
@@ -65,8 +65,7 @@ public class DefaultNetworkRoutingDest {
     public DefaultNetworkRoutingDest() {}
 
     @JsonCreator
-    public DefaultNetworkRoutingDest(
-            @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true) SchemeEnum scheme) {
+    public DefaultNetworkRoutingDest(@JsonProperty(JSON_PROPERTY_SCHEME) SchemeEnum scheme) {
         this.scheme = scheme;
     }
 
@@ -81,13 +80,13 @@ public class DefaultNetworkRoutingDest {
      * @return scheme
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCHEME)
+    @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SchemeEnum getScheme() {
         return scheme;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCHEME)
+    @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScheme(@jakarta.annotation.Nonnull SchemeEnum scheme) {
         this.scheme = scheme;
@@ -125,10 +124,7 @@ public class DefaultNetworkRoutingDest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -167,6 +163,7 @@ public class DefaultNetworkRoutingDest {
         if (getScheme() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscheme%s=%s",
                             prefix,
                             suffix,

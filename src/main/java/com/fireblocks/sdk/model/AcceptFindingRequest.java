@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AcceptFindingRequest {
     /** Marks the finding as accepted. */
     public enum StatusEnum {
@@ -72,9 +72,8 @@ public class AcceptFindingRequest {
 
     @JsonCreator
     public AcceptFindingRequest(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_REASON, required = true)
-                    String statusUpdatedReason) {
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_REASON) String statusUpdatedReason) {
         this.status = status;
         this.statusUpdatedReason = statusUpdatedReason;
     }
@@ -90,13 +89,13 @@ public class AcceptFindingRequest {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -114,13 +113,13 @@ public class AcceptFindingRequest {
      * @return statusUpdatedReason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_REASON)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatusUpdatedReason() {
         return statusUpdatedReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_REASON)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatusUpdatedReason(@jakarta.annotation.Nonnull String statusUpdatedReason) {
         this.statusUpdatedReason = statusUpdatedReason;
@@ -163,10 +162,7 @@ public class AcceptFindingRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -205,6 +201,7 @@ public class AcceptFindingRequest {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -215,6 +212,7 @@ public class AcceptFindingRequest {
         if (getStatusUpdatedReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusUpdatedReason%s=%s",
                             prefix,
                             suffix,

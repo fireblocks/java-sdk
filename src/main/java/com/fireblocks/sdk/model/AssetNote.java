@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetNote {
     public static final String JSON_PROPERTY_TEXT = "text";
     @jakarta.annotation.Nonnull private String text;
@@ -50,11 +50,10 @@ public class AssetNote {
 
     @JsonCreator
     public AssetNote(
-            @JsonProperty(value = JSON_PROPERTY_TEXT, required = true) String text,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) UUID userId,
-            @JsonProperty(value = JSON_PROPERTY_USER_NAME, required = true) String userName,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt) {
+            @JsonProperty(JSON_PROPERTY_TEXT) String text,
+            @JsonProperty(JSON_PROPERTY_USER_ID) UUID userId,
+            @JsonProperty(JSON_PROPERTY_USER_NAME) String userName,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt) {
         this.text = text;
         this.userId = userId;
         this.userName = userName;
@@ -72,13 +71,13 @@ public class AssetNote {
      * @return text
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEXT)
+    @JsonProperty(value = JSON_PROPERTY_TEXT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getText() {
         return text;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEXT)
+    @JsonProperty(value = JSON_PROPERTY_TEXT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setText(@jakarta.annotation.Nonnull String text) {
         this.text = text;
@@ -95,13 +94,13 @@ public class AssetNote {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull UUID userId) {
         this.userId = userId;
@@ -118,13 +117,13 @@ public class AssetNote {
      * @return userName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_USER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserName() {
         return userName;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_USER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserName(@jakarta.annotation.Nonnull String userName) {
         this.userName = userName;
@@ -141,13 +140,13 @@ public class AssetNote {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -191,10 +190,7 @@ public class AssetNote {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -233,6 +229,7 @@ public class AssetNote {
         if (getText() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stext%s=%s",
                             prefix,
                             suffix,
@@ -243,6 +240,7 @@ public class AssetNote {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -253,6 +251,7 @@ public class AssetNote {
         if (getUserName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserName%s=%s",
                             prefix,
                             suffix,
@@ -263,6 +262,7 @@ public class AssetNote {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

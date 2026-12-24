@@ -5,7 +5,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**activateAssetForVaultAccount**](VaultsApi.md#activateAssetForVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/activate | Activate a wallet in a vault account |
-| [**activateUsdcGatewayWalletBeta**](VaultsApi.md#activateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet |
+| [**activateUsdcGatewayWallet**](VaultsApi.md#activateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/activate | Activate a USDC Gateway wallet |
 | [**attachOrDetachTagsFromVaultAccounts**](VaultsApi.md#attachOrDetachTagsFromVaultAccounts) | **POST** /vault/accounts/attached_tags | Attach or detach tags from vault accounts |
 | [**createLegacyAddress**](VaultsApi.md#createLegacyAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/create_legacy | Convert a segwit address to legacy format |
 | [**createMultipleAccounts**](VaultsApi.md#createMultipleAccounts) | **POST** /vault/accounts/bulk | Bulk creation of new vault accounts |
@@ -14,8 +14,8 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**createVaultAccount**](VaultsApi.md#createVaultAccount) | **POST** /vault/accounts | Create a new vault account |
 | [**createVaultAccountAsset**](VaultsApi.md#createVaultAccountAsset) | **POST** /vault/accounts/{vaultAccountId}/{assetId} | Create a new vault wallet |
 | [**createVaultAccountAssetAddress**](VaultsApi.md#createVaultAccountAssetAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Create new asset deposit address |
-| [**deactivateUsdcGatewayWalletBeta**](VaultsApi.md#deactivateUsdcGatewayWalletBeta) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet |
-| [**disableUsdcGatewayDepositAutomationScheduleBeta**](VaultsApi.md#disableUsdcGatewayDepositAutomationScheduleBeta) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation&#39;s schedule |
+| [**deactivateUsdcGatewayWallet**](VaultsApi.md#deactivateUsdcGatewayWallet) | **POST** /vault/accounts/{vaultAccountId}/usdc_gateway/deactivate | Deactivate a USDC Gateway wallet |
+| [**disableUsdcGatewayDepositAutomationSchedule**](VaultsApi.md#disableUsdcGatewayDepositAutomationSchedule) | **DELETE** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Stop a USDC Gateway deposit automation&#39;s schedule |
 | [**getAssetWallets**](VaultsApi.md#getAssetWallets) | **GET** /vault/asset_wallets | Get vault wallets (Paginated) |
 | [**getCreateMultipleDepositAddressesJobStatus**](VaultsApi.md#getCreateMultipleDepositAddressesJobStatus) | **GET** /vault/accounts/addresses/bulk/{jobId} | Get the job status of the bulk deposit address creation |
 | [**getCreateMultipleVaultAccountsJobStatus**](VaultsApi.md#getCreateMultipleVaultAccountsJobStatus) | **GET** /vault/accounts/bulk/{jobId} | Get job status of bulk creation of new vault accounts |
@@ -27,8 +27,8 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**getPublicKeyInfo**](VaultsApi.md#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path |
 | [**getPublicKeyInfoForAddress**](VaultsApi.md#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset&#39;s public key |
 | [**getUnspentInputs**](VaultsApi.md#getUnspentInputs) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/unspent_inputs | Get UTXO unspent inputs information |
-| [**getUsdcGatewayDepositAutomationBeta**](VaultsApi.md#getUsdcGatewayDepositAutomationBeta) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account |
-| [**getUsdcGatewayWalletInfoBeta**](VaultsApi.md#getUsdcGatewayWalletInfoBeta) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info |
+| [**getUsdcGatewayDepositAutomation**](VaultsApi.md#getUsdcGatewayDepositAutomation) | **GET** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Read the USDC Gateway deposit automations for a vault account |
+| [**getUsdcGatewayWalletInfo**](VaultsApi.md#getUsdcGatewayWalletInfo) | **GET** /vault/accounts/{vaultAccountId}/usdc_gateway | Get USDC Gateway wallet info |
 | [**getVaultAccount**](VaultsApi.md#getVaultAccount) | **GET** /vault/accounts/{vaultAccountId} | Get a vault account by ID |
 | [**getVaultAccountAsset**](VaultsApi.md#getVaultAccountAsset) | **GET** /vault/accounts/{vaultAccountId}/{assetId} | Get the asset balance for a vault account |
 | [**getVaultAccountAssetAddresses**](VaultsApi.md#getVaultAccountAssetAddresses) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/addresses | Get asset addresses |
@@ -40,13 +40,13 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**lookupVaultByAddress**](VaultsApi.md#lookupVaultByAddress) | **GET** /vault/lookup_by_address | Look up a vault account by blockchain address |
 | [**registerTempoOmnibusWallet**](VaultsApi.md#registerTempoOmnibusWallet) | **POST** /vault/accounts/{vaultAccountId}/omnibus/TEMPO/{assetId}/register | Register a Tempo omnibus wallet |
 | [**setCustomerRefIdForAddress**](VaultsApi.md#setCustomerRefIdForAddress) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId}/set_customer_ref_id | Assign AML customer reference ID |
-| [**setUsdcGatewayDepositAutomationBeta**](VaultsApi.md#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account |
+| [**setUsdcGatewayDepositAutomation**](VaultsApi.md#setUsdcGatewayDepositAutomation) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account |
 | [**setVaultAccountAutoFuel**](VaultsApi.md#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off |
 | [**setVaultAccountCustomerRefId**](VaultsApi.md#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account |
 | [**triggerOmnibusSweep**](VaultsApi.md#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses |
 | [**unhideVaultAccount**](VaultsApi.md#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console |
 | [**updateOmnibusAddressDescription**](VaultsApi.md#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description |
-| [**updateUsdcGatewayDepositAutomationBeta**](VaultsApi.md#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation |
+| [**updateUsdcGatewayDepositAutomation**](VaultsApi.md#updateUsdcGatewayDepositAutomation) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation |
 | [**updateVaultAccount**](VaultsApi.md#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account |
 | [**updateVaultAccountAssetAddress**](VaultsApi.md#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description |
 | [**updateVaultAccountAssetBalance**](VaultsApi.md#updateVaultAccountAssetBalance) | **POST** /vault/accounts/{vaultAccountId}/{assetId}/balance | Refresh asset balance data |
@@ -55,7 +55,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## activateAssetForVaultAccount
 
-> CompletableFuture<ApiResponse<CreateVaultAssetResponse>> activateAssetForVaultAccount activateAssetForVaultAccount(vaultAccountId, assetId, idempotencyKey, blockchainWalletType)
+> CompletableFuture<ApiResponse<CreateVaultAssetResponse>> activateAssetForVaultAccount(vaultAccountId, assetId, idempotencyKey, blockchainWalletType)
 
 Activate a wallet in a vault account
 
@@ -136,9 +136,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## activateUsdcGatewayWalletBeta
+## activateUsdcGatewayWallet
 
-> CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> activateUsdcGatewayWalletBeta activateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> activateUsdcGatewayWallet(vaultAccountId, idempotencyKey)
 
 Activate a USDC Gateway wallet
 
@@ -170,13 +170,13 @@ public class Example {
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         try {
-            CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response = fireblocks.vaults().activateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey);
+            CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response = fireblocks.vaults().activateUsdcGatewayWallet(vaultAccountId, idempotencyKey);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#activateUsdcGatewayWalletBeta");
+            System.err.println("Exception when calling VaultsApi#activateUsdcGatewayWallet");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -217,7 +217,7 @@ No authorization required
 
 ## attachOrDetachTagsFromVaultAccounts
 
-> CompletableFuture<ApiResponse<VaultAccountsTagAttachmentOperationsResponse>> attachOrDetachTagsFromVaultAccounts attachOrDetachTagsFromVaultAccounts(vaultAccountsTagAttachmentOperationsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultAccountsTagAttachmentOperationsResponse>> attachOrDetachTagsFromVaultAccounts(vaultAccountsTagAttachmentOperationsRequest, idempotencyKey)
 
 Attach or detach tags from vault accounts
 
@@ -297,7 +297,7 @@ No authorization required
 
 ## createLegacyAddress
 
-> CompletableFuture<ApiResponse<CreateAddressResponse>> createLegacyAddress createLegacyAddress(vaultAccountId, assetId, addressId, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateAddressResponse>> createLegacyAddress(vaultAccountId, assetId, addressId, idempotencyKey)
 
 Convert a segwit address to legacy format
 
@@ -380,7 +380,7 @@ No authorization required
 
 ## createMultipleAccounts
 
-> CompletableFuture<ApiResponse<JobCreated>> createMultipleAccounts createMultipleAccounts(createMultipleAccountsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<JobCreated>> createMultipleAccounts(createMultipleAccountsRequest, idempotencyKey)
 
 Bulk creation of new vault accounts
 
@@ -459,7 +459,7 @@ No authorization required
 
 ## createMultipleDepositAddresses
 
-> CompletableFuture<ApiResponse<JobCreated>> createMultipleDepositAddresses createMultipleDepositAddresses(createMultipleDepositAddressesRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<JobCreated>> createMultipleDepositAddresses(createMultipleDepositAddressesRequest, idempotencyKey)
 
 Bulk creation of new deposit addresses
 
@@ -538,7 +538,7 @@ No authorization required
 
 ## createOmnibusAddresses
 
-> CompletableFuture<ApiResponse<CreateOmnibusAddressesResponse>> createOmnibusAddresses createOmnibusAddresses(createOmnibusAddressesRequest, vaultAccountId, protocol, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateOmnibusAddressesResponse>> createOmnibusAddresses(createOmnibusAddressesRequest, vaultAccountId, protocol, assetId, idempotencyKey)
 
 Create omnibus deposit addresses
 
@@ -623,7 +623,7 @@ No authorization required
 
 ## createVaultAccount
 
-> CompletableFuture<ApiResponse<VaultAccount>> createVaultAccount createVaultAccount(createVaultAccountRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultAccount>> createVaultAccount(createVaultAccountRequest, idempotencyKey)
 
 Create a new vault account
 
@@ -697,12 +697,16 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A Vault Account object |  * X-Request-ID -  <br>  |
+| **400** | - Invalid request parameters (including invalid &#x60;tagIds&#x60;). - The customer reference ID includes characters that are not allowed. - A vault account with the same name already exists. - The vault account type is not supported by the workspace. - &#x60;autoAssign&#x60; is true but there are no available keys to assign. - The number of tags exceeds the maximum allowed per vault account.  |  * X-Request-ID -  <br>  |
+| **403** | - &#x60;tagIds&#x60; was sent but creating vault accounts with tags is not enabled for the workspace. - Creating a vault account with protected tags is not allowed for this workspace.  |  * X-Request-ID -  <br>  |
+| **404** | - One or more of the requested tags were not found.  |  * X-Request-ID -  <br>  |
+| **409** | - One or more of the requested tags has a pending approval request.  |  * X-Request-ID -  <br>  |
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
 ## createVaultAccountAsset
 
-> CompletableFuture<ApiResponse<CreateVaultAssetResponse>> createVaultAccountAsset createVaultAccountAsset(vaultAccountId, assetId, createAssetsRequest, idempotencyKey, blockchainWalletType)
+> CompletableFuture<ApiResponse<CreateVaultAssetResponse>> createVaultAccountAsset(vaultAccountId, assetId, createAssetsRequest, idempotencyKey, blockchainWalletType)
 
 Create a new vault wallet
 
@@ -787,7 +791,7 @@ No authorization required
 
 ## createVaultAccountAssetAddress
 
-> CompletableFuture<ApiResponse<CreateAddressResponse>> createVaultAccountAssetAddress createVaultAccountAssetAddress(vaultAccountId, assetId, createAddressRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateAddressResponse>> createVaultAccountAssetAddress(vaultAccountId, assetId, createAddressRequest, idempotencyKey)
 
 Create new asset deposit address
 
@@ -868,9 +872,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## deactivateUsdcGatewayWalletBeta
+## deactivateUsdcGatewayWallet
 
-> CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> deactivateUsdcGatewayWalletBeta deactivateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> deactivateUsdcGatewayWallet(vaultAccountId, idempotencyKey)
 
 Deactivate a USDC Gateway wallet
 
@@ -902,13 +906,13 @@ public class Example {
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         try {
-            CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response = fireblocks.vaults().deactivateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey);
+            CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response = fireblocks.vaults().deactivateUsdcGatewayWallet(vaultAccountId, idempotencyKey);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#deactivateUsdcGatewayWalletBeta");
+            System.err.println("Exception when calling VaultsApi#deactivateUsdcGatewayWallet");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -947,9 +951,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## disableUsdcGatewayDepositAutomationScheduleBeta
+## disableUsdcGatewayDepositAutomationSchedule
 
-> CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationScheduleBeta disableUsdcGatewayDepositAutomationScheduleBeta(vaultAccountId, automationId)
+> CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationSchedule(vaultAccountId, automationId)
 
 Stop a USDC Gateway deposit automation&#39;s schedule
 
@@ -981,12 +985,12 @@ public class Example {
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         UUID automationId = UUID.randomUUID(); // UUID | The ID of the deposit automation, returned when it was created or read
         try {
-            CompletableFuture<ApiResponse<Void>> response = fireblocks.vaults().disableUsdcGatewayDepositAutomationScheduleBeta(vaultAccountId, automationId);
+            CompletableFuture<ApiResponse<Void>> response = fireblocks.vaults().disableUsdcGatewayDepositAutomationSchedule(vaultAccountId, automationId);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#disableUsdcGatewayDepositAutomationScheduleBeta");
+            System.err.println("Exception when calling VaultsApi#disableUsdcGatewayDepositAutomationSchedule");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -1027,7 +1031,7 @@ No authorization required
 
 ## getAssetWallets
 
-> CompletableFuture<ApiResponse<PaginatedAssetWalletResponse>> getAssetWallets getAssetWallets(totalAmountLargerThan, assetId, orderBy, before, after, limit)
+> CompletableFuture<ApiResponse<PaginatedAssetWalletResponse>> getAssetWallets(totalAmountLargerThan, assetId, orderBy, before, after, limit)
 
 Get vault wallets (Paginated)
 
@@ -1113,7 +1117,7 @@ No authorization required
 
 ## getCreateMultipleDepositAddressesJobStatus
 
-> CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>> getCreateMultipleDepositAddressesJobStatus getCreateMultipleDepositAddressesJobStatus(jobId)
+> CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>> getCreateMultipleDepositAddressesJobStatus(jobId)
 
 Get the job status of the bulk deposit address creation
 
@@ -1190,7 +1194,7 @@ No authorization required
 
 ## getCreateMultipleVaultAccountsJobStatus
 
-> CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>> getCreateMultipleVaultAccountsJobStatus getCreateMultipleVaultAccountsJobStatus(jobId)
+> CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>> getCreateMultipleVaultAccountsJobStatus(jobId)
 
 Get job status of bulk creation of new vault accounts
 
@@ -1267,7 +1271,7 @@ No authorization required
 
 ## getMaxBipIndexUsed
 
-> CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> getMaxBipIndexUsed getMaxBipIndexUsed(vaultAccountId, assetId)
+> CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> getMaxBipIndexUsed(vaultAccountId, assetId)
 
 Get maximum BIP44 index used
 
@@ -1346,7 +1350,7 @@ No authorization required
 
 ## getMaxSpendableAmount
 
-> CompletableFuture<ApiResponse<GetMaxSpendableAmountResponse>> getMaxSpendableAmount getMaxSpendableAmount(vaultAccountId, assetId, manualSignging, includeAllLabels, includeAnyLabels, excludeAnyLabels, address, minAmount, maxAmount)
+> CompletableFuture<ApiResponse<GetMaxSpendableAmountResponse>> getMaxSpendableAmount(vaultAccountId, assetId, manualSignging, includeAllLabels, includeAnyLabels, excludeAnyLabels, address, minAmount, maxAmount)
 
 Get max spendable amount in a transaction
 
@@ -1439,7 +1443,7 @@ No authorization required
 
 ## getOmnibusAddresses
 
-> CompletableFuture<ApiResponse<ListOmnibusAddressesResponse>> getOmnibusAddresses getOmnibusAddresses(vaultAccountId, protocol, assetId, fromIndex, search, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ListOmnibusAddressesResponse>> getOmnibusAddresses(vaultAccountId, protocol, assetId, fromIndex, search, pageCursor, pageSize)
 
 List omnibus deposit addresses
 
@@ -1528,7 +1532,7 @@ No authorization required
 
 ## getOmnibusBalances
 
-> CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances getOmnibusBalances(vaultAccountId, assetId, search, excludeZeroBalances, sortBy, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances(vaultAccountId, assetId, search, excludeZeroBalances, sortBy, pageCursor, pageSize)
 
 List omnibus deposit address balances
 
@@ -1617,7 +1621,7 @@ No authorization required
 
 ## getPagedVaultAccounts
 
-> CompletableFuture<ApiResponse<VaultAccountsPagedResponse>> getPagedVaultAccounts getPagedVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId, orderBy, before, after, limit, tagIds, includeTagIds, excludeTagIds)
+> CompletableFuture<ApiResponse<VaultAccountsPagedResponse>> getPagedVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId, orderBy, before, after, limit, tagIds, includeTagIds, excludeTagIds)
 
 Get vault accounts (Paginated)
 
@@ -1713,7 +1717,7 @@ No authorization required
 
 ## getPublicKeyInfo
 
-> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfo getPublicKeyInfo(derivationPath, algorithm, compressed)
+> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfo(derivationPath, algorithm, compressed)
 
 Get the public key for a derivation path
 
@@ -1794,7 +1798,7 @@ No authorization required
 
 ## getPublicKeyInfoForAddress
 
-> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddress getPublicKeyInfoForAddress(vaultAccountId, assetId, change, addressIndex, compressed)
+> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddress(vaultAccountId, assetId, change, addressIndex, compressed)
 
 Get an asset&#39;s public key
 
@@ -1879,7 +1883,7 @@ No authorization required
 
 ## getUnspentInputs
 
-> CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> getUnspentInputs getUnspentInputs(vaultAccountId, assetId)
+> CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> getUnspentInputs(vaultAccountId, assetId)
 
 Get UTXO unspent inputs information
 
@@ -1956,9 +1960,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## getUsdcGatewayDepositAutomationBeta
+## getUsdcGatewayDepositAutomation
 
-> CompletableFuture<ApiResponse<GetAutomationSettingsResponse>> getUsdcGatewayDepositAutomationBeta getUsdcGatewayDepositAutomationBeta(vaultAccountId)
+> CompletableFuture<ApiResponse<GetAutomationSettingsResponse>> getUsdcGatewayDepositAutomation(vaultAccountId)
 
 Read the USDC Gateway deposit automations for a vault account
 
@@ -1989,13 +1993,13 @@ public class Example {
 
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         try {
-            CompletableFuture<ApiResponse<GetAutomationSettingsResponse>> response = fireblocks.vaults().getUsdcGatewayDepositAutomationBeta(vaultAccountId);
+            CompletableFuture<ApiResponse<GetAutomationSettingsResponse>> response = fireblocks.vaults().getUsdcGatewayDepositAutomation(vaultAccountId);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#getUsdcGatewayDepositAutomationBeta");
+            System.err.println("Exception when calling VaultsApi#getUsdcGatewayDepositAutomation");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -2033,9 +2037,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## getUsdcGatewayWalletInfoBeta
+## getUsdcGatewayWalletInfo
 
-> CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> getUsdcGatewayWalletInfoBeta getUsdcGatewayWalletInfoBeta(vaultAccountId)
+> CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> getUsdcGatewayWalletInfo(vaultAccountId)
 
 Get USDC Gateway wallet info
 
@@ -2066,13 +2070,13 @@ public class Example {
 
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         try {
-            CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> response = fireblocks.vaults().getUsdcGatewayWalletInfoBeta(vaultAccountId);
+            CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> response = fireblocks.vaults().getUsdcGatewayWalletInfo(vaultAccountId);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#getUsdcGatewayWalletInfoBeta");
+            System.err.println("Exception when calling VaultsApi#getUsdcGatewayWalletInfo");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -2112,7 +2116,7 @@ No authorization required
 
 ## getVaultAccount
 
-> CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount getVaultAccount(vaultAccountId)
+> CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount(vaultAccountId)
 
 Get a vault account by ID
 
@@ -2189,7 +2193,7 @@ No authorization required
 
 ## getVaultAccountAsset
 
-> CompletableFuture<ApiResponse<VaultAsset>> getVaultAccountAsset getVaultAccountAsset(vaultAccountId, assetId)
+> CompletableFuture<ApiResponse<VaultAsset>> getVaultAccountAsset(vaultAccountId, assetId)
 
 Get the asset balance for a vault account
 
@@ -2268,7 +2272,7 @@ No authorization required
 
 ## getVaultAccountAssetAddresses
 
-> CompletableFuture<ApiResponse<List<VaultWalletAddress>>> getVaultAccountAssetAddresses getVaultAccountAssetAddresses(vaultAccountId, assetId)
+> CompletableFuture<ApiResponse<List<VaultWalletAddress>>> getVaultAccountAssetAddresses(vaultAccountId, assetId)
 
 Get asset addresses
 
@@ -2347,7 +2351,7 @@ No authorization required
 
 ## getVaultAccountAssetAddressesPaginated
 
-> CompletableFuture<ApiResponse<PaginatedAddressResponse>> getVaultAccountAssetAddressesPaginated getVaultAccountAssetAddressesPaginated(vaultAccountId, assetId, limit, before, after)
+> CompletableFuture<ApiResponse<PaginatedAddressResponse>> getVaultAccountAssetAddressesPaginated(vaultAccountId, assetId, limit, before, after)
 
 Get addresses (Paginated)
 
@@ -2432,7 +2436,7 @@ No authorization required
 
 ## getVaultAccounts
 
-> CompletableFuture<ApiResponse<List<VaultAccount>>> getVaultAccounts getVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId)
+> CompletableFuture<ApiResponse<List<VaultAccount>>> getVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId)
 
 Get vault accounts
 
@@ -2515,7 +2519,7 @@ No authorization required
 
 ## getVaultAssets
 
-> CompletableFuture<ApiResponse<List<VaultAsset>>> getVaultAssets getVaultAssets(accountNamePrefix, accountNameSuffix)
+> CompletableFuture<ApiResponse<List<VaultAsset>>> getVaultAssets(accountNamePrefix, accountNameSuffix)
 
 Get asset balance for chosen assets
 
@@ -2594,7 +2598,7 @@ No authorization required
 
 ## getVaultBalanceByAsset
 
-> CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset getVaultBalanceByAsset(assetId)
+> CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset(assetId)
 
 Get vault balance by an asset
 
@@ -2671,7 +2675,7 @@ No authorization required
 
 ## hideVaultAccount
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> hideVaultAccount hideVaultAccount(vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> hideVaultAccount(vaultAccountId, idempotencyKey)
 
 Hide a vault account in the console
 
@@ -2750,7 +2754,7 @@ No authorization required
 
 ## lookupVaultByAddress
 
-> CompletableFuture<ApiResponse<AddressReverseLookupResponse>> lookupVaultByAddress lookupVaultByAddress(address)
+> CompletableFuture<ApiResponse<AddressReverseLookupResponse>> lookupVaultByAddress(address)
 
 Look up a vault account by blockchain address
 
@@ -2830,7 +2834,7 @@ No authorization required
 
 ## registerTempoOmnibusWallet
 
-> CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> registerTempoOmnibusWallet registerTempoOmnibusWallet(vaultAccountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> registerTempoOmnibusWallet(vaultAccountId, assetId, idempotencyKey)
 
 Register a Tempo omnibus wallet
 
@@ -2912,7 +2916,7 @@ No authorization required
 
 ## setCustomerRefIdForAddress
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> setCustomerRefIdForAddress setCustomerRefIdForAddress(setCustomerRefIdForAddressRequest, vaultAccountId, assetId, addressId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> setCustomerRefIdForAddress(setCustomerRefIdForAddressRequest, vaultAccountId, assetId, addressId, idempotencyKey)
 
 Assign AML customer reference ID
 
@@ -2995,9 +2999,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## setUsdcGatewayDepositAutomationBeta
+## setUsdcGatewayDepositAutomation
 
-> CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>> setUsdcGatewayDepositAutomationBeta setUsdcGatewayDepositAutomationBeta(automationSettingsRequest, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>> setUsdcGatewayDepositAutomation(automationSettingsRequest, vaultAccountId, idempotencyKey)
 
 Set up a USDC Gateway deposit automation for a vault account
 
@@ -3030,13 +3034,13 @@ public class Example {
         String vaultAccountId = "vaultAccountId_example"; // String | The ID of the vault account
         String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         try {
-            CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>> response = fireblocks.vaults().setUsdcGatewayDepositAutomationBeta(automationSettingsRequest, vaultAccountId, idempotencyKey);
+            CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>> response = fireblocks.vaults().setUsdcGatewayDepositAutomation(automationSettingsRequest, vaultAccountId, idempotencyKey);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#setUsdcGatewayDepositAutomationBeta");
+            System.err.println("Exception when calling VaultsApi#setUsdcGatewayDepositAutomation");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -3078,7 +3082,7 @@ No authorization required
 
 ## setVaultAccountAutoFuel
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountAutoFuel setVaultAccountAutoFuel(setAutoFuelRequest, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountAutoFuel(setAutoFuelRequest, vaultAccountId, idempotencyKey)
 
 Set auto fueling to on or off
 
@@ -3159,7 +3163,7 @@ No authorization required
 
 ## setVaultAccountCustomerRefId
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountCustomerRefId setVaultAccountCustomerRefId(setCustomerRefIdRequest, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountCustomerRefId(setCustomerRefIdRequest, vaultAccountId, idempotencyKey)
 
 Set an AML/KYT ID for a vault account
 
@@ -3240,7 +3244,7 @@ No authorization required
 
 ## triggerOmnibusSweep
 
-> CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep triggerOmnibusSweep(triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep(triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey)
 
 Sweep omnibus deposit addresses
 
@@ -3323,7 +3327,7 @@ No authorization required
 
 ## unhideVaultAccount
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount unhideVaultAccount(vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount(vaultAccountId, idempotencyKey)
 
 Unhide a vault account in the console
 
@@ -3402,7 +3406,7 @@ No authorization required
 
 ## updateOmnibusAddressDescription
 
-> CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, vaultAccountId, protocol, assetId, addressIndex)
+> CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, vaultAccountId, protocol, assetId, addressIndex)
 
 Update an omnibus deposit address description
 
@@ -3485,9 +3489,9 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
-## updateUsdcGatewayDepositAutomationBeta
+## updateUsdcGatewayDepositAutomation
 
-> CompletableFuture<ApiResponse<AutomationSettingsResponse>> updateUsdcGatewayDepositAutomationBeta updateUsdcGatewayDepositAutomationBeta(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey)
+> CompletableFuture<ApiResponse<AutomationSettingsResponse>> updateUsdcGatewayDepositAutomation(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey)
 
 Change a USDC Gateway deposit automation
 
@@ -3521,13 +3525,13 @@ public class Example {
         UUID automationId = UUID.randomUUID(); // UUID | The ID of the deposit automation, returned when it was created or read
         String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         try {
-            CompletableFuture<ApiResponse<AutomationSettingsResponse>> response = fireblocks.vaults().updateUsdcGatewayDepositAutomationBeta(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey);
+            CompletableFuture<ApiResponse<AutomationSettingsResponse>> response = fireblocks.vaults().updateUsdcGatewayDepositAutomation(updateAutomationSettingsRequest, vaultAccountId, automationId, idempotencyKey);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
         } catch (InterruptedException | ExecutionException e) {
             ApiException apiException = (ApiException)e.getCause();
-            System.err.println("Exception when calling VaultsApi#updateUsdcGatewayDepositAutomationBeta");
+            System.err.println("Exception when calling VaultsApi#updateUsdcGatewayDepositAutomation");
             System.err.println("Status code: " + apiException.getCode());
             System.err.println("Response headers: " + apiException.getResponseHeaders());
             System.err.println("Reason: " + apiException.getResponseBody());
@@ -3570,7 +3574,7 @@ No authorization required
 
 ## updateVaultAccount
 
-> CompletableFuture<ApiResponse<RenameVaultAccountResponse>> updateVaultAccount updateVaultAccount(updateVaultAccountRequest, vaultAccountId, idempotencyKey)
+> CompletableFuture<ApiResponse<RenameVaultAccountResponse>> updateVaultAccount(updateVaultAccountRequest, vaultAccountId, idempotencyKey)
 
 Rename a vault account
 
@@ -3651,7 +3655,7 @@ No authorization required
 
 ## updateVaultAccountAssetAddress
 
-> CompletableFuture<ApiResponse<VaultActionStatus>> updateVaultAccountAssetAddress updateVaultAccountAssetAddress(vaultAccountId, assetId, addressId, updateVaultAccountAssetAddressRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultActionStatus>> updateVaultAccountAssetAddress(vaultAccountId, assetId, addressId, updateVaultAccountAssetAddressRequest, idempotencyKey)
 
 Update address description
 
@@ -3736,7 +3740,7 @@ No authorization required
 
 ## updateVaultAccountAssetBalance
 
-> CompletableFuture<ApiResponse<VaultAsset>> updateVaultAccountAssetBalance updateVaultAccountAssetBalance(vaultAccountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<VaultAsset>> updateVaultAccountAssetBalance(vaultAccountId, assetId, idempotencyKey)
 
 Refresh asset balance data
 

@@ -45,7 +45,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAssetResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -135,17 +135,16 @@ public class EmbeddedWalletAssetResponse {
 
     @JsonCreator
     public EmbeddedWalletAssetResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true) String symbol,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true) BigDecimal decimals,
-            @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = true)
-                    String networkProtocol,
-            @JsonProperty(value = JSON_PROPERTY_TESTNET, required = true) Boolean testnet,
-            @JsonProperty(value = JSON_PROPERTY_HAS_FEE, required = true) Boolean hasFee,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = true) String baseAsset,
-            @JsonProperty(value = JSON_PROPERTY_COIN_TYPE, required = true) BigDecimal coinType,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN, required = true) String blockchain) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_SYMBOL) String symbol,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DECIMALS) BigDecimal decimals,
+            @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL) String networkProtocol,
+            @JsonProperty(JSON_PROPERTY_TESTNET) Boolean testnet,
+            @JsonProperty(JSON_PROPERTY_HAS_FEE) Boolean hasFee,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET) String baseAsset,
+            @JsonProperty(JSON_PROPERTY_COIN_TYPE) BigDecimal coinType,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN) String blockchain) {
         this.id = id;
         this.symbol = symbol;
         this.name = name;
@@ -169,13 +168,13 @@ public class EmbeddedWalletAssetResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -192,13 +191,13 @@ public class EmbeddedWalletAssetResponse {
      * @return symbol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSymbol(@jakarta.annotation.Nonnull String symbol) {
         this.symbol = symbol;
@@ -215,13 +214,13 @@ public class EmbeddedWalletAssetResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -238,13 +237,13 @@ public class EmbeddedWalletAssetResponse {
      * @return decimals
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDecimals(@jakarta.annotation.Nonnull BigDecimal decimals) {
         this.decimals = decimals;
@@ -262,13 +261,13 @@ public class EmbeddedWalletAssetResponse {
      * @return networkProtocol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNetworkProtocol(@jakarta.annotation.Nonnull String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -285,13 +284,13 @@ public class EmbeddedWalletAssetResponse {
      * @return testnet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TESTNET)
+    @JsonProperty(value = JSON_PROPERTY_TESTNET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getTestnet() {
         return testnet;
     }
 
-    @JsonProperty(JSON_PROPERTY_TESTNET)
+    @JsonProperty(value = JSON_PROPERTY_TESTNET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTestnet(@jakarta.annotation.Nonnull Boolean testnet) {
         this.testnet = testnet;
@@ -308,13 +307,13 @@ public class EmbeddedWalletAssetResponse {
      * @return hasFee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HAS_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getHasFee() {
         return hasFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHasFee(@jakarta.annotation.Nonnull Boolean hasFee) {
         this.hasFee = hasFee;
@@ -331,13 +330,13 @@ public class EmbeddedWalletAssetResponse {
      * @return baseAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAsset(@jakarta.annotation.Nonnull String baseAsset) {
         this.baseAsset = baseAsset;
@@ -354,13 +353,13 @@ public class EmbeddedWalletAssetResponse {
      * @return ethNetwork
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ETH_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_ETH_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEthNetwork() {
         return ethNetwork;
     }
 
-    @JsonProperty(JSON_PROPERTY_ETH_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_ETH_NETWORK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEthNetwork(@jakarta.annotation.Nullable String ethNetwork) {
         this.ethNetwork = ethNetwork;
@@ -378,13 +377,13 @@ public class EmbeddedWalletAssetResponse {
      * @return ethContractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ETH_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ETH_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEthContractAddress() {
         return ethContractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ETH_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ETH_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEthContractAddress(@jakarta.annotation.Nullable String ethContractAddress) {
         this.ethContractAddress = ethContractAddress;
@@ -403,13 +402,13 @@ public class EmbeddedWalletAssetResponse {
      * @return issuerAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIssuerAddress() {
         return issuerAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIssuerAddress(@jakarta.annotation.Nullable String issuerAddress) {
         this.issuerAddress = issuerAddress;
@@ -427,13 +426,13 @@ public class EmbeddedWalletAssetResponse {
      * @return blockchainSymbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockchainSymbol() {
         return blockchainSymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockchainSymbol(@jakarta.annotation.Nullable String blockchainSymbol) {
         this.blockchainSymbol = blockchainSymbol;
@@ -450,13 +449,13 @@ public class EmbeddedWalletAssetResponse {
      * @return deprecated
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getDeprecated() {
         return deprecated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDeprecated(@jakarta.annotation.Nullable Boolean deprecated) {
         this.deprecated = deprecated;
@@ -473,13 +472,13 @@ public class EmbeddedWalletAssetResponse {
      * @return coinType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COIN_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COIN_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCoinType() {
         return coinType;
     }
 
-    @JsonProperty(JSON_PROPERTY_COIN_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_COIN_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCoinType(@jakarta.annotation.Nonnull BigDecimal coinType) {
         this.coinType = coinType;
@@ -496,13 +495,13 @@ public class EmbeddedWalletAssetResponse {
      * @return blockchain
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockchain() {
         return blockchain;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchain(@jakarta.annotation.Nonnull String blockchain) {
         this.blockchain = blockchain;
@@ -520,13 +519,13 @@ public class EmbeddedWalletAssetResponse {
      * @return blockchainDisplayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockchainDisplayName() {
         return blockchainDisplayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockchainDisplayName(
             @jakarta.annotation.Nullable String blockchainDisplayName) {
@@ -545,13 +544,13 @@ public class EmbeddedWalletAssetResponse {
      * @return algorithm
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AlgorithmEnum getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAlgorithm(@jakarta.annotation.Nullable AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
@@ -646,10 +645,7 @@ public class EmbeddedWalletAssetResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -688,14 +684,18 @@ public class EmbeddedWalletAssetResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `symbol` to the URL query string
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -706,6 +706,7 @@ public class EmbeddedWalletAssetResponse {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -716,6 +717,7 @@ public class EmbeddedWalletAssetResponse {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,
@@ -726,6 +728,7 @@ public class EmbeddedWalletAssetResponse {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -736,6 +739,7 @@ public class EmbeddedWalletAssetResponse {
         if (getTestnet() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stestnet%s=%s",
                             prefix,
                             suffix,
@@ -746,6 +750,7 @@ public class EmbeddedWalletAssetResponse {
         if (getHasFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasFee%s=%s",
                             prefix,
                             suffix,
@@ -756,6 +761,7 @@ public class EmbeddedWalletAssetResponse {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -766,6 +772,7 @@ public class EmbeddedWalletAssetResponse {
         if (getEthNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sethNetwork%s=%s",
                             prefix,
                             suffix,
@@ -776,6 +783,7 @@ public class EmbeddedWalletAssetResponse {
         if (getEthContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sethContractAddress%s=%s",
                             prefix,
                             suffix,
@@ -786,6 +794,7 @@ public class EmbeddedWalletAssetResponse {
         if (getIssuerAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerAddress%s=%s",
                             prefix,
                             suffix,
@@ -796,6 +805,7 @@ public class EmbeddedWalletAssetResponse {
         if (getBlockchainSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainSymbol%s=%s",
                             prefix,
                             suffix,
@@ -806,6 +816,7 @@ public class EmbeddedWalletAssetResponse {
         if (getDeprecated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeprecated%s=%s",
                             prefix,
                             suffix,
@@ -816,6 +827,7 @@ public class EmbeddedWalletAssetResponse {
         if (getCoinType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scoinType%s=%s",
                             prefix,
                             suffix,
@@ -826,6 +838,7 @@ public class EmbeddedWalletAssetResponse {
         if (getBlockchain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchain%s=%s",
                             prefix,
                             suffix,
@@ -836,6 +849,7 @@ public class EmbeddedWalletAssetResponse {
         if (getBlockchainDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainDisplayName%s=%s",
                             prefix,
                             suffix,
@@ -847,6 +861,7 @@ public class EmbeddedWalletAssetResponse {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,

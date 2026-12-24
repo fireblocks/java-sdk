@@ -38,7 +38,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LegalEntityRegistration {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -71,14 +71,14 @@ public class LegalEntityRegistration {
 
     @JsonCreator
     public LegalEntityRegistration(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_LEI, required = true) String lei,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) LeiStatus status,
-            @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true) Boolean isDefault,
-            @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_LEI) String lei,
+            @JsonProperty(JSON_PROPERTY_STATUS) LeiStatus status,
+            @JsonProperty(JSON_PROPERTY_IS_DEFAULT) Boolean isDefault,
+            @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
                     List<TravelRuleProvider> travelRuleProviders,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) String updatedAt) {
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) String updatedAt) {
         this.id = id;
         this.lei = lei;
         this.status = status;
@@ -99,13 +99,13 @@ public class LegalEntityRegistration {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -122,13 +122,13 @@ public class LegalEntityRegistration {
      * @return lei
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLei() {
         return lei;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLei(@jakarta.annotation.Nonnull String lei) {
         this.lei = lei;
@@ -145,13 +145,13 @@ public class LegalEntityRegistration {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public LeiStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull LeiStatus status) {
         this.status = status;
@@ -168,13 +168,13 @@ public class LegalEntityRegistration {
      * @return isDefault
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsDefault() {
         return isDefault;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsDefault(@jakarta.annotation.Nonnull Boolean isDefault) {
         this.isDefault = isDefault;
@@ -201,13 +201,13 @@ public class LegalEntityRegistration {
      * @return travelRuleProviders
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TravelRuleProvider> getTravelRuleProviders() {
         return travelRuleProviders;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTravelRuleProviders(
             @jakarta.annotation.Nonnull List<TravelRuleProvider> travelRuleProviders) {
@@ -226,13 +226,13 @@ public class LegalEntityRegistration {
      * @return travelRuleContactEmail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleContactEmail() {
         return travelRuleContactEmail;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleContactEmail(
             @jakarta.annotation.Nullable String travelRuleContactEmail) {
@@ -250,13 +250,13 @@ public class LegalEntityRegistration {
      * @return gleifData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GLEIF_DATA)
+    @JsonProperty(value = JSON_PROPERTY_GLEIF_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public GleifData getGleifData() {
         return gleifData;
     }
 
-    @JsonProperty(JSON_PROPERTY_GLEIF_DATA)
+    @JsonProperty(value = JSON_PROPERTY_GLEIF_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGleifData(@jakarta.annotation.Nullable GleifData gleifData) {
         this.gleifData = gleifData;
@@ -273,13 +273,13 @@ public class LegalEntityRegistration {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -296,13 +296,13 @@ public class LegalEntityRegistration {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull String updatedAt) {
         this.updatedAt = updatedAt;
@@ -371,10 +371,7 @@ public class LegalEntityRegistration {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -413,14 +410,18 @@ public class LegalEntityRegistration {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `lei` to the URL query string
         if (getLei() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slei%s=%s",
                             prefix,
                             suffix,
@@ -431,6 +432,7 @@ public class LegalEntityRegistration {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -441,6 +443,7 @@ public class LegalEntityRegistration {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,
@@ -453,13 +456,18 @@ public class LegalEntityRegistration {
                 if (getTravelRuleProviders().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stravelRuleProviders%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getTravelRuleProviders().get(i)))));
@@ -471,6 +479,7 @@ public class LegalEntityRegistration {
         if (getTravelRuleContactEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleContactEmail%s=%s",
                             prefix,
                             suffix,
@@ -487,6 +496,7 @@ public class LegalEntityRegistration {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -497,6 +507,7 @@ public class LegalEntityRegistration {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

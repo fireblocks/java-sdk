@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.EmbeddedWallet;
 import com.fireblocks.sdk.model.EmbeddedWalletAccount;
@@ -34,11 +35,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for EmbeddedWalletsApi */
-@Ignore
+@Disabled
 public class EmbeddedWalletsApiTest {
 
     private final EmbeddedWalletsApi api = new EmbeddedWalletsApi();
@@ -48,77 +49,101 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Get the addresses of a specific asset, under a specific account, under a specific Non
      * Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addEmbeddedWalletAssetTest() {
+    public void addEmbeddedWalletAssetTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         String assetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAddressDetails>> response =
                 api.addEmbeddedWalletAsset(walletId, accountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Assign a wallet
      *
      * <p>Assign a specific Non Custodial Wallet to a user
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void assignEmbeddedWalletTest() {
+    public void assignEmbeddedWalletTest() throws ApiException {
         String walletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EmbeddedWallet>> response =
                 api.assignEmbeddedWallet(walletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Create a new wallet
      *
      * <p>Create new Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createEmbeddedWalletTest() {
+    public void createEmbeddedWalletTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EmbeddedWallet>> response =
                 api.createEmbeddedWallet(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Create a new account
      *
      * <p>Create a new account under a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createEmbeddedWalletAccountTest() {
+    public void createEmbeddedWalletAccountTest() throws ApiException {
         String walletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAccount>> response =
                 api.createEmbeddedWalletAccount(walletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get a wallet
      *
      * <p>Get a wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletTest() {
+    public void getEmbeddedWalletTest() throws ApiException {
         String walletId = null;
         CompletableFuture<ApiResponse<EmbeddedWallet>> response = api.getEmbeddedWallet(walletId);
+
+        // TODO: test validations
     }
 
     /**
      * Get a account
      *
      * <p>Get a specific account under a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletAccountTest() {
+    public void getEmbeddedWalletAccountTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAccount>> response =
                 api.getEmbeddedWalletAccount(walletId, accountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -126,9 +151,11 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Get the addresses of a specific asset, under a specific account, under a specific Non
      * Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletAddressesTest() {
+    public void getEmbeddedWalletAddressesTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         String assetId = null;
@@ -140,43 +167,55 @@ public class EmbeddedWalletsApiTest {
         CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAddressesResponse>> response =
                 api.getEmbeddedWalletAddresses(
                         walletId, accountId, assetId, pageCursor, pageSize, sort, order, enabled);
+
+        // TODO: test validations
     }
 
     /**
      * Retrieve asset
      *
      * <p>Get asset under a specific account, under a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletAssetTest() {
+    public void getEmbeddedWalletAssetTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAssetResponse>> response =
                 api.getEmbeddedWalletAsset(walletId, accountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
      * Retrieve asset balance
      *
      * <p>Get balance for specific asset, under a specific account
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletAssetBalanceTest() {
+    public void getEmbeddedWalletAssetBalanceTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> response =
                 api.getEmbeddedWalletAssetBalance(walletId, accountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
      * Retrieve assets
      *
      * <p>Retrieve assets for a specific account under a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletAssetsTest() {
+    public void getEmbeddedWalletAssetsTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         List<String> sort = null;
@@ -185,41 +224,53 @@ public class EmbeddedWalletsApiTest {
         String order = null;
         CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> response =
                 api.getEmbeddedWalletAssets(walletId, accountId, sort, pageCursor, pageSize, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get Embedded Wallet Device
      *
      * <p>Get specific device for a specific s Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletDeviceTest() {
+    public void getEmbeddedWalletDeviceTest() throws ApiException {
         String walletId = null;
         String deviceId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletDevice>> response =
                 api.getEmbeddedWalletDevice(walletId, deviceId);
+
+        // TODO: test validations
     }
 
     /**
      * Get device key setup state
      *
      * <p>Get the state of the specific device setup key under a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletDeviceSetupStateTest() {
+    public void getEmbeddedWalletDeviceSetupStateTest() throws ApiException {
         String walletId = null;
         String deviceId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletDeviceKeySetupResponse>> response =
                 api.getEmbeddedWalletDeviceSetupState(walletId, deviceId);
+
+        // TODO: test validations
     }
 
     /**
      * Get registered devices - paginated
      *
      * <p>Get a paginated list of registered devices for a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletDevicesPaginatedTest() {
+    public void getEmbeddedWalletDevicesPaginatedTest() throws ApiException {
         String walletId = null;
         List<String> sort = null;
         String pageCursor = null;
@@ -227,18 +278,24 @@ public class EmbeddedWalletsApiTest {
         String order = null;
         CompletableFuture<ApiResponse<EmbeddedWalletPaginatedDevicesResponse>> response =
                 api.getEmbeddedWalletDevicesPaginated(walletId, sort, pageCursor, pageSize, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get wallet Latest Backup details
      *
      * <p>Get wallet Latest Backup details, including the deviceId, and backup time
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletLatestBackupTest() {
+    public void getEmbeddedWalletLatestBackupTest() throws ApiException {
         String walletId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletLatestBackupResponse>> response =
                 api.getEmbeddedWalletLatestBackup(walletId);
+
+        // TODO: test validations
     }
 
     /**
@@ -246,9 +303,11 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Gets the public key of an asset associated with a specific account within a Non-Custodial
      * Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletPublicKeyInfoForAddressTest() {
+    public void getEmbeddedWalletPublicKeyInfoForAddressTest() throws ApiException {
         UUID xEndUserWalletId = null;
         String walletId = null;
         String accountId = null;
@@ -265,6 +324,8 @@ public class EmbeddedWalletsApiTest {
                         change,
                         addressIndex,
                         compressed);
+
+        // TODO: test validations
     }
 
     /**
@@ -272,35 +333,45 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Get the key setup state for a specific Non Custodial Wallet, including required algorithms
      * and device setup status
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletSetupStatusTest() {
+    public void getEmbeddedWalletSetupStatusTest() throws ApiException {
         String walletId = null;
         CompletableFuture<ApiResponse<EmbeddedWalletSetupStatusResponse>> response =
                 api.getEmbeddedWalletSetupStatus(walletId);
+
+        // TODO: test validations
     }
 
     /**
      * Retrieve supported assets
      *
      * <p>Get all the available supported assets for the Non-Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletSupportedAssetsTest() {
+    public void getEmbeddedWalletSupportedAssetsTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         Boolean onlyBaseAssets = null;
         CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> response =
                 api.getEmbeddedWalletSupportedAssets(pageCursor, pageSize, onlyBaseAssets);
+
+        // TODO: test validations
     }
 
     /**
      * List wallets
      *
      * <p>Get all Non Custodial Wallets
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEmbeddedWalletsTest() {
+    public void getEmbeddedWalletsTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         String sort = null;
@@ -308,6 +379,8 @@ public class EmbeddedWalletsApiTest {
         Boolean enabled = null;
         CompletableFuture<ApiResponse<EmbeddedWalletPaginatedWalletsResponse>> response =
                 api.getEmbeddedWallets(pageCursor, pageSize, sort, order, enabled);
+
+        // TODO: test validations
     }
 
     /**
@@ -315,9 +388,11 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Gets the public key of an asset associated with a specific account within a Non-Custodial
      * Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPublicKeyInfoForAddressNcwTest() {
+    public void getPublicKeyInfoForAddressNcwTest() throws ApiException {
         UUID xEndUserWalletId = null;
         String walletId = null;
         String accountId = null;
@@ -334,6 +409,8 @@ public class EmbeddedWalletsApiTest {
                         change,
                         addressIndex,
                         compressed);
+
+        // TODO: test validations
     }
 
     /**
@@ -341,9 +418,11 @@ public class EmbeddedWalletsApiTest {
      *
      * <p>Gets the public key information based on derivation path and signing algorithm within a
      * Non-Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPublicKeyInfoNcwTest() {
+    public void getPublicKeyInfoNcwTest() throws ApiException {
         UUID xEndUserWalletId = null;
         String walletId = null;
         String derivationPath = null;
@@ -352,30 +431,38 @@ public class EmbeddedWalletsApiTest {
         CompletableFuture<ApiResponse<PublicKeyInformation>> response =
                 api.getPublicKeyInfoNcw(
                         xEndUserWalletId, walletId, derivationPath, algorithm, compressed);
+
+        // TODO: test validations
     }
 
     /**
      * Refresh asset balance
      *
      * <p>Refresh the balance of an asset in a specific account
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void refreshEmbeddedWalletAssetBalanceTest() {
+    public void refreshEmbeddedWalletAssetBalanceTest() throws ApiException {
         String walletId = null;
         String accountId = null;
         String assetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> response =
                 api.refreshEmbeddedWalletAssetBalance(walletId, accountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update device status
      *
      * <p>Update the enabled/disabled status of a specific device for a Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateEmbeddedWalletDeviceStatusTest() {
+    public void updateEmbeddedWalletDeviceStatusTest() throws ApiException {
         EnableDevice enableDevice = null;
         String walletId = null;
         String deviceId = null;
@@ -384,20 +471,26 @@ public class EmbeddedWalletsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateEmbeddedWalletDeviceStatus(
                         enableDevice, walletId, deviceId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update wallet status
      *
      * <p>Update the enabled/disabled status of a specific Non Custodial Wallet
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateEmbeddedWalletStatusTest() {
+    public void updateEmbeddedWalletStatusTest() throws ApiException {
         EnableWallet enableWallet = null;
         String walletId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateEmbeddedWalletStatus(enableWallet, walletId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TxLog {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
@@ -70,17 +70,15 @@ public class TxLog {
 
     @JsonCreator
     public TxLog(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true) List<String> topics,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) String data,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true) Integer blockNumber,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
-                    String transactionHash,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
-                    Integer transactionIndex,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true) String blockHash,
-            @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true) Integer logIndex,
-            @JsonProperty(value = JSON_PROPERTY_REMOVED, required = true) Boolean removed) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_TOPICS) List<String> topics,
+            @JsonProperty(JSON_PROPERTY_DATA) String data,
+            @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER) Integer blockNumber,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH) String transactionHash,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX) Integer transactionIndex,
+            @JsonProperty(JSON_PROPERTY_BLOCK_HASH) String blockHash,
+            @JsonProperty(JSON_PROPERTY_LOG_INDEX) Integer logIndex,
+            @JsonProperty(JSON_PROPERTY_REMOVED) Boolean removed) {
         this.address = address;
         this.topics = topics;
         this.data = data;
@@ -103,13 +101,13 @@ public class TxLog {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -134,13 +132,13 @@ public class TxLog {
      * @return topics
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOPICS)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getTopics() {
         return topics;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics(@jakarta.annotation.Nonnull List<String> topics) {
         this.topics = topics;
@@ -157,13 +155,13 @@ public class TxLog {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull String data) {
         this.data = data;
@@ -180,13 +178,13 @@ public class TxLog {
      * @return blockNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getBlockNumber() {
         return blockNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockNumber(@jakarta.annotation.Nonnull Integer blockNumber) {
         this.blockNumber = blockNumber;
@@ -203,13 +201,13 @@ public class TxLog {
      * @return transactionHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionHash() {
         return transactionHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionHash(@jakarta.annotation.Nonnull String transactionHash) {
         this.transactionHash = transactionHash;
@@ -226,13 +224,13 @@ public class TxLog {
      * @return transactionIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getTransactionIndex() {
         return transactionIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionIndex(@jakarta.annotation.Nonnull Integer transactionIndex) {
         this.transactionIndex = transactionIndex;
@@ -249,13 +247,13 @@ public class TxLog {
      * @return blockHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockHash(@jakarta.annotation.Nonnull String blockHash) {
         this.blockHash = blockHash;
@@ -272,13 +270,13 @@ public class TxLog {
      * @return logIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getLogIndex() {
         return logIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLogIndex(@jakarta.annotation.Nonnull Integer logIndex) {
         this.logIndex = logIndex;
@@ -295,13 +293,13 @@ public class TxLog {
      * @return removed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REMOVED)
+    @JsonProperty(value = JSON_PROPERTY_REMOVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getRemoved() {
         return removed;
     }
 
-    @JsonProperty(JSON_PROPERTY_REMOVED)
+    @JsonProperty(value = JSON_PROPERTY_REMOVED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRemoved(@jakarta.annotation.Nonnull Boolean removed) {
         this.removed = removed;
@@ -364,10 +362,7 @@ public class TxLog {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -406,6 +401,7 @@ public class TxLog {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -417,13 +413,18 @@ public class TxLog {
             for (int i = 0; i < getTopics().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%stopics%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getTopics().get(i)))));
             }
         }
@@ -432,6 +433,7 @@ public class TxLog {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,
@@ -442,6 +444,7 @@ public class TxLog {
         if (getBlockNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockNumber%s=%s",
                             prefix,
                             suffix,
@@ -452,6 +455,7 @@ public class TxLog {
         if (getTransactionHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionHash%s=%s",
                             prefix,
                             suffix,
@@ -462,6 +466,7 @@ public class TxLog {
         if (getTransactionIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionIndex%s=%s",
                             prefix,
                             suffix,
@@ -472,6 +477,7 @@ public class TxLog {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,
@@ -482,6 +488,7 @@ public class TxLog {
         if (getLogIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogIndex%s=%s",
                             prefix,
                             suffix,
@@ -492,6 +499,7 @@ public class TxLog {
         if (getRemoved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sremoved%s=%s",
                             prefix,
                             suffix,

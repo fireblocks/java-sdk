@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -20,7 +22,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -48,7 +52,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DeleteWebhookOauthResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -96,15 +100,14 @@ public class DeleteWebhookOauthResponse {
 
     @JsonCreator
     public DeleteWebhookOauthResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_CLIENT_ID, required = true) String clientId,
-            @JsonProperty(value = JSON_PROPERTY_URL, required = true) String url,
-            @JsonProperty(value = JSON_PROPERTY_AUTH_METHOD, required = true) String authMethod,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) Long updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
-                    List<UUID> detachedWebhookIds) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_CLIENT_ID) String clientId,
+            @JsonProperty(JSON_PROPERTY_URL) String url,
+            @JsonProperty(JSON_PROPERTY_AUTH_METHOD) String authMethod,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) Long updatedAt,
+            @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS) List<UUID> detachedWebhookIds) {
         this.id = id;
         this.name = name;
         this.clientId = clientId;
@@ -127,13 +130,13 @@ public class DeleteWebhookOauthResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -150,13 +153,13 @@ public class DeleteWebhookOauthResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -173,13 +176,13 @@ public class DeleteWebhookOauthResponse {
      * @return clientId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CLIENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getClientId() {
         return clientId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CLIENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setClientId(@jakarta.annotation.Nonnull String clientId) {
         this.clientId = clientId;
@@ -196,13 +199,13 @@ public class DeleteWebhookOauthResponse {
      * @return url
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUrl(@jakarta.annotation.Nonnull String url) {
         this.url = url;
@@ -222,13 +225,13 @@ public class DeleteWebhookOauthResponse {
      * @return authMethod
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTH_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_AUTH_METHOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAuthMethod() {
         return authMethod;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTH_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_AUTH_METHOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAuthMethod(@jakarta.annotation.Nonnull String authMethod) {
         this.authMethod = authMethod;
@@ -249,13 +252,13 @@ public class DeleteWebhookOauthResponse {
      * @return signingAlg
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIGNING_ALG)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_ALG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public WebhookOauthSigningAlg getSigningAlg() {
         return signingAlg;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNING_ALG)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_ALG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSigningAlg(@jakarta.annotation.Nullable WebhookOauthSigningAlg signingAlg) {
         this.signingAlg = signingAlg;
@@ -282,13 +285,13 @@ public class DeleteWebhookOauthResponse {
      * @return customJwtClaims
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOM_JWT_CLAIMS)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_JWT_CLAIMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getCustomJwtClaims() {
         return customJwtClaims;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOM_JWT_CLAIMS)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_JWT_CLAIMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomJwtClaims(@jakarta.annotation.Nullable List<String> customJwtClaims) {
         this.customJwtClaims = customJwtClaims;
@@ -315,13 +318,13 @@ public class DeleteWebhookOauthResponse {
      * @return customBodyParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOM_BODY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_BODY_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getCustomBodyParams() {
         return customBodyParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOM_BODY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOM_BODY_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomBodyParams(@jakarta.annotation.Nullable List<String> customBodyParams) {
         this.customBodyParams = customBodyParams;
@@ -342,13 +345,13 @@ public class DeleteWebhookOauthResponse {
      * @return webhookCustomHeadersId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWebhookCustomHeadersId() {
         return webhookCustomHeadersId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebhookCustomHeadersId(
             @jakarta.annotation.Nullable UUID webhookCustomHeadersId) {
@@ -369,13 +372,13 @@ public class DeleteWebhookOauthResponse {
      * @return webhookMtlsId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_MTLS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWebhookMtlsId() {
         return webhookMtlsId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_MTLS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebhookMtlsId(@jakarta.annotation.Nullable UUID webhookMtlsId) {
         this.webhookMtlsId = webhookMtlsId;
@@ -392,13 +395,13 @@ public class DeleteWebhookOauthResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -415,13 +418,13 @@ public class DeleteWebhookOauthResponse {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull Long updatedAt) {
         this.updatedAt = updatedAt;
@@ -434,7 +437,7 @@ public class DeleteWebhookOauthResponse {
      * @return jwksUri
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_JWKS_URI)
+    @JsonProperty(value = JSON_PROPERTY_JWKS_URI, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public URI getJwksUri() {
         return jwksUri;
@@ -462,16 +465,62 @@ public class DeleteWebhookOauthResponse {
      * @return detachedWebhookIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getDetachedWebhookIds() {
         return detachedWebhookIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETACHED_WEBHOOK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_DETACHED_WEBHOOK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDetachedWebhookIds(@jakarta.annotation.Nonnull List<UUID> detachedWebhookIds) {
         this.detachedWebhookIds = detachedWebhookIds;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public DeleteWebhookOauthResponse putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this DeleteWebhookOauthResponse object is equal to o. */
@@ -501,7 +550,9 @@ public class DeleteWebhookOauthResponse {
                 && Objects.equals(this.updatedAt, deleteWebhookOauthResponse.updatedAt)
                 && Objects.equals(this.jwksUri, deleteWebhookOauthResponse.jwksUri)
                 && Objects.equals(
-                        this.detachedWebhookIds, deleteWebhookOauthResponse.detachedWebhookIds);
+                        this.detachedWebhookIds, deleteWebhookOauthResponse.detachedWebhookIds)
+                && Objects.equals(
+                        this.additionalProperties, deleteWebhookOauthResponse.additionalProperties);
     }
 
     @Override
@@ -520,7 +571,8 @@ public class DeleteWebhookOauthResponse {
                 createdAt,
                 updatedAt,
                 jwksUri,
-                detachedWebhookIds);
+                detachedWebhookIds,
+                additionalProperties);
     }
 
     @Override
@@ -545,6 +597,9 @@ public class DeleteWebhookOauthResponse {
         sb.append("    detachedWebhookIds: ")
                 .append(toIndentedString(detachedWebhookIds))
                 .append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -554,10 +609,7 @@ public class DeleteWebhookOauthResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -596,14 +648,18 @@ public class DeleteWebhookOauthResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -614,6 +670,7 @@ public class DeleteWebhookOauthResponse {
         if (getClientId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sclientId%s=%s",
                             prefix,
                             suffix,
@@ -624,6 +681,7 @@ public class DeleteWebhookOauthResponse {
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -634,6 +692,7 @@ public class DeleteWebhookOauthResponse {
         if (getAuthMethod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sauthMethod%s=%s",
                             prefix,
                             suffix,
@@ -644,6 +703,7 @@ public class DeleteWebhookOauthResponse {
         if (getSigningAlg() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigningAlg%s=%s",
                             prefix,
                             suffix,
@@ -655,13 +715,18 @@ public class DeleteWebhookOauthResponse {
             for (int i = 0; i < getCustomJwtClaims().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scustomJwtClaims%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCustomJwtClaims().get(i)))));
             }
@@ -672,13 +737,18 @@ public class DeleteWebhookOauthResponse {
             for (int i = 0; i < getCustomBodyParams().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scustomBodyParams%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCustomBodyParams().get(i)))));
             }
@@ -688,6 +758,7 @@ public class DeleteWebhookOauthResponse {
         if (getWebhookCustomHeadersId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookCustomHeadersId%s=%s",
                             prefix,
                             suffix,
@@ -699,6 +770,7 @@ public class DeleteWebhookOauthResponse {
         if (getWebhookMtlsId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookMtlsId%s=%s",
                             prefix,
                             suffix,
@@ -709,6 +781,7 @@ public class DeleteWebhookOauthResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -719,6 +792,7 @@ public class DeleteWebhookOauthResponse {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -729,6 +803,7 @@ public class DeleteWebhookOauthResponse {
         if (getJwksUri() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjwksUri%s=%s",
                             prefix,
                             suffix,
@@ -741,13 +816,18 @@ public class DeleteWebhookOauthResponse {
                 if (getDetachedWebhookIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sdetachedWebhookIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getDetachedWebhookIds().get(i)))));

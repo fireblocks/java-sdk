@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryTenantRegistryResponse.JSON_PROPERTY_STATUS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryTenantRegistryResponse {
     /**
      * &#x60;OPTED_IN&#x60; or &#x60;OPTED_OUT&#x60;. On GET, uses the customer default when this
@@ -77,7 +77,7 @@ public class AddressRegistryTenantRegistryResponse {
 
     @JsonCreator
     public AddressRegistryTenantRegistryResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.status = status;
     }
 
@@ -96,13 +96,13 @@ public class AddressRegistryTenantRegistryResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -141,10 +141,7 @@ public class AddressRegistryTenantRegistryResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -183,6 +180,7 @@ public class AddressRegistryTenantRegistryResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

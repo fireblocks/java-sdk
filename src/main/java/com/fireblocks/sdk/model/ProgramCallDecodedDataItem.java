@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ProgramCallDecodedDataItem {
     public static final String JSON_PROPERTY_PROGRAM_ID = "programId";
     @jakarta.annotation.Nonnull private String programId;
@@ -46,10 +46,9 @@ public class ProgramCallDecodedDataItem {
 
     @JsonCreator
     public ProgramCallDecodedDataItem(
-            @JsonProperty(value = JSON_PROPERTY_PROGRAM_ID, required = true) String programId,
-            @JsonProperty(value = JSON_PROPERTY_PROGRAM_NAME, required = true) String programName,
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_DATA, required = true)
-                    Map<String, Object> instructionData) {
+            @JsonProperty(JSON_PROPERTY_PROGRAM_ID) String programId,
+            @JsonProperty(JSON_PROPERTY_PROGRAM_NAME) String programName,
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_DATA) Map<String, Object> instructionData) {
         this.programId = programId;
         this.programName = programName;
         this.instructionData = instructionData;
@@ -66,13 +65,13 @@ public class ProgramCallDecodedDataItem {
      * @return programId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROGRAM_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProgramId() {
         return programId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROGRAM_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProgramId(@jakarta.annotation.Nonnull String programId) {
         this.programId = programId;
@@ -89,13 +88,13 @@ public class ProgramCallDecodedDataItem {
      * @return programName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROGRAM_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProgramName() {
         return programName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROGRAM_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProgramName(@jakarta.annotation.Nonnull String programName) {
         this.programName = programName;
@@ -124,13 +123,13 @@ public class ProgramCallDecodedDataItem {
      * @return instructionData
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_DATA)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getInstructionData() {
         return instructionData;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_DATA)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setInstructionData(
             @jakarta.annotation.Nonnull Map<String, Object> instructionData) {
@@ -173,10 +172,7 @@ public class ProgramCallDecodedDataItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -215,6 +211,7 @@ public class ProgramCallDecodedDataItem {
         if (getProgramId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprogramId%s=%s",
                             prefix,
                             suffix,
@@ -225,6 +222,7 @@ public class ProgramCallDecodedDataItem {
         if (getProgramName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprogramName%s=%s",
                             prefix,
                             suffix,
@@ -236,13 +234,18 @@ public class ProgramCallDecodedDataItem {
             for (String _key : getInstructionData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sinstructionData%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getInstructionData().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getInstructionData().get(_key)))));

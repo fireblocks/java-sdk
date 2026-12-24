@@ -38,7 +38,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateMultipleAccountsRequest {
     public static final String JSON_PROPERTY_COUNT = "count";
     @jakarta.annotation.Nonnull private Integer count;
@@ -111,9 +111,8 @@ public class CreateMultipleAccountsRequest {
 
     @JsonCreator
     public CreateMultipleAccountsRequest(
-            @JsonProperty(value = JSON_PROPERTY_COUNT, required = true) Integer count,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_IDS, required = true)
-                    List<String> baseAssetIds) {
+            @JsonProperty(JSON_PROPERTY_COUNT) Integer count,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_IDS) List<String> baseAssetIds) {
         this.count = count;
         this.baseAssetIds = baseAssetIds;
     }
@@ -129,13 +128,13 @@ public class CreateMultipleAccountsRequest {
      * @return count
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCount() {
         return count;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCount(@jakarta.annotation.Nonnull Integer count) {
         this.count = count;
@@ -161,13 +160,13 @@ public class CreateMultipleAccountsRequest {
      * @return baseAssetIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_IDS)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getBaseAssetIds() {
         return baseAssetIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_IDS)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetIds(@jakarta.annotation.Nonnull List<String> baseAssetIds) {
         this.baseAssetIds = baseAssetIds;
@@ -193,13 +192,13 @@ public class CreateMultipleAccountsRequest {
      * @return names
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_NAMES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getNames() {
         return names;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_NAMES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNames(@jakarta.annotation.Nullable List<String> names) {
         this.names = names;
@@ -217,13 +216,13 @@ public class CreateMultipleAccountsRequest {
      * @return vaultAccountNamesStartingIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_NAMES_STARTING_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_NAMES_STARTING_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getVaultAccountNamesStartingIndex() {
         return vaultAccountNamesStartingIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_NAMES_STARTING_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_NAMES_STARTING_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountNamesStartingIndex(
             @jakarta.annotation.Nullable Integer vaultAccountNamesStartingIndex) {
@@ -242,13 +241,13 @@ public class CreateMultipleAccountsRequest {
      * @return prefix
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_PREFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrefix() {
         return prefix;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_PREFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrefix(@jakarta.annotation.Nullable String prefix) {
         this.prefix = prefix;
@@ -273,13 +272,13 @@ public class CreateMultipleAccountsRequest {
      * @return tagIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UUID> getTagIds() {
         return tagIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTagIds(@jakarta.annotation.Nullable List<UUID> tagIds) {
         this.tagIds = tagIds;
@@ -304,13 +303,13 @@ public class CreateMultipleAccountsRequest {
      * @return vaultType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VaultTypeEnum getVaultType() {
         return vaultType;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultType(@jakarta.annotation.Nullable VaultTypeEnum vaultType) {
         this.vaultType = vaultType;
@@ -332,13 +331,13 @@ public class CreateMultipleAccountsRequest {
      * @return autoAssign
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_ASSIGN)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_ASSIGN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoAssign() {
         return autoAssign;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_ASSIGN)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_ASSIGN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoAssign(@jakarta.annotation.Nullable Boolean autoAssign) {
         this.autoAssign = autoAssign;
@@ -403,10 +402,7 @@ public class CreateMultipleAccountsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -445,6 +441,7 @@ public class CreateMultipleAccountsRequest {
         if (getCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scount%s=%s",
                             prefix,
                             suffix,
@@ -456,13 +453,18 @@ public class CreateMultipleAccountsRequest {
             for (int i = 0; i < getBaseAssetIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sbaseAssetIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getBaseAssetIds().get(i)))));
             }
@@ -473,13 +475,18 @@ public class CreateMultipleAccountsRequest {
             for (int i = 0; i < getNames().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%snames%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getNames().get(i)))));
             }
         }
@@ -488,6 +495,7 @@ public class CreateMultipleAccountsRequest {
         if (getVaultAccountNamesStartingIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountNamesStartingIndex%s=%s",
                             prefix,
                             suffix,
@@ -499,6 +507,7 @@ public class CreateMultipleAccountsRequest {
         if (getPrefix() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprefix%s=%s",
                             prefix,
                             suffix,
@@ -511,13 +520,18 @@ public class CreateMultipleAccountsRequest {
                 if (getTagIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stagIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getTagIds().get(i)))));
                 }
@@ -528,6 +542,7 @@ public class CreateMultipleAccountsRequest {
         if (getVaultType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultType%s=%s",
                             prefix,
                             suffix,
@@ -538,6 +553,7 @@ public class CreateMultipleAccountsRequest {
         if (getAutoAssign() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoAssign%s=%s",
                             prefix,
                             suffix,

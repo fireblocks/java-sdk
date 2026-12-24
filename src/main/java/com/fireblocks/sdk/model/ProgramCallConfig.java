@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ProgramCallConfig.JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ProgramCallConfig {
     /** Whether Solana program calls are allowed */
     public enum AllowedSolanaProgramCallsEnum {
@@ -69,7 +69,7 @@ public class ProgramCallConfig {
 
     @JsonCreator
     public ProgramCallConfig(
-            @JsonProperty(value = JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS, required = true)
+            @JsonProperty(JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS)
                     AllowedSolanaProgramCallsEnum allowedSolanaProgramCalls) {
         this.allowedSolanaProgramCalls = allowedSolanaProgramCalls;
     }
@@ -86,13 +86,13 @@ public class ProgramCallConfig {
      * @return allowedSolanaProgramCalls
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AllowedSolanaProgramCallsEnum getAllowedSolanaProgramCalls() {
         return allowedSolanaProgramCalls;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_SOLANA_PROGRAM_CALLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAllowedSolanaProgramCalls(
             @jakarta.annotation.Nonnull AllowedSolanaProgramCallsEnum allowedSolanaProgramCalls) {
@@ -134,10 +134,7 @@ public class ProgramCallConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,6 +173,7 @@ public class ProgramCallConfig {
         if (getAllowedSolanaProgramCalls() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sallowedSolanaProgramCalls%s=%s",
                             prefix,
                             suffix,

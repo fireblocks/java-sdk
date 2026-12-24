@@ -43,7 +43,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractTemplateDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -164,12 +164,12 @@ public class ContractTemplateDto {
 
     @JsonCreator
     public ContractTemplateDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description,
-            @JsonProperty(value = JSON_PROPERTY_ABI, required = true) List<AbiFunction> abi,
-            @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true) Boolean isPublic,
-            @JsonProperty(value = JSON_PROPERTY_INITIALIZATION_PHASE, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description,
+            @JsonProperty(JSON_PROPERTY_ABI) List<AbiFunction> abi,
+            @JsonProperty(JSON_PROPERTY_IS_PUBLIC) Boolean isPublic,
+            @JsonProperty(JSON_PROPERTY_INITIALIZATION_PHASE)
                     InitializationPhaseEnum initializationPhase) {
         this.id = id;
         this.name = name;
@@ -190,13 +190,13 @@ public class ContractTemplateDto {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -213,13 +213,13 @@ public class ContractTemplateDto {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -236,13 +236,13 @@ public class ContractTemplateDto {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -260,13 +260,13 @@ public class ContractTemplateDto {
      * @return longDescription
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LONG_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_LONG_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLongDescription() {
         return longDescription;
     }
 
-    @JsonProperty(JSON_PROPERTY_LONG_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_LONG_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLongDescription(@jakarta.annotation.Nullable String longDescription) {
         this.longDescription = longDescription;
@@ -291,13 +291,13 @@ public class ContractTemplateDto {
      * @return abi
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AbiFunction> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbi(@jakarta.annotation.Nonnull List<AbiFunction> abi) {
         this.abi = abi;
@@ -316,13 +316,13 @@ public class ContractTemplateDto {
      * @return attributes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractAttributes getAttributes() {
         return attributes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAttributes(@jakarta.annotation.Nullable ContractAttributes attributes) {
         this.attributes = attributes;
@@ -340,13 +340,13 @@ public class ContractTemplateDto {
      * @return docs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DOCS)
+    @JsonProperty(value = JSON_PROPERTY_DOCS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractDoc getDocs() {
         return docs;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOCS)
+    @JsonProperty(value = JSON_PROPERTY_DOCS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDocs(@jakarta.annotation.Nullable ContractDoc docs) {
         this.docs = docs;
@@ -364,13 +364,13 @@ public class ContractTemplateDto {
      * @return owner
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOwner() {
         return owner;
     }
 
-    @JsonProperty(JSON_PROPERTY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOwner(@jakarta.annotation.Nullable String owner) {
         this.owner = owner;
@@ -388,13 +388,13 @@ public class ContractTemplateDto {
      * @return vendor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VendorDto getVendor() {
         return vendor;
     }
 
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVendor(@jakarta.annotation.Nullable VendorDto vendor) {
         this.vendor = vendor;
@@ -412,13 +412,13 @@ public class ContractTemplateDto {
      * @return isPublic
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsPublic() {
         return isPublic;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PUBLIC)
+    @JsonProperty(value = JSON_PROPERTY_IS_PUBLIC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsPublic(@jakarta.annotation.Nonnull Boolean isPublic) {
         this.isPublic = isPublic;
@@ -435,13 +435,13 @@ public class ContractTemplateDto {
      * @return canDeploy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CAN_DEPLOY)
+    @JsonProperty(value = JSON_PROPERTY_CAN_DEPLOY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCanDeploy() {
         return canDeploy;
     }
 
-    @JsonProperty(JSON_PROPERTY_CAN_DEPLOY)
+    @JsonProperty(value = JSON_PROPERTY_CAN_DEPLOY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCanDeploy(@jakarta.annotation.Nullable Boolean canDeploy) {
         this.canDeploy = canDeploy;
@@ -458,13 +458,13 @@ public class ContractTemplateDto {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -482,13 +482,13 @@ public class ContractTemplateDto {
      * @return implementationContractId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION_CONTRACT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getImplementationContractId() {
         return implementationContractId;
     }
 
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION_CONTRACT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setImplementationContractId(
             @jakarta.annotation.Nullable String implementationContractId) {
@@ -507,13 +507,13 @@ public class ContractTemplateDto {
      * @return initializationPhase
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INITIALIZATION_PHASE)
+    @JsonProperty(value = JSON_PROPERTY_INITIALIZATION_PHASE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public InitializationPhaseEnum getInitializationPhase() {
         return initializationPhase;
     }
 
-    @JsonProperty(JSON_PROPERTY_INITIALIZATION_PHASE)
+    @JsonProperty(value = JSON_PROPERTY_INITIALIZATION_PHASE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInitializationPhase(
             @jakarta.annotation.Nonnull InitializationPhaseEnum initializationPhase) {
@@ -598,10 +598,7 @@ public class ContractTemplateDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -640,14 +637,18 @@ public class ContractTemplateDto {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -658,6 +659,7 @@ public class ContractTemplateDto {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -668,6 +670,7 @@ public class ContractTemplateDto {
         if (getLongDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slongDescription%s=%s",
                             prefix,
                             suffix,
@@ -682,12 +685,14 @@ public class ContractTemplateDto {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -710,6 +715,7 @@ public class ContractTemplateDto {
         if (getOwner() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sowner%s=%s",
                             prefix,
                             suffix,
@@ -725,6 +731,7 @@ public class ContractTemplateDto {
         if (getIsPublic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPublic%s=%s",
                             prefix,
                             suffix,
@@ -735,6 +742,7 @@ public class ContractTemplateDto {
         if (getCanDeploy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanDeploy%s=%s",
                             prefix,
                             suffix,
@@ -745,6 +753,7 @@ public class ContractTemplateDto {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -755,6 +764,7 @@ public class ContractTemplateDto {
         if (getImplementationContractId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%simplementationContractId%s=%s",
                             prefix,
                             suffix,
@@ -766,6 +776,7 @@ public class ContractTemplateDto {
         if (getInitializationPhase() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinitializationPhase%s=%s",
                             prefix,
                             suffix,

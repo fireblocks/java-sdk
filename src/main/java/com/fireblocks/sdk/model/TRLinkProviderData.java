@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkProviderData */
 @JsonPropertyOrder({
@@ -29,18 +32,18 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkProviderData {
     public static final String JSON_PROPERTY_PROVIDER = "provider";
-    @jakarta.annotation.Nullable private String provider;
+    private JsonNullable<String> provider = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DATA = "data";
-    @jakarta.annotation.Nullable private Map<String, Object> data;
+    private JsonNullable<Map<String, Object>> data = JsonNullable.<Map<String, Object>>undefined();
 
     public TRLinkProviderData() {}
 
     public TRLinkProviderData provider(@jakarta.annotation.Nullable String provider) {
-        this.provider = provider;
+        this.provider = JsonNullable.<String>of(provider);
         return this;
     }
 
@@ -50,28 +53,40 @@ public class TRLinkProviderData {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getProvider() {
+        return provider.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getProvider_JsonNullable() {
         return provider;
     }
 
     @JsonProperty(JSON_PROPERTY_PROVIDER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setProvider(@jakarta.annotation.Nullable String provider) {
+    public void setProvider_JsonNullable(JsonNullable<String> provider) {
         this.provider = provider;
     }
 
+    public void setProvider(@jakarta.annotation.Nullable String provider) {
+        this.provider = JsonNullable.<String>of(provider);
+    }
+
     public TRLinkProviderData data(@jakarta.annotation.Nullable Map<String, Object> data) {
-        this.data = data;
+        this.data = JsonNullable.<Map<String, Object>>of(data);
         return this;
     }
 
     public TRLinkProviderData putDataItem(String key, Object dataItem) {
-        if (this.data == null) {
-            this.data = new HashMap<>();
+        if (this.data == null || !this.data.isPresent() || this.data.get() == null) {
+            this.data = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.data.put(key, dataItem);
+        try {
+            this.data.get().put(key, dataItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -81,16 +96,24 @@ public class TRLinkProviderData {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getData() {
+        return data.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getData_JsonNullable() {
         return data;
     }
 
     @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-    public void setData(@jakarta.annotation.Nullable Map<String, Object> data) {
+    public void setData_JsonNullable(JsonNullable<Map<String, Object>> data) {
         this.data = data;
+    }
+
+    public void setData(@jakarta.annotation.Nullable Map<String, Object> data) {
+        this.data = JsonNullable.<Map<String, Object>>of(data);
     }
 
     /** Return true if this TRLinkProviderData object is equal to o. */
@@ -103,13 +126,29 @@ public class TRLinkProviderData {
             return false;
         }
         TRLinkProviderData trLinkProviderData = (TRLinkProviderData) o;
-        return Objects.equals(this.provider, trLinkProviderData.provider)
-                && Objects.equals(this.data, trLinkProviderData.data);
+        return equalsNullable(this.provider, trLinkProviderData.provider)
+                && equalsNullable(this.data, trLinkProviderData.data);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(provider, data);
+        return Objects.hash(hashCodeNullable(provider), hashCodeNullable(data));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -127,10 +166,7 @@ public class TRLinkProviderData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +205,7 @@ public class TRLinkProviderData {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -180,13 +217,18 @@ public class TRLinkProviderData {
             for (String _key : getData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdata%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getData().get(_key),
                                 ApiClient.urlEncode(ApiClient.valueToString(getData().get(_key)))));
             }

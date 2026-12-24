@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferOperationPreview {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nonnull private TransferOperationConfigParams input;
@@ -43,8 +43,7 @@ public class TransferOperationPreview {
 
     @JsonCreator
     public TransferOperationPreview(
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
-                    TransferOperationConfigParams input) {
+            @JsonProperty(JSON_PROPERTY_INPUT) TransferOperationConfigParams input) {
         this.input = input;
     }
 
@@ -60,13 +59,13 @@ public class TransferOperationPreview {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationConfigParams getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull TransferOperationConfigParams input) {
         this.input = input;
@@ -84,13 +83,13 @@ public class TransferOperationPreview {
      * @return output
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferOperationPreviewOutput getOutput() {
         return output;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutput(@jakarta.annotation.Nullable TransferOperationPreviewOutput output) {
         this.output = output;
@@ -108,13 +107,13 @@ public class TransferOperationPreview {
      * @return failure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferOperationFailure getFailure() {
         return failure;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailure(@jakarta.annotation.Nullable TransferOperationFailure failure) {
         this.failure = failure;
@@ -156,10 +155,7 @@ public class TransferOperationPreview {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

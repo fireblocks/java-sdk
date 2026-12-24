@@ -26,11 +26,12 @@ import java.util.StringJoiner;
     CollectionBurnRequestDto.JSON_PROPERTY_VAULT_ACCOUNT_ID,
     CollectionBurnRequestDto.JSON_PROPERTY_TOKEN_ID,
     CollectionBurnRequestDto.JSON_PROPERTY_AMOUNT,
+    CollectionBurnRequestDto.JSON_PROPERTY_EXTERNAL_TX_ID,
     CollectionBurnRequestDto.JSON_PROPERTY_EXTERNAL_ID
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionBurnRequestDto {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -41,6 +42,9 @@ public class CollectionBurnRequestDto {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
 
+    public static final String JSON_PROPERTY_EXTERNAL_TX_ID = "externalTxId";
+    @jakarta.annotation.Nullable private String externalTxId;
+
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
     @jakarta.annotation.Nullable private String externalId;
 
@@ -48,9 +52,8 @@ public class CollectionBurnRequestDto {
 
     @JsonCreator
     public CollectionBurnRequestDto(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true) String tokenId) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_TOKEN_ID) String tokenId) {
         this.vaultAccountId = vaultAccountId;
         this.tokenId = tokenId;
     }
@@ -67,13 +70,13 @@ public class CollectionBurnRequestDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -90,13 +93,13 @@ public class CollectionBurnRequestDto {
      * @return tokenId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTokenId() {
         return tokenId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTokenId(@jakarta.annotation.Nonnull String tokenId) {
         this.tokenId = tokenId;
@@ -114,16 +117,40 @@ public class CollectionBurnRequestDto {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
+    }
+
+    public CollectionBurnRequestDto externalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
+        return this;
+    }
+
+    /**
+     * External id that can be used to identify the transaction in your system. The unique
+     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     *
+     * @return externalTxId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getExternalTxId() {
+        return externalTxId;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
     }
 
     public CollectionBurnRequestDto externalId(@jakarta.annotation.Nullable String externalId) {
@@ -132,19 +159,21 @@ public class CollectionBurnRequestDto {
     }
 
     /**
-     * External id that can be used to identify the transaction in your system. The unique
-     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     * Deprecated - Replaced by &#x60;externalTxId&#x60;. If both are sent, &#x60;externalTxId&#x60;
+     * is used.
      *
      * @return externalId
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalId(@jakarta.annotation.Nullable String externalId) {
         this.externalId = externalId;
@@ -163,12 +192,13 @@ public class CollectionBurnRequestDto {
         return Objects.equals(this.vaultAccountId, collectionBurnRequestDto.vaultAccountId)
                 && Objects.equals(this.tokenId, collectionBurnRequestDto.tokenId)
                 && Objects.equals(this.amount, collectionBurnRequestDto.amount)
+                && Objects.equals(this.externalTxId, collectionBurnRequestDto.externalTxId)
                 && Objects.equals(this.externalId, collectionBurnRequestDto.externalId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(vaultAccountId, tokenId, amount, externalId);
+        return Objects.hash(vaultAccountId, tokenId, amount, externalTxId, externalId);
     }
 
     @Override
@@ -178,6 +208,7 @@ public class CollectionBurnRequestDto {
         sb.append("    vaultAccountId: ").append(toIndentedString(vaultAccountId)).append("\n");
         sb.append("    tokenId: ").append(toIndentedString(tokenId)).append("\n");
         sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+        sb.append("    externalTxId: ").append(toIndentedString(externalTxId)).append("\n");
         sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -188,10 +219,7 @@ public class CollectionBurnRequestDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -230,6 +258,7 @@ public class CollectionBurnRequestDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -240,6 +269,7 @@ public class CollectionBurnRequestDto {
         if (getTokenId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stokenId%s=%s",
                             prefix,
                             suffix,
@@ -250,16 +280,29 @@ public class CollectionBurnRequestDto {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getAmount()))));
         }
 
+        // add `externalTxId` to the URL query string
+        if (getExternalTxId() != null) {
+            joiner.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "%sexternalTxId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getExternalTxId()))));
+        }
+
         // add `externalId` to the URL query string
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,

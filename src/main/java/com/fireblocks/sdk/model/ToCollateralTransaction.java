@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ToCollateralTransaction {
     public static final String JSON_PROPERTY_ASSET = "asset";
     @jakarta.annotation.Nullable private String asset;
@@ -60,13 +60,13 @@ public class ToCollateralTransaction {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -83,13 +83,13 @@ public class ToCollateralTransaction {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -106,13 +106,13 @@ public class ToCollateralTransaction {
      * @return srcAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSrcAddress() {
         return srcAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSrcAddress(@jakarta.annotation.Nullable String srcAddress) {
         this.srcAddress = srcAddress;
@@ -129,13 +129,13 @@ public class ToCollateralTransaction {
      * @return srcTag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_TAG)
+    @JsonProperty(value = JSON_PROPERTY_SRC_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSrcTag() {
         return srcTag;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_TAG)
+    @JsonProperty(value = JSON_PROPERTY_SRC_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSrcTag(@jakarta.annotation.Nullable String srcTag) {
         this.srcTag = srcTag;
@@ -152,13 +152,13 @@ public class ToCollateralTransaction {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -204,10 +204,7 @@ public class ToCollateralTransaction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -246,6 +243,7 @@ public class ToCollateralTransaction {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -256,6 +254,7 @@ public class ToCollateralTransaction {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -266,6 +265,7 @@ public class ToCollateralTransaction {
         if (getSrcAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcAddress%s=%s",
                             prefix,
                             suffix,
@@ -276,6 +276,7 @@ public class ToCollateralTransaction {
         if (getSrcTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcTag%s=%s",
                             prefix,
                             suffix,
@@ -286,6 +287,7 @@ public class ToCollateralTransaction {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,

@@ -17,7 +17,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getAccessRegistryCurrentState
 
-> CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse2>> getAccessRegistryCurrentState getAccessRegistryCurrentState(baseAssetId, accessRegistryAddress, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse2>> getAccessRegistryCurrentState(baseAssetId, accessRegistryAddress, pageCursor, pageSize, sortBy, order)
 
 Get the current state of addresses in an access registry
 
@@ -104,7 +104,7 @@ No authorization required
 
 ## getAccessRegistrySummary
 
-> CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getAccessRegistrySummary getAccessRegistrySummary(baseAssetId, accessRegistryAddress)
+> CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getAccessRegistrySummary(baseAssetId, accessRegistryAddress)
 
 Summary of access registry state
 
@@ -183,7 +183,7 @@ No authorization required
 
 ## getActiveRolesForContract
 
-> CompletableFuture<ApiResponse<Map<String, RoleDetails2>>> getActiveRolesForContract getActiveRolesForContract(baseAssetId, contractAddress)
+> CompletableFuture<ApiResponse<Map<String, RoleDetails2>>> getActiveRolesForContract(baseAssetId, contractAddress)
 
 List of active roles for a given contract address and base asset ID
 
@@ -262,7 +262,7 @@ No authorization required
 
 ## getContractBalanceHistory
 
-> CompletableFuture<ApiResponse<BalanceHistoryPagedResponse2>> getContractBalanceHistory getContractBalanceHistory(baseAssetId, contractAddress, accountAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<BalanceHistoryPagedResponse2>> getContractBalanceHistory(baseAssetId, contractAddress, accountAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
 
 Get historical balance data for a specific account in a contract
 
@@ -357,7 +357,7 @@ No authorization required
 
 ## getContractBalancesSummary
 
-> CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getContractBalancesSummary getContractBalancesSummary(baseAssetId, contractAddress)
+> CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getContractBalancesSummary(baseAssetId, contractAddress)
 
 Get summary for the token contract
 
@@ -436,7 +436,7 @@ No authorization required
 
 ## getContractTotalSupply
 
-> CompletableFuture<ApiResponse<TotalSupplyPagedResponse2>> getContractTotalSupply getContractTotalSupply(baseAssetId, contractAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<TotalSupplyPagedResponse2>> getContractTotalSupply(baseAssetId, contractAddress, startDate, endDate, interval, pageCursor, pageSize, sortBy, order)
 
 Get historical total supply data for a contract
 
@@ -529,7 +529,7 @@ No authorization required
 
 ## getLatestBalancesForContract
 
-> CompletableFuture<ApiResponse<AddressBalancePagedResponse2>> getLatestBalancesForContract getLatestBalancesForContract(baseAssetId, contractAddress, accountAddress, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<AddressBalancePagedResponse2>> getLatestBalancesForContract(baseAssetId, contractAddress, accountAddress, pageCursor, pageSize, sortBy, order)
 
 Get latest balances for all addresses holding tokens from a contract
 
@@ -618,7 +618,7 @@ No authorization required
 
 ## getOnchainTransactions
 
-> CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse2>> getOnchainTransactions getOnchainTransactions(baseAssetId, contractAddress, startDate, endDate, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse2>> getOnchainTransactions(baseAssetId, contractAddress, startDate, endDate, pageCursor, pageSize, sortBy, order)
 
 Fetch onchain transactions for a contract
 

@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AbaPaymentInfo {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME = "accountHolderGivenName";
     @jakarta.annotation.Nonnull private String accountHolderGivenName;
@@ -76,21 +76,14 @@ public class AbaPaymentInfo {
 
     @JsonCreator
     public AbaPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
-                    String accountHolderCity,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
-                    String accountHolderCountry,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
-                    String accountHolderAddress1,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
-                    String accountHolderPostalCode,
-            @JsonProperty(value = JSON_PROPERTY_ABA_ROUTING_NUMBER, required = true)
-                    String abaRoutingNumber,
-            @JsonProperty(value = JSON_PROPERTY_ABA_ACCOUNT_NUMBER, required = true)
-                    String abaAccountNumber,
-            @JsonProperty(value = JSON_PROPERTY_ABA_COUNTRY, required = true) String abaCountry) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY) String accountHolderCity,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY) String accountHolderCountry,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1) String accountHolderAddress1,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE) String accountHolderPostalCode,
+            @JsonProperty(JSON_PROPERTY_ABA_ROUTING_NUMBER) String abaRoutingNumber,
+            @JsonProperty(JSON_PROPERTY_ABA_ACCOUNT_NUMBER) String abaAccountNumber,
+            @JsonProperty(JSON_PROPERTY_ABA_COUNTRY) String abaCountry) {
         this.accountHolderGivenName = accountHolderGivenName;
         this.accountHolderCity = accountHolderCity;
         this.accountHolderCountry = accountHolderCountry;
@@ -113,13 +106,13 @@ public class AbaPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -138,13 +131,13 @@ public class AbaPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderSurname(@jakarta.annotation.Nullable String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -161,13 +154,13 @@ public class AbaPaymentInfo {
      * @return accountHolderCity
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderCity() {
         return accountHolderCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderCity(@jakarta.annotation.Nonnull String accountHolderCity) {
         this.accountHolderCity = accountHolderCity;
@@ -185,13 +178,13 @@ public class AbaPaymentInfo {
      * @return accountHolderCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderCountry() {
         return accountHolderCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderCountry(@jakarta.annotation.Nonnull String accountHolderCountry) {
         this.accountHolderCountry = accountHolderCountry;
@@ -209,13 +202,13 @@ public class AbaPaymentInfo {
      * @return accountHolderAddress1
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderAddress1() {
         return accountHolderAddress1;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderAddress1(@jakarta.annotation.Nonnull String accountHolderAddress1) {
         this.accountHolderAddress1 = accountHolderAddress1;
@@ -233,13 +226,13 @@ public class AbaPaymentInfo {
      * @return accountHolderAddress2
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderAddress2() {
         return accountHolderAddress2;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderAddress2(
             @jakarta.annotation.Nullable String accountHolderAddress2) {
@@ -258,13 +251,13 @@ public class AbaPaymentInfo {
      * @return accountHolderDistrict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderDistrict() {
         return accountHolderDistrict;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderDistrict(
             @jakarta.annotation.Nullable String accountHolderDistrict) {
@@ -283,13 +276,13 @@ public class AbaPaymentInfo {
      * @return accountHolderPostalCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderPostalCode() {
         return accountHolderPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderPostalCode(
             @jakarta.annotation.Nonnull String accountHolderPostalCode) {
@@ -307,13 +300,13 @@ public class AbaPaymentInfo {
      * @return abaRoutingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABA_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAbaRoutingNumber() {
         return abaRoutingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbaRoutingNumber(@jakarta.annotation.Nonnull String abaRoutingNumber) {
         this.abaRoutingNumber = abaRoutingNumber;
@@ -330,13 +323,13 @@ public class AbaPaymentInfo {
      * @return abaAccountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABA_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAbaAccountNumber() {
         return abaAccountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbaAccountNumber(@jakarta.annotation.Nonnull String abaAccountNumber) {
         this.abaAccountNumber = abaAccountNumber;
@@ -353,13 +346,13 @@ public class AbaPaymentInfo {
      * @return abaCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABA_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ABA_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAbaCountry() {
         return abaCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ABA_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbaCountry(@jakarta.annotation.Nonnull String abaCountry) {
         this.abaCountry = abaCountry;
@@ -445,10 +438,7 @@ public class AbaPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -487,6 +477,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -498,6 +489,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -509,6 +501,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCity%s=%s",
                             prefix,
                             suffix,
@@ -519,6 +512,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCountry%s=%s",
                             prefix,
                             suffix,
@@ -530,6 +524,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderAddress1() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress1%s=%s",
                             prefix,
                             suffix,
@@ -541,6 +536,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderAddress2() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress2%s=%s",
                             prefix,
                             suffix,
@@ -552,6 +548,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderDistrict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderDistrict%s=%s",
                             prefix,
                             suffix,
@@ -563,6 +560,7 @@ public class AbaPaymentInfo {
         if (getAccountHolderPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -574,6 +572,7 @@ public class AbaPaymentInfo {
         if (getAbaRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaRoutingNumber%s=%s",
                             prefix,
                             suffix,
@@ -584,6 +583,7 @@ public class AbaPaymentInfo {
         if (getAbaAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaAccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -594,6 +594,7 @@ public class AbaPaymentInfo {
         if (getAbaCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaCountry%s=%s",
                             prefix,
                             suffix,

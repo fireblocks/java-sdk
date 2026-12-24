@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SolanaConfig.JSON_PROPERTY_EXTENSIONS, SolanaConfig.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolanaConfig {
     public static final String JSON_PROPERTY_EXTENSIONS = "extensions";
     @jakarta.annotation.Nullable private List<String> extensions;
@@ -92,13 +92,13 @@ public class SolanaConfig {
      * @return extensions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTENSIONS)
+    @JsonProperty(value = JSON_PROPERTY_EXTENSIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getExtensions() {
         return extensions;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTENSIONS)
+    @JsonProperty(value = JSON_PROPERTY_EXTENSIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExtensions(@jakarta.annotation.Nullable List<String> extensions) {
         this.extensions = extensions;
@@ -115,13 +115,13 @@ public class SolanaConfig {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -161,10 +161,7 @@ public class SolanaConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -204,13 +201,18 @@ public class SolanaConfig {
             for (int i = 0; i < getExtensions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sextensions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getExtensions().get(i)))));
             }
@@ -220,6 +222,7 @@ public class SolanaConfig {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

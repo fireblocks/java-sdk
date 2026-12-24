@@ -40,7 +40,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Webhook {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -111,12 +111,12 @@ public class Webhook {
 
     @JsonCreator
     public Webhook(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_URL, required = true) String url,
-            @JsonProperty(value = JSON_PROPERTY_EVENTS, required = true) List<WebhookEvent> events,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) Long updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_URL) String url,
+            @JsonProperty(JSON_PROPERTY_EVENTS) List<WebhookEvent> events,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) Long updatedAt) {
         this.id = id;
         this.url = url;
         this.events = events;
@@ -136,13 +136,13 @@ public class Webhook {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -159,13 +159,13 @@ public class Webhook {
      * @return url
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUrl(@jakarta.annotation.Nonnull String url) {
         this.url = url;
@@ -182,13 +182,13 @@ public class Webhook {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -213,13 +213,13 @@ public class Webhook {
      * @return events
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<WebhookEvent> getEvents() {
         return events;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEvents(@jakarta.annotation.Nonnull List<WebhookEvent> events) {
         this.events = events;
@@ -236,13 +236,13 @@ public class Webhook {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -259,13 +259,13 @@ public class Webhook {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -282,13 +282,13 @@ public class Webhook {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull Long updatedAt) {
         this.updatedAt = updatedAt;
@@ -306,13 +306,13 @@ public class Webhook {
      * @return webhookMtlsId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_MTLS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWebhookMtlsId() {
         return webhookMtlsId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_MTLS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_MTLS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebhookMtlsId(@jakarta.annotation.Nullable UUID webhookMtlsId) {
         this.webhookMtlsId = webhookMtlsId;
@@ -331,13 +331,13 @@ public class Webhook {
      * @return webhookOauthId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_OAUTH_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_OAUTH_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWebhookOauthId() {
         return webhookOauthId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_OAUTH_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_OAUTH_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebhookOauthId(@jakarta.annotation.Nullable UUID webhookOauthId) {
         this.webhookOauthId = webhookOauthId;
@@ -357,13 +357,13 @@ public class Webhook {
      * @return webhookCustomHeadersId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWebhookCustomHeadersId() {
         return webhookCustomHeadersId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID)
+    @JsonProperty(value = JSON_PROPERTY_WEBHOOK_CUSTOM_HEADERS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebhookCustomHeadersId(
             @jakarta.annotation.Nullable UUID webhookCustomHeadersId) {
@@ -432,10 +432,7 @@ public class Webhook {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -474,14 +471,18 @@ public class Webhook {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `url` to the URL query string
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -492,6 +493,7 @@ public class Webhook {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -504,13 +506,18 @@ public class Webhook {
                 if (getEvents().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sevents%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getEvents().get(i)))));
                 }
@@ -521,6 +528,7 @@ public class Webhook {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -531,6 +539,7 @@ public class Webhook {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -541,6 +550,7 @@ public class Webhook {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -551,6 +561,7 @@ public class Webhook {
         if (getWebhookMtlsId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookMtlsId%s=%s",
                             prefix,
                             suffix,
@@ -561,6 +572,7 @@ public class Webhook {
         if (getWebhookOauthId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookOauthId%s=%s",
                             prefix,
                             suffix,
@@ -571,6 +583,7 @@ public class Webhook {
         if (getWebhookCustomHeadersId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebhookCustomHeadersId%s=%s",
                             prefix,
                             suffix,

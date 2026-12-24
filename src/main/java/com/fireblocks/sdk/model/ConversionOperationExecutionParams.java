@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationExecutionParams {
     public static final String JSON_PROPERTY_CONFIG_OPERATION_ID = "configOperationId";
     @jakarta.annotation.Nonnull private String configOperationId;
@@ -42,8 +42,7 @@ public class ConversionOperationExecutionParams {
 
     @JsonCreator
     public ConversionOperationExecutionParams(
-            @JsonProperty(value = JSON_PROPERTY_CONFIG_OPERATION_ID, required = true)
-                    String configOperationId) {
+            @JsonProperty(JSON_PROPERTY_CONFIG_OPERATION_ID) String configOperationId) {
         this.configOperationId = configOperationId;
     }
 
@@ -59,13 +58,13 @@ public class ConversionOperationExecutionParams {
      * @return configOperationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONFIG_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONFIG_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConfigOperationId() {
         return configOperationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIG_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONFIG_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConfigOperationId(@jakarta.annotation.Nonnull String configOperationId) {
         this.configOperationId = configOperationId;
@@ -84,13 +83,13 @@ public class ConversionOperationExecutionParams {
      * @return executionParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXECUTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionOperationExecutionParamsExecutionParams getExecutionParams() {
         return executionParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExecutionParams(
             @jakarta.annotation.Nullable
@@ -138,10 +137,7 @@ public class ConversionOperationExecutionParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -180,6 +176,7 @@ public class ConversionOperationExecutionParams {
         if (getConfigOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfigOperationId%s=%s",
                             prefix,
                             suffix,

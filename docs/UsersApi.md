@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getUsers
 
-> CompletableFuture<ApiResponse<List<UserResponse>>> getUsers getUsers()
+> CompletableFuture<ApiResponse<List<UserResponse>>> getUsers()
 
 List users
 

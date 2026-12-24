@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TransactionConfigurations.JSON_PROPERTY_EXPIRES_AFTER_SECONDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionConfigurations {
     public static final String JSON_PROPERTY_EXPIRES_AFTER_SECONDS = "expiresAfterSeconds";
     @jakarta.annotation.Nullable private BigDecimal expiresAfterSeconds;
@@ -46,13 +46,13 @@ public class TransactionConfigurations {
      * @return expiresAfterSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AFTER_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AFTER_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getExpiresAfterSeconds() {
         return expiresAfterSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AFTER_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AFTER_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAfterSeconds(
             @jakarta.annotation.Nullable BigDecimal expiresAfterSeconds) {
@@ -94,10 +94,7 @@ public class TransactionConfigurations {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +133,7 @@ public class TransactionConfigurations {
         if (getExpiresAfterSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAfterSeconds%s=%s",
                             prefix,
                             suffix,

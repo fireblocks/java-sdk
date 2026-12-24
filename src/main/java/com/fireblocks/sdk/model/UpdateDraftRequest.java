@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateDraftRequest {
     public static final String JSON_PROPERTY_POLICY_TYPES = "policyTypes";
     @jakarta.annotation.Nonnull private List<PolicyType> policyTypes;
@@ -42,9 +42,8 @@ public class UpdateDraftRequest {
 
     @JsonCreator
     public UpdateDraftRequest(
-            @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
-                    List<PolicyType> policyTypes,
-            @JsonProperty(value = JSON_PROPERTY_RULES, required = true) List<PolicyRule> rules) {
+            @JsonProperty(JSON_PROPERTY_POLICY_TYPES) List<PolicyType> policyTypes,
+            @JsonProperty(JSON_PROPERTY_RULES) List<PolicyRule> rules) {
         this.policyTypes = policyTypes;
         this.rules = rules;
     }
@@ -69,13 +68,13 @@ public class UpdateDraftRequest {
      * @return policyTypes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POLICY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyType> getPolicyTypes() {
         return policyTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPolicyTypes(@jakarta.annotation.Nonnull List<PolicyType> policyTypes) {
         this.policyTypes = policyTypes;
@@ -101,13 +100,13 @@ public class UpdateDraftRequest {
      * @return rules
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyRule> getRules() {
         return rules;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRules(@jakarta.annotation.Nonnull List<PolicyRule> rules) {
         this.rules = rules;
@@ -147,10 +146,7 @@ public class UpdateDraftRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,13 +187,18 @@ public class UpdateDraftRequest {
                 if (getPolicyTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%spolicyTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getPolicyTypes().get(i)))));
                 }
@@ -213,12 +214,14 @@ public class UpdateDraftRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

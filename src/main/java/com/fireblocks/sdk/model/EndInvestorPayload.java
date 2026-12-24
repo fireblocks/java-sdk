@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EndInvestorPayload.JSON_PROPERTY_END_INVESTOR})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EndInvestorPayload {
     public static final String JSON_PROPERTY_END_INVESTOR = "endInvestor";
     @jakarta.annotation.Nonnull private String endInvestor;
@@ -33,8 +33,7 @@ public class EndInvestorPayload {
     public EndInvestorPayload() {}
 
     @JsonCreator
-    public EndInvestorPayload(
-            @JsonProperty(value = JSON_PROPERTY_END_INVESTOR, required = true) String endInvestor) {
+    public EndInvestorPayload(@JsonProperty(JSON_PROPERTY_END_INVESTOR) String endInvestor) {
         this.endInvestor = endInvestor;
     }
 
@@ -49,13 +48,13 @@ public class EndInvestorPayload {
      * @return endInvestor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_END_INVESTOR)
+    @JsonProperty(value = JSON_PROPERTY_END_INVESTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEndInvestor() {
         return endInvestor;
     }
 
-    @JsonProperty(JSON_PROPERTY_END_INVESTOR)
+    @JsonProperty(value = JSON_PROPERTY_END_INVESTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEndInvestor(@jakarta.annotation.Nonnull String endInvestor) {
         this.endInvestor = endInvestor;
@@ -93,10 +92,7 @@ public class EndInvestorPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class EndInvestorPayload {
         if (getEndInvestor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sendInvestor%s=%s",
                             prefix,
                             suffix,

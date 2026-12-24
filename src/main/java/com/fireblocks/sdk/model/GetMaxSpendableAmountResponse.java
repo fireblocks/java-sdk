@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GetMaxSpendableAmountResponse.JSON_PROPERTY_MAX_SPENDABLE_AMOUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetMaxSpendableAmountResponse {
     public static final String JSON_PROPERTY_MAX_SPENDABLE_AMOUNT = "maxSpendableAmount";
     @jakarta.annotation.Nullable private String maxSpendableAmount;
@@ -43,13 +43,13 @@ public class GetMaxSpendableAmountResponse {
      * @return maxSpendableAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_SPENDABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MAX_SPENDABLE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxSpendableAmount() {
         return maxSpendableAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_SPENDABLE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MAX_SPENDABLE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxSpendableAmount(@jakarta.annotation.Nullable String maxSpendableAmount) {
         this.maxSpendableAmount = maxSpendableAmount;
@@ -91,10 +91,7 @@ public class GetMaxSpendableAmountResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -133,6 +130,7 @@ public class GetMaxSpendableAmountResponse {
         if (getMaxSpendableAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxSpendableAmount%s=%s",
                             prefix,
                             suffix,

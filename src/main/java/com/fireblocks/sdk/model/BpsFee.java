@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({BpsFee.JSON_PROPERTY_AMOUNT_TYPE, BpsFee.JSON_PROPERTY_AMOUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BpsFee {
     /** Gets or Sets amountType */
     public enum AmountTypeEnum {
@@ -70,9 +70,8 @@ public class BpsFee {
 
     @JsonCreator
     public BpsFee(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
-                    AmountTypeEnum amountType,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) BigDecimal amount) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE) AmountTypeEnum amountType,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) BigDecimal amount) {
         this.amountType = amountType;
         this.amount = amount;
     }
@@ -88,13 +87,13 @@ public class BpsFee {
      * @return amountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AmountTypeEnum getAmountType() {
         return amountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmountType(@jakarta.annotation.Nonnull AmountTypeEnum amountType) {
         this.amountType = amountType;
@@ -111,13 +110,13 @@ public class BpsFee {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull BigDecimal amount) {
         this.amount = amount;
@@ -157,10 +156,7 @@ public class BpsFee {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +195,7 @@ public class BpsFee {
         if (getAmountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountType%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +206,7 @@ public class BpsFee {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

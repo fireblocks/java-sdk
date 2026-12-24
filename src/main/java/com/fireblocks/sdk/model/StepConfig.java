@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StepConfig {
     public static final String JSON_PROPERTY_STEP_ID = "stepId";
     @jakarta.annotation.Nonnull private String stepId;
@@ -55,11 +55,10 @@ public class StepConfig {
 
     @JsonCreator
     public StepConfig(
-            @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true) String stepId,
-            @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true) String connectorId,
-            @JsonProperty(value = JSON_PROPERTY_OPERATIONS, required = true)
-                    List<StepOperationConfig> operations,
-            @JsonProperty(value = JSON_PROPERTY_ORDER, required = true) Integer order) {
+            @JsonProperty(JSON_PROPERTY_STEP_ID) String stepId,
+            @JsonProperty(JSON_PROPERTY_CONNECTOR_ID) String connectorId,
+            @JsonProperty(JSON_PROPERTY_OPERATIONS) List<StepOperationConfig> operations,
+            @JsonProperty(JSON_PROPERTY_ORDER) Integer order) {
         this.stepId = stepId;
         this.connectorId = connectorId;
         this.operations = operations;
@@ -77,13 +76,13 @@ public class StepConfig {
      * @return stepId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STEP_ID)
+    @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStepId() {
         return stepId;
     }
 
-    @JsonProperty(JSON_PROPERTY_STEP_ID)
+    @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStepId(@jakarta.annotation.Nonnull String stepId) {
         this.stepId = stepId;
@@ -100,13 +99,13 @@ public class StepConfig {
      * @return connectorId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTOR_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConnectorId() {
         return connectorId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTOR_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnectorId(@jakarta.annotation.Nonnull String connectorId) {
         this.connectorId = connectorId;
@@ -131,13 +130,13 @@ public class StepConfig {
      * @return operations
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_OPERATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<StepOperationConfig> getOperations() {
         return operations;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATIONS)
+    @JsonProperty(value = JSON_PROPERTY_OPERATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperations(@jakarta.annotation.Nonnull List<StepOperationConfig> operations) {
         this.operations = operations;
@@ -154,13 +153,13 @@ public class StepConfig {
      * @return order
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getOrder() {
         return order;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOrder(@jakarta.annotation.Nonnull Integer order) {
         this.order = order;
@@ -204,10 +203,7 @@ public class StepConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -246,6 +242,7 @@ public class StepConfig {
         if (getStepId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstepId%s=%s",
                             prefix,
                             suffix,
@@ -256,6 +253,7 @@ public class StepConfig {
         if (getConnectorId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectorId%s=%s",
                             prefix,
                             suffix,
@@ -271,12 +269,14 @@ public class StepConfig {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soperations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -289,6 +289,7 @@ public class StepConfig {
         if (getOrder() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sorder%s=%s",
                             prefix,
                             suffix,

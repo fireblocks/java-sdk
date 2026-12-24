@@ -13,13 +13,14 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ResetDeviceApi */
-@Ignore
+@Disabled
 public class ResetDeviceApiTest {
 
     private final ResetDeviceApi api = new ResetDeviceApi();
@@ -30,12 +31,16 @@ public class ResetDeviceApiTest {
      * <p>Resets mobile device for given console user, that user will need to do mobile onboarding
      * again. - Please note that this endpoint is available only for API keys with Admin/Non Signing
      * Admin permissions. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resetDeviceTest() {
+    public void resetDeviceTest() throws ApiException {
         String id = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.resetDevice(id, idempotencyKey);
+
+        // TODO: test validations
     }
 }

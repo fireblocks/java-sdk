@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SourceOfFunds.JSON_PROPERTY_REASON_FOR_PAYMENT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SourceOfFunds {
     public static final String JSON_PROPERTY_REASON_FOR_PAYMENT = "reasonForPayment";
     @jakarta.annotation.Nullable private ReasonForPaymentEnum reasonForPayment;
@@ -47,13 +47,13 @@ public class SourceOfFunds {
      * @return reasonForPayment
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON_FOR_PAYMENT)
+    @JsonProperty(value = JSON_PROPERTY_REASON_FOR_PAYMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ReasonForPaymentEnum getReasonForPayment() {
         return reasonForPayment;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON_FOR_PAYMENT)
+    @JsonProperty(value = JSON_PROPERTY_REASON_FOR_PAYMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReasonForPayment(
             @jakarta.annotation.Nullable ReasonForPaymentEnum reasonForPayment) {
@@ -92,10 +92,7 @@ public class SourceOfFunds {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -134,6 +131,7 @@ public class SourceOfFunds {
         if (getReasonForPayment() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreasonForPayment%s=%s",
                             prefix,
                             suffix,

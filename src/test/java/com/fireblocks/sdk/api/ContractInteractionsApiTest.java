@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ContractAbiResponseDto;
 import com.fireblocks.sdk.model.ContractAddressResponse;
@@ -25,11 +26,11 @@ import com.fireblocks.sdk.model.WriteCallFunctionDto;
 import com.fireblocks.sdk.model.WriteCallFunctionResponseDto;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ContractInteractionsApi */
-@Ignore
+@Disabled
 public class ContractInteractionsApiTest {
 
     private final ContractInteractionsApi api = new ContractInteractionsApi();
@@ -39,9 +40,11 @@ public class ContractInteractionsApiTest {
      *
      * <p>Decode a function call data, error, or event log from a deployed contract by blockchain
      * native asset id and contract address.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void decodeContractDataTest() {
+    public void decodeContractDataTest() throws ApiException {
         ContractDataDecodeRequest contractDataDecodeRequest = null;
         String contractAddress = null;
         String baseAssetId = null;
@@ -49,20 +52,26 @@ public class ContractInteractionsApiTest {
         CompletableFuture<ApiResponse<ContractDataDecodedResponse>> response =
                 api.decodeContractData(
                         contractDataDecodeRequest, contractAddress, baseAssetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get contract address by transaction hash
      *
      * <p>Retrieve the contract address by blockchain native asset ID and transaction hash
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractAddressTest() {
+    public void getContractAddressTest() throws ApiException {
         String baseAssetId = null;
         String txHash = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ContractAddressResponse>> response =
                 api.getContractAddress(baseAssetId, txHash, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -70,14 +79,18 @@ public class ContractInteractionsApiTest {
      *
      * <p>Return deployed contract&#39;s ABI by blockchain native asset id and contract address.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, and Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getDeployedContractAbiTest() {
+    public void getDeployedContractAbiTest() throws ApiException {
         String contractAddress = null;
         String baseAssetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ContractAbiResponseDto>> response =
                 api.getDeployedContractAbi(contractAddress, baseAssetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -87,13 +100,17 @@ public class ContractInteractionsApiTest {
      * **Note** &gt; This functionality is exclusively available for EVM (Ethereum Virtual Machine)
      * compatible chains. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
      * and Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTransactionReceiptTest() {
+    public void getTransactionReceiptTest() throws ApiException {
         String baseAssetId = null;
         String txHash = null;
         CompletableFuture<ApiResponse<TransactionReceiptResponse>> response =
                 api.getTransactionReceipt(baseAssetId, txHash);
+
+        // TODO: test validations
     }
 
     /**
@@ -101,9 +118,11 @@ public class ContractInteractionsApiTest {
      *
      * <p>Call a read function on a deployed contract by blockchain native asset id and contract
      * address
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void readCallFunctionTest() {
+    public void readCallFunctionTest() throws ApiException {
         ReadCallFunctionDto readCallFunctionDto = null;
         String contractAddress = null;
         String baseAssetId = null;
@@ -111,6 +130,8 @@ public class ContractInteractionsApiTest {
         CompletableFuture<ApiResponse<List<ParameterWithValue>>> response =
                 api.readCallFunction(
                         readCallFunctionDto, contractAddress, baseAssetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -119,9 +140,11 @@ public class ContractInteractionsApiTest {
      * <p>Call a write function on a deployed contract by blockchain native asset id and contract
      * address. This creates an onchain transaction, thus it is an async operation. It returns a
      * transaction id that can be polled for status check
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void writeCallFunctionTest() {
+    public void writeCallFunctionTest() throws ApiException {
         WriteCallFunctionDto writeCallFunctionDto = null;
         String contractAddress = null;
         String baseAssetId = null;
@@ -129,5 +152,7 @@ public class ContractInteractionsApiTest {
         CompletableFuture<ApiResponse<WriteCallFunctionResponseDto>> response =
                 api.writeCallFunction(
                         writeCallFunctionDto, contractAddress, baseAssetId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

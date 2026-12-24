@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferOperationPreviewOutput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -49,12 +49,10 @@ public class TransferOperationPreviewOutput {
 
     @JsonCreator
     public TransferOperationPreviewOutput(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee,
-            @JsonProperty(value = JSON_PROPERTY_IS_SIGN_REQUIRED, required = true)
-                    Boolean isSignRequired,
-            @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
-                    BigDecimal timeSeconds) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee,
+            @JsonProperty(JSON_PROPERTY_IS_SIGN_REQUIRED) Boolean isSignRequired,
+            @JsonProperty(JSON_PROPERTY_TIME_SECONDS) BigDecimal timeSeconds) {
         this.amount = amount;
         this.fee = fee;
         this.isSignRequired = isSignRequired;
@@ -72,13 +70,13 @@ public class TransferOperationPreviewOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -95,13 +93,13 @@ public class TransferOperationPreviewOutput {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -119,13 +117,13 @@ public class TransferOperationPreviewOutput {
      * @return isSignRequired
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_SIGN_REQUIRED)
+    @JsonProperty(value = JSON_PROPERTY_IS_SIGN_REQUIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsSignRequired() {
         return isSignRequired;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_SIGN_REQUIRED)
+    @JsonProperty(value = JSON_PROPERTY_IS_SIGN_REQUIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsSignRequired(@jakarta.annotation.Nonnull Boolean isSignRequired) {
         this.isSignRequired = isSignRequired;
@@ -143,13 +141,13 @@ public class TransferOperationPreviewOutput {
      * @return timeSeconds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTimeSeconds() {
         return timeSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeSeconds(@jakarta.annotation.Nonnull BigDecimal timeSeconds) {
         this.timeSeconds = timeSeconds;
@@ -195,10 +193,7 @@ public class TransferOperationPreviewOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -247,6 +242,7 @@ public class TransferOperationPreviewOutput {
         if (getIsSignRequired() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisSignRequired%s=%s",
                             prefix,
                             suffix,
@@ -257,6 +253,7 @@ public class TransferOperationPreviewOutput {
         if (getTimeSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimeSeconds%s=%s",
                             prefix,
                             suffix,

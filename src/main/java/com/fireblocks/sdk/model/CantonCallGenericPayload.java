@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CantonCallGenericPayload.JSON_PROPERTY_COMMANDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallGenericPayload {
     public static final String JSON_PROPERTY_COMMANDS = "commands";
     @jakarta.annotation.Nonnull private CantonCallJsCommands commands;
@@ -36,8 +36,7 @@ public class CantonCallGenericPayload {
 
     @JsonCreator
     public CantonCallGenericPayload(
-            @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
-                    CantonCallJsCommands commands) {
+            @JsonProperty(JSON_PROPERTY_COMMANDS) CantonCallJsCommands commands) {
         this.commands = commands;
     }
 
@@ -53,13 +52,13 @@ public class CantonCallGenericPayload {
      * @return commands
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COMMANDS)
+    @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CantonCallJsCommands getCommands() {
         return commands;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMMANDS)
+    @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCommands(@jakarta.annotation.Nonnull CantonCallJsCommands commands) {
         this.commands = commands;
@@ -97,10 +96,7 @@ public class CantonCallGenericPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

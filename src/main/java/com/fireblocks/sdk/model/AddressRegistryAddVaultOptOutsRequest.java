@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryAddVaultOptOutsRequest.JSON_PROPERTY_VAULT_ACCOUNT_IDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryAddVaultOptOutsRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_IDS = "vaultAccountIds";
 
@@ -37,7 +37,7 @@ public class AddressRegistryAddVaultOptOutsRequest {
 
     @JsonCreator
     public AddressRegistryAddVaultOptOutsRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
                     List<AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner>
                             vaultAccountIds) {
         this.vaultAccountIds = vaultAccountIds;
@@ -67,13 +67,13 @@ public class AddressRegistryAddVaultOptOutsRequest {
      * @return vaultAccountIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AddressRegistryAddVaultOptOutsRequestVaultAccountIdsInner> getVaultAccountIds() {
         return vaultAccountIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountIds(
             @jakarta.annotation.Nonnull
@@ -116,10 +116,7 @@ public class AddressRegistryAddVaultOptOutsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -163,12 +160,14 @@ public class AddressRegistryAddVaultOptOutsRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%svaultAccountIds%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

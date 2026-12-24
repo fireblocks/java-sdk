@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDataDecodedResponse {
     public static final String JSON_PROPERTY_RESULT = "result";
     @jakarta.annotation.Nonnull private List<ContractDataDecodeResponseParams> result;
@@ -42,10 +42,8 @@ public class ContractDataDecodedResponse {
 
     @JsonCreator
     public ContractDataDecodedResponse(
-            @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
-                    List<ContractDataDecodeResponseParams> result,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-                    ContractDataDecodeDataType type) {
+            @JsonProperty(JSON_PROPERTY_RESULT) List<ContractDataDecodeResponseParams> result,
+            @JsonProperty(JSON_PROPERTY_TYPE) ContractDataDecodeDataType type) {
         this.result = result;
         this.type = type;
     }
@@ -70,13 +68,13 @@ public class ContractDataDecodedResponse {
      * @return result
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ContractDataDecodeResponseParams> getResult() {
         return result;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResult(
             @jakarta.annotation.Nonnull List<ContractDataDecodeResponseParams> result) {
@@ -95,13 +93,13 @@ public class ContractDataDecodedResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContractDataDecodeDataType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull ContractDataDecodeDataType type) {
         this.type = type;
@@ -141,10 +139,7 @@ public class ContractDataDecodedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,12 +183,14 @@ public class ContractDataDecodedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sresult%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -206,6 +203,7 @@ public class ContractDataDecodedResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReportJob {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -81,15 +81,13 @@ public class ReportJob {
 
     @JsonCreator
     public ReportJob(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) ReportStatus status,
-            @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true) ReportType reportType,
-            @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
-                    ReportOutputFormat outputFormat,
-            @JsonProperty(value = JSON_PROPERTY_COMPRESS, required = true) Boolean compress,
-            @JsonProperty(value = JSON_PROPERTY_REQUESTED_BY_USER_ID, required = true)
-                    String requestedByUserId,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_STATUS) ReportStatus status,
+            @JsonProperty(JSON_PROPERTY_REPORT_TYPE) ReportType reportType,
+            @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT) ReportOutputFormat outputFormat,
+            @JsonProperty(JSON_PROPERTY_COMPRESS) Boolean compress,
+            @JsonProperty(JSON_PROPERTY_REQUESTED_BY_USER_ID) String requestedByUserId,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt) {
         this.id = id;
         this.status = status;
         this.reportType = reportType;
@@ -110,13 +108,13 @@ public class ReportJob {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -133,13 +131,13 @@ public class ReportJob {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReportStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ReportStatus status) {
         this.status = status;
@@ -156,13 +154,13 @@ public class ReportJob {
      * @return reportType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REPORT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReportType getReportType() {
         return reportType;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPORT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReportType(@jakarta.annotation.Nonnull ReportType reportType) {
         this.reportType = reportType;
@@ -179,13 +177,13 @@ public class ReportJob {
      * @return outputFormat
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReportOutputFormat getOutputFormat() {
         return outputFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOutputFormat(@jakarta.annotation.Nonnull ReportOutputFormat outputFormat) {
         this.outputFormat = outputFormat;
@@ -202,13 +200,13 @@ public class ReportJob {
      * @return compress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COMPRESS)
+    @JsonProperty(value = JSON_PROPERTY_COMPRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getCompress() {
         return compress;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPRESS)
+    @JsonProperty(value = JSON_PROPERTY_COMPRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCompress(@jakarta.annotation.Nonnull Boolean compress) {
         this.compress = compress;
@@ -225,13 +223,13 @@ public class ReportJob {
      * @return requestedByUserId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUESTED_BY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUESTED_BY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRequestedByUserId() {
         return requestedByUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUESTED_BY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUESTED_BY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequestedByUserId(@jakarta.annotation.Nonnull String requestedByUserId) {
         this.requestedByUserId = requestedByUserId;
@@ -248,13 +246,13 @@ public class ReportJob {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -272,13 +270,13 @@ public class ReportJob {
      * @return completedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMPLETED_AT)
+    @JsonProperty(value = JSON_PROPERTY_COMPLETED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Long getCompletedAt() {
         return completedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPLETED_AT)
+    @JsonProperty(value = JSON_PROPERTY_COMPLETED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCompletedAt(@jakarta.annotation.Nullable Long completedAt) {
         this.completedAt = completedAt;
@@ -296,13 +294,13 @@ public class ReportJob {
      * @return failedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Long getFailedAt() {
         return failedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailedAt(@jakarta.annotation.Nullable Long failedAt) {
         this.failedAt = failedAt;
@@ -320,13 +318,13 @@ public class ReportJob {
      * @return rowCount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ROW_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getRowCount() {
         return rowCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROW_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRowCount(@jakarta.annotation.Nullable Integer rowCount) {
         this.rowCount = rowCount;
@@ -344,13 +342,13 @@ public class ReportJob {
      * @return fileSizeBytes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FILE_SIZE_BYTES)
+    @JsonProperty(value = JSON_PROPERTY_FILE_SIZE_BYTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Long getFileSizeBytes() {
         return fileSizeBytes;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILE_SIZE_BYTES)
+    @JsonProperty(value = JSON_PROPERTY_FILE_SIZE_BYTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFileSizeBytes(@jakarta.annotation.Nullable Long fileSizeBytes) {
         this.fileSizeBytes = fileSizeBytes;
@@ -421,10 +419,7 @@ public class ReportJob {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -463,14 +458,18 @@ public class ReportJob {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -481,6 +480,7 @@ public class ReportJob {
         if (getReportType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreportType%s=%s",
                             prefix,
                             suffix,
@@ -491,6 +491,7 @@ public class ReportJob {
         if (getOutputFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutputFormat%s=%s",
                             prefix,
                             suffix,
@@ -501,6 +502,7 @@ public class ReportJob {
         if (getCompress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scompress%s=%s",
                             prefix,
                             suffix,
@@ -511,6 +513,7 @@ public class ReportJob {
         if (getRequestedByUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestedByUserId%s=%s",
                             prefix,
                             suffix,
@@ -521,6 +524,7 @@ public class ReportJob {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -531,6 +535,7 @@ public class ReportJob {
         if (getCompletedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scompletedAt%s=%s",
                             prefix,
                             suffix,
@@ -541,6 +546,7 @@ public class ReportJob {
         if (getFailedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailedAt%s=%s",
                             prefix,
                             suffix,
@@ -551,6 +557,7 @@ public class ReportJob {
         if (getRowCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srowCount%s=%s",
                             prefix,
                             suffix,
@@ -561,6 +568,7 @@ public class ReportJob {
         if (getFileSizeBytes() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfileSizeBytes%s=%s",
                             prefix,
                             suffix,

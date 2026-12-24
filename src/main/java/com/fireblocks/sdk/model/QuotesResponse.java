@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuotesResponse {
     public static final String JSON_PROPERTY_QUOTES = "quotes";
     @jakarta.annotation.Nonnull private List<Quote> quotes;
@@ -41,9 +41,8 @@ public class QuotesResponse {
 
     @JsonCreator
     public QuotesResponse(
-            @JsonProperty(value = JSON_PROPERTY_QUOTES, required = true) List<Quote> quotes,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_FAILURES, required = true)
-                    List<ScopeItemFailure> quoteFailures) {
+            @JsonProperty(JSON_PROPERTY_QUOTES) List<Quote> quotes,
+            @JsonProperty(JSON_PROPERTY_QUOTE_FAILURES) List<ScopeItemFailure> quoteFailures) {
         this.quotes = quotes;
         this.quoteFailures = quoteFailures;
     }
@@ -67,13 +66,13 @@ public class QuotesResponse {
      * @return quotes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTES)
+    @JsonProperty(value = JSON_PROPERTY_QUOTES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Quote> getQuotes() {
         return quotes;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTES)
+    @JsonProperty(value = JSON_PROPERTY_QUOTES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuotes(@jakarta.annotation.Nonnull List<Quote> quotes) {
         this.quotes = quotes;
@@ -100,13 +99,13 @@ public class QuotesResponse {
      * @return quoteFailures
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_FAILURES)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_FAILURES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ScopeItemFailure> getQuoteFailures() {
         return quoteFailures;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_FAILURES)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_FAILURES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteFailures(@jakarta.annotation.Nonnull List<ScopeItemFailure> quoteFailures) {
         this.quoteFailures = quoteFailures;
@@ -146,10 +145,7 @@ public class QuotesResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -193,12 +189,14 @@ public class QuotesResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%squotes%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -216,12 +214,14 @@ public class QuotesResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%squoteFailures%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

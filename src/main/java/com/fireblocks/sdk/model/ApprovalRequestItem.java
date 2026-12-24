@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** ApprovalRequestItem */
 @JsonPropertyOrder({
@@ -31,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApprovalRequestItem {
     public static final String JSON_PROPERTY_REQUEST_PAYLOAD = "requestPayload";
     @jakarta.annotation.Nonnull private String requestPayload;
@@ -80,16 +83,14 @@ public class ApprovalRequestItem {
     @jakarta.annotation.Nonnull private UserStatusEnum userStatus;
 
     public static final String JSON_PROPERTY_QUORUM_STATUS = "quorumStatus";
-    @jakarta.annotation.Nullable private QuorumStatus quorumStatus;
+    private JsonNullable<QuorumStatus> quorumStatus = JsonNullable.<QuorumStatus>undefined();
 
     public ApprovalRequestItem() {}
 
     @JsonCreator
     public ApprovalRequestItem(
-            @JsonProperty(value = JSON_PROPERTY_REQUEST_PAYLOAD, required = true)
-                    String requestPayload,
-            @JsonProperty(value = JSON_PROPERTY_USER_STATUS, required = true)
-                    UserStatusEnum userStatus) {
+            @JsonProperty(JSON_PROPERTY_REQUEST_PAYLOAD) String requestPayload,
+            @JsonProperty(JSON_PROPERTY_USER_STATUS) UserStatusEnum userStatus) {
         this.requestPayload = requestPayload;
         this.userStatus = userStatus;
     }
@@ -109,13 +110,13 @@ public class ApprovalRequestItem {
      * @return requestPayload
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUEST_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRequestPayload() {
         return requestPayload;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUEST_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequestPayload(@jakarta.annotation.Nonnull String requestPayload) {
         this.requestPayload = requestPayload;
@@ -133,13 +134,13 @@ public class ApprovalRequestItem {
      * @return requestSignature
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUEST_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRequestSignature() {
         return requestSignature;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUEST_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequestSignature(@jakarta.annotation.Nullable String requestSignature) {
         this.requestSignature = requestSignature;
@@ -156,13 +157,13 @@ public class ApprovalRequestItem {
      * @return userStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_USER_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UserStatusEnum getUserStatus() {
         return userStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_USER_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserStatus(@jakarta.annotation.Nonnull UserStatusEnum userStatus) {
         this.userStatus = userStatus;
@@ -170,7 +171,7 @@ public class ApprovalRequestItem {
 
     public ApprovalRequestItem quorumStatus(
             @jakarta.annotation.Nullable QuorumStatus quorumStatus) {
-        this.quorumStatus = quorumStatus;
+        this.quorumStatus = JsonNullable.<QuorumStatus>of(quorumStatus);
         return this;
     }
 
@@ -180,16 +181,24 @@ public class ApprovalRequestItem {
      * @return quorumStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUORUM_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public QuorumStatus getQuorumStatus() {
+        return quorumStatus.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_QUORUM_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<QuorumStatus> getQuorumStatus_JsonNullable() {
         return quorumStatus;
     }
 
     @JsonProperty(JSON_PROPERTY_QUORUM_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setQuorumStatus(@jakarta.annotation.Nullable QuorumStatus quorumStatus) {
+    public void setQuorumStatus_JsonNullable(JsonNullable<QuorumStatus> quorumStatus) {
         this.quorumStatus = quorumStatus;
+    }
+
+    public void setQuorumStatus(@jakarta.annotation.Nullable QuorumStatus quorumStatus) {
+        this.quorumStatus = JsonNullable.<QuorumStatus>of(quorumStatus);
     }
 
     /** Return true if this ApprovalRequestItem object is equal to o. */
@@ -205,12 +214,29 @@ public class ApprovalRequestItem {
         return Objects.equals(this.requestPayload, approvalRequestItem.requestPayload)
                 && Objects.equals(this.requestSignature, approvalRequestItem.requestSignature)
                 && Objects.equals(this.userStatus, approvalRequestItem.userStatus)
-                && Objects.equals(this.quorumStatus, approvalRequestItem.quorumStatus);
+                && equalsNullable(this.quorumStatus, approvalRequestItem.quorumStatus);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(requestPayload, requestSignature, userStatus, quorumStatus);
+        return Objects.hash(
+                requestPayload, requestSignature, userStatus, hashCodeNullable(quorumStatus));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -230,10 +256,7 @@ public class ApprovalRequestItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -272,6 +295,7 @@ public class ApprovalRequestItem {
         if (getRequestPayload() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestPayload%s=%s",
                             prefix,
                             suffix,
@@ -282,6 +306,7 @@ public class ApprovalRequestItem {
         if (getRequestSignature() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestSignature%s=%s",
                             prefix,
                             suffix,
@@ -292,6 +317,7 @@ public class ApprovalRequestItem {
         if (getUserStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserStatus%s=%s",
                             prefix,
                             suffix,

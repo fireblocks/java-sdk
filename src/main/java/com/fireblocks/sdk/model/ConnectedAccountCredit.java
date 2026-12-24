@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountCredit {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private String amount;
@@ -39,8 +39,7 @@ public class ConnectedAccountCredit {
     public ConnectedAccountCredit() {}
 
     @JsonCreator
-    public ConnectedAccountCredit(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+    public ConnectedAccountCredit(@JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.amount = amount;
     }
 
@@ -55,13 +54,13 @@ public class ConnectedAccountCredit {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -81,13 +80,13 @@ public class ConnectedAccountCredit {
      * @return denominatedAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DENOMINATED_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DENOMINATED_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDenominatedAssetId() {
         return denominatedAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DENOMINATED_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DENOMINATED_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDenominatedAssetId(@jakarta.annotation.Nullable String denominatedAssetId) {
         this.denominatedAssetId = denominatedAssetId;
@@ -130,10 +129,7 @@ public class ConnectedAccountCredit {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +168,7 @@ public class ConnectedAccountCredit {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -182,6 +179,7 @@ public class ConnectedAccountCredit {
         if (getDenominatedAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdenominatedAssetId%s=%s",
                             prefix,
                             suffix,

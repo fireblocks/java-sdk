@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountTagAttachmentRejectedOperation {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -87,12 +87,10 @@ public class VaultAccountTagAttachmentRejectedOperation {
 
     @JsonCreator
     public VaultAccountTagAttachmentRejectedOperation(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true) UUID tagId,
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TagAttachmentOperationAction action,
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) ReasonEnum reason) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_TAG_ID) UUID tagId,
+            @JsonProperty(JSON_PROPERTY_ACTION) TagAttachmentOperationAction action,
+            @JsonProperty(JSON_PROPERTY_REASON) ReasonEnum reason) {
         this.vaultAccountId = vaultAccountId;
         this.tagId = tagId;
         this.action = action;
@@ -111,13 +109,13 @@ public class VaultAccountTagAttachmentRejectedOperation {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -135,13 +133,13 @@ public class VaultAccountTagAttachmentRejectedOperation {
      * @return tagId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TAG_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTagId() {
         return tagId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTagId(@jakarta.annotation.Nonnull UUID tagId) {
         this.tagId = tagId;
@@ -159,13 +157,13 @@ public class VaultAccountTagAttachmentRejectedOperation {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TagAttachmentOperationAction getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TagAttachmentOperationAction action) {
         this.action = action;
@@ -183,13 +181,13 @@ public class VaultAccountTagAttachmentRejectedOperation {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReasonEnum getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull ReasonEnum reason) {
         this.reason = reason;
@@ -236,10 +234,7 @@ public class VaultAccountTagAttachmentRejectedOperation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -278,6 +273,7 @@ public class VaultAccountTagAttachmentRejectedOperation {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +284,7 @@ public class VaultAccountTagAttachmentRejectedOperation {
         if (getTagId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stagId%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +295,7 @@ public class VaultAccountTagAttachmentRejectedOperation {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -308,6 +306,7 @@ public class VaultAccountTagAttachmentRejectedOperation {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,

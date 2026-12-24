@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DirectAccessResponseInfo.JSON_PROPERTY_SUB_PROVIDERS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DirectAccessResponseInfo {
     public static final String JSON_PROPERTY_SUB_PROVIDERS = "subProviders";
     @jakarta.annotation.Nullable private List<String> subProviders;
@@ -55,13 +55,13 @@ public class DirectAccessResponseInfo {
      * @return subProviders
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_PROVIDERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getSubProviders() {
         return subProviders;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_PROVIDERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubProviders(@jakarta.annotation.Nullable List<String> subProviders) {
         this.subProviders = subProviders;
@@ -99,10 +99,7 @@ public class DirectAccessResponseInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -142,13 +139,18 @@ public class DirectAccessResponseInfo {
             for (int i = 0; i < getSubProviders().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%ssubProviders%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSubProviders().get(i)))));
             }

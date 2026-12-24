@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetBillingInfoResponse {
     public static final String JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT =
             "activatedBlockchainsLimit";
@@ -43,9 +43,9 @@ public class GetBillingInfoResponse {
 
     @JsonCreator
     public GetBillingInfoResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT, required = true)
+            @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT)
                     BigDecimal activatedBlockchainsLimit,
-            @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED, required = true)
+            @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED)
                     BigDecimal activatedBlockchainsUsed) {
         this.activatedBlockchainsLimit = activatedBlockchainsLimit;
         this.activatedBlockchainsUsed = activatedBlockchainsUsed;
@@ -63,13 +63,13 @@ public class GetBillingInfoResponse {
      * @return activatedBlockchainsLimit
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getActivatedBlockchainsLimit() {
         return activatedBlockchainsLimit;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_LIMIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActivatedBlockchainsLimit(
             @jakarta.annotation.Nonnull BigDecimal activatedBlockchainsLimit) {
@@ -89,13 +89,13 @@ public class GetBillingInfoResponse {
      * @return activatedBlockchainsUsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getActivatedBlockchainsUsed() {
         return activatedBlockchainsUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATED_BLOCKCHAINS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActivatedBlockchainsUsed(
             @jakarta.annotation.Nonnull BigDecimal activatedBlockchainsUsed) {
@@ -144,10 +144,7 @@ public class GetBillingInfoResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -186,6 +183,7 @@ public class GetBillingInfoResponse {
         if (getActivatedBlockchainsLimit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactivatedBlockchainsLimit%s=%s",
                             prefix,
                             suffix,
@@ -197,6 +195,7 @@ public class GetBillingInfoResponse {
         if (getActivatedBlockchainsUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactivatedBlockchainsUsed%s=%s",
                             prefix,
                             suffix,

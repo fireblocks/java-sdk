@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AmountConfigCurrency.JSON_PROPERTY_CURRENCY})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountConfigCurrency {
     public static final String JSON_PROPERTY_CURRENCY = "currency";
     @jakarta.annotation.Nullable private PolicyCurrency currency;
@@ -42,13 +42,13 @@ public class AmountConfigCurrency {
      * @return currency
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyCurrency getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCurrency(@jakarta.annotation.Nullable PolicyCurrency currency) {
         this.currency = currency;
@@ -86,10 +86,7 @@ public class AmountConfigCurrency {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class AmountConfigCurrency {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,

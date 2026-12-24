@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**type** | **LimitTypeEnum** |  |  |
 |**price** | **String** | Limit price for the order |  |
-|**timeInForce** | [**FokTimeInForce**](FokTimeInForce.md) |  |  |
+|**timeInForce** | [**TimeInForce**](TimeInForce.md) |  |  |
 |**side** | **Side** |  |  |
 |**baseAmount** | **String** | Amount to convert |  |
 |**baseAssetId** | **String** | Source asset identifier |  |

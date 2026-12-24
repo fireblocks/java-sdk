@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WriteAbiFunction {
     /** Gets or Sets stateMutability */
     public enum StateMutabilityEnum {
@@ -123,11 +123,9 @@ public class WriteAbiFunction {
 
     @JsonCreator
     public WriteAbiFunction(
-            @JsonProperty(value = JSON_PROPERTY_STATE_MUTABILITY, required = true)
-                    StateMutabilityEnum stateMutability,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_INPUTS, required = true)
-                    List<ParameterWithValue> inputs) {
+            @JsonProperty(JSON_PROPERTY_STATE_MUTABILITY) StateMutabilityEnum stateMutability,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_INPUTS) List<ParameterWithValue> inputs) {
         this.stateMutability = stateMutability;
         this.type = type;
         this.inputs = inputs;
@@ -145,13 +143,13 @@ public class WriteAbiFunction {
      * @return stateMutability
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATE_MUTABILITY)
+    @JsonProperty(value = JSON_PROPERTY_STATE_MUTABILITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StateMutabilityEnum getStateMutability() {
         return stateMutability;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATE_MUTABILITY)
+    @JsonProperty(value = JSON_PROPERTY_STATE_MUTABILITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStateMutability(
             @jakarta.annotation.Nonnull StateMutabilityEnum stateMutability) {
@@ -177,13 +175,13 @@ public class WriteAbiFunction {
      * @return outputs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTPUTS)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Parameter> getOutputs() {
         return outputs;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUTS)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutputs(@jakarta.annotation.Nullable List<Parameter> outputs) {
         this.outputs = outputs;
@@ -200,13 +198,13 @@ public class WriteAbiFunction {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -223,13 +221,13 @@ public class WriteAbiFunction {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -254,13 +252,13 @@ public class WriteAbiFunction {
      * @return inputs
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUTS)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ParameterWithValue> getInputs() {
         return inputs;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUTS)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInputs(@jakarta.annotation.Nonnull List<ParameterWithValue> inputs) {
         this.inputs = inputs;
@@ -277,13 +275,13 @@ public class WriteAbiFunction {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -331,10 +329,7 @@ public class WriteAbiFunction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -373,6 +368,7 @@ public class WriteAbiFunction {
         if (getStateMutability() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstateMutability%s=%s",
                             prefix,
                             suffix,
@@ -388,12 +384,14 @@ public class WriteAbiFunction {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soutputs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -406,6 +404,7 @@ public class WriteAbiFunction {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -416,6 +415,7 @@ public class WriteAbiFunction {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -431,12 +431,14 @@ public class WriteAbiFunction {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinputs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -449,6 +451,7 @@ public class WriteAbiFunction {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,

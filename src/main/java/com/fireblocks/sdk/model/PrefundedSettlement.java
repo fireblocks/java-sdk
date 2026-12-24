@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PrefundedSettlement {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private PrefundedSettlementType type;
@@ -40,9 +40,8 @@ public class PrefundedSettlement {
 
     @JsonCreator
     public PrefundedSettlement(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) PrefundedSettlementType type,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
-                    AccountReference destinationAccount) {
+            @JsonProperty(JSON_PROPERTY_TYPE) PrefundedSettlementType type,
+            @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT) AccountReference destinationAccount) {
         this.type = type;
         this.destinationAccount = destinationAccount;
     }
@@ -58,13 +57,13 @@ public class PrefundedSettlement {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PrefundedSettlementType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull PrefundedSettlementType type) {
         this.type = type;
@@ -82,13 +81,13 @@ public class PrefundedSettlement {
      * @return destinationAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountReference getDestinationAccount() {
         return destinationAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationAccount(
             @jakarta.annotation.Nonnull AccountReference destinationAccount) {
@@ -131,10 +130,7 @@ public class PrefundedSettlement {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +169,7 @@ public class PrefundedSettlement {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

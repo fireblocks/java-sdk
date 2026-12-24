@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyMetadataEntry {
     public static final String JSON_PROPERTY_EDITED_BY = "editedBy";
     @jakarta.annotation.Nullable private String editedBy;
@@ -56,13 +56,13 @@ public class PolicyMetadataEntry {
      * @return editedBy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EDITED_BY)
+    @JsonProperty(value = JSON_PROPERTY_EDITED_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEditedBy() {
         return editedBy;
     }
 
-    @JsonProperty(JSON_PROPERTY_EDITED_BY)
+    @JsonProperty(value = JSON_PROPERTY_EDITED_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEditedBy(@jakarta.annotation.Nullable String editedBy) {
         this.editedBy = editedBy;
@@ -79,13 +79,13 @@ public class PolicyMetadataEntry {
      * @return editedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EDITED_AT)
+    @JsonProperty(value = JSON_PROPERTY_EDITED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEditedAt() {
         return editedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EDITED_AT)
+    @JsonProperty(value = JSON_PROPERTY_EDITED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEditedAt(@jakarta.annotation.Nullable String editedAt) {
         this.editedAt = editedAt;
@@ -102,13 +102,13 @@ public class PolicyMetadataEntry {
      * @return publishedBy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLISHED_BY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLISHED_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPublishedBy() {
         return publishedBy;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLISHED_BY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLISHED_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPublishedBy(@jakarta.annotation.Nullable String publishedBy) {
         this.publishedBy = publishedBy;
@@ -125,13 +125,13 @@ public class PolicyMetadataEntry {
      * @return publishedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_PUBLISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPublishedAt() {
         return publishedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_PUBLISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPublishedAt(@jakarta.annotation.Nullable String publishedAt) {
         this.publishedAt = publishedAt;
@@ -175,10 +175,7 @@ public class PolicyMetadataEntry {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +214,7 @@ public class PolicyMetadataEntry {
         if (getEditedBy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seditedBy%s=%s",
                             prefix,
                             suffix,
@@ -227,6 +225,7 @@ public class PolicyMetadataEntry {
         if (getEditedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seditedAt%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +236,7 @@ public class PolicyMetadataEntry {
         if (getPublishedBy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublishedBy%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +247,7 @@ public class PolicyMetadataEntry {
         if (getPublishedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublishedAt%s=%s",
                             prefix,
                             suffix,

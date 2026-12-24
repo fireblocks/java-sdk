@@ -46,7 +46,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SecurityFindingDetailed {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -204,20 +204,16 @@ public class SecurityFindingDetailed {
 
     @JsonCreator
     public SecurityFindingDetailed(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_SEVERITY, required = true) SeverityEnum severity,
-            @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = true) CategoryEnum category,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt,
-            @JsonProperty(value = JSON_PROPERTY_TITLE, required = true) String title,
-            @JsonProperty(value = JSON_PROPERTY_INFO, required = true) Map<String, Object> info,
-            @JsonProperty(value = JSON_PROPERTY_COMPLIANCE_REQS, required = true)
-                    List<ComplianceRequirement> complianceReqs,
-            @JsonProperty(value = JSON_PROPERTY_RISK_EXPLANATION, required = true)
-                    String riskExplanation,
-            @JsonProperty(value = JSON_PROPERTY_MITIGATION_GUIDANCE, required = true)
-                    String mitigationGuidance) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_SEVERITY) SeverityEnum severity,
+            @JsonProperty(JSON_PROPERTY_CATEGORY) CategoryEnum category,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+            @JsonProperty(JSON_PROPERTY_TITLE) String title,
+            @JsonProperty(JSON_PROPERTY_INFO) Map<String, Object> info,
+            @JsonProperty(JSON_PROPERTY_COMPLIANCE_REQS) List<ComplianceRequirement> complianceReqs,
+            @JsonProperty(JSON_PROPERTY_RISK_EXPLANATION) String riskExplanation,
+            @JsonProperty(JSON_PROPERTY_MITIGATION_GUIDANCE) String mitigationGuidance) {
         this.id = id;
         this.status = status;
         this.severity = severity;
@@ -241,13 +237,13 @@ public class SecurityFindingDetailed {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -264,13 +260,13 @@ public class SecurityFindingDetailed {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -287,13 +283,13 @@ public class SecurityFindingDetailed {
      * @return severity
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SEVERITY)
+    @JsonProperty(value = JSON_PROPERTY_SEVERITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SeverityEnum getSeverity() {
         return severity;
     }
 
-    @JsonProperty(JSON_PROPERTY_SEVERITY)
+    @JsonProperty(value = JSON_PROPERTY_SEVERITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSeverity(@jakarta.annotation.Nonnull SeverityEnum severity) {
         this.severity = severity;
@@ -310,13 +306,13 @@ public class SecurityFindingDetailed {
      * @return category
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CategoryEnum getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCategory(@jakarta.annotation.Nonnull CategoryEnum category) {
         this.category = category;
@@ -333,13 +329,13 @@ public class SecurityFindingDetailed {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -356,13 +352,13 @@ public class SecurityFindingDetailed {
      * @return title
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTitle() {
         return title;
     }
 
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTitle(@jakarta.annotation.Nonnull String title) {
         this.title = title;
@@ -380,13 +376,13 @@ public class SecurityFindingDetailed {
      * @return statusUpdatedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getStatusUpdatedAt() {
         return statusUpdatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatusUpdatedAt(@jakarta.annotation.Nullable OffsetDateTime statusUpdatedAt) {
         this.statusUpdatedAt = statusUpdatedAt;
@@ -404,13 +400,13 @@ public class SecurityFindingDetailed {
      * @return statusUpdatedByUserId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_BY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_BY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getStatusUpdatedByUserId() {
         return statusUpdatedByUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_BY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_BY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatusUpdatedByUserId(@jakarta.annotation.Nullable UUID statusUpdatedByUserId) {
         this.statusUpdatedByUserId = statusUpdatedByUserId;
@@ -428,13 +424,13 @@ public class SecurityFindingDetailed {
      * @return statusUpdatedReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_REASON)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStatusUpdatedReason() {
         return statusUpdatedReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_UPDATED_REASON)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_UPDATED_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatusUpdatedReason(@jakarta.annotation.Nullable String statusUpdatedReason) {
         this.statusUpdatedReason = statusUpdatedReason;
@@ -459,13 +455,13 @@ public class SecurityFindingDetailed {
      * @return info
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INFO)
+    @JsonProperty(value = JSON_PROPERTY_INFO, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getInfo() {
         return info;
     }
 
-    @JsonProperty(JSON_PROPERTY_INFO)
+    @JsonProperty(value = JSON_PROPERTY_INFO, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setInfo(@jakarta.annotation.Nonnull Map<String, Object> info) {
         this.info = info;
@@ -491,13 +487,13 @@ public class SecurityFindingDetailed {
      * @return complianceReqs
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COMPLIANCE_REQS)
+    @JsonProperty(value = JSON_PROPERTY_COMPLIANCE_REQS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ComplianceRequirement> getComplianceReqs() {
         return complianceReqs;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPLIANCE_REQS)
+    @JsonProperty(value = JSON_PROPERTY_COMPLIANCE_REQS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setComplianceReqs(
             @jakarta.annotation.Nonnull List<ComplianceRequirement> complianceReqs) {
@@ -516,13 +512,13 @@ public class SecurityFindingDetailed {
      * @return riskExplanation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RISK_EXPLANATION)
+    @JsonProperty(value = JSON_PROPERTY_RISK_EXPLANATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRiskExplanation() {
         return riskExplanation;
     }
 
-    @JsonProperty(JSON_PROPERTY_RISK_EXPLANATION)
+    @JsonProperty(value = JSON_PROPERTY_RISK_EXPLANATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRiskExplanation(@jakarta.annotation.Nonnull String riskExplanation) {
         this.riskExplanation = riskExplanation;
@@ -540,13 +536,13 @@ public class SecurityFindingDetailed {
      * @return mitigationGuidance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MITIGATION_GUIDANCE)
+    @JsonProperty(value = JSON_PROPERTY_MITIGATION_GUIDANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMitigationGuidance() {
         return mitigationGuidance;
     }
 
-    @JsonProperty(JSON_PROPERTY_MITIGATION_GUIDANCE)
+    @JsonProperty(value = JSON_PROPERTY_MITIGATION_GUIDANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMitigationGuidance(@jakarta.annotation.Nonnull String mitigationGuidance) {
         this.mitigationGuidance = mitigationGuidance;
@@ -630,10 +626,7 @@ public class SecurityFindingDetailed {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -672,14 +665,18 @@ public class SecurityFindingDetailed {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -690,6 +687,7 @@ public class SecurityFindingDetailed {
         if (getSeverity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sseverity%s=%s",
                             prefix,
                             suffix,
@@ -700,6 +698,7 @@ public class SecurityFindingDetailed {
         if (getCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategory%s=%s",
                             prefix,
                             suffix,
@@ -710,6 +709,7 @@ public class SecurityFindingDetailed {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -720,6 +720,7 @@ public class SecurityFindingDetailed {
         if (getTitle() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stitle%s=%s",
                             prefix,
                             suffix,
@@ -730,6 +731,7 @@ public class SecurityFindingDetailed {
         if (getStatusUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusUpdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -740,6 +742,7 @@ public class SecurityFindingDetailed {
         if (getStatusUpdatedByUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusUpdatedByUserId%s=%s",
                             prefix,
                             suffix,
@@ -751,6 +754,7 @@ public class SecurityFindingDetailed {
         if (getStatusUpdatedReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusUpdatedReason%s=%s",
                             prefix,
                             suffix,
@@ -763,13 +767,18 @@ public class SecurityFindingDetailed {
             for (String _key : getInfo().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sinfo%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getInfo().get(_key),
                                 ApiClient.urlEncode(ApiClient.valueToString(getInfo().get(_key)))));
             }
@@ -784,12 +793,14 @@ public class SecurityFindingDetailed {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%scomplianceReqs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -802,6 +813,7 @@ public class SecurityFindingDetailed {
         if (getRiskExplanation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sriskExplanation%s=%s",
                             prefix,
                             suffix,
@@ -812,6 +824,7 @@ public class SecurityFindingDetailed {
         if (getMitigationGuidance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smitigationGuidance%s=%s",
                             prefix,
                             suffix,

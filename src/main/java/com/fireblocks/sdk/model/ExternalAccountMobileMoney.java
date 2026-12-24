@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExternalAccountMobileMoney {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private ExternalAccountMobileMoneyType type;
@@ -52,13 +52,10 @@ public class ExternalAccountMobileMoney {
 
     @JsonCreator
     public ExternalAccountMobileMoney(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-                    ExternalAccountMobileMoneyType type,
-            @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
-                    String mobilePhoneNumber,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
-                    ExternalAccountMobileMoneyProvider provider,
-            @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true) String email) {
+            @JsonProperty(JSON_PROPERTY_TYPE) ExternalAccountMobileMoneyType type,
+            @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER) String mobilePhoneNumber,
+            @JsonProperty(JSON_PROPERTY_PROVIDER) ExternalAccountMobileMoneyProvider provider,
+            @JsonProperty(JSON_PROPERTY_EMAIL) String email) {
         this.type = type;
         this.mobilePhoneNumber = mobilePhoneNumber;
         this.provider = provider;
@@ -77,13 +74,13 @@ public class ExternalAccountMobileMoney {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExternalAccountMobileMoneyType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull ExternalAccountMobileMoneyType type) {
         this.type = type;
@@ -101,13 +98,13 @@ public class ExternalAccountMobileMoney {
      * @return mobilePhoneNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMobilePhoneNumber() {
         return mobilePhoneNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMobilePhoneNumber(@jakarta.annotation.Nonnull String mobilePhoneNumber) {
         this.mobilePhoneNumber = mobilePhoneNumber;
@@ -125,13 +122,13 @@ public class ExternalAccountMobileMoney {
      * @return provider
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExternalAccountMobileMoneyProvider getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProvider(
             @jakarta.annotation.Nonnull ExternalAccountMobileMoneyProvider provider) {
@@ -149,13 +146,13 @@ public class ExternalAccountMobileMoney {
      * @return email
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEmail(@jakarta.annotation.Nonnull String email) {
         this.email = email;
@@ -174,13 +171,13 @@ public class ExternalAccountMobileMoney {
      * @return successRedirectUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSuccessRedirectUrl() {
         return successRedirectUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccessRedirectUrl(@jakarta.annotation.Nullable String successRedirectUrl) {
         this.successRedirectUrl = successRedirectUrl;
@@ -232,10 +229,7 @@ public class ExternalAccountMobileMoney {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -274,6 +268,7 @@ public class ExternalAccountMobileMoney {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -284,6 +279,7 @@ public class ExternalAccountMobileMoney {
         if (getMobilePhoneNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smobilePhoneNumber%s=%s",
                             prefix,
                             suffix,
@@ -294,6 +290,7 @@ public class ExternalAccountMobileMoney {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -304,6 +301,7 @@ public class ExternalAccountMobileMoney {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -314,6 +312,7 @@ public class ExternalAccountMobileMoney {
         if (getSuccessRedirectUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccessRedirectUrl%s=%s",
                             prefix,
                             suffix,

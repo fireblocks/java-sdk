@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DeleteApprovalApiKeyResponse.JSON_PROPERTY_CCR_ID_PENDING_DELETION})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DeleteApprovalApiKeyResponse {
     public static final String JSON_PROPERTY_CCR_ID_PENDING_DELETION = "ccrIdPendingDeletion";
     @jakarta.annotation.Nonnull private String ccrIdPendingDeletion;
@@ -34,8 +34,7 @@ public class DeleteApprovalApiKeyResponse {
 
     @JsonCreator
     public DeleteApprovalApiKeyResponse(
-            @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_DELETION, required = true)
-                    String ccrIdPendingDeletion) {
+            @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_DELETION) String ccrIdPendingDeletion) {
         this.ccrIdPendingDeletion = ccrIdPendingDeletion;
     }
 
@@ -53,13 +52,13 @@ public class DeleteApprovalApiKeyResponse {
      * @return ccrIdPendingDeletion
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_DELETION)
+    @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_DELETION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCcrIdPendingDeletion() {
         return ccrIdPendingDeletion;
     }
 
-    @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_DELETION)
+    @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_DELETION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCcrIdPendingDeletion(@jakarta.annotation.Nonnull String ccrIdPendingDeletion) {
         this.ccrIdPendingDeletion = ccrIdPendingDeletion;
@@ -101,10 +100,7 @@ public class DeleteApprovalApiKeyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -143,6 +139,7 @@ public class DeleteApprovalApiKeyResponse {
         if (getCcrIdPendingDeletion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sccrIdPendingDeletion%s=%s",
                             prefix,
                             suffix,

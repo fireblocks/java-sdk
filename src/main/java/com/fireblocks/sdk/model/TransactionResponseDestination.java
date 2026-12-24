@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionResponseDestination {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -64,13 +64,13 @@ public class TransactionResponseDestination {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -87,13 +87,13 @@ public class TransactionResponseDestination {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmountUSD() {
         return amountUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUSD(@jakarta.annotation.Nullable String amountUSD) {
         this.amountUSD = amountUSD;
@@ -112,13 +112,13 @@ public class TransactionResponseDestination {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -136,13 +136,13 @@ public class TransactionResponseDestination {
      * @return amlScreeningResult
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AML_SCREENING_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_AML_SCREENING_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmlScreeningResult getAmlScreeningResult() {
         return amlScreeningResult;
     }
 
-    @JsonProperty(JSON_PROPERTY_AML_SCREENING_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_AML_SCREENING_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmlScreeningResult(
             @jakarta.annotation.Nullable AmlScreeningResult amlScreeningResult) {
@@ -161,13 +161,13 @@ public class TransactionResponseDestination {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DestinationTransferPeerPathResponse getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(
             @jakarta.annotation.Nullable DestinationTransferPeerPathResponse destination) {
@@ -186,13 +186,13 @@ public class TransactionResponseDestination {
      * @return authorizationInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTHORIZATION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_AUTHORIZATION_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AuthorizationInfo getAuthorizationInfo() {
         return authorizationInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTHORIZATION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_AUTHORIZATION_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAuthorizationInfo(
             @jakarta.annotation.Nullable AuthorizationInfo authorizationInfo) {
@@ -258,10 +258,7 @@ public class TransactionResponseDestination {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -300,6 +297,7 @@ public class TransactionResponseDestination {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -310,6 +308,7 @@ public class TransactionResponseDestination {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,
@@ -320,6 +319,7 @@ public class TransactionResponseDestination {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateVaultAssetResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -72,13 +72,13 @@ public class CreateVaultAssetResponse {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -95,13 +95,13 @@ public class CreateVaultAssetResponse {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -119,13 +119,13 @@ public class CreateVaultAssetResponse {
      * @return legacyAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegacyAddress() {
         return legacyAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegacyAddress(@jakarta.annotation.Nullable String legacyAddress) {
         this.legacyAddress = legacyAddress;
@@ -143,13 +143,13 @@ public class CreateVaultAssetResponse {
      * @return enterpriseAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEnterpriseAddress() {
         return enterpriseAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEnterpriseAddress(@jakarta.annotation.Nullable String enterpriseAddress) {
         this.enterpriseAddress = enterpriseAddress;
@@ -166,13 +166,13 @@ public class CreateVaultAssetResponse {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTag(@jakarta.annotation.Nullable String tag) {
         this.tag = tag;
@@ -190,13 +190,13 @@ public class CreateVaultAssetResponse {
      * @return eosAccountName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EOS_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EOS_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEosAccountName() {
         return eosAccountName;
     }
 
-    @JsonProperty(JSON_PROPERTY_EOS_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EOS_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEosAccountName(@jakarta.annotation.Nullable String eosAccountName) {
         this.eosAccountName = eosAccountName;
@@ -213,13 +213,13 @@ public class CreateVaultAssetResponse {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable String status) {
         this.status = status;
@@ -237,13 +237,13 @@ public class CreateVaultAssetResponse {
      * @return activationTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getActivationTxId() {
         return activationTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActivationTxId(@jakarta.annotation.Nullable String activationTxId) {
         this.activationTxId = activationTxId;
@@ -306,10 +306,7 @@ public class CreateVaultAssetResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -348,14 +345,18 @@ public class CreateVaultAssetResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `address` to the URL query string
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +367,7 @@ public class CreateVaultAssetResponse {
         if (getLegacyAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyAddress%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +378,7 @@ public class CreateVaultAssetResponse {
         if (getEnterpriseAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senterpriseAddress%s=%s",
                             prefix,
                             suffix,
@@ -386,6 +389,7 @@ public class CreateVaultAssetResponse {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,
@@ -396,6 +400,7 @@ public class CreateVaultAssetResponse {
         if (getEosAccountName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seosAccountName%s=%s",
                             prefix,
                             suffix,
@@ -406,6 +411,7 @@ public class CreateVaultAssetResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -416,6 +422,7 @@ public class CreateVaultAssetResponse {
         if (getActivationTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactivationTxId%s=%s",
                             prefix,
                             suffix,

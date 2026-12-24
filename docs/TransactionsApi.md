@@ -23,7 +23,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## cancelTransaction
 
-> CompletableFuture<ApiResponse<CancelTransactionResponse>> cancelTransaction cancelTransaction(txId, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<CancelTransactionResponse>> cancelTransaction(txId, xEndUserWalletId, idempotencyKey)
 
 Cancel a transaction
 
@@ -104,7 +104,7 @@ No authorization required
 
 ## createTransaction
 
-> CompletableFuture<ApiResponse<CreateTransactionResponse>> createTransaction createTransaction(transactionRequest, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateTransactionResponse>> createTransaction(transactionRequest, xEndUserWalletId, idempotencyKey)
 
 Create a new transaction
 
@@ -185,7 +185,7 @@ No authorization required
 
 ## dropTransaction
 
-> CompletableFuture<ApiResponse<DropTransactionResponse>> dropTransaction dropTransaction(txId, dropTransactionRequest, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<DropTransactionResponse>> dropTransaction(txId, dropTransactionRequest, xEndUserWalletId, idempotencyKey)
 
 Drop ETH (EVM) transaction by ID
 
@@ -268,7 +268,7 @@ No authorization required
 
 ## estimateNetworkFee
 
-> CompletableFuture<ApiResponse<EstimatedNetworkFeeResponse>> estimateNetworkFee estimateNetworkFee(assetId)
+> CompletableFuture<ApiResponse<EstimatedNetworkFeeResponse>> estimateNetworkFee(assetId)
 
 Estimate the required fee for an asset
 
@@ -345,7 +345,7 @@ No authorization required
 
 ## estimateTransactionFee
 
-> CompletableFuture<ApiResponse<EstimatedTransactionFeeResponse>> estimateTransactionFee estimateTransactionFee(transactionRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<EstimatedTransactionFeeResponse>> estimateTransactionFee(transactionRequest, idempotencyKey)
 
 Estimate transaction fee
 
@@ -424,7 +424,7 @@ No authorization required
 
 ## freezeTransaction
 
-> CompletableFuture<ApiResponse<FreezeTransactionResponse>> freezeTransaction freezeTransaction(txId, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<FreezeTransactionResponse>> freezeTransaction(txId, xEndUserWalletId, idempotencyKey)
 
 Freeze a transaction
 
@@ -504,7 +504,7 @@ No authorization required
 
 ## getTransaction
 
-> CompletableFuture<ApiResponse<TransactionResponse>> getTransaction getTransaction(txId)
+> CompletableFuture<ApiResponse<TransactionResponse>> getTransaction(txId)
 
 Get a specific transaction by Fireblocks transaction ID
 
@@ -582,7 +582,7 @@ No authorization required
 
 ## getTransactionByExternalId
 
-> CompletableFuture<ApiResponse<TransactionResponse>> getTransactionByExternalId getTransactionByExternalId(externalTxId)
+> CompletableFuture<ApiResponse<TransactionResponse>> getTransactionByExternalId(externalTxId)
 
 Get a specific transaction by external transaction ID
 
@@ -659,7 +659,7 @@ No authorization required
 
 ## getTransactions
 
-> CompletableFuture<ApiResponse<List<TransactionResponse>>> getTransactions getTransactions(next, prev, before, after, status, orderBy, sort, limit, sourceType, sourceId, destType, destId, assets, txHash, sourceWalletId, destWalletId)
+> CompletableFuture<ApiResponse<List<TransactionResponse>>> getTransactions(next, prev, before, after, status, orderBy, sort, limit, sourceType, sourceId, destType, destId, assets, txHash, sourceWalletId, destWalletId)
 
 Get transaction history
 
@@ -766,7 +766,7 @@ No authorization required
 
 ## setConfirmationThresholdByTransactionHash
 
-> CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> setConfirmationThresholdByTransactionHash setConfirmationThresholdByTransactionHash(txHash, setConfirmationsThresholdRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> setConfirmationThresholdByTransactionHash(txHash, setConfirmationsThresholdRequest, idempotencyKey)
 
 Set confirmation threshold by transaction hash
 
@@ -847,7 +847,7 @@ No authorization required
 
 ## setTransactionConfirmationThreshold
 
-> CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> setTransactionConfirmationThreshold setTransactionConfirmationThreshold(txId, setConfirmationsThresholdRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> setTransactionConfirmationThreshold(txId, setConfirmationsThresholdRequest, idempotencyKey)
 
 Set confirmation threshold by Fireblocks Transaction ID
 
@@ -928,7 +928,7 @@ No authorization required
 
 ## unfreezeTransaction
 
-> CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> unfreezeTransaction unfreezeTransaction(txId, xEndUserWalletId, idempotencyKey)
+> CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> unfreezeTransaction(txId, xEndUserWalletId, idempotencyKey)
 
 Unfreeze a transaction
 
@@ -1008,7 +1008,7 @@ No authorization required
 
 ## utxoBoostTransaction
 
-> CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey)
 
 Boost a stuck UTXO transaction
 
@@ -1090,7 +1090,7 @@ No authorization required
 
 ## validateAddress
 
-> CompletableFuture<ApiResponse<ValidateAddressResponse>> validateAddress validateAddress(assetId, address)
+> CompletableFuture<ApiResponse<ValidateAddressResponse>> validateAddress(assetId, address)
 
 Validate destination address
 

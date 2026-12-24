@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BalanceHistoryItemDto {
     public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
     @jakarta.annotation.Nonnull private OffsetDateTime timestamp;
@@ -41,9 +41,8 @@ public class BalanceHistoryItemDto {
 
     @JsonCreator
     public BalanceHistoryItemDto(
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
-                    OffsetDateTime timestamp,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true) String balance) {
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) OffsetDateTime timestamp,
+            @JsonProperty(JSON_PROPERTY_BALANCE) String balance) {
         this.timestamp = timestamp;
         this.balance = balance;
     }
@@ -59,13 +58,13 @@ public class BalanceHistoryItemDto {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull OffsetDateTime timestamp) {
         this.timestamp = timestamp;
@@ -82,13 +81,13 @@ public class BalanceHistoryItemDto {
      * @return balance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalance(@jakarta.annotation.Nonnull String balance) {
         this.balance = balance;
@@ -128,10 +127,7 @@ public class BalanceHistoryItemDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class BalanceHistoryItemDto {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class BalanceHistoryItemDto {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,

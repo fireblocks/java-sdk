@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateOffersRequest;
 import com.fireblocks.sdk.model.CreateOrderRequest;
@@ -36,11 +37,11 @@ import com.fireblocks.sdk.model.TransferRail;
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for TradingApi */
-@Ignore
+@Disabled
 public class TradingApiTest {
 
     private final TradingApi api = new TradingApi();
@@ -52,13 +53,17 @@ public class TradingApiTest {
      * use. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, Editor. For detailed
      * information about error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createOrderTest() {
+    public void createOrderTest() throws ApiException {
         CreateOrderRequest createOrderRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<OrderDetails>> response =
                 api.createOrder(createOrderRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -72,13 +77,17 @@ public class TradingApiTest {
      * Admin, Non-Signing Admin, Signer, Editor. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createQuoteTest() {
+    public void createQuoteTest() throws ApiException {
         CreateQuote createQuote = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<QuotesResponse>> response =
                 api.createQuote(createQuote, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -95,13 +104,17 @@ public class TradingApiTest {
      * Non-Signing Admin, Signer, Editor. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fetchAllOffersTest() {
+    public void fetchAllOffersTest() throws ApiException {
         CreateOffersRequest createOffersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<OffersResponse>> response =
                 api.fetchAllOffers(createOffersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -116,13 +129,17 @@ public class TradingApiTest {
      * Admin, Signer, Approver, Editor, Viewer. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fetchRatesTest() {
+    public void fetchRatesTest() throws ApiException {
         RatesRequest ratesRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RatesResponse>> response =
                 api.fetchRates(ratesRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -132,11 +149,15 @@ public class TradingApiTest {
      * Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information
      * about error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOrderTest() {
+    public void getOrderTest() throws ApiException {
         String orderId = null;
         CompletableFuture<ApiResponse<OrderDetails>> response = api.getOrder(orderId);
+
+        // TODO: test validations
     }
 
     /**
@@ -151,12 +172,16 @@ public class TradingApiTest {
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information about
      * error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOrderRequirementsTest() {
+    public void getOrderRequirementsTest() throws ApiException {
         String orderId = null;
         CompletableFuture<ApiResponse<OrderRequirementDetails>> response =
                 api.getOrderRequirements(orderId);
+
+        // TODO: test validations
     }
 
     /**
@@ -167,9 +192,11 @@ public class TradingApiTest {
      * Editor, Viewer. For detailed information about error codes and troubleshooting, please refer
      * to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOrdersTest() {
+    public void getOrdersTest() throws ApiException {
         Integer pageSize = null;
         String pageCursor = null;
         String order = null;
@@ -190,6 +217,8 @@ public class TradingApiTest {
                         startTime,
                         endTime,
                         assetConversionType);
+
+        // TODO: test validations
     }
 
     /**
@@ -217,9 +246,11 @@ public class TradingApiTest {
      * Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information
      * about error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTradingPairsTest() {
+    public void getTradingPairsTest() throws ApiException {
         String baseAsset = null;
         String quoteAsset = null;
         String baseChain = null;
@@ -258,6 +289,8 @@ public class TradingApiTest {
                         aggregateBy,
                         pageSize,
                         pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -267,12 +300,16 @@ public class TradingApiTest {
      * Admin, Signer, Approver, Editor, Viewer. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTradingProviderByIdTest() {
+    public void getTradingProviderByIdTest() throws ApiException {
         String providerId = null;
         CompletableFuture<ApiResponse<TradingProvider>> response =
                 api.getTradingProviderById(providerId);
+
+        // TODO: test validations
     }
 
     /**
@@ -283,13 +320,17 @@ public class TradingApiTest {
      * Editor, Viewer. For detailed information about error codes and troubleshooting, please refer
      * to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTradingProvidersTest() {
+    public void getTradingProvidersTest() throws ApiException {
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<ProvidersListResponse>> response =
                 api.getTradingProviders(pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -303,15 +344,19 @@ public class TradingApiTest {
      * Non-Signing Admin, Signer, Editor. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void submitOrderRequirementsTest() {
+    public void submitOrderRequirementsTest() throws ApiException {
         SubmitOrderRequirementRequest submitOrderRequirementRequest = null;
         String orderId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.submitOrderRequirements(submitOrderRequirementRequest, orderId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -327,9 +372,11 @@ public class TradingApiTest {
      * Non-Signing Admin, Signer, Editor. For detailed information about error codes and
      * troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void uploadOrderRequirementFileTest() {
+    public void uploadOrderRequirementFileTest() throws ApiException {
         String fileKey = null;
         File _file = null;
         String orderId = null;
@@ -337,5 +384,7 @@ public class TradingApiTest {
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.uploadOrderRequirementFile(fileKey, _file, orderId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.ValidationUtils;
@@ -30,6 +31,8 @@ import com.fireblocks.sdk.model.ReadCallFunctionDto;
 import com.fireblocks.sdk.model.TransactionReceiptResponse;
 import com.fireblocks.sdk.model.WriteCallFunctionDto;
 import com.fireblocks.sdk.model.WriteCallFunctionResponseDto;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -38,6 +41,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -47,19 +51,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractInteractionsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ContractInteractionsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ContractInteractionsApi(ApiClient apiClient) {
@@ -82,11 +107,22 @@ public class ContractInteractionsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -122,6 +158,61 @@ public class ContractInteractionsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Decode a function call data, error, or event log Decode a function call data, error, or event
      * log from a deployed contract by blockchain native asset id and contract address.
      *
@@ -135,10 +226,34 @@ public class ContractInteractionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ContractDataDecodedResponse>> decodeContractData(
-            ContractDataDecodeRequest contractDataDecodeRequest,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull ContractDataDecodeRequest contractDataDecodeRequest,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return decodeContractData(
+                contractDataDecodeRequest, contractAddress, baseAssetId, idempotencyKey, null);
+    }
+
+    /**
+     * Decode a function call data, error, or event log Decode a function call data, error, or event
+     * log from a deployed contract by blockchain native asset id and contract address.
+     *
+     * @param contractDataDecodeRequest (required)
+     * @param contractAddress The contract&#39;s onchain address (required)
+     * @param baseAssetId The blockchain native asset identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ContractDataDecodedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ContractDataDecodedResponse>> decodeContractData(
+            @jakarta.annotation.Nonnull ContractDataDecodeRequest contractDataDecodeRequest,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -147,7 +262,8 @@ public class ContractInteractionsApi {
                                             contractDataDecodeRequest,
                                             contractAddress,
                                             baseAssetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -155,7 +271,8 @@ public class ContractInteractionsApi {
                                                     contractDataDecodeRequest,
                                                     contractAddress,
                                                     baseAssetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -166,7 +283,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -185,17 +307,39 @@ public class ContractInteractionsApi {
                                                     "decodeContractData", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ContractDataDecodedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ContractDataDecodedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ContractDataDecodedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ContractDataDecodedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ContractDataDecodedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ContractDataDecodedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -216,10 +360,11 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder decodeContractDataRequestBuilder(
-            ContractDataDecodeRequest contractDataDecodeRequest,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull ContractDataDecodeRequest contractDataDecodeRequest,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "decodeContractData", "contractDataDecodeRequest", contractDataDecodeRequest);
@@ -256,11 +401,15 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get contract address by transaction hash Retrieve the contract address by blockchain native
      * asset ID and transaction hash
@@ -274,18 +423,41 @@ public class ContractInteractionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ContractAddressResponse>> getContractAddress(
-            String baseAssetId, String txHash, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getContractAddress(baseAssetId, txHash, idempotencyKey, null);
+    }
+
+    /**
+     * Get contract address by transaction hash Retrieve the contract address by blockchain native
+     * asset ID and transaction hash
+     *
+     * @param baseAssetId The blockchain base assetId (required)
+     * @param txHash The transaction hash (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ContractAddressResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ContractAddressResponse>> getContractAddress(
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getContractAddressRequestBuilder(
-                                            baseAssetId, txHash, idempotencyKey))
+                                            baseAssetId, txHash, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getContractAddressRequestBuilder(
-                                                    baseAssetId, txHash, idempotencyKey);
+                                                    baseAssetId, txHash, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -296,7 +468,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -315,17 +492,39 @@ public class ContractInteractionsApi {
                                                     "getContractAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ContractAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ContractAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ContractAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ContractAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ContractAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ContractAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -346,7 +545,11 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder getContractAddressRequestBuilder(
-            String baseAssetId, String txHash, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getContractAddress", "baseAssetId", baseAssetId);
         ValidationUtils.assertParamExistsAndNotEmpty("getContractAddress", "txHash", txHash);
@@ -369,11 +572,15 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Return deployed contract&#39;s ABI Return deployed contract&#39;s ABI by blockchain native
      * asset id and contract address. Endpoint Permission: Admin, Non-Signing Admin, Signer,
@@ -388,18 +595,45 @@ public class ContractInteractionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ContractAbiResponseDto>> getDeployedContractAbi(
-            String contractAddress, String baseAssetId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getDeployedContractAbi(contractAddress, baseAssetId, idempotencyKey, null);
+    }
+
+    /**
+     * Return deployed contract&#39;s ABI Return deployed contract&#39;s ABI by blockchain native
+     * asset id and contract address. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor, and Viewer.
+     *
+     * @param contractAddress The contract&#39;s onchain address (required)
+     * @param baseAssetId The blockchain base assetId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ContractAbiResponseDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ContractAbiResponseDto>> getDeployedContractAbi(
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getDeployedContractAbiRequestBuilder(
-                                            contractAddress, baseAssetId, idempotencyKey))
+                                            contractAddress, baseAssetId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getDeployedContractAbiRequestBuilder(
-                                                    contractAddress, baseAssetId, idempotencyKey);
+                                                    contractAddress,
+                                                    baseAssetId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -410,7 +644,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -429,17 +668,39 @@ public class ContractInteractionsApi {
                                                     "getDeployedContractAbi", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ContractAbiResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ContractAbiResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ContractAbiResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ContractAbiResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ContractAbiResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ContractAbiResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -460,7 +721,11 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder getDeployedContractAbiRequestBuilder(
-            String contractAddress, String baseAssetId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getDeployedContractAbi", "contractAddress", contractAddress);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -486,11 +751,15 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get transaction receipt Retrieve the transaction receipt by blockchain native asset ID and
      * transaction hash &gt; **Note** &gt; This functionality is exclusively available for EVM
@@ -503,17 +772,38 @@ public class ContractInteractionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TransactionReceiptResponse>> getTransactionReceipt(
-            String baseAssetId, String txHash) {
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash) {
+        return getTransactionReceipt(baseAssetId, txHash, null);
+    }
+
+    /**
+     * Get transaction receipt Retrieve the transaction receipt by blockchain native asset ID and
+     * transaction hash &gt; **Note** &gt; This functionality is exclusively available for EVM
+     * (Ethereum Virtual Machine) compatible chains. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor, and Viewer.
+     *
+     * @param baseAssetId The blockchain base assetId (required)
+     * @param txHash The transaction hash (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TransactionReceiptResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TransactionReceiptResponse>> getTransactionReceipt(
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTransactionReceiptRequestBuilder(baseAssetId, txHash))
+                                    getTransactionReceiptRequestBuilder(
+                                            baseAssetId, txHash, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTransactionReceiptRequestBuilder(
-                                                    baseAssetId, txHash);
+                                                    baseAssetId, txHash, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -524,7 +814,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -543,17 +838,39 @@ public class ContractInteractionsApi {
                                                     "getTransactionReceipt", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TransactionReceiptResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TransactionReceiptResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TransactionReceiptResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TransactionReceiptResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TransactionReceiptResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TransactionReceiptResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -574,7 +891,10 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder getTransactionReceiptRequestBuilder(
-            String baseAssetId, String txHash) throws ApiException {
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String txHash,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTransactionReceipt", "baseAssetId", baseAssetId);
         ValidationUtils.assertParamExistsAndNotEmpty("getTransactionReceipt", "txHash", txHash);
@@ -594,11 +914,15 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Call a read function on a deployed contract Call a read function on a deployed contract by
      * blockchain native asset id and contract address
@@ -613,10 +937,34 @@ public class ContractInteractionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<ParameterWithValue>>> readCallFunction(
-            ReadCallFunctionDto readCallFunctionDto,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull ReadCallFunctionDto readCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return readCallFunction(
+                readCallFunctionDto, contractAddress, baseAssetId, idempotencyKey, null);
+    }
+
+    /**
+     * Call a read function on a deployed contract Call a read function on a deployed contract by
+     * blockchain native asset id and contract address
+     *
+     * @param readCallFunctionDto (required)
+     * @param contractAddress The contract&#39;s onchain address (required)
+     * @param baseAssetId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;ParameterWithValue&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<ParameterWithValue>>> readCallFunction(
+            @jakarta.annotation.Nonnull ReadCallFunctionDto readCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -625,7 +973,8 @@ public class ContractInteractionsApi {
                                             readCallFunctionDto,
                                             contractAddress,
                                             baseAssetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -633,7 +982,8 @@ public class ContractInteractionsApi {
                                                     readCallFunctionDto,
                                                     contractAddress,
                                                     baseAssetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -644,7 +994,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -662,18 +1017,40 @@ public class ContractInteractionsApi {
                                             getApiException("readCallFunction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<ParameterWithValue>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    ParameterWithValue>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<ParameterWithValue>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<ParameterWithValue> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                ParameterWithValue>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<ParameterWithValue>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -694,10 +1071,11 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder readCallFunctionRequestBuilder(
-            ReadCallFunctionDto readCallFunctionDto,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull ReadCallFunctionDto readCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "readCallFunction", "readCallFunctionDto", readCallFunctionDto);
@@ -733,11 +1111,15 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Call a write function on a deployed contract Call a write function on a deployed contract by
      * blockchain native asset id and contract address. This creates an onchain transaction, thus it
@@ -753,10 +1135,35 @@ public class ContractInteractionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<WriteCallFunctionResponseDto>> writeCallFunction(
-            WriteCallFunctionDto writeCallFunctionDto,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull WriteCallFunctionDto writeCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return writeCallFunction(
+                writeCallFunctionDto, contractAddress, baseAssetId, idempotencyKey, null);
+    }
+
+    /**
+     * Call a write function on a deployed contract Call a write function on a deployed contract by
+     * blockchain native asset id and contract address. This creates an onchain transaction, thus it
+     * is an async operation. It returns a transaction id that can be polled for status check
+     *
+     * @param writeCallFunctionDto (required)
+     * @param contractAddress The contract&#39;s onchain address (required)
+     * @param baseAssetId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;WriteCallFunctionResponseDto&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<WriteCallFunctionResponseDto>> writeCallFunction(
+            @jakarta.annotation.Nonnull WriteCallFunctionDto writeCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -765,7 +1172,8 @@ public class ContractInteractionsApi {
                                             writeCallFunctionDto,
                                             contractAddress,
                                             baseAssetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -773,7 +1181,8 @@ public class ContractInteractionsApi {
                                                     writeCallFunctionDto,
                                                     contractAddress,
                                                     baseAssetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -784,7 +1193,12 @@ public class ContractInteractionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -802,17 +1216,39 @@ public class ContractInteractionsApi {
                                             getApiException("writeCallFunction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<WriteCallFunctionResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            WriteCallFunctionResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<WriteCallFunctionResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        WriteCallFunctionResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        WriteCallFunctionResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<WriteCallFunctionResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -833,10 +1269,11 @@ public class ContractInteractionsApi {
     }
 
     private HttpRequest.Builder writeCallFunctionRequestBuilder(
-            WriteCallFunctionDto writeCallFunctionDto,
-            String contractAddress,
-            String baseAssetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull WriteCallFunctionDto writeCallFunctionDto,
+            @jakarta.annotation.Nonnull String contractAddress,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "writeCallFunction", "writeCallFunctionDto", writeCallFunctionDto);
@@ -872,6 +1309,9 @@ public class ContractInteractionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

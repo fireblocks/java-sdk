@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ListBlockchainsResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<BlockchainResponse> data;
@@ -42,9 +42,8 @@ public class ListBlockchainsResponse {
 
     @JsonCreator
     public ListBlockchainsResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<BlockchainResponse> data,
-            @JsonProperty(value = JSON_PROPERTY_NEXT, required = true) String next) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<BlockchainResponse> data,
+            @JsonProperty(JSON_PROPERTY_NEXT) String next) {
         this.data = data;
         this.next = next;
     }
@@ -68,13 +67,13 @@ public class ListBlockchainsResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<BlockchainResponse> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<BlockchainResponse> data) {
         this.data = data;
@@ -91,13 +90,13 @@ public class ListBlockchainsResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
@@ -137,10 +136,7 @@ public class ListBlockchainsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -184,12 +180,14 @@ public class ListBlockchainsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -202,6 +200,7 @@ public class ListBlockchainsResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,

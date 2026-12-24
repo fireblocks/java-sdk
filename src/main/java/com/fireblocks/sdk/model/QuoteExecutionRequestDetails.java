@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuoteExecutionRequestDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private QuoteExecutionTypeEnum type;
@@ -40,8 +40,8 @@ public class QuoteExecutionRequestDetails {
 
     @JsonCreator
     public QuoteExecutionRequestDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) QuoteExecutionTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true) String quoteId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) QuoteExecutionTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ID) String quoteId) {
         this.type = type;
         this.quoteId = quoteId;
     }
@@ -58,13 +58,13 @@ public class QuoteExecutionRequestDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuoteExecutionTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull QuoteExecutionTypeEnum type) {
         this.type = type;
@@ -81,13 +81,13 @@ public class QuoteExecutionRequestDetails {
      * @return quoteId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteId() {
         return quoteId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteId(@jakarta.annotation.Nonnull String quoteId) {
         this.quoteId = quoteId;
@@ -128,10 +128,7 @@ public class QuoteExecutionRequestDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +167,7 @@ public class QuoteExecutionRequestDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +178,7 @@ public class QuoteExecutionRequestDetails {
         if (getQuoteId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteId%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DropTransactionResponse {
     public static final String JSON_PROPERTY_TX_STATUS = "txStatus";
     @jakarta.annotation.Nullable private String txStatus;
@@ -52,13 +52,13 @@ public class DropTransactionResponse {
      * @return txStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxStatus() {
         return txStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxStatus(@jakarta.annotation.Nullable String txStatus) {
         this.txStatus = txStatus;
@@ -75,13 +75,13 @@ public class DropTransactionResponse {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxId(@jakarta.annotation.Nullable String txId) {
         this.txId = txId;
@@ -99,13 +99,13 @@ public class DropTransactionResponse {
      * @return replacedTxHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REPLACED_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACED_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReplacedTxHash() {
         return replacedTxHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPLACED_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACED_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReplacedTxHash(@jakarta.annotation.Nullable String replacedTxHash) {
         this.replacedTxHash = replacedTxHash;
@@ -147,10 +147,7 @@ public class DropTransactionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -189,6 +186,7 @@ public class DropTransactionResponse {
         if (getTxStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxStatus%s=%s",
                             prefix,
                             suffix,
@@ -199,6 +197,7 @@ public class DropTransactionResponse {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +208,7 @@ public class DropTransactionResponse {
         if (getReplacedTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreplacedTxHash%s=%s",
                             prefix,
                             suffix,

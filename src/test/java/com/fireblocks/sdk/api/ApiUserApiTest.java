@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateAPIUser;
 import com.fireblocks.sdk.model.GetAPIUsersResponse;
 import com.fireblocks.sdk.model.IssueApiUserPairingTokenResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ApiUserApi */
-@Ignore
+@Disabled
 public class ApiUserApiTest {
 
     private final ApiUserApi api = new ApiUserApi();
@@ -33,14 +34,18 @@ public class ApiUserApiTest {
      * <p>Create a new API key in your workspace. Learn more about Fireblocks API Keys management in
      * the following [guide](https://developers.fireblocks.com/docs/manage-api-keys). Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createApiUserTest() {
+    public void createApiUserTest() throws ApiException {
         CreateAPIUser createAPIUser = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.createApiUser(createAPIUser, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -49,10 +54,14 @@ public class ApiUserApiTest {
      * <p>List all API keys in your workspace. - Please note that this endpoint is available only
      * for API keys with Admin/Non Signing Admin permissions. Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getApiUsersTest() {
+    public void getApiUsersTest() throws ApiException {
         CompletableFuture<ApiResponse<GetAPIUsersResponse>> response = api.getApiUsers();
+
+        // TODO: test validations
     }
 
     /**
@@ -65,12 +74,16 @@ public class ApiUserApiTest {
      * This is the same pairing token that the API Co-signer requests during installation and when
      * you pair an additional API user with an existing Co-signer. You can use this endpoint instead
      * of copying the token from Pair API user in the Console. The token is valid for one hour.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void issueApiUserPairingTokenTest() {
+    public void issueApiUserPairingTokenTest() throws ApiException {
         String userId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<IssueApiUserPairingTokenResponse>> response =
                 api.issueApiUserPairingToken(userId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

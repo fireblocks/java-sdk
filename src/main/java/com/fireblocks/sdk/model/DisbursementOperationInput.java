@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationInput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -46,9 +46,8 @@ public class DisbursementOperationInput {
 
     @JsonCreator
     public DisbursementOperationInput(
-            @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
-                    Account paymentAccount,
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
+            @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT) Account paymentAccount,
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
                     List<DisbursementInstruction> instructionSet) {
         this.paymentAccount = paymentAccount;
         this.instructionSet = instructionSet;
@@ -65,13 +64,13 @@ public class DisbursementOperationInput {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -89,13 +88,13 @@ public class DisbursementOperationInput {
      * @return paymentAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Account getPaymentAccount() {
         return paymentAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPaymentAccount(@jakarta.annotation.Nonnull Account paymentAccount) {
         this.paymentAccount = paymentAccount;
@@ -122,13 +121,13 @@ public class DisbursementOperationInput {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<DisbursementInstruction> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull List<DisbursementInstruction> instructionSet) {
@@ -171,10 +170,7 @@ public class DisbursementOperationInput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +209,7 @@ public class DisbursementOperationInput {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -233,12 +230,14 @@ public class DisbursementOperationInput {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

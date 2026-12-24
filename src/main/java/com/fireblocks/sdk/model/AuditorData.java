@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuditorData {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -44,9 +44,9 @@ public class AuditorData {
 
     @JsonCreator
     public AuditorData(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_IMAGE_U_R_L, required = true) String imageURL,
-            @JsonProperty(value = JSON_PROPERTY_LINK, required = true) String link) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_IMAGE_U_R_L) String imageURL,
+            @JsonProperty(JSON_PROPERTY_LINK) String link) {
         this.name = name;
         this.imageURL = imageURL;
         this.link = link;
@@ -63,13 +63,13 @@ public class AuditorData {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -86,13 +86,13 @@ public class AuditorData {
      * @return imageURL
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IMAGE_U_R_L)
+    @JsonProperty(value = JSON_PROPERTY_IMAGE_U_R_L, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getImageURL() {
         return imageURL;
     }
 
-    @JsonProperty(JSON_PROPERTY_IMAGE_U_R_L)
+    @JsonProperty(value = JSON_PROPERTY_IMAGE_U_R_L, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setImageURL(@jakarta.annotation.Nonnull String imageURL) {
         this.imageURL = imageURL;
@@ -109,13 +109,13 @@ public class AuditorData {
      * @return link
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LINK)
+    @JsonProperty(value = JSON_PROPERTY_LINK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLink() {
         return link;
     }
 
-    @JsonProperty(JSON_PROPERTY_LINK)
+    @JsonProperty(value = JSON_PROPERTY_LINK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLink(@jakarta.annotation.Nonnull String link) {
         this.link = link;
@@ -157,10 +157,7 @@ public class AuditorData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class AuditorData {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class AuditorData {
         if (getImageURL() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%simageURL%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +218,7 @@ public class AuditorData {
         if (getLink() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slink%s=%s",
                             prefix,
                             suffix,

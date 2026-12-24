@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## freezeWorkspace
 
-> CompletableFuture<ApiResponse<Void>> freezeWorkspace freezeWorkspace(idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> freezeWorkspace(idempotencyKey)
 
 Freeze
 
@@ -87,7 +87,7 @@ No authorization required
 
 ## getWorkspace
 
-> CompletableFuture<ApiResponse<Workspace>> getWorkspace getWorkspace()
+> CompletableFuture<ApiResponse<Workspace>> getWorkspace()
 
 Get workspace
 

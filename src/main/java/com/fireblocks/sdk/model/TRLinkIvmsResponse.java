@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkIvmsResponse {
     public static final String JSON_PROPERTY_VERSION = "version";
     @jakarta.annotation.Nonnull private String version;
@@ -46,10 +46,9 @@ public class TRLinkIvmsResponse {
 
     @JsonCreator
     public TRLinkIvmsResponse(
-            @JsonProperty(value = JSON_PROPERTY_VERSION, required = true) String version,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) String data,
-            @JsonProperty(value = JSON_PROPERTY_FILLED_FIELDS, required = true)
-                    List<String> filledFields) {
+            @JsonProperty(JSON_PROPERTY_VERSION) String version,
+            @JsonProperty(JSON_PROPERTY_DATA) String data,
+            @JsonProperty(JSON_PROPERTY_FILLED_FIELDS) List<String> filledFields) {
         this.version = version;
         this.data = data;
         this.filledFields = filledFields;
@@ -66,13 +65,13 @@ public class TRLinkIvmsResponse {
      * @return version
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVersion(@jakarta.annotation.Nonnull String version) {
         this.version = version;
@@ -89,13 +88,13 @@ public class TRLinkIvmsResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull String data) {
         this.data = data;
@@ -120,13 +119,13 @@ public class TRLinkIvmsResponse {
      * @return filledFields
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FILLED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_FILLED_FIELDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getFilledFields() {
         return filledFields;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILLED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_FILLED_FIELDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFilledFields(@jakarta.annotation.Nonnull List<String> filledFields) {
         this.filledFields = filledFields;
@@ -168,10 +167,7 @@ public class TRLinkIvmsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -210,6 +206,7 @@ public class TRLinkIvmsResponse {
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +217,7 @@ public class TRLinkIvmsResponse {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,
@@ -231,13 +229,18 @@ public class TRLinkIvmsResponse {
             for (int i = 0; i < getFilledFields().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sfilledFields%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getFilledFields().get(i)))));
             }

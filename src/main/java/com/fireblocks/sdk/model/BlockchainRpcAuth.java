@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainRpcAuth {
     /** Authentication scheme used when calling the RPC endpoint. */
     public enum TypeEnum {
@@ -96,8 +96,7 @@ public class BlockchainRpcAuth {
     public BlockchainRpcAuth() {}
 
     @JsonCreator
-    public BlockchainRpcAuth(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+    public BlockchainRpcAuth(@JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.type = type;
     }
 
@@ -112,13 +111,13 @@ public class BlockchainRpcAuth {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -135,13 +134,13 @@ public class BlockchainRpcAuth {
      * @return username
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERNAME)
+    @JsonProperty(value = JSON_PROPERTY_USERNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUsername() {
         return username;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERNAME)
+    @JsonProperty(value = JSON_PROPERTY_USERNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsername(@jakarta.annotation.Nullable String username) {
         this.username = username;
@@ -158,13 +157,13 @@ public class BlockchainRpcAuth {
      * @return password
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PASSWORD)
+    @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPassword() {
         return password;
     }
 
-    @JsonProperty(JSON_PROPERTY_PASSWORD)
+    @JsonProperty(value = JSON_PROPERTY_PASSWORD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPassword(@jakarta.annotation.Nullable String password) {
         this.password = password;
@@ -181,13 +180,13 @@ public class BlockchainRpcAuth {
      * @return token
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getToken() {
         return token;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setToken(@jakarta.annotation.Nullable String token) {
         this.token = token;
@@ -204,13 +203,13 @@ public class BlockchainRpcAuth {
      * @return headerName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HEADER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getHeaderName() {
         return headerName;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHeaderName(@jakarta.annotation.Nullable String headerName) {
         this.headerName = headerName;
@@ -227,13 +226,13 @@ public class BlockchainRpcAuth {
      * @return headerValue
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HEADER_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getHeaderValue() {
         return headerValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADER_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_HEADER_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHeaderValue(@jakarta.annotation.Nullable String headerValue) {
         this.headerValue = headerValue;
@@ -281,10 +280,7 @@ public class BlockchainRpcAuth {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -323,6 +319,7 @@ public class BlockchainRpcAuth {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -333,6 +330,7 @@ public class BlockchainRpcAuth {
         if (getUsername() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%susername%s=%s",
                             prefix,
                             suffix,
@@ -343,6 +341,7 @@ public class BlockchainRpcAuth {
         if (getPassword() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spassword%s=%s",
                             prefix,
                             suffix,
@@ -353,6 +352,7 @@ public class BlockchainRpcAuth {
         if (getToken() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stoken%s=%s",
                             prefix,
                             suffix,
@@ -363,6 +363,7 @@ public class BlockchainRpcAuth {
         if (getHeaderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sheaderName%s=%s",
                             prefix,
                             suffix,
@@ -373,6 +374,7 @@ public class BlockchainRpcAuth {
         if (getHeaderValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sheaderValue%s=%s",
                             prefix,
                             suffix,

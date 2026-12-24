@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoLabelFailure {
     public static final String JSON_PROPERTY_IDENTIFIER = "identifier";
     @jakarta.annotation.Nonnull private UtxoIdentifier identifier;
@@ -124,9 +124,8 @@ public class UtxoLabelFailure {
 
     @JsonCreator
     public UtxoLabelFailure(
-            @JsonProperty(value = JSON_PROPERTY_IDENTIFIER, required = true)
-                    UtxoIdentifier identifier,
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) ReasonEnum reason) {
+            @JsonProperty(JSON_PROPERTY_IDENTIFIER) UtxoIdentifier identifier,
+            @JsonProperty(JSON_PROPERTY_REASON) ReasonEnum reason) {
         this.identifier = identifier;
         this.reason = reason;
     }
@@ -142,13 +141,13 @@ public class UtxoLabelFailure {
      * @return identifier
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFIER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UtxoIdentifier getIdentifier() {
         return identifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFIER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIdentifier(@jakarta.annotation.Nonnull UtxoIdentifier identifier) {
         this.identifier = identifier;
@@ -168,13 +167,13 @@ public class UtxoLabelFailure {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReasonEnum getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull ReasonEnum reason) {
         this.reason = reason;
@@ -193,13 +192,13 @@ public class UtxoLabelFailure {
      * @return utxoStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UTXO_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UtxoStatusEnum getUtxoStatus() {
         return utxoStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_UTXO_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUtxoStatus(@jakarta.annotation.Nullable UtxoStatusEnum utxoStatus) {
         this.utxoStatus = utxoStatus;
@@ -241,10 +240,7 @@ public class UtxoLabelFailure {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -288,6 +284,7 @@ public class UtxoLabelFailure {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +295,7 @@ public class UtxoLabelFailure {
         if (getUtxoStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sutxoStatus%s=%s",
                             prefix,
                             suffix,

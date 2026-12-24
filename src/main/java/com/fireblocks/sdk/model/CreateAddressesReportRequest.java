@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateAddressesReportRequest {
     /** The type of report to generate. */
     public enum ReportTypeEnum {
@@ -80,10 +80,8 @@ public class CreateAddressesReportRequest {
 
     @JsonCreator
     public CreateAddressesReportRequest(
-            @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true)
-                    ReportTypeEnum reportType,
-            @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
-                    ReportOutputFormat outputFormat) {
+            @JsonProperty(JSON_PROPERTY_REPORT_TYPE) ReportTypeEnum reportType,
+            @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT) ReportOutputFormat outputFormat) {
         this.reportType = reportType;
         this.outputFormat = outputFormat;
     }
@@ -100,13 +98,13 @@ public class CreateAddressesReportRequest {
      * @return reportType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REPORT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReportTypeEnum getReportType() {
         return reportType;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPORT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReportType(@jakarta.annotation.Nonnull ReportTypeEnum reportType) {
         this.reportType = reportType;
@@ -124,13 +122,13 @@ public class CreateAddressesReportRequest {
      * @return outputFormat
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ReportOutputFormat getOutputFormat() {
         return outputFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOutputFormat(@jakarta.annotation.Nonnull ReportOutputFormat outputFormat) {
         this.outputFormat = outputFormat;
@@ -147,13 +145,13 @@ public class CreateAddressesReportRequest {
      * @return compress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMPRESS)
+    @JsonProperty(value = JSON_PROPERTY_COMPRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCompress() {
         return compress;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPRESS)
+    @JsonProperty(value = JSON_PROPERTY_COMPRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCompress(@jakarta.annotation.Nullable Boolean compress) {
         this.compress = compress;
@@ -171,13 +169,13 @@ public class CreateAddressesReportRequest {
      * @return filters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FILTERS)
+    @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AddressesFilters getFilters() {
         return filters;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILTERS)
+    @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFilters(@jakarta.annotation.Nullable AddressesFilters filters) {
         this.filters = filters;
@@ -222,10 +220,7 @@ public class CreateAddressesReportRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -264,6 +259,7 @@ public class CreateAddressesReportRequest {
         if (getReportType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreportType%s=%s",
                             prefix,
                             suffix,
@@ -274,6 +270,7 @@ public class CreateAddressesReportRequest {
         if (getOutputFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutputFormat%s=%s",
                             prefix,
                             suffix,
@@ -284,6 +281,7 @@ public class CreateAddressesReportRequest {
         if (getCompress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scompress%s=%s",
                             prefix,
                             suffix,

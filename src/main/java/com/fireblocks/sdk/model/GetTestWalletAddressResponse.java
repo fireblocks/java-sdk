@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GetTestWalletAddressResponse.JSON_PROPERTY_TEST_WALLET_ADDRESS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetTestWalletAddressResponse {
     public static final String JSON_PROPERTY_TEST_WALLET_ADDRESS = "testWalletAddress";
     @jakarta.annotation.Nullable private String testWalletAddress;
@@ -43,13 +43,13 @@ public class GetTestWalletAddressResponse {
      * @return testWalletAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TEST_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_TEST_WALLET_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTestWalletAddress() {
         return testWalletAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEST_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_TEST_WALLET_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTestWalletAddress(@jakarta.annotation.Nullable String testWalletAddress) {
         this.testWalletAddress = testWalletAddress;
@@ -91,10 +91,7 @@ public class GetTestWalletAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -133,6 +130,7 @@ public class GetTestWalletAddressResponse {
         if (getTestWalletAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stestWalletAddress%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PaginatedAddressResponse {
     public static final String JSON_PROPERTY_ADDRESSES = "addresses";
     @jakarta.annotation.Nullable private List<VaultWalletAddress> addresses;
@@ -58,13 +58,13 @@ public class PaginatedAddressResponse {
      * @return addresses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultWalletAddress> getAddresses() {
         return addresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddresses(@jakarta.annotation.Nullable List<VaultWalletAddress> addresses) {
         this.addresses = addresses;
@@ -82,13 +82,13 @@ public class PaginatedAddressResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PaginatedAddressResponsePaging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable PaginatedAddressResponsePaging paging) {
         this.paging = paging;
@@ -128,10 +128,7 @@ public class PaginatedAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -175,12 +172,14 @@ public class PaginatedAddressResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saddresses%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

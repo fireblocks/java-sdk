@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.DraftReviewAndValidationResponse;
 import com.fireblocks.sdk.model.PolicyAndValidationResponse;
@@ -24,11 +25,11 @@ import com.fireblocks.sdk.model.PublishResult;
 import com.fireblocks.sdk.model.ReadOnlyDraftReviewAndValidationResponse;
 import com.fireblocks.sdk.model.UpdateDraftRequest;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for PolicyEditorV2Api */
-@Ignore
+@Disabled
 public class PolicyEditorV2ApiTest {
 
     private final PolicyEditorV2Api api = new PolicyEditorV2Api();
@@ -38,24 +39,32 @@ public class PolicyEditorV2ApiTest {
      *
      * <p>Returns the active policy and its validation for a specific policy type. Endpoint
      * Permissions: Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getActivePolicyTest() {
+    public void getActivePolicyTest() throws ApiException {
         PolicyType policyType = null;
         CompletableFuture<ApiResponse<PolicyAndValidationResponse>> response =
                 api.getActivePolicy(policyType);
+
+        // TODO: test validations
     }
 
     /**
      * Get the active draft by policy type
      *
      * <p>Returns the active draft and its validation for a specific policy type.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getDraftTest() {
+    public void getDraftTest() throws ApiException {
         PolicyType policyType = null;
         CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> response =
                 api.getDraft(policyType);
+
+        // TODO: test validations
     }
 
     /**
@@ -63,12 +72,16 @@ public class PolicyEditorV2ApiTest {
      *
      * <p>Returns the active draft and its validation for a specific policy type, without taking the
      * edit lock. If no draft exists, the active policy is returned with a null draftId.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getDraftReadOnlyTest() {
+    public void getDraftReadOnlyTest() throws ApiException {
         PolicyType policyType = null;
         CompletableFuture<ApiResponse<ReadOnlyDraftReviewAndValidationResponse>> response =
                 api.getDraftReadOnly(policyType);
+
+        // TODO: test validations
     }
 
     /**
@@ -76,13 +89,17 @@ public class PolicyEditorV2ApiTest {
      *
      * <p>Returns the Amount Over Time (AOT) quota calculated for a specific policy rule. Endpoint
      * Permissions: Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPolicyRuleQuotaTest() {
+    public void getPolicyRuleQuotaTest() throws ApiException {
         PolicyRuleQuotaRequest policyRuleQuotaRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<PolicyRuleQuotaResponse>> response =
                 api.getPolicyRuleQuota(policyRuleQuotaRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -96,13 +113,17 @@ public class PolicyEditorV2ApiTest {
      * advanced users with comprehensive, multi-layer security controls in place. If you want to
      * learn more about the Fireblocks Policy Editor, please contact your Fireblocks Customer
      * Success Manager or send an email to CSM@fireblocks.com.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void publishDraftTest() {
+    public void publishDraftTest() throws ApiException {
         PublishDraftRequest publishDraftRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<PublishResult>> response =
                 api.publishDraft(publishDraftRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -114,12 +135,16 @@ public class PolicyEditorV2ApiTest {
      * practice, Fireblocks strongly recommends manual editing accompanied by strict human oversight
      * and approval workflows for all policy changes. Programmatic updates should only be
      * implemented by advanced users with comprehensive, multi-layer security controls in place.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateDraftTest() {
+    public void updateDraftTest() throws ApiException {
         UpdateDraftRequest updateDraftRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> response =
                 api.updateDraft(updateDraftRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

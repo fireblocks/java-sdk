@@ -44,7 +44,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ParticipantsIdentificationPolicy {
     public static final String JSON_PROPERTY_DEFAULT_SCHEMA = "defaultSchema";
     @jakarta.annotation.Nonnull private String defaultSchema;
@@ -56,8 +56,7 @@ public class ParticipantsIdentificationPolicy {
 
     @JsonCreator
     public ParticipantsIdentificationPolicy(
-            @JsonProperty(value = JSON_PROPERTY_DEFAULT_SCHEMA, required = true)
-                    String defaultSchema) {
+            @JsonProperty(JSON_PROPERTY_DEFAULT_SCHEMA) String defaultSchema) {
         this.defaultSchema = defaultSchema;
     }
 
@@ -83,13 +82,13 @@ public class ParticipantsIdentificationPolicy {
      * @return defaultSchema
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEFAULT_SCHEMA)
+    @JsonProperty(value = JSON_PROPERTY_DEFAULT_SCHEMA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDefaultSchema() {
         return defaultSchema;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEFAULT_SCHEMA)
+    @JsonProperty(value = JSON_PROPERTY_DEFAULT_SCHEMA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDefaultSchema(@jakarta.annotation.Nonnull String defaultSchema) {
         this.defaultSchema = defaultSchema;
@@ -119,13 +118,13 @@ public class ParticipantsIdentificationPolicy {
      * @return overrides
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OVERRIDES)
+    @JsonProperty(value = JSON_PROPERTY_OVERRIDES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<IdentificationPolicyOverride> getOverrides() {
         return overrides;
     }
 
-    @JsonProperty(JSON_PROPERTY_OVERRIDES)
+    @JsonProperty(value = JSON_PROPERTY_OVERRIDES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOverrides(
             @jakarta.annotation.Nullable List<IdentificationPolicyOverride> overrides) {
@@ -167,10 +166,7 @@ public class ParticipantsIdentificationPolicy {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -209,6 +205,7 @@ public class ParticipantsIdentificationPolicy {
         if (getDefaultSchema() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdefaultSchema%s=%s",
                             prefix,
                             suffix,
@@ -224,12 +221,14 @@ public class ParticipantsIdentificationPolicy {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soverrides%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

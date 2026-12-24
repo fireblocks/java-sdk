@@ -17,19 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [11, 17, 21]
-        distribution: [temurin, oracle]
-        exclude:
-          # Oracle JDK is only supported for JDK 17 and later
-          - java: 11
-            distribution: oracle
+        java: [ 11, 17, 21 ]
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          java-version: ${{ matrix.java }}
-          distribution: ${{ matrix.distribution }}
-          cache: maven
-      - name: Build with Maven
-        run: mvn -B package --no-transfer-progress --file pom.xml -DskipTests
+    - uses: actions/checkout@v4
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        java-version: ${{ matrix.java }}
+        distribution: 'temurin'
+        cache: maven
+    - name: Build with Maven
+      run: mvn -B package --no-transfer-progress --file pom.xml -DskipTests

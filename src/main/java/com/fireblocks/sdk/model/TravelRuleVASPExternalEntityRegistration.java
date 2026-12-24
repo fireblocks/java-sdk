@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** The registration state of the VASP as reported by an external registry. */
 @JsonPropertyOrder({
@@ -28,22 +31,22 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleVASPExternalEntityRegistration {
     public static final String JSON_PROPERTY_STATUS = "status";
-    @jakarta.annotation.Nullable private String status;
+    private JsonNullable<String> status = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NEXT_RENEWAL_DATE = "nextRenewalDate";
-    @jakarta.annotation.Nullable private String nextRenewalDate;
+    private JsonNullable<String> nextRenewalDate = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CORROBORATION_LEVEL = "corroborationLevel";
-    @jakarta.annotation.Nullable private String corroborationLevel;
+    private JsonNullable<String> corroborationLevel = JsonNullable.<String>undefined();
 
     public TravelRuleVASPExternalEntityRegistration() {}
 
     public TravelRuleVASPExternalEntityRegistration status(
             @jakarta.annotation.Nullable String status) {
-        this.status = status;
+        this.status = JsonNullable.<String>of(status);
         return this;
     }
 
@@ -55,21 +58,29 @@ public class TravelRuleVASPExternalEntityRegistration {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getStatus() {
+        return status.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getStatus_JsonNullable() {
         return status;
     }
 
     @JsonProperty(JSON_PROPERTY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setStatus(@jakarta.annotation.Nullable String status) {
+    public void setStatus_JsonNullable(JsonNullable<String> status) {
         this.status = status;
+    }
+
+    public void setStatus(@jakarta.annotation.Nullable String status) {
+        this.status = JsonNullable.<String>of(status);
     }
 
     public TravelRuleVASPExternalEntityRegistration nextRenewalDate(
             @jakarta.annotation.Nullable String nextRenewalDate) {
-        this.nextRenewalDate = nextRenewalDate;
+        this.nextRenewalDate = JsonNullable.<String>of(nextRenewalDate);
         return this;
     }
 
@@ -79,21 +90,29 @@ public class TravelRuleVASPExternalEntityRegistration {
      * @return nextRenewalDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT_RENEWAL_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNextRenewalDate() {
+        return nextRenewalDate.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NEXT_RENEWAL_DATE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNextRenewalDate_JsonNullable() {
         return nextRenewalDate;
     }
 
     @JsonProperty(JSON_PROPERTY_NEXT_RENEWAL_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNextRenewalDate(@jakarta.annotation.Nullable String nextRenewalDate) {
+    public void setNextRenewalDate_JsonNullable(JsonNullable<String> nextRenewalDate) {
         this.nextRenewalDate = nextRenewalDate;
+    }
+
+    public void setNextRenewalDate(@jakarta.annotation.Nullable String nextRenewalDate) {
+        this.nextRenewalDate = JsonNullable.<String>of(nextRenewalDate);
     }
 
     public TravelRuleVASPExternalEntityRegistration corroborationLevel(
             @jakarta.annotation.Nullable String corroborationLevel) {
-        this.corroborationLevel = corroborationLevel;
+        this.corroborationLevel = JsonNullable.<String>of(corroborationLevel);
         return this;
     }
 
@@ -104,16 +123,24 @@ public class TravelRuleVASPExternalEntityRegistration {
      * @return corroborationLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CORROBORATION_LEVEL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCorroborationLevel() {
+        return corroborationLevel.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CORROBORATION_LEVEL, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCorroborationLevel_JsonNullable() {
         return corroborationLevel;
     }
 
     @JsonProperty(JSON_PROPERTY_CORROBORATION_LEVEL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCorroborationLevel(@jakarta.annotation.Nullable String corroborationLevel) {
+    public void setCorroborationLevel_JsonNullable(JsonNullable<String> corroborationLevel) {
         this.corroborationLevel = corroborationLevel;
+    }
+
+    public void setCorroborationLevel(@jakarta.annotation.Nullable String corroborationLevel) {
+        this.corroborationLevel = JsonNullable.<String>of(corroborationLevel);
     }
 
     /** Return true if this TravelRuleVASPExternalEntityRegistration object is equal to o. */
@@ -127,18 +154,37 @@ public class TravelRuleVASPExternalEntityRegistration {
         }
         TravelRuleVASPExternalEntityRegistration travelRuleVASPExternalEntityRegistration =
                 (TravelRuleVASPExternalEntityRegistration) o;
-        return Objects.equals(this.status, travelRuleVASPExternalEntityRegistration.status)
-                && Objects.equals(
+        return equalsNullable(this.status, travelRuleVASPExternalEntityRegistration.status)
+                && equalsNullable(
                         this.nextRenewalDate,
                         travelRuleVASPExternalEntityRegistration.nextRenewalDate)
-                && Objects.equals(
+                && equalsNullable(
                         this.corroborationLevel,
                         travelRuleVASPExternalEntityRegistration.corroborationLevel);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(status, nextRenewalDate, corroborationLevel);
+        return Objects.hash(
+                hashCodeNullable(status),
+                hashCodeNullable(nextRenewalDate),
+                hashCodeNullable(corroborationLevel));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -159,10 +205,7 @@ public class TravelRuleVASPExternalEntityRegistration {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -201,6 +244,7 @@ public class TravelRuleVASPExternalEntityRegistration {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +255,7 @@ public class TravelRuleVASPExternalEntityRegistration {
         if (getNextRenewalDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snextRenewalDate%s=%s",
                             prefix,
                             suffix,
@@ -221,6 +266,7 @@ public class TravelRuleVASPExternalEntityRegistration {
         if (getCorroborationLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scorroborationLevel%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AchAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -52,14 +52,10 @@ public class AchAddress {
 
     @JsonCreator
     public AchAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
-                    String bankAccountNumber,
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
-                    String routingNumber,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
-                    AchAccountType accountType) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER) String bankAccountNumber,
+            @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER) String routingNumber,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE) AchAccountType accountType) {
         this.accountHolder = accountHolder;
         this.bankAccountNumber = bankAccountNumber;
         this.routingNumber = routingNumber;
@@ -78,13 +74,13 @@ public class AchAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -101,13 +97,13 @@ public class AchAddress {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -124,13 +120,13 @@ public class AchAddress {
      * @return bankAccountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountNumber() {
         return bankAccountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountNumber(@jakarta.annotation.Nonnull String bankAccountNumber) {
         this.bankAccountNumber = bankAccountNumber;
@@ -147,13 +143,13 @@ public class AchAddress {
      * @return routingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRoutingNumber() {
         return routingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingNumber(@jakarta.annotation.Nonnull String routingNumber) {
         this.routingNumber = routingNumber;
@@ -170,13 +166,13 @@ public class AchAddress {
      * @return accountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AchAccountType getAccountType() {
         return accountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountType(@jakarta.annotation.Nonnull AchAccountType accountType) {
         this.accountType = accountType;
@@ -224,10 +220,7 @@ public class AchAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -271,6 +264,7 @@ public class AchAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +275,7 @@ public class AchAddress {
         if (getBankAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -291,6 +286,7 @@ public class AchAddress {
         if (getRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroutingNumber%s=%s",
                             prefix,
                             suffix,
@@ -301,6 +297,7 @@ public class AchAddress {
         if (getAccountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountType%s=%s",
                             prefix,
                             suffix,

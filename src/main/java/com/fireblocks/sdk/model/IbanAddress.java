@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({IbanAddress.JSON_PROPERTY_ACCOUNT_HOLDER, IbanAddress.JSON_PROPERTY_IBAN})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class IbanAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -37,9 +37,8 @@ public class IbanAddress {
 
     @JsonCreator
     public IbanAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_IBAN, required = true) String iban) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_IBAN) String iban) {
         this.accountHolder = accountHolder;
         this.iban = iban;
     }
@@ -56,13 +55,13 @@ public class IbanAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -79,13 +78,13 @@ public class IbanAddress {
      * @return iban
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIban() {
         return iban;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIban(@jakarta.annotation.Nonnull String iban) {
         this.iban = iban;
@@ -125,10 +124,7 @@ public class IbanAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +168,7 @@ public class IbanAddress {
         if (getIban() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siban%s=%s",
                             prefix,
                             suffix,

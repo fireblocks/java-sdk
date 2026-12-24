@@ -44,7 +44,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallJsCommands {
     public static final String JSON_PROPERTY_COMMANDS = "commands";
     @jakarta.annotation.Nonnull private List<CantonCallJsCommandsCommandsInner> commands;
@@ -62,7 +62,7 @@ public class CantonCallJsCommands {
 
     @JsonCreator
     public CantonCallJsCommands(
-            @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
+            @JsonProperty(JSON_PROPERTY_COMMANDS)
                     List<CantonCallJsCommandsCommandsInner> commands) {
         this.commands = commands;
     }
@@ -91,13 +91,13 @@ public class CantonCallJsCommands {
      * @return commands
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COMMANDS)
+    @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<CantonCallJsCommandsCommandsInner> getCommands() {
         return commands;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMMANDS)
+    @JsonProperty(value = JSON_PROPERTY_COMMANDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCommands(
             @jakarta.annotation.Nonnull List<CantonCallJsCommandsCommandsInner> commands) {
@@ -116,13 +116,13 @@ public class CantonCallJsCommands {
      * @return commandId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMMAND_ID)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCommandId() {
         return commandId;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMMAND_ID)
+    @JsonProperty(value = JSON_PROPERTY_COMMAND_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCommandId(@jakarta.annotation.Nullable String commandId) {
         this.commandId = commandId;
@@ -148,13 +148,13 @@ public class CantonCallJsCommands {
      * @return actAs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACT_AS)
+    @JsonProperty(value = JSON_PROPERTY_ACT_AS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getActAs() {
         return actAs;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACT_AS)
+    @JsonProperty(value = JSON_PROPERTY_ACT_AS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActAs(@jakarta.annotation.Nullable List<String> actAs) {
         this.actAs = actAs;
@@ -179,13 +179,13 @@ public class CantonCallJsCommands {
      * @return readAs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_READ_AS)
+    @JsonProperty(value = JSON_PROPERTY_READ_AS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getReadAs() {
         return readAs;
     }
 
-    @JsonProperty(JSON_PROPERTY_READ_AS)
+    @JsonProperty(value = JSON_PROPERTY_READ_AS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReadAs(@jakarta.annotation.Nullable List<String> readAs) {
         this.readAs = readAs;
@@ -229,10 +229,7 @@ public class CantonCallJsCommands {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -276,12 +273,14 @@ public class CantonCallJsCommands {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%scommands%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -294,6 +293,7 @@ public class CantonCallJsCommands {
         if (getCommandId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scommandId%s=%s",
                             prefix,
                             suffix,
@@ -305,13 +305,18 @@ public class CantonCallJsCommands {
             for (int i = 0; i < getActAs().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sactAs%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getActAs().get(i)))));
             }
         }
@@ -321,13 +326,18 @@ public class CantonCallJsCommands {
             for (int i = 0; i < getReadAs().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sreadAs%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getReadAs().get(i)))));
             }
         }

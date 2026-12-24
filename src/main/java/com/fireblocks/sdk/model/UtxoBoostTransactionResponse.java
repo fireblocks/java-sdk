@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoBoostTransactionResponse {
     /**
      * UTXO_BOOST_STATUS_SUCCESS when the child transaction was created; any other value is a
@@ -141,9 +141,8 @@ public class UtxoBoostTransactionResponse {
 
     @JsonCreator
     public UtxoBoostTransactionResponse(
-            @JsonProperty(value = JSON_PROPERTY_BOOST_STATUS, required = true)
-                    BoostStatusEnum boostStatus,
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId) {
+            @JsonProperty(JSON_PROPERTY_BOOST_STATUS) BoostStatusEnum boostStatus,
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId) {
         this.boostStatus = boostStatus;
         this.txId = txId;
     }
@@ -168,13 +167,13 @@ public class UtxoBoostTransactionResponse {
      * @return boostStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BOOST_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_BOOST_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BoostStatusEnum getBoostStatus() {
         return boostStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_BOOST_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_BOOST_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBoostStatus(@jakarta.annotation.Nonnull BoostStatusEnum boostStatus) {
         this.boostStatus = boostStatus;
@@ -193,13 +192,13 @@ public class UtxoBoostTransactionResponse {
      * @return transferStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSFER_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTransferStatus() {
         return transferStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSFER_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransferStatus(@jakarta.annotation.Nullable String transferStatus) {
         this.transferStatus = transferStatus;
@@ -217,13 +216,13 @@ public class UtxoBoostTransactionResponse {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -240,13 +239,13 @@ public class UtxoBoostTransactionResponse {
      * @return txStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxStatus() {
         return txStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxStatus(@jakarta.annotation.Nullable String txStatus) {
         this.txStatus = txStatus;
@@ -266,13 +265,13 @@ public class UtxoBoostTransactionResponse {
      * @return actualBoostedTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTUAL_BOOSTED_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACTUAL_BOOSTED_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getActualBoostedTxId() {
         return actualBoostedTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTUAL_BOOSTED_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACTUAL_BOOSTED_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActualBoostedTxId(@jakarta.annotation.Nullable String actualBoostedTxId) {
         this.actualBoostedTxId = actualBoostedTxId;
@@ -290,13 +289,13 @@ public class UtxoBoostTransactionResponse {
      * @return errorDescription
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorDescription() {
         return errorDescription;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorDescription(@jakarta.annotation.Nullable String errorDescription) {
         this.errorDescription = errorDescription;
@@ -316,13 +315,13 @@ public class UtxoBoostTransactionResponse {
      * @return requiredFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRED_FEE)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRequiredFee() {
         return requiredFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_FEE)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequiredFee(@jakarta.annotation.Nullable String requiredFee) {
         this.requiredFee = requiredFee;
@@ -341,13 +340,13 @@ public class UtxoBoostTransactionResponse {
      * @return currentFeeRate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURRENT_FEE_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_FEE_RATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCurrentFeeRate() {
         return currentFeeRate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENT_FEE_RATE)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_FEE_RATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCurrentFeeRate(@jakarta.annotation.Nullable String currentFeeRate) {
         this.currentFeeRate = currentFeeRate;
@@ -412,10 +411,7 @@ public class UtxoBoostTransactionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -454,6 +450,7 @@ public class UtxoBoostTransactionResponse {
         if (getBoostStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sboostStatus%s=%s",
                             prefix,
                             suffix,
@@ -464,6 +461,7 @@ public class UtxoBoostTransactionResponse {
         if (getTransferStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransferStatus%s=%s",
                             prefix,
                             suffix,
@@ -474,6 +472,7 @@ public class UtxoBoostTransactionResponse {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -484,6 +483,7 @@ public class UtxoBoostTransactionResponse {
         if (getTxStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxStatus%s=%s",
                             prefix,
                             suffix,
@@ -494,6 +494,7 @@ public class UtxoBoostTransactionResponse {
         if (getActualBoostedTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactualBoostedTxId%s=%s",
                             prefix,
                             suffix,
@@ -504,6 +505,7 @@ public class UtxoBoostTransactionResponse {
         if (getErrorDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorDescription%s=%s",
                             prefix,
                             suffix,
@@ -514,6 +516,7 @@ public class UtxoBoostTransactionResponse {
         if (getRequiredFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequiredFee%s=%s",
                             prefix,
                             suffix,
@@ -524,6 +527,7 @@ public class UtxoBoostTransactionResponse {
         if (getCurrentFeeRate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrentFeeRate%s=%s",
                             prefix,
                             suffix,

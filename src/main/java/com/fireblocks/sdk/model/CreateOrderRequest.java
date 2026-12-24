@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateOrderRequest {
     public static final String JSON_PROPERTY_VIA = "via";
     @jakarta.annotation.Nonnull private AccessType via;
@@ -62,11 +62,10 @@ public class CreateOrderRequest {
 
     @JsonCreator
     public CreateOrderRequest(
-            @JsonProperty(value = JSON_PROPERTY_VIA, required = true) AccessType via,
-            @JsonProperty(value = JSON_PROPERTY_EXECUTION_REQUEST_DETAILS, required = true)
+            @JsonProperty(JSON_PROPERTY_VIA) AccessType via,
+            @JsonProperty(JSON_PROPERTY_EXECUTION_REQUEST_DETAILS)
                     ExecutionRequestDetails executionRequestDetails,
-            @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true)
-                    Settlement settlement) {
+            @JsonProperty(JSON_PROPERTY_SETTLEMENT) Settlement settlement) {
         this.via = via;
         this.executionRequestDetails = executionRequestDetails;
         this.settlement = settlement;
@@ -83,13 +82,13 @@ public class CreateOrderRequest {
      * @return via
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccessType getVia() {
         return via;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVia(@jakarta.annotation.Nonnull AccessType via) {
         this.via = via;
@@ -107,13 +106,13 @@ public class CreateOrderRequest {
      * @return executionRequestDetails
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXECUTION_REQUEST_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_REQUEST_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionRequestDetails getExecutionRequestDetails() {
         return executionRequestDetails;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_REQUEST_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_REQUEST_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExecutionRequestDetails(
             @jakarta.annotation.Nonnull ExecutionRequestDetails executionRequestDetails) {
@@ -131,13 +130,13 @@ public class CreateOrderRequest {
      * @return settlement
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Settlement getSettlement() {
         return settlement;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSettlement(@jakarta.annotation.Nonnull Settlement settlement) {
         this.settlement = settlement;
@@ -155,13 +154,13 @@ public class CreateOrderRequest {
      * @return participantsIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentification getParticipantsIdentification() {
         return participantsIdentification;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentification(
             @jakarta.annotation.Nullable ParticipantsIdentification participantsIdentification) {
@@ -180,13 +179,13 @@ public class CreateOrderRequest {
      * @return sourceOfFunds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_OF_FUNDS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_OF_FUNDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SourceOfFunds getSourceOfFunds() {
         return sourceOfFunds;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_OF_FUNDS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_OF_FUNDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceOfFunds(@jakarta.annotation.Nullable SourceOfFunds sourceOfFunds) {
         this.sourceOfFunds = sourceOfFunds;
@@ -204,13 +203,13 @@ public class CreateOrderRequest {
      * @return customerInternalReferenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerInternalReferenceId() {
         return customerInternalReferenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerInternalReferenceId(
             @jakarta.annotation.Nullable String customerInternalReferenceId) {
@@ -228,13 +227,13 @@ public class CreateOrderRequest {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -302,10 +301,7 @@ public class CreateOrderRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -373,6 +369,7 @@ public class CreateOrderRequest {
         if (getCustomerInternalReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerInternalReferenceId%s=%s",
                             prefix,
                             suffix,
@@ -384,6 +381,7 @@ public class CreateOrderRequest {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,

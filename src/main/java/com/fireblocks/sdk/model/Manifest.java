@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Manifest {
     public static final String JSON_PROPERTY_ORDER = "order";
     @jakarta.annotation.Nonnull private ManifestOrder order;
@@ -43,9 +43,9 @@ public class Manifest {
 
     @JsonCreator
     public Manifest(
-            @JsonProperty(value = JSON_PROPERTY_ORDER, required = true) ManifestOrder order,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE, required = true) ManifestQuote quote,
-            @JsonProperty(value = JSON_PROPERTY_RATE, required = true) ManifestBase rate) {
+            @JsonProperty(JSON_PROPERTY_ORDER) ManifestOrder order,
+            @JsonProperty(JSON_PROPERTY_QUOTE) ManifestQuote quote,
+            @JsonProperty(JSON_PROPERTY_RATE) ManifestBase rate) {
         this.order = order;
         this.quote = quote;
         this.rate = rate;
@@ -62,13 +62,13 @@ public class Manifest {
      * @return order
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ManifestOrder getOrder() {
         return order;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORDER)
+    @JsonProperty(value = JSON_PROPERTY_ORDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOrder(@jakarta.annotation.Nonnull ManifestOrder order) {
         this.order = order;
@@ -85,13 +85,13 @@ public class Manifest {
      * @return quote
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ManifestQuote getQuote() {
         return quote;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuote(@jakarta.annotation.Nonnull ManifestQuote quote) {
         this.quote = quote;
@@ -108,13 +108,13 @@ public class Manifest {
      * @return rate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ManifestBase getRate() {
         return rate;
     }
 
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRate(@jakarta.annotation.Nonnull ManifestBase rate) {
         this.rate = rate;
@@ -156,10 +156,7 @@ public class Manifest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

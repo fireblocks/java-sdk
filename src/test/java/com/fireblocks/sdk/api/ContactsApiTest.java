@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ContactsPagedResponse;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ContactsApi */
-@Ignore
+@Disabled
 public class ContactsApiTest {
 
     private final ContactsApi api = new ContactsApi();
@@ -37,9 +38,11 @@ public class ContactsApiTest {
      * &#x60;pageCursor&#x60; must be replayed with the same sort it was minted under, or the
      * request is rejected. Endpoint Permissions: any workspace role may read the address book.
      * Writes are role-gated.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContactsTest() {
+    public void getContactsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         Boolean includeTotal = null;
@@ -66,5 +69,7 @@ public class ContactsApiTest {
                         excludeTagIds,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 }

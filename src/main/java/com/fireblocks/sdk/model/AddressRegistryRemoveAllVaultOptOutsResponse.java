@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryRemoveAllVaultOptOutsResponse.JSON_PROPERTY_REMOVED_COUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryRemoveAllVaultOptOutsResponse {
     public static final String JSON_PROPERTY_REMOVED_COUNT = "removedCount";
     @jakarta.annotation.Nonnull private Integer removedCount;
@@ -34,8 +34,7 @@ public class AddressRegistryRemoveAllVaultOptOutsResponse {
 
     @JsonCreator
     public AddressRegistryRemoveAllVaultOptOutsResponse(
-            @JsonProperty(value = JSON_PROPERTY_REMOVED_COUNT, required = true)
-                    Integer removedCount) {
+            @JsonProperty(JSON_PROPERTY_REMOVED_COUNT) Integer removedCount) {
         this.removedCount = removedCount;
     }
 
@@ -51,13 +50,13 @@ public class AddressRegistryRemoveAllVaultOptOutsResponse {
      * @return removedCount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REMOVED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_REMOVED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getRemovedCount() {
         return removedCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_REMOVED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_REMOVED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRemovedCount(@jakarta.annotation.Nonnull Integer removedCount) {
         this.removedCount = removedCount;
@@ -97,10 +96,7 @@ public class AddressRegistryRemoveAllVaultOptOutsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -139,6 +135,7 @@ public class AddressRegistryRemoveAllVaultOptOutsResponse {
         if (getRemovedCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sremovedCount%s=%s",
                             prefix,
                             suffix,

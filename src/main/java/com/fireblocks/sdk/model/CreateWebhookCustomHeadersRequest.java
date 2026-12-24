@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateWebhookCustomHeadersRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -46,9 +46,8 @@ public class CreateWebhookCustomHeadersRequest {
 
     @JsonCreator
     public CreateWebhookCustomHeadersRequest(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_HEADERS, required = true)
-                    Map<String, Object> headers) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_HEADERS) Map<String, Object> headers) {
         this.name = name;
         this.headers = headers;
     }
@@ -64,13 +63,13 @@ public class CreateWebhookCustomHeadersRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -118,13 +117,13 @@ public class CreateWebhookCustomHeadersRequest {
      * @return headers
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HEADERS)
+    @JsonProperty(value = JSON_PROPERTY_HEADERS, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getHeaders() {
         return headers;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADERS)
+    @JsonProperty(value = JSON_PROPERTY_HEADERS, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setHeaders(@jakarta.annotation.Nonnull Map<String, Object> headers) {
         this.headers = headers;
@@ -165,10 +164,7 @@ public class CreateWebhookCustomHeadersRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -207,6 +203,7 @@ public class CreateWebhookCustomHeadersRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -218,13 +215,18 @@ public class CreateWebhookCustomHeadersRequest {
             for (String _key : getHeaders().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sheaders%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getHeaders().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getHeaders().get(_key)))));

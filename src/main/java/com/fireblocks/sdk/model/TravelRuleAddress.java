@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleAddress {
     public static final String JSON_PROPERTY_STREET = "street";
     @jakarta.annotation.Nullable private String street;
@@ -56,13 +56,13 @@ public class TravelRuleAddress {
      * @return street
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STREET)
+    @JsonProperty(value = JSON_PROPERTY_STREET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStreet() {
         return street;
     }
 
-    @JsonProperty(JSON_PROPERTY_STREET)
+    @JsonProperty(value = JSON_PROPERTY_STREET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStreet(@jakarta.annotation.Nullable String street) {
         this.street = street;
@@ -79,13 +79,13 @@ public class TravelRuleAddress {
      * @return city
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCity() {
         return city;
     }
 
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCity(@jakarta.annotation.Nullable String city) {
         this.city = city;
@@ -102,13 +102,13 @@ public class TravelRuleAddress {
      * @return state
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getState() {
         return state;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setState(@jakarta.annotation.Nullable String state) {
         this.state = state;
@@ -125,13 +125,13 @@ public class TravelRuleAddress {
      * @return postalCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPostalCode() {
         return postalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPostalCode(@jakarta.annotation.Nullable String postalCode) {
         this.postalCode = postalCode;
@@ -175,10 +175,7 @@ public class TravelRuleAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +214,7 @@ public class TravelRuleAddress {
         if (getStreet() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstreet%s=%s",
                             prefix,
                             suffix,
@@ -227,6 +225,7 @@ public class TravelRuleAddress {
         if (getCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scity%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +236,7 @@ public class TravelRuleAddress {
         if (getState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstate%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +247,7 @@ public class TravelRuleAddress {
         if (getPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostalCode%s=%s",
                             prefix,
                             suffix,

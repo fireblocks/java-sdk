@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class IbanPaymentInfo {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME = "accountHolderGivenName";
     @jakarta.annotation.Nonnull private String accountHolderGivenName;
@@ -76,19 +76,14 @@ public class IbanPaymentInfo {
 
     @JsonCreator
     public IbanPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
-                    String accountHolderCity,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
-                    String accountHolderCountry,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
-                    String accountHolderAddress1,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
-                    String accountHolderPostalCode,
-            @JsonProperty(value = JSON_PROPERTY_IBAN, required = true) String iban,
-            @JsonProperty(value = JSON_PROPERTY_IBAN_CITY, required = true) String ibanCity,
-            @JsonProperty(value = JSON_PROPERTY_IBAN_COUNTRY, required = true) String ibanCountry) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY) String accountHolderCity,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY) String accountHolderCountry,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1) String accountHolderAddress1,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE) String accountHolderPostalCode,
+            @JsonProperty(JSON_PROPERTY_IBAN) String iban,
+            @JsonProperty(JSON_PROPERTY_IBAN_CITY) String ibanCity,
+            @JsonProperty(JSON_PROPERTY_IBAN_COUNTRY) String ibanCountry) {
         this.accountHolderGivenName = accountHolderGivenName;
         this.accountHolderCity = accountHolderCity;
         this.accountHolderCountry = accountHolderCountry;
@@ -111,13 +106,13 @@ public class IbanPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -136,13 +131,13 @@ public class IbanPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderSurname(@jakarta.annotation.Nullable String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -159,13 +154,13 @@ public class IbanPaymentInfo {
      * @return accountHolderCity
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderCity() {
         return accountHolderCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderCity(@jakarta.annotation.Nonnull String accountHolderCity) {
         this.accountHolderCity = accountHolderCity;
@@ -183,13 +178,13 @@ public class IbanPaymentInfo {
      * @return accountHolderCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderCountry() {
         return accountHolderCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderCountry(@jakarta.annotation.Nonnull String accountHolderCountry) {
         this.accountHolderCountry = accountHolderCountry;
@@ -207,13 +202,13 @@ public class IbanPaymentInfo {
      * @return accountHolderAddress1
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderAddress1() {
         return accountHolderAddress1;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderAddress1(@jakarta.annotation.Nonnull String accountHolderAddress1) {
         this.accountHolderAddress1 = accountHolderAddress1;
@@ -231,13 +226,13 @@ public class IbanPaymentInfo {
      * @return accountHolderAddress2
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderAddress2() {
         return accountHolderAddress2;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderAddress2(
             @jakarta.annotation.Nullable String accountHolderAddress2) {
@@ -256,13 +251,13 @@ public class IbanPaymentInfo {
      * @return accountHolderDistrict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderDistrict() {
         return accountHolderDistrict;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderDistrict(
             @jakarta.annotation.Nullable String accountHolderDistrict) {
@@ -281,13 +276,13 @@ public class IbanPaymentInfo {
      * @return accountHolderPostalCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderPostalCode() {
         return accountHolderPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderPostalCode(
             @jakarta.annotation.Nonnull String accountHolderPostalCode) {
@@ -305,13 +300,13 @@ public class IbanPaymentInfo {
      * @return iban
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIban() {
         return iban;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIban(@jakarta.annotation.Nonnull String iban) {
         this.iban = iban;
@@ -328,13 +323,13 @@ public class IbanPaymentInfo {
      * @return ibanCity
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN_CITY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIbanCity() {
         return ibanCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN_CITY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIbanCity(@jakarta.annotation.Nonnull String ibanCity) {
         this.ibanCity = ibanCity;
@@ -351,13 +346,13 @@ public class IbanPaymentInfo {
      * @return ibanCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIbanCountry() {
         return ibanCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIbanCountry(@jakarta.annotation.Nonnull String ibanCountry) {
         this.ibanCountry = ibanCountry;
@@ -443,10 +438,7 @@ public class IbanPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -485,6 +477,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -496,6 +489,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +501,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCity%s=%s",
                             prefix,
                             suffix,
@@ -517,6 +512,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCountry%s=%s",
                             prefix,
                             suffix,
@@ -528,6 +524,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderAddress1() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress1%s=%s",
                             prefix,
                             suffix,
@@ -539,6 +536,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderAddress2() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress2%s=%s",
                             prefix,
                             suffix,
@@ -550,6 +548,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderDistrict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderDistrict%s=%s",
                             prefix,
                             suffix,
@@ -561,6 +560,7 @@ public class IbanPaymentInfo {
         if (getAccountHolderPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -572,6 +572,7 @@ public class IbanPaymentInfo {
         if (getIban() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siban%s=%s",
                             prefix,
                             suffix,
@@ -582,6 +583,7 @@ public class IbanPaymentInfo {
         if (getIbanCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sibanCity%s=%s",
                             prefix,
                             suffix,
@@ -592,6 +594,7 @@ public class IbanPaymentInfo {
         if (getIbanCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sibanCountry%s=%s",
                             prefix,
                             suffix,

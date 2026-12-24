@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateSigningKeyDtoProofOfOwnership {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nonnull private String message;
@@ -40,8 +40,8 @@ public class CreateSigningKeyDtoProofOfOwnership {
 
     @JsonCreator
     public CreateSigningKeyDtoProofOfOwnership(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message,
-            @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true) String signature) {
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message,
+            @JsonProperty(JSON_PROPERTY_SIGNATURE) String signature) {
         this.message = message;
         this.signature = signature;
     }
@@ -58,13 +58,13 @@ public class CreateSigningKeyDtoProofOfOwnership {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -82,13 +82,13 @@ public class CreateSigningKeyDtoProofOfOwnership {
      * @return signature
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSignature() {
         return signature;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignature(@jakarta.annotation.Nonnull String signature) {
         this.signature = signature;
@@ -129,10 +129,7 @@ public class CreateSigningKeyDtoProofOfOwnership {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +168,7 @@ public class CreateSigningKeyDtoProofOfOwnership {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +179,7 @@ public class CreateSigningKeyDtoProofOfOwnership {
         if (getSignature() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignature%s=%s",
                             prefix,
                             suffix,

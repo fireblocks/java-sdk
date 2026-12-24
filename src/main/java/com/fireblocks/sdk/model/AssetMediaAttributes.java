@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AssetMediaAttributes.JSON_PROPERTY_MONOCHROME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetMediaAttributes {
     public static final String JSON_PROPERTY_MONOCHROME = "monochrome";
     @jakarta.annotation.Nullable private Boolean monochrome;
@@ -42,13 +42,13 @@ public class AssetMediaAttributes {
      * @return monochrome
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MONOCHROME)
+    @JsonProperty(value = JSON_PROPERTY_MONOCHROME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getMonochrome() {
         return monochrome;
     }
 
-    @JsonProperty(JSON_PROPERTY_MONOCHROME)
+    @JsonProperty(value = JSON_PROPERTY_MONOCHROME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMonochrome(@jakarta.annotation.Nullable Boolean monochrome) {
         this.monochrome = monochrome;
@@ -86,10 +86,7 @@ public class AssetMediaAttributes {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class AssetMediaAttributes {
         if (getMonochrome() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smonochrome%s=%s",
                             prefix,
                             suffix,

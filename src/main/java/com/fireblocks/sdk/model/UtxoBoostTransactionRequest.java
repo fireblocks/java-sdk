@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoBoostTransactionRequest {
     /** The fee level to target for the accelerated chain. */
     public enum FeeLevelEnum {
@@ -90,13 +90,13 @@ public class UtxoBoostTransactionRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -114,13 +114,13 @@ public class UtxoBoostTransactionRequest {
      * @return feePerByte
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_PER_BYTE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PER_BYTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeePerByte() {
         return feePerByte;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_PER_BYTE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PER_BYTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeePerByte(@jakarta.annotation.Nullable String feePerByte) {
         this.feePerByte = feePerByte;
@@ -141,13 +141,13 @@ public class UtxoBoostTransactionRequest {
      * @return maxFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxFee() {
         return maxFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxFee(@jakarta.annotation.Nullable String maxFee) {
         this.maxFee = maxFee;
@@ -189,10 +189,7 @@ public class UtxoBoostTransactionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -231,6 +228,7 @@ public class UtxoBoostTransactionRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -241,6 +239,7 @@ public class UtxoBoostTransactionRequest {
         if (getFeePerByte() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeePerByte%s=%s",
                             prefix,
                             suffix,
@@ -251,6 +250,7 @@ public class UtxoBoostTransactionRequest {
         if (getMaxFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxFee%s=%s",
                             prefix,
                             suffix,

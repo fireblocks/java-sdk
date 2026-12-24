@@ -39,7 +39,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Tag {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -72,10 +72,10 @@ public class Tag {
 
     @JsonCreator
     public Tag(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_LABEL, required = true) String label,
-            @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true) Boolean isProtected,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) BigDecimal updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_LABEL) String label,
+            @JsonProperty(JSON_PROPERTY_IS_PROTECTED) Boolean isProtected,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) BigDecimal updatedAt) {
         this.id = id;
         this.label = label;
         this.isProtected = isProtected;
@@ -93,13 +93,13 @@ public class Tag {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -116,13 +116,13 @@ public class Tag {
      * @return label
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLabel() {
         return label;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLabel(@jakarta.annotation.Nonnull String label) {
         this.label = label;
@@ -139,13 +139,13 @@ public class Tag {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -162,13 +162,13 @@ public class Tag {
      * @return color
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COLOR)
+    @JsonProperty(value = JSON_PROPERTY_COLOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getColor() {
         return color;
     }
 
-    @JsonProperty(JSON_PROPERTY_COLOR)
+    @JsonProperty(value = JSON_PROPERTY_COLOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setColor(@jakarta.annotation.Nullable String color) {
         this.color = color;
@@ -185,13 +185,13 @@ public class Tag {
      * @return isProtected
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_PROTECTED)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsProtected() {
         return isProtected;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PROTECTED)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsProtected(@jakarta.annotation.Nonnull Boolean isProtected) {
         this.isProtected = isProtected;
@@ -208,13 +208,13 @@ public class Tag {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull BigDecimal updatedAt) {
         this.updatedAt = updatedAt;
@@ -231,13 +231,13 @@ public class Tag {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TagType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TagType type) {
         this.type = type;
@@ -263,13 +263,13 @@ public class Tag {
      * @return allowedEntityTypes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALLOWED_ENTITY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_ENTITY_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAllowedEntityTypes() {
         return allowedEntityTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOWED_ENTITY_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_ENTITY_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAllowedEntityTypes(
             @jakarta.annotation.Nullable List<String> allowedEntityTypes) {
@@ -288,13 +288,13 @@ public class Tag {
      * @return pendingApprovalRequest
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ApprovalRequest getPendingApprovalRequest() {
         return pendingApprovalRequest;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPendingApprovalRequest(
             @jakarta.annotation.Nullable ApprovalRequest pendingApprovalRequest) {
@@ -362,10 +362,7 @@ public class Tag {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -404,14 +401,18 @@ public class Tag {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `label` to the URL query string
         if (getLabel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slabel%s=%s",
                             prefix,
                             suffix,
@@ -422,6 +423,7 @@ public class Tag {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -432,6 +434,7 @@ public class Tag {
         if (getColor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scolor%s=%s",
                             prefix,
                             suffix,
@@ -442,6 +445,7 @@ public class Tag {
         if (getIsProtected() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisProtected%s=%s",
                             prefix,
                             suffix,
@@ -452,6 +456,7 @@ public class Tag {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -462,6 +467,7 @@ public class Tag {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -473,13 +479,18 @@ public class Tag {
             for (int i = 0; i < getAllowedEntityTypes().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sallowedEntityTypes%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAllowedEntityTypes().get(i)))));
             }

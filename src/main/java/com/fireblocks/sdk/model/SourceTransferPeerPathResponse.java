@@ -14,15 +14,18 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Source of the transaction. */
 @JsonPropertyOrder({
@@ -36,7 +39,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SourceTransferPeerPathResponse {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private TransferPeerPathType type;
@@ -45,7 +48,7 @@ public class SourceTransferPeerPathResponse {
     @jakarta.annotation.Nullable private String subType;
 
     public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nullable private String id;
+    private JsonNullable<String> id = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -54,7 +57,7 @@ public class SourceTransferPeerPathResponse {
     @jakarta.annotation.Nullable private UUID walletId;
 
     public static final String JSON_PROPERTY_TRADING_ACCOUNT = "tradingAccount";
-    @jakarta.annotation.Nullable private String tradingAccount;
+    private JsonNullable<String> tradingAccount = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TAGS = "tags";
     @jakarta.annotation.Nullable private List<TransactionTag> tags;
@@ -63,7 +66,7 @@ public class SourceTransferPeerPathResponse {
 
     @JsonCreator
     public SourceTransferPeerPathResponse(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TransferPeerPathType type) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TransferPeerPathType type) {
         this.type = type;
     }
 
@@ -79,13 +82,13 @@ public class SourceTransferPeerPathResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferPeerPathType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TransferPeerPathType type) {
         this.type = type;
@@ -105,20 +108,20 @@ public class SourceTransferPeerPathResponse {
      * @return subType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSubType() {
         return subType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubType(@jakarta.annotation.Nullable String subType) {
         this.subType = subType;
     }
 
     public SourceTransferPeerPathResponse id(@jakarta.annotation.Nullable String id) {
-        this.id = id;
+        this.id = JsonNullable.<String>of(id);
         return this;
     }
 
@@ -136,16 +139,24 @@ public class SourceTransferPeerPathResponse {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getId() {
+        return id.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getId_JsonNullable() {
         return id;
     }
 
     @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setId(@jakarta.annotation.Nullable String id) {
+    public void setId_JsonNullable(JsonNullable<String> id) {
         this.id = id;
+    }
+
+    public void setId(@jakarta.annotation.Nullable String id) {
+        this.id = JsonNullable.<String>of(id);
     }
 
     public SourceTransferPeerPathResponse name(@jakarta.annotation.Nullable String name) {
@@ -159,13 +170,13 @@ public class SourceTransferPeerPathResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -182,13 +193,13 @@ public class SourceTransferPeerPathResponse {
      * @return walletId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getWalletId() {
         return walletId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWalletId(@jakarta.annotation.Nullable UUID walletId) {
         this.walletId = walletId;
@@ -196,7 +207,7 @@ public class SourceTransferPeerPathResponse {
 
     public SourceTransferPeerPathResponse tradingAccount(
             @jakarta.annotation.Nullable String tradingAccount) {
-        this.tradingAccount = tradingAccount;
+        this.tradingAccount = JsonNullable.<String>of(tradingAccount);
         return this;
     }
 
@@ -207,16 +218,24 @@ public class SourceTransferPeerPathResponse {
      * @return tradingAccount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRADING_ACCOUNT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTradingAccount() {
+        return tradingAccount.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TRADING_ACCOUNT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTradingAccount_JsonNullable() {
         return tradingAccount;
     }
 
     @JsonProperty(JSON_PROPERTY_TRADING_ACCOUNT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTradingAccount(@jakarta.annotation.Nullable String tradingAccount) {
+    public void setTradingAccount_JsonNullable(JsonNullable<String> tradingAccount) {
         this.tradingAccount = tradingAccount;
+    }
+
+    public void setTradingAccount(@jakarta.annotation.Nullable String tradingAccount) {
+        this.tradingAccount = JsonNullable.<String>of(tradingAccount);
     }
 
     public SourceTransferPeerPathResponse tags(
@@ -239,13 +258,13 @@ public class SourceTransferPeerPathResponse {
      * @return tags
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TransactionTag> getTags() {
         return tags;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTags(@jakarta.annotation.Nullable List<TransactionTag> tags) {
         this.tags = tags;
@@ -264,17 +283,40 @@ public class SourceTransferPeerPathResponse {
                 (SourceTransferPeerPathResponse) o;
         return Objects.equals(this.type, sourceTransferPeerPathResponse.type)
                 && Objects.equals(this.subType, sourceTransferPeerPathResponse.subType)
-                && Objects.equals(this.id, sourceTransferPeerPathResponse.id)
+                && equalsNullable(this.id, sourceTransferPeerPathResponse.id)
                 && Objects.equals(this.name, sourceTransferPeerPathResponse.name)
                 && Objects.equals(this.walletId, sourceTransferPeerPathResponse.walletId)
-                && Objects.equals(
+                && equalsNullable(
                         this.tradingAccount, sourceTransferPeerPathResponse.tradingAccount)
                 && Objects.equals(this.tags, sourceTransferPeerPathResponse.tags);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(type, subType, id, name, walletId, tradingAccount, tags);
+        return Objects.hash(
+                type,
+                subType,
+                hashCodeNullable(id),
+                name,
+                walletId,
+                hashCodeNullable(tradingAccount),
+                tags);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -297,10 +339,7 @@ public class SourceTransferPeerPathResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -339,6 +378,7 @@ public class SourceTransferPeerPathResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -349,6 +389,7 @@ public class SourceTransferPeerPathResponse {
         if (getSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubType%s=%s",
                             prefix,
                             suffix,
@@ -359,14 +400,18 @@ public class SourceTransferPeerPathResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -377,6 +422,7 @@ public class SourceTransferPeerPathResponse {
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,
@@ -387,6 +433,7 @@ public class SourceTransferPeerPathResponse {
         if (getTradingAccount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stradingAccount%s=%s",
                             prefix,
                             suffix,
@@ -402,12 +449,14 @@ public class SourceTransferPeerPathResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stags%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

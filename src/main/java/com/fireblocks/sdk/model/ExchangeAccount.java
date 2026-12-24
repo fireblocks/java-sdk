@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExchangeAccount {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -78,13 +78,13 @@ public class ExchangeAccount {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -101,13 +101,13 @@ public class ExchangeAccount {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExchangeType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable ExchangeType type) {
         this.type = type;
@@ -124,13 +124,13 @@ public class ExchangeAccount {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -147,13 +147,13 @@ public class ExchangeAccount {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable String status) {
         this.status = status;
@@ -178,13 +178,13 @@ public class ExchangeAccount {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ExchangeAsset> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<ExchangeAsset> assets) {
         this.assets = assets;
@@ -201,13 +201,13 @@ public class ExchangeAccount {
      * @return success
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccess(@jakarta.annotation.Nullable Boolean success) {
         this.success = success;
@@ -233,13 +233,13 @@ public class ExchangeAccount {
      * @return tradingAccounts
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRADING_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_TRADING_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ExchangeTradingAccount> getTradingAccounts() {
         return tradingAccounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRADING_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_TRADING_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTradingAccounts(
             @jakarta.annotation.Nullable List<ExchangeTradingAccount> tradingAccounts) {
@@ -257,13 +257,13 @@ public class ExchangeAccount {
      * @return isSubaccount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_SUBACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_IS_SUBACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsSubaccount() {
         return isSubaccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_SUBACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_IS_SUBACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsSubaccount(@jakarta.annotation.Nullable Boolean isSubaccount) {
         this.isSubaccount = isSubaccount;
@@ -280,13 +280,13 @@ public class ExchangeAccount {
      * @return mainAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAIN_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMainAccountId() {
         return mainAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAIN_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMainAccountId(@jakarta.annotation.Nullable String mainAccountId) {
         this.mainAccountId = mainAccountId;
@@ -349,10 +349,7 @@ public class ExchangeAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -391,14 +388,18 @@ public class ExchangeAccount {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `type` to the URL query string
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -409,6 +410,7 @@ public class ExchangeAccount {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -419,6 +421,7 @@ public class ExchangeAccount {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -434,12 +437,14 @@ public class ExchangeAccount {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -452,6 +457,7 @@ public class ExchangeAccount {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -467,12 +473,14 @@ public class ExchangeAccount {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stradingAccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -485,6 +493,7 @@ public class ExchangeAccount {
         if (getIsSubaccount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisSubaccount%s=%s",
                             prefix,
                             suffix,
@@ -495,6 +504,7 @@ public class ExchangeAccount {
         if (getMainAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smainAccountId%s=%s",
                             prefix,
                             suffix,

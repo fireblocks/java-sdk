@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkAssetsListPagedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<TRLinkPublicAssetInfo> data;
@@ -51,11 +51,10 @@ public class TRLinkAssetsListPagedResponse {
 
     @JsonCreator
     public TRLinkAssetsListPagedResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<TRLinkPublicAssetInfo> data,
-            @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
+            @JsonProperty(JSON_PROPERTY_DATA) List<TRLinkPublicAssetInfo> data,
+            @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
                     Boolean partnerCanHandleAnyAsset,
-            @JsonProperty(value = JSON_PROPERTY_NOTE, required = true) String note) {
+            @JsonProperty(JSON_PROPERTY_NOTE) String note) {
         this.data = data;
         this.partnerCanHandleAnyAsset = partnerCanHandleAnyAsset;
         this.note = note;
@@ -81,13 +80,13 @@ public class TRLinkAssetsListPagedResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkPublicAssetInfo> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<TRLinkPublicAssetInfo> data) {
         this.data = data;
@@ -104,13 +103,13 @@ public class TRLinkAssetsListPagedResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkPaging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable TRLinkPaging paging) {
         this.paging = paging;
@@ -128,13 +127,13 @@ public class TRLinkAssetsListPagedResponse {
      * @return partnerCanHandleAnyAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getPartnerCanHandleAnyAsset() {
         return partnerCanHandleAnyAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPartnerCanHandleAnyAsset(
             @jakarta.annotation.Nonnull Boolean partnerCanHandleAnyAsset) {
@@ -152,13 +151,13 @@ public class TRLinkAssetsListPagedResponse {
      * @return note
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNote(@jakarta.annotation.Nonnull String note) {
         this.note = note;
@@ -207,10 +206,7 @@ public class TRLinkAssetsListPagedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -254,12 +250,14 @@ public class TRLinkAssetsListPagedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -277,6 +275,7 @@ public class TRLinkAssetsListPagedResponse {
         if (getPartnerCanHandleAnyAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartnerCanHandleAnyAsset%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +287,7 @@ public class TRLinkAssetsListPagedResponse {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,

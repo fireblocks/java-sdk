@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** A breakdown of the staking rewards earned by the position. */
 @JsonPropertyOrder({
@@ -33,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolanaRewardsBreakdown {
     public static final String JSON_PROPERTY_INFLATION = "inflation";
     @jakarta.annotation.Nonnull private String inflation;
@@ -46,19 +49,18 @@ public class SolanaRewardsBreakdown {
 
     public static final String JSON_PROPERTY_LATEST_INFLATION_REWARD_DATE =
             "latestInflationRewardDate";
-    @jakarta.annotation.Nullable private LocalDate latestInflationRewardDate;
+    private JsonNullable<LocalDate> latestInflationRewardDate = JsonNullable.<LocalDate>undefined();
 
     public static final String JSON_PROPERTY_LATEST_MEV_REWARD_DATE = "latestMevRewardDate";
-    @jakarta.annotation.Nullable private LocalDate latestMevRewardDate;
+    private JsonNullable<LocalDate> latestMevRewardDate = JsonNullable.<LocalDate>undefined();
 
     public SolanaRewardsBreakdown() {}
 
     @JsonCreator
     public SolanaRewardsBreakdown(
-            @JsonProperty(value = JSON_PROPERTY_INFLATION, required = true) String inflation,
-            @JsonProperty(value = JSON_PROPERTY_MEV, required = true) String mev,
-            @JsonProperty(value = JSON_PROPERTY_LAST_REWARD_SYNCED_AT, required = true)
-                    OffsetDateTime lastRewardSyncedAt) {
+            @JsonProperty(JSON_PROPERTY_INFLATION) String inflation,
+            @JsonProperty(JSON_PROPERTY_MEV) String mev,
+            @JsonProperty(JSON_PROPERTY_LAST_REWARD_SYNCED_AT) OffsetDateTime lastRewardSyncedAt) {
         this.inflation = inflation;
         this.mev = mev;
         this.lastRewardSyncedAt = lastRewardSyncedAt;
@@ -75,13 +77,13 @@ public class SolanaRewardsBreakdown {
      * @return inflation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INFLATION)
+    @JsonProperty(value = JSON_PROPERTY_INFLATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getInflation() {
         return inflation;
     }
 
-    @JsonProperty(JSON_PROPERTY_INFLATION)
+    @JsonProperty(value = JSON_PROPERTY_INFLATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInflation(@jakarta.annotation.Nonnull String inflation) {
         this.inflation = inflation;
@@ -98,13 +100,13 @@ public class SolanaRewardsBreakdown {
      * @return mev
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MEV)
+    @JsonProperty(value = JSON_PROPERTY_MEV, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMev() {
         return mev;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEV)
+    @JsonProperty(value = JSON_PROPERTY_MEV, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMev(@jakarta.annotation.Nonnull String mev) {
         this.mev = mev;
@@ -124,13 +126,13 @@ public class SolanaRewardsBreakdown {
      * @return lastRewardSyncedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_REWARD_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_REWARD_SYNCED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getLastRewardSyncedAt() {
         return lastRewardSyncedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_REWARD_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_REWARD_SYNCED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastRewardSyncedAt(
             @jakarta.annotation.Nonnull OffsetDateTime lastRewardSyncedAt) {
@@ -139,7 +141,7 @@ public class SolanaRewardsBreakdown {
 
     public SolanaRewardsBreakdown latestInflationRewardDate(
             @jakarta.annotation.Nullable LocalDate latestInflationRewardDate) {
-        this.latestInflationRewardDate = latestInflationRewardDate;
+        this.latestInflationRewardDate = JsonNullable.<LocalDate>of(latestInflationRewardDate);
         return this;
     }
 
@@ -150,22 +152,31 @@ public class SolanaRewardsBreakdown {
      * @return latestInflationRewardDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LATEST_INFLATION_REWARD_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public LocalDate getLatestInflationRewardDate() {
+        return latestInflationRewardDate.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LATEST_INFLATION_REWARD_DATE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<LocalDate> getLatestInflationRewardDate_JsonNullable() {
         return latestInflationRewardDate;
     }
 
     @JsonProperty(JSON_PROPERTY_LATEST_INFLATION_REWARD_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setLatestInflationRewardDate_JsonNullable(
+            JsonNullable<LocalDate> latestInflationRewardDate) {
+        this.latestInflationRewardDate = latestInflationRewardDate;
+    }
+
     public void setLatestInflationRewardDate(
             @jakarta.annotation.Nullable LocalDate latestInflationRewardDate) {
-        this.latestInflationRewardDate = latestInflationRewardDate;
+        this.latestInflationRewardDate = JsonNullable.<LocalDate>of(latestInflationRewardDate);
     }
 
     public SolanaRewardsBreakdown latestMevRewardDate(
             @jakarta.annotation.Nullable LocalDate latestMevRewardDate) {
-        this.latestMevRewardDate = latestMevRewardDate;
+        this.latestMevRewardDate = JsonNullable.<LocalDate>of(latestMevRewardDate);
         return this;
     }
 
@@ -177,16 +188,24 @@ public class SolanaRewardsBreakdown {
      * @return latestMevRewardDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LATEST_MEV_REWARD_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public LocalDate getLatestMevRewardDate() {
+        return latestMevRewardDate.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LATEST_MEV_REWARD_DATE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<LocalDate> getLatestMevRewardDate_JsonNullable() {
         return latestMevRewardDate;
     }
 
     @JsonProperty(JSON_PROPERTY_LATEST_MEV_REWARD_DATE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLatestMevRewardDate(@jakarta.annotation.Nullable LocalDate latestMevRewardDate) {
+    public void setLatestMevRewardDate_JsonNullable(JsonNullable<LocalDate> latestMevRewardDate) {
         this.latestMevRewardDate = latestMevRewardDate;
+    }
+
+    public void setLatestMevRewardDate(@jakarta.annotation.Nullable LocalDate latestMevRewardDate) {
+        this.latestMevRewardDate = JsonNullable.<LocalDate>of(latestMevRewardDate);
     }
 
     /** Return true if this SolanaRewardsBreakdown object is equal to o. */
@@ -203,17 +222,37 @@ public class SolanaRewardsBreakdown {
                 && Objects.equals(this.mev, solanaRewardsBreakdown.mev)
                 && Objects.equals(
                         this.lastRewardSyncedAt, solanaRewardsBreakdown.lastRewardSyncedAt)
-                && Objects.equals(
+                && equalsNullable(
                         this.latestInflationRewardDate,
                         solanaRewardsBreakdown.latestInflationRewardDate)
-                && Objects.equals(
+                && equalsNullable(
                         this.latestMevRewardDate, solanaRewardsBreakdown.latestMevRewardDate);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                inflation, mev, lastRewardSyncedAt, latestInflationRewardDate, latestMevRewardDate);
+                inflation,
+                mev,
+                lastRewardSyncedAt,
+                hashCodeNullable(latestInflationRewardDate),
+                hashCodeNullable(latestMevRewardDate));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -240,10 +279,7 @@ public class SolanaRewardsBreakdown {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -282,6 +318,7 @@ public class SolanaRewardsBreakdown {
         if (getInflation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinflation%s=%s",
                             prefix,
                             suffix,
@@ -292,6 +329,7 @@ public class SolanaRewardsBreakdown {
         if (getMev() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smev%s=%s",
                             prefix,
                             suffix,
@@ -302,6 +340,7 @@ public class SolanaRewardsBreakdown {
         if (getLastRewardSyncedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastRewardSyncedAt%s=%s",
                             prefix,
                             suffix,
@@ -312,6 +351,7 @@ public class SolanaRewardsBreakdown {
         if (getLatestInflationRewardDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slatestInflationRewardDate%s=%s",
                             prefix,
                             suffix,
@@ -323,6 +363,7 @@ public class SolanaRewardsBreakdown {
         if (getLatestMevRewardDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slatestMevRewardDate%s=%s",
                             prefix,
                             suffix,

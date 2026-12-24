@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EuropeanSEPAAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -64,9 +64,8 @@ public class EuropeanSEPAAddress {
 
     @JsonCreator
     public EuropeanSEPAAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_IBAN, required = true) String iban) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_IBAN) String iban) {
         this.accountHolder = accountHolder;
         this.iban = iban;
     }
@@ -83,13 +82,13 @@ public class EuropeanSEPAAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -106,13 +105,13 @@ public class EuropeanSEPAAddress {
      * @return iban
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIban() {
         return iban;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIban(@jakarta.annotation.Nonnull String iban) {
         this.iban = iban;
@@ -129,13 +128,13 @@ public class EuropeanSEPAAddress {
      * @return bic
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BIC)
+    @JsonProperty(value = JSON_PROPERTY_BIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBic() {
         return bic;
     }
 
-    @JsonProperty(JSON_PROPERTY_BIC)
+    @JsonProperty(value = JSON_PROPERTY_BIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBic(@jakarta.annotation.Nullable String bic) {
         this.bic = bic;
@@ -152,13 +151,13 @@ public class EuropeanSEPAAddress {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -175,13 +174,13 @@ public class EuropeanSEPAAddress {
      * @return bankBranch
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_BRANCH)
+    @JsonProperty(value = JSON_PROPERTY_BANK_BRANCH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankBranch() {
         return bankBranch;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_BRANCH)
+    @JsonProperty(value = JSON_PROPERTY_BANK_BRANCH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankBranch(@jakarta.annotation.Nullable String bankBranch) {
         this.bankBranch = bankBranch;
@@ -198,13 +197,13 @@ public class EuropeanSEPAAddress {
      * @return bankAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankAddress() {
         return bankAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankAddress(@jakarta.annotation.Nullable String bankAddress) {
         this.bankAddress = bankAddress;
@@ -221,13 +220,13 @@ public class EuropeanSEPAAddress {
      * @return purposeCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PURPOSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_PURPOSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPurposeCode() {
         return purposeCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_PURPOSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_PURPOSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPurposeCode(@jakarta.annotation.Nullable String purposeCode) {
         this.purposeCode = purposeCode;
@@ -244,13 +243,13 @@ public class EuropeanSEPAAddress {
      * @return taxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTaxId() {
         return taxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTaxId(@jakarta.annotation.Nullable String taxId) {
         this.taxId = taxId;
@@ -303,10 +302,7 @@ public class EuropeanSEPAAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -350,6 +346,7 @@ public class EuropeanSEPAAddress {
         if (getIban() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siban%s=%s",
                             prefix,
                             suffix,
@@ -360,6 +357,7 @@ public class EuropeanSEPAAddress {
         if (getBic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbic%s=%s",
                             prefix,
                             suffix,
@@ -370,6 +368,7 @@ public class EuropeanSEPAAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -380,6 +379,7 @@ public class EuropeanSEPAAddress {
         if (getBankBranch() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankBranch%s=%s",
                             prefix,
                             suffix,
@@ -390,6 +390,7 @@ public class EuropeanSEPAAddress {
         if (getBankAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddress%s=%s",
                             prefix,
                             suffix,
@@ -400,6 +401,7 @@ public class EuropeanSEPAAddress {
         if (getPurposeCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spurposeCode%s=%s",
                             prefix,
                             suffix,
@@ -410,6 +412,7 @@ public class EuropeanSEPAAddress {
         if (getTaxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%staxId%s=%s",
                             prefix,
                             suffix,

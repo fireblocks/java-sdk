@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StakingErrorSchema {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nonnull private String message;
@@ -45,8 +45,8 @@ public class StakingErrorSchema {
 
     @JsonCreator
     public StakingErrorSchema(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message,
-            @JsonProperty(value = JSON_PROPERTY_CODE, required = true) BigDecimal code) {
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message,
+            @JsonProperty(JSON_PROPERTY_CODE) BigDecimal code) {
         this.message = message;
         this.code = code;
     }
@@ -62,13 +62,13 @@ public class StakingErrorSchema {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -85,13 +85,13 @@ public class StakingErrorSchema {
      * @return code
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CODE)
+    @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCode() {
         return code;
     }
 
-    @JsonProperty(JSON_PROPERTY_CODE)
+    @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCode(@jakarta.annotation.Nonnull BigDecimal code) {
         this.code = code;
@@ -108,13 +108,13 @@ public class StakingErrorSchema {
      * @return descriptor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescriptor() {
         return descriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescriptor(@jakarta.annotation.Nullable String descriptor) {
         this.descriptor = descriptor;
@@ -156,10 +156,7 @@ public class StakingErrorSchema {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -198,6 +195,7 @@ public class StakingErrorSchema {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -208,6 +206,7 @@ public class StakingErrorSchema {
         if (getCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scode%s=%s",
                             prefix,
                             suffix,
@@ -218,6 +217,7 @@ public class StakingErrorSchema {
         if (getDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescriptor%s=%s",
                             prefix,
                             suffix,

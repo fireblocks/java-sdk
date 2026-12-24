@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DisbursementOperationPreviewOutput.JSON_PROPERTY_INSTRUCTION_SET})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationPreviewOutput {
     public static final String JSON_PROPERTY_INSTRUCTION_SET = "instructionSet";
 
@@ -37,7 +37,7 @@ public class DisbursementOperationPreviewOutput {
 
     @JsonCreator
     public DisbursementOperationPreviewOutput(
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
                     List<DisbursementOperationPreviewOutputInstructionSetInner> instructionSet) {
         this.instructionSet = instructionSet;
     }
@@ -64,13 +64,13 @@ public class DisbursementOperationPreviewOutput {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<DisbursementOperationPreviewOutputInstructionSetInner> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull
@@ -112,10 +112,7 @@ public class DisbursementOperationPreviewOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -159,12 +156,14 @@ public class DisbursementOperationPreviewOutput {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

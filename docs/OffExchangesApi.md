@@ -14,7 +14,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addOffExchange
 
-> CompletableFuture<ApiResponse<CreateTransactionResponse>> addOffExchange addOffExchange(addCollateralRequestBody, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateTransactionResponse>> addOffExchange(addCollateralRequestBody, idempotencyKey)
 
 Add Collateral
 
@@ -93,7 +93,7 @@ No authorization required
 
 ## getOffExchangeCollateralAccounts
 
-> CompletableFuture<ApiResponse<ExchangeAccount>> getOffExchangeCollateralAccounts getOffExchangeCollateralAccounts(mainExchangeAccountId)
+> CompletableFuture<ApiResponse<ExchangeAccount>> getOffExchangeCollateralAccounts(mainExchangeAccountId)
 
 Find a specific collateral exchange account
 
@@ -170,7 +170,7 @@ No authorization required
 
 ## getOffExchangeSettlementTransactions
 
-> CompletableFuture<ApiResponse<ExchangeSettlementTransactionsResponse>> getOffExchangeSettlementTransactions getOffExchangeSettlementTransactions(mainExchangeAccountId)
+> CompletableFuture<ApiResponse<ExchangeSettlementTransactionsResponse>> getOffExchangeSettlementTransactions(mainExchangeAccountId)
 
 Get Settlements Transactions
 
@@ -247,7 +247,7 @@ No authorization required
 
 ## removeOffExchange
 
-> CompletableFuture<ApiResponse<CreateTransactionResponse>> removeOffExchange removeOffExchange(removeCollateralRequestBody, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateTransactionResponse>> removeOffExchange(removeCollateralRequestBody, idempotencyKey)
 
 Remove Collateral
 
@@ -326,7 +326,7 @@ No authorization required
 
 ## settleOffExchangeTrades
 
-> CompletableFuture<ApiResponse<SettlementResponse>> settleOffExchangeTrades settleOffExchangeTrades(settlementRequestBody, idempotencyKey)
+> CompletableFuture<ApiResponse<SettlementResponse>> settleOffExchangeTrades(settlementRequestBody, idempotencyKey)
 
 Create Settlement for a Trader
 

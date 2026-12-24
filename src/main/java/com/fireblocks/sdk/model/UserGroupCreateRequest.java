@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UserGroupCreateRequest {
     public static final String JSON_PROPERTY_GROUP_NAME = "groupName";
     @jakarta.annotation.Nullable private String groupName;
@@ -50,13 +50,13 @@ public class UserGroupCreateRequest {
      * @return groupName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROUP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGroupName() {
         return groupName;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGroupName(@jakarta.annotation.Nullable String groupName) {
         this.groupName = groupName;
@@ -81,13 +81,13 @@ public class UserGroupCreateRequest {
      * @return memberIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEMBER_IDS)
+    @JsonProperty(value = JSON_PROPERTY_MEMBER_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getMemberIds() {
         return memberIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEMBER_IDS)
+    @JsonProperty(value = JSON_PROPERTY_MEMBER_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMemberIds(@jakarta.annotation.Nullable List<String> memberIds) {
         this.memberIds = memberIds;
@@ -127,10 +127,7 @@ public class UserGroupCreateRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +166,7 @@ public class UserGroupCreateRequest {
         if (getGroupName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgroupName%s=%s",
                             prefix,
                             suffix,
@@ -180,13 +178,18 @@ public class UserGroupCreateRequest {
             for (int i = 0; i < getMemberIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%smemberIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getMemberIds().get(i)))));
             }

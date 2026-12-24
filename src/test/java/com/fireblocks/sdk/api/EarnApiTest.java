@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateEarnActionRequest;
 import com.fireblocks.sdk.model.CreateEarnActionResponse;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.GetOpportunitiesResponse;
 import com.fireblocks.sdk.model.GetPositionsResponse;
 import com.fireblocks.sdk.model.GetProvidersResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for EarnApi */
-@Ignore
+@Disabled
 public class EarnApiTest {
 
     private final EarnApi api = new EarnApi();
@@ -38,12 +39,16 @@ public class EarnApiTest {
      * &#x60;isTermsApprovalRequired&#x60; is true on a provider (see list providers), call this
      * once before creating or executing earn actions with providers that require it. After success,
      * &#x60;GET /earn/providers&#x60; reflects &#x60;isTermsOfServiceApproved&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void approveTermsOfServiceTest() {
+    public void approveTermsOfServiceTest() throws ApiException {
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.approveTermsOfService(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -52,24 +57,32 @@ public class EarnApiTest {
      * <p>Creates and runs a sequence of on-chain steps for either a deposit into or a withdrawal
      * from an earn vault/market. Specify the operation with &#x60;action&#x60; in the request body
      * (&#x60;DEPOSIT&#x60; or &#x60;WITHDRAW&#x60;).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createEarnActionTest() {
+    public void createEarnActionTest() throws ApiException {
         CreateEarnActionRequest createEarnActionRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateEarnActionResponse>> response =
                 api.createEarnAction(createEarnActionRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get a single earn lending action
      *
      * <p>Returns one lending action by its action sequence id (tenant-scoped).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEarnActionTest() {
+    public void getEarnActionTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<GetActionResponse>> response = api.getEarnAction(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -77,30 +90,38 @@ public class EarnApiTest {
      *
      * <p>Returns a paginated list of lending actions (deposits and withdrawals) for the
      * authenticated tenant.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEarnActionsTest() {
+    public void getEarnActionsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         String sortBy = null;
         String order = null;
         CompletableFuture<ApiResponse<GetActionsResponse>> response =
                 api.getEarnActions(pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get list of earn opportunities
      *
      * <p>Get list of earn opportunities (vaults).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEarnOpportunitiesTest() {
+    public void getEarnOpportunitiesTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         String sortBy = null;
         String order = null;
         CompletableFuture<ApiResponse<GetOpportunitiesResponse>> response =
                 api.getEarnOpportunities(pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -108,9 +129,11 @@ public class EarnApiTest {
      *
      * <p>Get list of earn positions for accounts tracked for this workspace. Optional query
      * parameters filter by chain, provider, and pagination.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEarnPositionsTest() {
+    public void getEarnPositionsTest() throws ApiException {
         Integer chainId = null;
         String providerId = null;
         String pageCursor = null;
@@ -119,20 +142,26 @@ public class EarnApiTest {
         String order = null;
         CompletableFuture<ApiResponse<GetPositionsResponse>> response =
                 api.getEarnPositions(chainId, providerId, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get list of earn providers
      *
      * <p>Get list of earn providers.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getEarnProvidersTest() {
+    public void getEarnProvidersTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         String sortBy = null;
         String order = null;
         CompletableFuture<ApiResponse<GetProvidersResponse>> response =
                 api.getEarnProviders(pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 }

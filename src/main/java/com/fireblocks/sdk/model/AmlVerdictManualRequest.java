@@ -30,7 +30,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmlVerdictManualRequest {
     /** The AML verdict to set for the transaction */
     public enum VerdictEnum {
@@ -75,8 +75,8 @@ public class AmlVerdictManualRequest {
 
     @JsonCreator
     public AmlVerdictManualRequest(
-            @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true) VerdictEnum verdict,
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) UUID txId) {
+            @JsonProperty(JSON_PROPERTY_VERDICT) VerdictEnum verdict,
+            @JsonProperty(JSON_PROPERTY_TX_ID) UUID txId) {
         this.verdict = verdict;
         this.txId = txId;
     }
@@ -92,13 +92,13 @@ public class AmlVerdictManualRequest {
      * @return verdict
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public VerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerdict(@jakarta.annotation.Nonnull VerdictEnum verdict) {
         this.verdict = verdict;
@@ -115,13 +115,13 @@ public class AmlVerdictManualRequest {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull UUID txId) {
         this.txId = txId;
@@ -161,10 +161,7 @@ public class AmlVerdictManualRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -203,6 +200,7 @@ public class AmlVerdictManualRequest {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,
@@ -213,6 +211,7 @@ public class AmlVerdictManualRequest {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,

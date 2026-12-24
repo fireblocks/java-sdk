@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TagsPagedResponse */
 @JsonPropertyOrder({
@@ -31,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TagsPagedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<Tag> data;
@@ -40,14 +43,14 @@ public class TagsPagedResponse {
     @jakarta.annotation.Nullable private String next;
 
     public static final String JSON_PROPERTY_PREV = "prev";
-    @jakarta.annotation.Nullable private String prev;
+    private JsonNullable<String> prev = JsonNullable.<String>undefined();
 
     public TagsPagedResponse() {}
 
     @JsonCreator
     public TagsPagedResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) List<Tag> data,
-            @JsonProperty(value = JSON_PROPERTY_NEXT, required = true) String next) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<Tag> data,
+            @JsonProperty(JSON_PROPERTY_NEXT) String next) {
         this.data = data;
         this.next = next;
     }
@@ -71,13 +74,13 @@ public class TagsPagedResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Tag> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<Tag> data) {
         this.data = data;
@@ -94,20 +97,20 @@ public class TagsPagedResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
     }
 
     public TagsPagedResponse prev(@jakarta.annotation.Nullable String prev) {
-        this.prev = prev;
+        this.prev = JsonNullable.<String>of(prev);
         return this;
     }
 
@@ -118,16 +121,24 @@ public class TagsPagedResponse {
      * @return prev
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getPrev() {
+        return prev.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getPrev_JsonNullable() {
         return prev;
     }
 
     @JsonProperty(JSON_PROPERTY_PREV)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPrev(@jakarta.annotation.Nullable String prev) {
+    public void setPrev_JsonNullable(JsonNullable<String> prev) {
         this.prev = prev;
+    }
+
+    public void setPrev(@jakarta.annotation.Nullable String prev) {
+        this.prev = JsonNullable.<String>of(prev);
     }
 
     /** Return true if this TagsPagedResponse object is equal to o. */
@@ -142,12 +153,28 @@ public class TagsPagedResponse {
         TagsPagedResponse tagsPagedResponse = (TagsPagedResponse) o;
         return Objects.equals(this.data, tagsPagedResponse.data)
                 && Objects.equals(this.next, tagsPagedResponse.next)
-                && Objects.equals(this.prev, tagsPagedResponse.prev);
+                && equalsNullable(this.prev, tagsPagedResponse.prev);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next, prev);
+        return Objects.hash(data, next, hashCodeNullable(prev));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -166,10 +193,7 @@ public class TagsPagedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,12 +237,14 @@ public class TagsPagedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -231,6 +257,7 @@ public class TagsPagedResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,
@@ -241,6 +268,7 @@ public class TagsPagedResponse {
         if (getPrev() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprev%s=%s",
                             prefix,
                             suffix,

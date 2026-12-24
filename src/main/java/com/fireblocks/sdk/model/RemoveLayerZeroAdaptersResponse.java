@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RemoveLayerZeroAdaptersResponse {
     public static final String JSON_PROPERTY_DEACTIVATED = "deactivated";
     @jakarta.annotation.Nonnull private List<String> deactivated;
@@ -42,10 +42,8 @@ public class RemoveLayerZeroAdaptersResponse {
 
     @JsonCreator
     public RemoveLayerZeroAdaptersResponse(
-            @JsonProperty(value = JSON_PROPERTY_DEACTIVATED, required = true)
-                    List<String> deactivated,
-            @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
-                    List<RemoveLayerZeroAdapterFailedResult> failed) {
+            @JsonProperty(JSON_PROPERTY_DEACTIVATED) List<String> deactivated,
+            @JsonProperty(JSON_PROPERTY_FAILED) List<RemoveLayerZeroAdapterFailedResult> failed) {
         this.deactivated = deactivated;
         this.failed = failed;
     }
@@ -70,13 +68,13 @@ public class RemoveLayerZeroAdaptersResponse {
      * @return deactivated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEACTIVATED)
+    @JsonProperty(value = JSON_PROPERTY_DEACTIVATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getDeactivated() {
         return deactivated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEACTIVATED)
+    @JsonProperty(value = JSON_PROPERTY_DEACTIVATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeactivated(@jakarta.annotation.Nonnull List<String> deactivated) {
         this.deactivated = deactivated;
@@ -103,13 +101,13 @@ public class RemoveLayerZeroAdaptersResponse {
      * @return failed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FAILED)
+    @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<RemoveLayerZeroAdapterFailedResult> getFailed() {
         return failed;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILED)
+    @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFailed(
             @jakarta.annotation.Nonnull List<RemoveLayerZeroAdapterFailedResult> failed) {
@@ -151,10 +149,7 @@ public class RemoveLayerZeroAdaptersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -194,13 +189,18 @@ public class RemoveLayerZeroAdaptersResponse {
             for (int i = 0; i < getDeactivated().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdeactivated%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getDeactivated().get(i)))));
             }
@@ -215,12 +215,14 @@ public class RemoveLayerZeroAdaptersResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sfailed%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

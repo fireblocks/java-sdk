@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleIssuers {
     public static final String JSON_PROPERTY_YEAR_FOUNDED = "yearFounded";
     @jakarta.annotation.Nonnull private TravelRuleIssuer yearFounded;
@@ -87,25 +87,18 @@ public class TravelRuleIssuers {
 
     @JsonCreator
     public TravelRuleIssuers(
-            @JsonProperty(value = JSON_PROPERTY_YEAR_FOUNDED, required = true)
-                    TravelRuleIssuer yearFounded,
-            @JsonProperty(value = JSON_PROPERTY_IS_REGULATED, required = true)
-                    TravelRuleIssuer isRegulated,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) TravelRuleIssuer name,
-            @JsonProperty(value = JSON_PROPERTY_WEBSITE, required = true) TravelRuleIssuer website,
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true)
-                    TravelRuleIssuer legalName,
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_STRUCTURE, required = true)
-                    TravelRuleIssuer legalStructure,
-            @JsonProperty(value = JSON_PROPERTY_INCORPORATION_COUNTRY, required = true)
+            @JsonProperty(JSON_PROPERTY_YEAR_FOUNDED) TravelRuleIssuer yearFounded,
+            @JsonProperty(JSON_PROPERTY_IS_REGULATED) TravelRuleIssuer isRegulated,
+            @JsonProperty(JSON_PROPERTY_NAME) TravelRuleIssuer name,
+            @JsonProperty(JSON_PROPERTY_WEBSITE) TravelRuleIssuer website,
+            @JsonProperty(JSON_PROPERTY_LEGAL_NAME) TravelRuleIssuer legalName,
+            @JsonProperty(JSON_PROPERTY_LEGAL_STRUCTURE) TravelRuleIssuer legalStructure,
+            @JsonProperty(JSON_PROPERTY_INCORPORATION_COUNTRY)
                     TravelRuleIssuer incorporationCountry,
-            @JsonProperty(value = JSON_PROPERTY_BUSINESS_NUMBER, required = true)
-                    TravelRuleIssuer businessNumber,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE1, required = true)
-                    TravelRuleIssuer addressLine1,
-            @JsonProperty(value = JSON_PROPERTY_CITY, required = true) TravelRuleIssuer city,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
-                    TravelRuleIssuer country) {
+            @JsonProperty(JSON_PROPERTY_BUSINESS_NUMBER) TravelRuleIssuer businessNumber,
+            @JsonProperty(JSON_PROPERTY_ADDRESS_LINE1) TravelRuleIssuer addressLine1,
+            @JsonProperty(JSON_PROPERTY_CITY) TravelRuleIssuer city,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) TravelRuleIssuer country) {
         this.yearFounded = yearFounded;
         this.isRegulated = isRegulated;
         this.name = name;
@@ -130,13 +123,13 @@ public class TravelRuleIssuers {
      * @return yearFounded
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_YEAR_FOUNDED)
+    @JsonProperty(value = JSON_PROPERTY_YEAR_FOUNDED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getYearFounded() {
         return yearFounded;
     }
 
-    @JsonProperty(JSON_PROPERTY_YEAR_FOUNDED)
+    @JsonProperty(value = JSON_PROPERTY_YEAR_FOUNDED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setYearFounded(@jakarta.annotation.Nonnull TravelRuleIssuer yearFounded) {
         this.yearFounded = yearFounded;
@@ -153,13 +146,13 @@ public class TravelRuleIssuers {
      * @return isRegulated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_REGULATED)
+    @JsonProperty(value = JSON_PROPERTY_IS_REGULATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getIsRegulated() {
         return isRegulated;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_REGULATED)
+    @JsonProperty(value = JSON_PROPERTY_IS_REGULATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsRegulated(@jakarta.annotation.Nonnull TravelRuleIssuer isRegulated) {
         this.isRegulated = isRegulated;
@@ -177,13 +170,13 @@ public class TravelRuleIssuers {
      * @return regulatoryAuthorities
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REGULATORY_AUTHORITIES)
+    @JsonProperty(value = JSON_PROPERTY_REGULATORY_AUTHORITIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleIssuer getRegulatoryAuthorities() {
         return regulatoryAuthorities;
     }
 
-    @JsonProperty(JSON_PROPERTY_REGULATORY_AUTHORITIES)
+    @JsonProperty(value = JSON_PROPERTY_REGULATORY_AUTHORITIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRegulatoryAuthorities(
             @jakarta.annotation.Nullable TravelRuleIssuer regulatoryAuthorities) {
@@ -201,13 +194,13 @@ public class TravelRuleIssuers {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull TravelRuleIssuer name) {
         this.name = name;
@@ -224,13 +217,13 @@ public class TravelRuleIssuers {
      * @return logo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleIssuer getLogo() {
         return logo;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogo(@jakarta.annotation.Nullable TravelRuleIssuer logo) {
         this.logo = logo;
@@ -247,13 +240,13 @@ public class TravelRuleIssuers {
      * @return website
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WEBSITE)
+    @JsonProperty(value = JSON_PROPERTY_WEBSITE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getWebsite() {
         return website;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBSITE)
+    @JsonProperty(value = JSON_PROPERTY_WEBSITE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWebsite(@jakarta.annotation.Nonnull TravelRuleIssuer website) {
         this.website = website;
@@ -270,13 +263,13 @@ public class TravelRuleIssuers {
      * @return legalName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getLegalName() {
         return legalName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalName(@jakarta.annotation.Nonnull TravelRuleIssuer legalName) {
         this.legalName = legalName;
@@ -294,13 +287,13 @@ public class TravelRuleIssuers {
      * @return legalStructure
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_STRUCTURE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_STRUCTURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getLegalStructure() {
         return legalStructure;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_STRUCTURE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_STRUCTURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalStructure(@jakarta.annotation.Nonnull TravelRuleIssuer legalStructure) {
         this.legalStructure = legalStructure;
@@ -318,13 +311,13 @@ public class TravelRuleIssuers {
      * @return incorporationCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INCORPORATION_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_INCORPORATION_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getIncorporationCountry() {
         return incorporationCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCORPORATION_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_INCORPORATION_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIncorporationCountry(
             @jakarta.annotation.Nonnull TravelRuleIssuer incorporationCountry) {
@@ -343,13 +336,13 @@ public class TravelRuleIssuers {
      * @return businessNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BUSINESS_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUSINESS_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getBusinessNumber() {
         return businessNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BUSINESS_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUSINESS_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBusinessNumber(@jakarta.annotation.Nonnull TravelRuleIssuer businessNumber) {
         this.businessNumber = businessNumber;
@@ -367,13 +360,13 @@ public class TravelRuleIssuers {
      * @return addressLine1
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE1)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getAddressLine1() {
         return addressLine1;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_LINE1)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_LINE1, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressLine1(@jakarta.annotation.Nonnull TravelRuleIssuer addressLine1) {
         this.addressLine1 = addressLine1;
@@ -390,13 +383,13 @@ public class TravelRuleIssuers {
      * @return city
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getCity() {
         return city;
     }
 
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCity(@jakarta.annotation.Nonnull TravelRuleIssuer city) {
         this.city = city;
@@ -413,13 +406,13 @@ public class TravelRuleIssuers {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRuleIssuer getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull TravelRuleIssuer country) {
         this.country = country;
@@ -437,13 +430,13 @@ public class TravelRuleIssuers {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleIssuer getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable TravelRuleIssuer description) {
         this.description = description;
@@ -526,10 +519,7 @@ public class TravelRuleIssuers {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoInputSelection {
     public static final String JSON_PROPERTY_INPUTS_TO_SPEND = "inputsToSpend";
     @jakarta.annotation.Nullable private List<UtxoInput> inputsToSpend;
@@ -64,13 +64,13 @@ public class UtxoInputSelection {
      * @return inputsToSpend
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INPUTS_TO_SPEND)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS_TO_SPEND, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UtxoInput> getInputsToSpend() {
         return inputsToSpend;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUTS_TO_SPEND)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS_TO_SPEND, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInputsToSpend(@jakarta.annotation.Nullable List<UtxoInput> inputsToSpend) {
         this.inputsToSpend = inputsToSpend;
@@ -96,13 +96,13 @@ public class UtxoInputSelection {
      * @return inputsToExclude
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INPUTS_TO_EXCLUDE)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS_TO_EXCLUDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UtxoInput> getInputsToExclude() {
         return inputsToExclude;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUTS_TO_EXCLUDE)
+    @JsonProperty(value = JSON_PROPERTY_INPUTS_TO_EXCLUDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInputsToExclude(@jakarta.annotation.Nullable List<UtxoInput> inputsToExclude) {
         this.inputsToExclude = inputsToExclude;
@@ -121,13 +121,13 @@ public class UtxoInputSelection {
      * @return fillFeeForSelectedInputs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FILL_FEE_FOR_SELECTED_INPUTS)
+    @JsonProperty(value = JSON_PROPERTY_FILL_FEE_FOR_SELECTED_INPUTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getFillFeeForSelectedInputs() {
         return fillFeeForSelectedInputs;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILL_FEE_FOR_SELECTED_INPUTS)
+    @JsonProperty(value = JSON_PROPERTY_FILL_FEE_FOR_SELECTED_INPUTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFillFeeForSelectedInputs(
             @jakarta.annotation.Nullable Boolean fillFeeForSelectedInputs) {
@@ -173,10 +173,7 @@ public class UtxoInputSelection {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -220,12 +217,14 @@ public class UtxoInputSelection {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinputsToSpend%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -243,12 +242,14 @@ public class UtxoInputSelection {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinputsToExclude%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -261,6 +262,7 @@ public class UtxoInputSelection {
         if (getFillFeeForSelectedInputs() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfillFeeForSelectedInputs%s=%s",
                             prefix,
                             suffix,

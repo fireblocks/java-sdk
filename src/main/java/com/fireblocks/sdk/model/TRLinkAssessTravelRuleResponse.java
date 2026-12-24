@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Response indicating whether Travel Rule compliance is required */
 @JsonPropertyOrder({
@@ -33,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkAssessTravelRuleResponse {
     public static final String JSON_PROPERTY_DECISION = "decision";
     @jakarta.annotation.Nonnull private TRLinkAssessmentDecision decision;
@@ -42,10 +45,10 @@ public class TRLinkAssessTravelRuleResponse {
     @jakarta.annotation.Nonnull private String reason;
 
     public static final String JSON_PROPERTY_REQUIRED_FIELDS = "requiredFields";
-    @jakarta.annotation.Nullable private List<String> requiredFields;
+    private JsonNullable<List<String>> requiredFields = JsonNullable.<List<String>>undefined();
 
     public static final String JSON_PROPERTY_MISSING_INFO = "missingInfo";
-    @jakarta.annotation.Nullable private List<String> missingInfo;
+    private JsonNullable<List<String>> missingInfo = JsonNullable.<List<String>>undefined();
 
     public static final String JSON_PROPERTY_THRESHOLDS = "thresholds";
     @jakarta.annotation.Nullable private TRLinkThresholds thresholds;
@@ -54,9 +57,8 @@ public class TRLinkAssessTravelRuleResponse {
 
     @JsonCreator
     public TRLinkAssessTravelRuleResponse(
-            @JsonProperty(value = JSON_PROPERTY_DECISION, required = true)
-                    TRLinkAssessmentDecision decision,
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) String reason) {
+            @JsonProperty(JSON_PROPERTY_DECISION) TRLinkAssessmentDecision decision,
+            @JsonProperty(JSON_PROPERTY_REASON) String reason) {
         this.decision = decision;
         this.reason = reason;
     }
@@ -73,13 +75,13 @@ public class TRLinkAssessTravelRuleResponse {
      * @return decision
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECISION)
+    @JsonProperty(value = JSON_PROPERTY_DECISION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkAssessmentDecision getDecision() {
         return decision;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECISION)
+    @JsonProperty(value = JSON_PROPERTY_DECISION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDecision(@jakarta.annotation.Nonnull TRLinkAssessmentDecision decision) {
         this.decision = decision;
@@ -96,13 +98,13 @@ public class TRLinkAssessTravelRuleResponse {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull String reason) {
         this.reason = reason;
@@ -110,15 +112,21 @@ public class TRLinkAssessTravelRuleResponse {
 
     public TRLinkAssessTravelRuleResponse requiredFields(
             @jakarta.annotation.Nullable List<String> requiredFields) {
-        this.requiredFields = requiredFields;
+        this.requiredFields = JsonNullable.<List<String>>of(requiredFields);
         return this;
     }
 
     public TRLinkAssessTravelRuleResponse addRequiredFieldsItem(String requiredFieldsItem) {
-        if (this.requiredFields == null) {
-            this.requiredFields = new ArrayList<>();
+        if (this.requiredFields == null
+                || !this.requiredFields.isPresent()
+                || this.requiredFields.get() == null) {
+            this.requiredFields = JsonNullable.<List<String>>of(new ArrayList<>());
         }
-        this.requiredFields.add(requiredFieldsItem);
+        try {
+            this.requiredFields.get().add(requiredFieldsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -128,29 +136,43 @@ public class TRLinkAssessTravelRuleResponse {
      * @return requiredFields
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRED_FIELDS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<String> getRequiredFields() {
+        return requiredFields.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_FIELDS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<String>> getRequiredFields_JsonNullable() {
         return requiredFields;
     }
 
     @JsonProperty(JSON_PROPERTY_REQUIRED_FIELDS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setRequiredFields(@jakarta.annotation.Nullable List<String> requiredFields) {
+    public void setRequiredFields_JsonNullable(JsonNullable<List<String>> requiredFields) {
         this.requiredFields = requiredFields;
+    }
+
+    public void setRequiredFields(@jakarta.annotation.Nullable List<String> requiredFields) {
+        this.requiredFields = JsonNullable.<List<String>>of(requiredFields);
     }
 
     public TRLinkAssessTravelRuleResponse missingInfo(
             @jakarta.annotation.Nullable List<String> missingInfo) {
-        this.missingInfo = missingInfo;
+        this.missingInfo = JsonNullable.<List<String>>of(missingInfo);
         return this;
     }
 
     public TRLinkAssessTravelRuleResponse addMissingInfoItem(String missingInfoItem) {
-        if (this.missingInfo == null) {
-            this.missingInfo = new ArrayList<>();
+        if (this.missingInfo == null
+                || !this.missingInfo.isPresent()
+                || this.missingInfo.get() == null) {
+            this.missingInfo = JsonNullable.<List<String>>of(new ArrayList<>());
         }
-        this.missingInfo.add(missingInfoItem);
+        try {
+            this.missingInfo.get().add(missingInfoItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -160,16 +182,24 @@ public class TRLinkAssessTravelRuleResponse {
      * @return missingInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MISSING_INFO)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<String> getMissingInfo() {
+        return missingInfo.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MISSING_INFO, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<String>> getMissingInfo_JsonNullable() {
         return missingInfo;
     }
 
     @JsonProperty(JSON_PROPERTY_MISSING_INFO)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMissingInfo(@jakarta.annotation.Nullable List<String> missingInfo) {
+    public void setMissingInfo_JsonNullable(JsonNullable<List<String>> missingInfo) {
         this.missingInfo = missingInfo;
+    }
+
+    public void setMissingInfo(@jakarta.annotation.Nullable List<String> missingInfo) {
+        this.missingInfo = JsonNullable.<List<String>>of(missingInfo);
     }
 
     public TRLinkAssessTravelRuleResponse thresholds(
@@ -184,13 +214,13 @@ public class TRLinkAssessTravelRuleResponse {
      * @return thresholds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_THRESHOLDS)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkThresholds getThresholds() {
         return thresholds;
     }
 
-    @JsonProperty(JSON_PROPERTY_THRESHOLDS)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setThresholds(@jakarta.annotation.Nullable TRLinkThresholds thresholds) {
         this.thresholds = thresholds;
@@ -209,15 +239,36 @@ public class TRLinkAssessTravelRuleResponse {
                 (TRLinkAssessTravelRuleResponse) o;
         return Objects.equals(this.decision, trLinkAssessTravelRuleResponse.decision)
                 && Objects.equals(this.reason, trLinkAssessTravelRuleResponse.reason)
-                && Objects.equals(
+                && equalsNullable(
                         this.requiredFields, trLinkAssessTravelRuleResponse.requiredFields)
-                && Objects.equals(this.missingInfo, trLinkAssessTravelRuleResponse.missingInfo)
+                && equalsNullable(this.missingInfo, trLinkAssessTravelRuleResponse.missingInfo)
                 && Objects.equals(this.thresholds, trLinkAssessTravelRuleResponse.thresholds);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(decision, reason, requiredFields, missingInfo, thresholds);
+        return Objects.hash(
+                decision,
+                reason,
+                hashCodeNullable(requiredFields),
+                hashCodeNullable(missingInfo),
+                thresholds);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -238,10 +289,7 @@ public class TRLinkAssessTravelRuleResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -280,6 +328,7 @@ public class TRLinkAssessTravelRuleResponse {
         if (getDecision() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecision%s=%s",
                             prefix,
                             suffix,
@@ -290,6 +339,7 @@ public class TRLinkAssessTravelRuleResponse {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -301,13 +351,18 @@ public class TRLinkAssessTravelRuleResponse {
             for (int i = 0; i < getRequiredFields().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%srequiredFields%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getRequiredFields().get(i)))));
             }
@@ -318,13 +373,18 @@ public class TRLinkAssessTravelRuleResponse {
             for (int i = 0; i < getMissingInfo().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%smissingInfo%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getMissingInfo().get(i)))));
             }

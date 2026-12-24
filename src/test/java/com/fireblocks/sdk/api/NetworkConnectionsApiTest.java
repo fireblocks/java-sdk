@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateNetworkIdRequest;
 import com.fireblocks.sdk.model.DeleteNetworkConnectionResponse;
@@ -31,11 +32,11 @@ import com.fireblocks.sdk.model.ThirdPartyRouting;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for NetworkConnectionsApi */
-@Ignore
+@Disabled
 public class NetworkConnectionsApiTest {
 
     private final NetworkConnectionsApi api = new NetworkConnectionsApi();
@@ -46,13 +47,17 @@ public class NetworkConnectionsApiTest {
      * <p>The Fireblocks Network allows for flexibility around incoming deposits. A receiver can
      * receive network deposits to locations other than Fireblocks. This endpoint validates whether
      * future transactions are routed to the displayed recipient or to a 3rd party.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void checkThirdPartyRoutingTest() {
+    public void checkThirdPartyRoutingTest() throws ApiException {
         String connectionId = null;
         String assetType = null;
         CompletableFuture<ApiResponse<ThirdPartyRouting>> response =
                 api.checkThirdPartyRouting(connectionId, assetType);
+
+        // TODO: test validations
     }
 
     /**
@@ -71,62 +76,82 @@ public class NetworkConnectionsApiTest {
      * can be found at &#x60;/network_ids/routing_policy_asset_groups&#x60; - **Note**: By default,
      * Custom routing scheme uses (&#x60;dstId&#x60; &#x3D; &#x60;0&#x60;, &#x60;dstType&#x60;
      * &#x3D; &#x60;VAULT&#x60;).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createNetworkConnectionTest() {
+    public void createNetworkConnectionTest() throws ApiException {
         NetworkConnection networkConnection = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<NetworkConnectionResponse>> response =
                 api.createNetworkConnection(networkConnection, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Creates a new Network ID
      *
      * <p>Create a new Network ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createNetworkIdTest() {
+    public void createNetworkIdTest() throws ApiException {
         CreateNetworkIdRequest createNetworkIdRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<NetworkIdResponse>> response =
                 api.createNetworkId(createNetworkIdRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Delete a network connection by ID
      *
      * <p>Deletes an existing network connection specified by its connection ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteNetworkConnectionTest() {
+    public void deleteNetworkConnectionTest() throws ApiException {
         String connectionId = null;
         CompletableFuture<ApiResponse<DeleteNetworkConnectionResponse>> response =
                 api.deleteNetworkConnection(connectionId);
+
+        // TODO: test validations
     }
 
     /**
      * Delete specific network ID.
      *
      * <p>Deletes a network by its ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteNetworkIdTest() {
+    public void deleteNetworkIdTest() throws ApiException {
         String networkId = null;
         CompletableFuture<ApiResponse<DeleteNetworkIdResponse>> response =
                 api.deleteNetworkId(networkId);
+
+        // TODO: test validations
     }
 
     /**
      * Get a network connection
      *
      * <p>Gets a network connection by ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNetworkTest() {
+    public void getNetworkTest() throws ApiException {
         String connectionId = null;
         CompletableFuture<ApiResponse<NetworkConnectionResponse>> response =
                 api.getNetwork(connectionId);
+
+        // TODO: test validations
     }
 
     /**
@@ -142,51 +167,69 @@ public class NetworkConnectionsApiTest {
      * also referred to as \&quot;Profile Routing\&quot; Default Workspace Presets: - Network
      * Profile Crypto → **Custom** - Network Profile FIAT → **None** - Network Connection Crypto →
      * **Default** - Network Connection FIAT → **Default**
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNetworkConnectionsTest() {
+    public void getNetworkConnectionsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<NetworkConnectionResponse>>> response =
                 api.getNetworkConnections();
+
+        // TODO: test validations
     }
 
     /**
      * Return specific network ID.
      *
      * <p>Returns specific network ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNetworkIdTest() {
+    public void getNetworkIdTest() throws ApiException {
         String networkId = null;
         CompletableFuture<ApiResponse<NetworkIdResponse>> response = api.getNetworkId(networkId);
+
+        // TODO: test validations
     }
 
     /**
      * Get all network IDs
      *
      * <p>Retrieves a list of all local and discoverable remote network IDs.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNetworkIdsTest() {
+    public void getNetworkIdsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<NetworkIdResponse>>> response = api.getNetworkIds();
+
+        // TODO: test validations
     }
 
     /**
      * Return all enabled routing policy asset groups
      *
      * <p>Returns all enabled routing policy asset groups
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getRoutingPolicyAssetGroupsTest() {
+    public void getRoutingPolicyAssetGroupsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<String>>> response = api.getRoutingPolicyAssetGroups();
+
+        // TODO: test validations
     }
 
     /**
      * Get both local IDs and discoverable remote IDs
      *
      * <p>Retrieves a list of all local and discoverable remote network IDs. Can be filtered.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void searchNetworkIdsTest() {
+    public void searchNetworkIdsTest() throws ApiException {
         String search = null;
         Boolean excludeSelf = null;
         Boolean onlySelf = null;
@@ -196,57 +239,75 @@ public class NetworkConnectionsApiTest {
         CompletableFuture<ApiResponse<SearchNetworkIdsResponse>> response =
                 api.searchNetworkIds(
                         search, excludeSelf, onlySelf, excludeConnected, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
      * Update network ID&#39;s discoverability.
      *
      * <p>Update whether or not the network ID is discoverable by others.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setNetworkIdDiscoverabilityTest() {
+    public void setNetworkIdDiscoverabilityTest() throws ApiException {
         SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest = null;
         String networkId = null;
         CompletableFuture<ApiResponse<SetNetworkIdResponse>> response =
                 api.setNetworkIdDiscoverability(setNetworkIdDiscoverabilityRequest, networkId);
+
+        // TODO: test validations
     }
 
     /**
      * Update network ID&#39;s name.
      *
      * <p>Updates name of a specified network ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setNetworkIdNameTest() {
+    public void setNetworkIdNameTest() throws ApiException {
         SetNetworkIdNameRequest setNetworkIdNameRequest = null;
         String networkId = null;
         CompletableFuture<ApiResponse<SetNetworkIdResponse>> response =
                 api.setNetworkIdName(setNetworkIdNameRequest, networkId);
+
+        // TODO: test validations
     }
 
     /**
      * Update network id routing policy.
      *
      * <p>Updates the routing policy of a specified network ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setNetworkIdRoutingPolicyTest() {
+    public void setNetworkIdRoutingPolicyTest() throws ApiException {
         String networkId = null;
         SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest = null;
         CompletableFuture<ApiResponse<SetNetworkIdResponse>> response =
                 api.setNetworkIdRoutingPolicy(networkId, setNetworkIdRoutingPolicyRequest);
+
+        // TODO: test validations
     }
 
     /**
      * Update network connection routing policy.
      *
      * <p>Updates an existing network connection&#39;s routing policy.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setRoutingPolicyTest() {
+    public void setRoutingPolicyTest() throws ApiException {
         String connectionId = null;
         SetRoutingPolicyRequest setRoutingPolicyRequest = null;
         CompletableFuture<ApiResponse<SetRoutingPolicyResponse>> response =
                 api.setRoutingPolicy(connectionId, setRoutingPolicyRequest);
+
+        // TODO: test validations
     }
 }

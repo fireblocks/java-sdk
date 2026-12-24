@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddressRegistryAddVaultOptOutsRequest;
 import com.fireblocks.sdk.model.AddressRegistryAddVaultOptOutsResponse;
@@ -57,11 +58,11 @@ import com.fireblocks.sdk.model.UpdateCounterpartyGroupRequest;
 import com.fireblocks.sdk.model.UpdateLegalEntityRequest;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ComplianceApi */
-@Ignore
+@Disabled
 public class ComplianceApiTest {
 
     private final ComplianceApi api = new ComplianceApi();
@@ -71,12 +72,16 @@ public class ComplianceApiTest {
      *
      * <p>Activates ARS (Address Registry Screening) for the authenticated tenant (sets
      * config.active to true). Once activated, ARS screening applies to matching transactions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void activateArsConfigTest() {
+    public void activateArsConfigTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ArsConfigResponse>> response =
                 api.activateArsConfig(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -85,26 +90,34 @@ public class ComplianceApiTest {
      * <p>Activates BYORK Light for the authenticated tenant (sets config.active to true). Once
      * activated, BYORK screening applies to matching transactions. Requires BYORK Light to be
      * enabled for the tenant (contact your CSM to enable).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void activateByorkConfigTest() {
+    public void activateByorkConfigTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ByorkConfigResponse>> response =
                 api.activateByorkConfig(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Add vault accounts to the address registry opt-out list
      *
      * <p>Adds one or more vault account ids to the workspace opt-out list for the address registry.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addAddressRegistryVaultOptOutsTest() {
+    public void addAddressRegistryVaultOptOutsTest() throws ApiException {
         AddressRegistryAddVaultOptOutsRequest addressRegistryAddVaultOptOutsRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddressRegistryAddVaultOptOutsResponse>> response =
                 api.addAddressRegistryVaultOptOuts(
                         addressRegistryAddVaultOptOutsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -113,15 +126,19 @@ public class ComplianceApiTest {
      * <p>Assigns one or more vault accounts to a specific legal entity registration. Explicitly
      * mapped vault accounts take precedence over the workspace default legal entity. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void assignVaultsToLegalEntityTest() {
+    public void assignVaultsToLegalEntityTest() throws ApiException {
         AssignVaultsToLegalEntityRequest assignVaultsToLegalEntityRequest = null;
         UUID legalEntityId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AssignVaultsToLegalEntityResponse>> response =
                 api.assignVaultsToLegalEntity(
                         assignVaultsToLegalEntityRequest, legalEntityId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -134,28 +151,36 @@ public class ComplianceApiTest {
      * &#x60;proofOfOwnershipAvailable&#x60; on &#x60;GET
      * /v1/address_registry/legal_entities/{address}&#x60; first if you want to know whether create
      * is likely to succeed.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createAddressRegistryProofOfOwnershipTest() {
+    public void createAddressRegistryProofOfOwnershipTest() throws ApiException {
         AddressRegistryCreateProofOfOwnershipRequest addressRegistryCreateProofOfOwnershipRequest =
                 null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddressRegistryCreateProofOfOwnershipResponse>> response =
                 api.createAddressRegistryProofOfOwnership(
                         addressRegistryCreateProofOfOwnershipRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Create a counterparty group
      *
      * <p>Creates a new counterparty group. **Endpoint Permissions:** Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createCounterpartyGroupTest() {
+    public void createCounterpartyGroupTest() throws ApiException {
         CreateCounterpartyGroupRequest createCounterpartyGroupRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CounterpartyGroup>> response =
                 api.createCounterpartyGroup(createCounterpartyGroupRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -164,12 +189,16 @@ public class ComplianceApiTest {
      * <p>Deactivates ARS (Address Registry Screening) for the authenticated tenant (sets
      * config.active to false). Once deactivated, ARS screening no longer applies until activated
      * again.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deactivateArsConfigTest() {
+    public void deactivateArsConfigTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ArsConfigResponse>> response =
                 api.deactivateArsConfig(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -178,12 +207,16 @@ public class ComplianceApiTest {
      * <p>Deactivates BYORK Light for the authenticated tenant (sets config.active to false). Once
      * deactivated, BYORK screening no longer applies until activated again. Requires BYORK Light to
      * be enabled for the tenant (contact your CSM to enable).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deactivateByorkConfigTest() {
+    public void deactivateByorkConfigTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ByorkConfigResponse>> response =
                 api.deactivateByorkConfig(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -191,12 +224,16 @@ public class ComplianceApiTest {
      *
      * <p>Permanently deletes a counterparty group. **Endpoint Permissions:** Admin, Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteCounterpartyGroupTest() {
+    public void deleteCounterpartyGroupTest() throws ApiException {
         UUID groupId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteCounterpartyGroup(groupId);
+
+        // TODO: test validations
     }
 
     /**
@@ -204,12 +241,16 @@ public class ComplianceApiTest {
      *
      * <p>Delete a legal entity will change the status of a legal entity registration to REVOKED.
      * Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteLegalEntityTest() {
+    public void deleteLegalEntityTest() throws ApiException {
         UUID legalEntityId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteLegalEntity(legalEntityId);
+
+        // TODO: test validations
     }
 
     /**
@@ -218,11 +259,15 @@ public class ComplianceApiTest {
      * <p>Read your customer&#39;s organization-wide address registry setting. Workspaces without
      * their own choice use this as the default. Returns &#x60;NOT_SET&#x60; when no choice has been
      * made yet, or &#x60;OPTED_IN&#x60; / &#x60;OPTED_OUT&#x60; when one has.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAddressRegistryCustomerParticipationStatusTest() {
+    public void getAddressRegistryCustomerParticipationStatusTest() throws ApiException {
         CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> response =
                 api.getAddressRegistryCustomerParticipationStatus();
+
+        // TODO: test validations
     }
 
     /**
@@ -233,11 +278,15 @@ public class ComplianceApiTest {
      * it follows your customer&#39;s default (see &#x60;GET /v1/address_registry/customer&#x60;)
      * when that default is &#x60;OPTED_IN&#x60; or &#x60;OPTED_OUT&#x60;; otherwise the workspace
      * is opted in by default.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAddressRegistryTenantParticipationStatusTest() {
+    public void getAddressRegistryTenantParticipationStatusTest() throws ApiException {
         CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> response =
                 api.getAddressRegistryTenantParticipationStatus();
+
+        // TODO: test validations
     }
 
     /**
@@ -246,34 +295,46 @@ public class ComplianceApiTest {
      * <p>Returns whether this vault account is on the workspace opt-out list (&#x60;optedOut&#x60;
      * true or false). List, add, and clear-all are available on
      * &#x60;/v1/address_registry/vaults&#x60;; this path reads or removes one vault.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAddressRegistryVaultOptOutTest() {
+    public void getAddressRegistryVaultOptOutTest() throws ApiException {
         Integer vaultAccountId = null;
         CompletableFuture<ApiResponse<AddressRegistryGetVaultOptOutResponse>> response =
                 api.getAddressRegistryVaultOptOut(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
      * AML - View Post-Screening Policy
      *
      * <p>Get the post-screening policy for AML.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAmlPostScreeningPolicyTest() {
+    public void getAmlPostScreeningPolicyTest() throws ApiException {
         CompletableFuture<ApiResponse<ScreeningPolicyResponse>> response =
                 api.getAmlPostScreeningPolicy();
+
+        // TODO: test validations
     }
 
     /**
      * AML - View Screening Policy
      *
      * <p>Get the screening policy for AML.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAmlScreeningPolicyTest() {
+    public void getAmlScreeningPolicyTest() throws ApiException {
         CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> response =
                 api.getAmlScreeningPolicy();
+
+        // TODO: test validations
     }
 
     /**
@@ -282,10 +343,14 @@ public class ComplianceApiTest {
      * <p>Retrieves BYORK Light configuration for the authenticated tenant (timeouts, active flag,
      * allowed timeout ranges). Returns default config when none exists. Requires BYORK Light to be
      * enabled for the tenant.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getByorkConfigTest() {
+    public void getByorkConfigTest() throws ApiException {
         CompletableFuture<ApiResponse<ByorkConfigResponse>> response = api.getByorkConfig();
+
+        // TODO: test validations
     }
 
     /**
@@ -295,12 +360,16 @@ public class ComplianceApiTest {
      * PRE_ACCEPTED, PENDING, RECEIVED (verdict is final but processing not yet complete), or
      * COMPLETED. Requires BYORK Light to be enabled for the tenant. Returns 404 if no BYORK verdict
      * is found for the transaction.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getByorkVerdictTest() {
+    public void getByorkVerdictTest() throws ApiException {
         String txId = null;
         CompletableFuture<ApiResponse<GetByorkVerdictResponse>> response =
                 api.getByorkVerdict(txId);
+
+        // TODO: test validations
     }
 
     /**
@@ -308,12 +377,16 @@ public class ComplianceApiTest {
      *
      * <p>Returns the details of a specific counterparty group. **Endpoint Permissions:** Admin,
      * Non-Signing Admin, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCounterpartyGroupTest() {
+    public void getCounterpartyGroupTest() throws ApiException {
         UUID groupId = null;
         CompletableFuture<ApiResponse<CounterpartyGroup>> response =
                 api.getCounterpartyGroup(groupId);
+
+        // TODO: test validations
     }
 
     /**
@@ -321,12 +394,16 @@ public class ComplianceApiTest {
      *
      * <p>Returns details of a specific legal entity registration, including GLEIF data when
      * available. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLegalEntityTest() {
+    public void getLegalEntityTest() throws ApiException {
         UUID legalEntityId = null;
         CompletableFuture<ApiResponse<LegalEntityRegistration>> response =
                 api.getLegalEntity(legalEntityId);
+
+        // TODO: test validations
     }
 
     /**
@@ -335,46 +412,62 @@ public class ComplianceApiTest {
      * <p>Returns legal entity information for the given blockchain address (LEI data availability,
      * LEI identifier, Travel Rule providers, contact email, and related fields — see response
      * schema). URL-encode &#x60;{address}&#x60; when required.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLegalEntityForAddressTest() {
+    public void getLegalEntityForAddressTest() throws ApiException {
         String address = null;
         CompletableFuture<ApiResponse<AddressRegistryLegalEntity>> response =
                 api.getLegalEntityForAddress(address);
+
+        // TODO: test validations
     }
 
     /**
      * Travel Rule - View Post-Screening Policy
      *
      * <p>Get the post-screening policy for Travel Rule.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPostScreeningPolicyTest() {
+    public void getPostScreeningPolicyTest() throws ApiException {
         CompletableFuture<ApiResponse<ScreeningPolicyResponse>> response =
                 api.getPostScreeningPolicy();
+
+        // TODO: test validations
     }
 
     /**
      * Provides all the compliance details for the given screened transaction.
      *
      * <p>Provides all the compliance details for the given screened transaction.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getScreeningFullDetailsTest() {
+    public void getScreeningFullDetailsTest() throws ApiException {
         String txId = null;
         CompletableFuture<ApiResponse<ComplianceResultFullPayload>> response =
                 api.getScreeningFullDetails(txId);
+
+        // TODO: test validations
     }
 
     /**
      * Travel Rule - View Screening Policy
      *
      * <p>Get the screening policy for Travel Rule.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getScreeningPolicyTest() {
+    public void getScreeningPolicyTest() throws ApiException {
         CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> response =
                 api.getScreeningPolicy();
+
+        // TODO: test validations
     }
 
     /**
@@ -384,14 +477,18 @@ public class ComplianceApiTest {
      * Pagination uses &#x60;next&#x60; and &#x60;prev&#x60; cursors from the response. If
      * &#x60;pageSize&#x60; is omitted, **50** items are returned per page; allowed range is
      * **1–100** per request.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listAddressRegistryVaultOptOutsTest() {
+    public void listAddressRegistryVaultOptOutsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         AddressRegistryVaultListOrder order = null;
         CompletableFuture<ApiResponse<AddressRegistryListVaultOptOutsResponse>> response =
                 api.listAddressRegistryVaultOptOuts(pageCursor, pageSize, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -399,13 +496,17 @@ public class ComplianceApiTest {
      *
      * <p>Returns a paginated list of counterparty groups. **Endpoint Permissions:** Admin,
      * Non-Signing Admin, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listCounterpartyGroupsTest() {
+    public void listCounterpartyGroupsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         CompletableFuture<ApiResponse<CounterpartyGroupsPaginatedResponse>> response =
                 api.listCounterpartyGroups(pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -417,14 +518,18 @@ public class ComplianceApiTest {
      * default legal entity is returned. Returns an empty response if neither a vault mapping nor a
      * default legal entity is configured. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listLegalEntitiesTest() {
+    public void listLegalEntitiesTest() throws ApiException {
         String vaultAccountId = null;
         String pageCursor = null;
         Integer pageSize = null;
         CompletableFuture<ApiResponse<ListLegalEntitiesResponse>> response =
                 api.listLegalEntities(vaultAccountId, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -433,14 +538,18 @@ public class ComplianceApiTest {
      * <p>Returns vault account IDs explicitly assigned to a specific legal entity registration,
      * with cursor-based pagination. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listVaultsForLegalEntityTest() {
+    public void listVaultsForLegalEntityTest() throws ApiException {
         UUID legalEntityId = null;
         String pageCursor = null;
         Integer pageSize = null;
         CompletableFuture<ApiResponse<ListVaultsForRegistrationResponse>> response =
                 api.listVaultsForLegalEntity(legalEntityId, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -449,12 +558,16 @@ public class ComplianceApiTest {
      * <p>Set your customer&#39;s default to opted in. Workspaces without their own setting will
      * follow this default. No request body. Returns &#x60;OPTED_IN&#x60;. If the customer for this
      * workspace cannot be determined, returns HTTP 404 with error code **2147**.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void optInAddressRegistryCustomerTest() {
+    public void optInAddressRegistryCustomerTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> response =
                 api.optInAddressRegistryCustomer(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -462,12 +575,16 @@ public class ComplianceApiTest {
      *
      * <p>Turn on the address registry for this workspace. No request body. Returns
      * &#x60;OPTED_IN&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void optInAddressRegistryTenantTest() {
+    public void optInAddressRegistryTenantTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> response =
                 api.optInAddressRegistryTenant(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -476,11 +593,15 @@ public class ComplianceApiTest {
      * <p>Set your customer&#39;s default to opted out. Workspaces without their own setting will
      * follow this default. No request body. Returns &#x60;OPTED_OUT&#x60;. If the customer for this
      * workspace cannot be determined, returns HTTP 404 with error code **2147**.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void optOutAddressRegistryCustomerTest() {
+    public void optOutAddressRegistryCustomerTest() throws ApiException {
         CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> response =
                 api.optOutAddressRegistryCustomer();
+
+        // TODO: test validations
     }
 
     /**
@@ -488,11 +609,15 @@ public class ComplianceApiTest {
      *
      * <p>Turn off the address registry for this workspace. No request body. Returns
      * &#x60;OPTED_OUT&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void optOutAddressRegistryTenantTest() {
+    public void optOutAddressRegistryTenantTest() throws ApiException {
         CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> response =
                 api.optOutAddressRegistryTenant();
+
+        // TODO: test validations
     }
 
     /**
@@ -501,13 +626,17 @@ public class ComplianceApiTest {
      * <p>Registers a new legal entity for the workspace using its LEI (Legal Entity Identifier)
      * code. The LEI is validated against the GLEIF registry. Each workspace can register multiple
      * legal entities. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void registerLegalEntityTest() {
+    public void registerLegalEntityTest() throws ApiException {
         RegisterLegalEntityRequest registerLegalEntityRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<LegalEntityRegistration>> response =
                 api.registerLegalEntity(registerLegalEntityRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -516,23 +645,31 @@ public class ComplianceApiTest {
      * <p>Removes this vault account id from the workspace opt-out list if it is present; otherwise
      * the call still succeeds. Response body matches GET (&#x60;optedOut&#x60; is &#x60;false&#x60;
      * after success). To clear the whole list, use &#x60;DELETE /v1/address_registry/vaults&#x60;.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeAddressRegistryVaultOptOutTest() {
+    public void removeAddressRegistryVaultOptOutTest() throws ApiException {
         Integer vaultAccountId = null;
         CompletableFuture<ApiResponse<AddressRegistryRemoveVaultOptOutResponse>> response =
                 api.removeAddressRegistryVaultOptOut(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
      * Remove all vault-level address registry opt-outs for the workspace
      *
      * <p>Removes all vault accounts from the workspace opt-out list.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeAllAddressRegistryVaultOptOutsTest() {
+    public void removeAllAddressRegistryVaultOptOutsTest() throws ApiException {
         CompletableFuture<ApiResponse<AddressRegistryRemoveAllVaultOptOutsResponse>> response =
                 api.removeAllAddressRegistryVaultOptOuts();
+
+        // TODO: test validations
     }
 
     /**
@@ -541,14 +678,18 @@ public class ComplianceApiTest {
      * <p>Re-runs compliance screening on an incoming transaction that was rejected or failed by
      * screening checks, moving it back to pending screening. This endpoint is only applicable to
      * incoming transactions with a rejected/failed AML screening status.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void rescreenRejectedTransactionTest() {
+    public void rescreenRejectedTransactionTest() throws ApiException {
         String txId = null;
         RescreenTransactionRequest rescreenTransactionRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RescreenTransactionResponse>> response =
                 api.rescreenRejectedTransaction(txId, rescreenTransactionRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -557,13 +698,17 @@ public class ComplianceApiTest {
      * <p>Triggers a new transaction, with the API user as the initiator, bypassing the screening
      * policy checks. This endpoint is restricted to Admin API users and is only applicable to
      * outgoing transactions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void retryRejectedTransactionBypassScreeningChecksTest() {
+    public void retryRejectedTransactionBypassScreeningChecksTest() throws ApiException {
         String txId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateTransactionResponse>> response =
                 api.retryRejectedTransactionBypassScreeningChecks(txId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -573,13 +718,17 @@ public class ComplianceApiTest {
      * Verdict) is enabled. This endpoint is for Super Light only. For **BYORK Light**, use POST
      * /screening/byork/verdict instead. When Super Light is retired, this endpoint will be
      * deprecated; use the BYORK Light verdict API for new integrations.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setAmlVerdictTest() {
+    public void setAmlVerdictTest() throws ApiException {
         AmlVerdictManualRequest amlVerdictManualRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AmlVerdictManualResponse>> response =
                 api.setAmlVerdict(amlVerdictManualRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -590,13 +739,17 @@ public class ComplianceApiTest {
      * the ranges returned in GET config (timeoutRangeIncoming for incomingTimeoutSeconds,
      * timeoutRangeOutgoing for outgoingTimeoutSeconds). Requires BYORK Light to be enabled for the
      * tenant (contact your CSM to enable).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setByorkTimeoutsTest() {
+    public void setByorkTimeoutsTest() throws ApiException {
         ByorkSetTimeoutsRequest byorkSetTimeoutsRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ByorkConfigResponse>> response =
                 api.setByorkTimeouts(byorkSetTimeoutsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -607,25 +760,33 @@ public class ComplianceApiTest {
      * COMPLETED). If processing has not yet reached that point, the verdict is stored and applied
      * when it does (response status PRE_ACCEPTED). Requires BYORK Light to be enabled for the
      * tenant.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setByorkVerdictTest() {
+    public void setByorkVerdictTest() throws ApiException {
         ByorkVerdictRequest byorkVerdictRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ByorkVerdictResponse>> response =
                 api.setByorkVerdict(byorkVerdictRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update AML Configuration
      *
      * <p>Updates bypass screening, inbound delay, or outbound delay configurations for AML.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateAmlScreeningConfigurationTest() {
+    public void updateAmlScreeningConfigurationTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> response =
                 api.updateAmlScreeningConfiguration(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -633,15 +794,19 @@ public class ComplianceApiTest {
      *
      * <p>Updates an existing counterparty group. **Endpoint Permissions:** Admin, Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateCounterpartyGroupTest() {
+    public void updateCounterpartyGroupTest() throws ApiException {
         UpdateCounterpartyGroupRequest updateCounterpartyGroupRequest = null;
         UUID groupId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CounterpartyGroup>> response =
                 api.updateCounterpartyGroup(
                         updateCounterpartyGroupRequest, groupId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -650,39 +815,51 @@ public class ComplianceApiTest {
      * <p>Updates the status of a legal entity registration. Setting isDefault to true marks the
      * registration as the workspace default, which is applied to vault accounts that have no
      * explicit legal entity mapping. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateLegalEntityTest() {
+    public void updateLegalEntityTest() throws ApiException {
         UpdateLegalEntityRequest updateLegalEntityRequest = null;
         UUID legalEntityId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<LegalEntityRegistration>> response =
                 api.updateLegalEntity(updateLegalEntityRequest, legalEntityId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Tenant - Screening Configuration
      *
      * <p>Update tenant screening configuration.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateScreeningConfigurationTest() {
+    public void updateScreeningConfigurationTest() throws ApiException {
         ScreeningUpdateConfigurations screeningUpdateConfigurations = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ScreeningUpdateConfigurations>> response =
                 api.updateScreeningConfiguration(screeningUpdateConfigurations, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update Travel Rule Configuration
      *
      * <p>Updates bypass screening, inbound delay, or outbound delay configurations for Travel Rule.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateTravelRuleConfigTest() {
+    public void updateTravelRuleConfigTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> response =
                 api.updateTravelRuleConfig(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -692,14 +869,18 @@ public class ComplianceApiTest {
      * Returns &#x60;valid: false&#x60; (not 404) for an unknown, expired, or mismatched export.
      * Available to any authenticated Fireblocks workspace, not just the export&#39;s original
      * owner.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void verifyAddressRegistryProofOfOwnershipTest() {
+    public void verifyAddressRegistryProofOfOwnershipTest() throws ApiException {
         AddressRegistryVerifyProofOfOwnershipRequest addressRegistryVerifyProofOfOwnershipRequest =
                 null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddressRegistryVerifyProofOfOwnershipResponse>> response =
                 api.verifyAddressRegistryProofOfOwnership(
                         addressRegistryVerifyProofOfOwnershipRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CreateBulkSigningKeysResponse.JSON_PROPERTY_JOB_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateBulkSigningKeysResponse {
     public static final String JSON_PROPERTY_JOB_ID = "jobId";
     @jakarta.annotation.Nonnull private String jobId;
@@ -33,8 +33,7 @@ public class CreateBulkSigningKeysResponse {
     public CreateBulkSigningKeysResponse() {}
 
     @JsonCreator
-    public CreateBulkSigningKeysResponse(
-            @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true) String jobId) {
+    public CreateBulkSigningKeysResponse(@JsonProperty(JSON_PROPERTY_JOB_ID) String jobId) {
         this.jobId = jobId;
     }
 
@@ -49,13 +48,13 @@ public class CreateBulkSigningKeysResponse {
      * @return jobId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getJobId() {
         return jobId;
     }
 
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setJobId(@jakarta.annotation.Nonnull String jobId) {
         this.jobId = jobId;
@@ -94,10 +93,7 @@ public class CreateBulkSigningKeysResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +132,7 @@ public class CreateBulkSigningKeysResponse {
         if (getJobId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjobId%s=%s",
                             prefix,
                             suffix,

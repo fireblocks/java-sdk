@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferOperationFailureData {
     public static final String JSON_PROPERTY_TX_ID = "txId";
     @jakarta.annotation.Nonnull private String txId;
@@ -44,8 +44,8 @@ public class TransferOperationFailureData {
 
     @JsonCreator
     public TransferOperationFailureData(
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId,
-            @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = true) String txStatus) {
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId,
+            @JsonProperty(JSON_PROPERTY_TX_STATUS) String txStatus) {
         this.txId = txId;
         this.txStatus = txStatus;
     }
@@ -61,13 +61,13 @@ public class TransferOperationFailureData {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -84,13 +84,13 @@ public class TransferOperationFailureData {
      * @return txStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxStatus() {
         return txStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxStatus(@jakarta.annotation.Nonnull String txStatus) {
         this.txStatus = txStatus;
@@ -108,13 +108,13 @@ public class TransferOperationFailureData {
      * @return txSubStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_SUB_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_SUB_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxSubStatus() {
         return txSubStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_SUB_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_SUB_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxSubStatus(@jakarta.annotation.Nullable String txSubStatus) {
         this.txSubStatus = txSubStatus;
@@ -157,10 +157,7 @@ public class TransferOperationFailureData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class TransferOperationFailureData {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class TransferOperationFailureData {
         if (getTxStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxStatus%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +218,7 @@ public class TransferOperationFailureData {
         if (getTxSubStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxSubStatus%s=%s",
                             prefix,
                             suffix,

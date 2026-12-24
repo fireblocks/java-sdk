@@ -16,7 +16,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addContractAsset
 
-> CompletableFuture<ApiResponse<ExternalWalletAsset>> addContractAsset addContractAsset(contractId, assetId, addContractAssetRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ExternalWalletAsset>> addContractAsset(contractId, assetId, addContractAssetRequest, idempotencyKey)
 
 Add an asset to a whitelisted contract
 
@@ -99,7 +99,7 @@ No authorization required
 
 ## createContract
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> createContract createContract(createContractRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> createContract(createContractRequest, idempotencyKey)
 
 Add a contract
 
@@ -178,7 +178,7 @@ No authorization required
 
 ## deleteContract
 
-> CompletableFuture<ApiResponse<Void>> deleteContract deleteContract(contractId)
+> CompletableFuture<ApiResponse<Void>> deleteContract(contractId)
 
 Delete a contract
 
@@ -254,7 +254,7 @@ No authorization required
 
 ## deleteContractAsset
 
-> CompletableFuture<ApiResponse<Void>> deleteContractAsset deleteContractAsset(contractId, assetId)
+> CompletableFuture<ApiResponse<Void>> deleteContractAsset(contractId, assetId)
 
 Delete an asset from a whitelisted contract
 
@@ -332,7 +332,7 @@ No authorization required
 
 ## getContract
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> getContract getContract(contractId)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> getContract(contractId)
 
 Find a Specific Whitelisted Contract
 
@@ -409,7 +409,7 @@ No authorization required
 
 ## getContractAsset
 
-> CompletableFuture<ApiResponse<ExternalWalletAsset>> getContractAsset getContractAsset(contractId, assetId)
+> CompletableFuture<ApiResponse<ExternalWalletAsset>> getContractAsset(contractId, assetId)
 
 Find a whitelisted contract&#39;s asset
 
@@ -488,7 +488,7 @@ No authorization required
 
 ## getContracts
 
-> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getContracts getContracts()
+> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getContracts()
 
 List Whitelisted Contracts
 

@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExecutionConversionOperation {
     public static final String JSON_PROPERTY_OPERATION_ID = "operationId";
     @jakarta.annotation.Nonnull private String operationId;
@@ -56,11 +56,9 @@ public class ExecutionConversionOperation {
 
     @JsonCreator
     public ExecutionConversionOperation(
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true) String operationId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ExecutionOperationStatus status,
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
-                    ConversionOperationType operationType) {
+            @JsonProperty(JSON_PROPERTY_OPERATION_ID) String operationId,
+            @JsonProperty(JSON_PROPERTY_STATUS) ExecutionOperationStatus status,
+            @JsonProperty(JSON_PROPERTY_OPERATION_TYPE) ConversionOperationType operationType) {
         this.operationId = operationId;
         this.status = status;
         this.operationType = operationType;
@@ -78,13 +76,13 @@ public class ExecutionConversionOperation {
      * @return operationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOperationId() {
         return operationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationId(@jakarta.annotation.Nonnull String operationId) {
         this.operationId = operationId;
@@ -102,13 +100,13 @@ public class ExecutionConversionOperation {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionOperationStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ExecutionOperationStatus status) {
         this.status = status;
@@ -126,13 +124,13 @@ public class ExecutionConversionOperation {
      * @return validationFailure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionValidationFailure getValidationFailure() {
         return validationFailure;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationFailure(
             @jakarta.annotation.Nullable ConversionValidationFailure validationFailure) {
@@ -151,13 +149,13 @@ public class ExecutionConversionOperation {
      * @return operationType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConversionOperationType getOperationType() {
         return operationType;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationType(
             @jakarta.annotation.Nonnull ConversionOperationType operationType) {
@@ -176,13 +174,13 @@ public class ExecutionConversionOperation {
      * @return preview
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREVIEW)
+    @JsonProperty(value = JSON_PROPERTY_PREVIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionOperationPreview getPreview() {
         return preview;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREVIEW)
+    @JsonProperty(value = JSON_PROPERTY_PREVIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPreview(@jakarta.annotation.Nullable ConversionOperationPreview preview) {
         this.preview = preview;
@@ -200,13 +198,13 @@ public class ExecutionConversionOperation {
      * @return execution
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXECUTION)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConversionOperationExecution getExecution() {
         return execution;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExecution(@jakarta.annotation.Nullable ConversionOperationExecution execution) {
         this.execution = execution;
@@ -259,10 +257,7 @@ public class ExecutionConversionOperation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -301,6 +296,7 @@ public class ExecutionConversionOperation {
         if (getOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationId%s=%s",
                             prefix,
                             suffix,
@@ -311,6 +307,7 @@ public class ExecutionConversionOperation {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +324,7 @@ public class ExecutionConversionOperation {
         if (getOperationType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationType%s=%s",
                             prefix,
                             suffix,

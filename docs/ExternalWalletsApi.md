@@ -17,7 +17,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addAssetToExternalWallet
 
-> CompletableFuture<ApiResponse<ExternalWalletAsset>> addAssetToExternalWallet addAssetToExternalWallet(walletId, assetId, addAssetToExternalWalletRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ExternalWalletAsset>> addAssetToExternalWallet(walletId, assetId, addAssetToExternalWalletRequest, idempotencyKey)
 
 Add an asset to an external wallet.
 
@@ -100,7 +100,7 @@ No authorization required
 
 ## createExternalWallet
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> createExternalWallet createExternalWallet(createWalletRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> createExternalWallet(createWalletRequest, idempotencyKey)
 
 Create an external wallet
 
@@ -179,7 +179,7 @@ No authorization required
 
 ## deleteExternalWallet
 
-> CompletableFuture<ApiResponse<Void>> deleteExternalWallet deleteExternalWallet(walletId)
+> CompletableFuture<ApiResponse<Void>> deleteExternalWallet(walletId)
 
 Delete an external wallet
 
@@ -255,7 +255,7 @@ No authorization required
 
 ## getExternalWallet
 
-> CompletableFuture<ApiResponse<UnmanagedWallet>> getExternalWallet getExternalWallet(walletId)
+> CompletableFuture<ApiResponse<UnmanagedWallet>> getExternalWallet(walletId)
 
 Find an external wallet
 
@@ -332,7 +332,7 @@ No authorization required
 
 ## getExternalWalletAsset
 
-> CompletableFuture<ApiResponse<ExternalWalletAsset>> getExternalWalletAsset getExternalWalletAsset(walletId, assetId)
+> CompletableFuture<ApiResponse<ExternalWalletAsset>> getExternalWalletAsset(walletId, assetId)
 
 Get an asset from an external wallet
 
@@ -411,7 +411,7 @@ No authorization required
 
 ## getExternalWallets
 
-> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getExternalWallets getExternalWallets()
+> CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getExternalWallets()
 
 List external wallets
 
@@ -484,7 +484,7 @@ No authorization required
 
 ## removeAssetFromExternalWallet
 
-> CompletableFuture<ApiResponse<Void>> removeAssetFromExternalWallet removeAssetFromExternalWallet(walletId, assetId)
+> CompletableFuture<ApiResponse<Void>> removeAssetFromExternalWallet(walletId, assetId)
 
 Delete an asset from an external wallet
 
@@ -562,7 +562,7 @@ No authorization required
 
 ## setExternalWalletCustomerRefId
 
-> CompletableFuture<ApiResponse<Void>> setExternalWalletCustomerRefId setExternalWalletCustomerRefId(setCustomerRefIdRequest, walletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> setExternalWalletCustomerRefId(setCustomerRefIdRequest, walletId, idempotencyKey)
 
 Set an AML customer reference ID for an external wallet
 

@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkOneTimeAddress */
 @JsonPropertyOrder({
@@ -28,19 +31,18 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkOneTimeAddress {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
 
     public static final String JSON_PROPERTY_TAG = "tag";
-    @jakarta.annotation.Nullable private String tag;
+    private JsonNullable<String> tag = JsonNullable.<String>undefined();
 
     public TRLinkOneTimeAddress() {}
 
     @JsonCreator
-    public TRLinkOneTimeAddress(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address) {
+    public TRLinkOneTimeAddress(@JsonProperty(JSON_PROPERTY_ADDRESS) String address) {
         this.address = address;
     }
 
@@ -55,20 +57,20 @@ public class TRLinkOneTimeAddress {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
     }
 
     public TRLinkOneTimeAddress tag(@jakarta.annotation.Nullable String tag) {
-        this.tag = tag;
+        this.tag = JsonNullable.<String>of(tag);
         return this;
     }
 
@@ -78,16 +80,24 @@ public class TRLinkOneTimeAddress {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTag() {
+        return tag.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTag_JsonNullable() {
         return tag;
     }
 
     @JsonProperty(JSON_PROPERTY_TAG)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTag(@jakarta.annotation.Nullable String tag) {
+    public void setTag_JsonNullable(JsonNullable<String> tag) {
         this.tag = tag;
+    }
+
+    public void setTag(@jakarta.annotation.Nullable String tag) {
+        this.tag = JsonNullable.<String>of(tag);
     }
 
     /** Return true if this TRLinkOneTimeAddress object is equal to o. */
@@ -101,12 +111,28 @@ public class TRLinkOneTimeAddress {
         }
         TRLinkOneTimeAddress trLinkOneTimeAddress = (TRLinkOneTimeAddress) o;
         return Objects.equals(this.address, trLinkOneTimeAddress.address)
-                && Objects.equals(this.tag, trLinkOneTimeAddress.tag);
+                && equalsNullable(this.tag, trLinkOneTimeAddress.tag);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(address, tag);
+        return Objects.hash(address, hashCodeNullable(tag));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -124,10 +150,7 @@ public class TRLinkOneTimeAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +189,7 @@ public class TRLinkOneTimeAddress {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +200,7 @@ public class TRLinkOneTimeAddress {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,

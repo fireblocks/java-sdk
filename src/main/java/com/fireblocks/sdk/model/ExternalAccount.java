@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExternalAccount {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private ExternalAccountType type;
@@ -39,8 +39,7 @@ public class ExternalAccount {
     public ExternalAccount() {}
 
     @JsonCreator
-    public ExternalAccount(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) ExternalAccountType type) {
+    public ExternalAccount(@JsonProperty(JSON_PROPERTY_TYPE) ExternalAccountType type) {
         this.type = type;
     }
 
@@ -55,13 +54,13 @@ public class ExternalAccount {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExternalAccountType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull ExternalAccountType type) {
         this.type = type;
@@ -79,13 +78,13 @@ public class ExternalAccount {
      * @return senderInformation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SENDER_INFORMATION)
+    @JsonProperty(value = JSON_PROPERTY_SENDER_INFORMATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExternalAccountSenderInformation getSenderInformation() {
         return senderInformation;
     }
 
-    @JsonProperty(JSON_PROPERTY_SENDER_INFORMATION)
+    @JsonProperty(value = JSON_PROPERTY_SENDER_INFORMATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSenderInformation(
             @jakarta.annotation.Nullable ExternalAccountSenderInformation senderInformation) {
@@ -128,10 +127,7 @@ public class ExternalAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class ExternalAccount {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

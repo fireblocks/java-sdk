@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendNotificationsByResourceIdRequest {
     public static final String JSON_PROPERTY_RESOURCE_ID = "resourceId";
     @jakarta.annotation.Nonnull private UUID resourceId;
@@ -43,7 +43,7 @@ public class ResendNotificationsByResourceIdRequest {
 
     @JsonCreator
     public ResendNotificationsByResourceIdRequest(
-            @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = true) UUID resourceId) {
+            @JsonProperty(JSON_PROPERTY_RESOURCE_ID) UUID resourceId) {
         this.resourceId = resourceId;
     }
 
@@ -59,13 +59,13 @@ public class ResendNotificationsByResourceIdRequest {
      * @return resourceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getResourceId() {
         return resourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResourceId(@jakarta.annotation.Nonnull UUID resourceId) {
         this.resourceId = resourceId;
@@ -95,13 +95,13 @@ public class ResendNotificationsByResourceIdRequest {
      * @return excludeStatuses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXCLUDE_STATUSES)
+    @JsonProperty(value = JSON_PROPERTY_EXCLUDE_STATUSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<NotificationStatus> getExcludeStatuses() {
         return excludeStatuses;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCLUDE_STATUSES)
+    @JsonProperty(value = JSON_PROPERTY_EXCLUDE_STATUSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExcludeStatuses(
             @jakarta.annotation.Nullable List<NotificationStatus> excludeStatuses) {
@@ -145,10 +145,7 @@ public class ResendNotificationsByResourceIdRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -187,6 +184,7 @@ public class ResendNotificationsByResourceIdRequest {
         if (getResourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresourceId%s=%s",
                             prefix,
                             suffix,
@@ -199,13 +197,18 @@ public class ResendNotificationsByResourceIdRequest {
                 if (getExcludeStatuses().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sexcludeStatuses%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getExcludeStatuses().get(i)))));
                 }

@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningTravelRuleResult {
     public static final String JSON_PROPERTY_DIRECTION = "direction";
     @jakarta.annotation.Nullable private TravelRuleDirectionEnum direction;
@@ -70,13 +70,13 @@ public class ScreeningTravelRuleResult {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleDirectionEnum getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable TravelRuleDirectionEnum direction) {
         this.direction = direction;
@@ -93,13 +93,13 @@ public class ScreeningTravelRuleResult {
      * @return isVerified
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_VERIFIED)
+    @JsonProperty(value = JSON_PROPERTY_IS_VERIFIED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsVerified() {
         return isVerified;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_VERIFIED)
+    @JsonProperty(value = JSON_PROPERTY_IS_VERIFIED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsVerified(@jakarta.annotation.Nullable Boolean isVerified) {
         this.isVerified = isVerified;
@@ -117,13 +117,13 @@ public class ScreeningTravelRuleResult {
      * @return action
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleVerdictEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAction(@jakarta.annotation.Nullable TravelRuleVerdictEnum action) {
         this.action = action;
@@ -155,13 +155,13 @@ public class ScreeningTravelRuleResult {
      * @return providerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getProviderResponse() {
         return providerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderResponse(
             @jakarta.annotation.Nullable Map<String, Object> providerResponse) {
@@ -180,13 +180,13 @@ public class ScreeningTravelRuleResult {
      * @return matchedRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningTravelRuleMatchedRule getMatchedRule() {
         return matchedRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedRule(
             @jakarta.annotation.Nullable ScreeningTravelRuleMatchedRule matchedRule) {
@@ -233,10 +233,7 @@ public class ScreeningTravelRuleResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -275,6 +272,7 @@ public class ScreeningTravelRuleResult {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -285,6 +283,7 @@ public class ScreeningTravelRuleResult {
         if (getIsVerified() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisVerified%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +294,7 @@ public class ScreeningTravelRuleResult {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -306,13 +306,18 @@ public class ScreeningTravelRuleResult {
             for (String _key : getProviderResponse().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sproviderResponse%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getProviderResponse().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getProviderResponse().get(_key)))));

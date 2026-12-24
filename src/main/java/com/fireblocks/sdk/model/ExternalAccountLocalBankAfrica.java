@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ExternalAccountLocalBankAfrica.JSON_PROPERTY_SUCCESS_REDIRECT_URL})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExternalAccountLocalBankAfrica {
     public static final String JSON_PROPERTY_SUCCESS_REDIRECT_URL = "successRedirectUrl";
     @jakarta.annotation.Nullable private String successRedirectUrl;
@@ -44,13 +44,13 @@ public class ExternalAccountLocalBankAfrica {
      * @return successRedirectUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSuccessRedirectUrl() {
         return successRedirectUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccessRedirectUrl(@jakarta.annotation.Nullable String successRedirectUrl) {
         this.successRedirectUrl = successRedirectUrl;
@@ -92,10 +92,7 @@ public class ExternalAccountLocalBankAfrica {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -134,6 +131,7 @@ public class ExternalAccountLocalBankAfrica {
         if (getSuccessRedirectUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccessRedirectUrl%s=%s",
                             prefix,
                             suffix,

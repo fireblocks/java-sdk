@@ -8,14 +8,14 @@ Additional protocol / operation specific key-value parameters:  For UTXO-based b
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**nodeControls** | **Map&lt;String, Object&gt;** |  |  [optional] |
-|**rawMessageData** | **Map&lt;String, Object&gt;** |  |  [optional] |
-|**contractCallData** | **String** |  |  [optional] |
-|**programCallData** | **String** |  |  [optional] |
-|**sorobanCallData** | [**SorobanCallData**](SorobanCallData.md) |  |  [optional] |
-|**inputsSelection** | **Map&lt;String, Object&gt;** |  |  [optional] |
-|**allowBaseAssetAddress** | **Boolean** |  |  [optional] |
-|**piiData** | **Map&lt;String, Object&gt;** |  |  [optional] |
+|**nodeControls** | **Map&lt;String, Object&gt;** | Configure special node requirements. For routing transactions to a custom node: Set &#x60;type&#x60; to &#x60;NODE_ROUTER&#x60; and &#x60;tag&#x60; to the pre-configured tag value. **For MEV protection:** Set only the &#x60;type&#x60; property to &#x60;MEV&#x60; (tag is not required at this stage). **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager/Fireblocks Support for more info. |  [optional] |
+|**rawMessageData** | **Map&lt;String, Object&gt;** | Object containing messages for raw signing and the algorithm to be used. The value should be set to the [raw message data structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata) A single &#x60;RAW&#x60; transaction may contain at most **250** messages in &#x60;messages&#x60; by default. Requests exceeding the limit are rejected with HTTP 400 (error code &#x60;1409&#x60;). The limit may differ per workspace; contact Fireblocks Support if you need a different limit. |  [optional] |
+|**contractCallData** | **String** | Hex encoded contract call data as a string. For &#x60;CONTRACT_CALL&#x60; operations, the value should be set to the Ethereum smart contract Application Binary Interface (ABI) payload. The Fireblocks [development libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries) are recommended for building contract call transactions. |  [optional] |
+|**programCallData** | **String** | BASE64 encoded Solana unsigned serialized transaction object. |  [optional] |
+|**sorobanCallData** | [**SorobanCallData**](SorobanCallData.md) | For &#x60;SOROBAN_CALL&#x60; operations, the Soroban contract invocation to execute. Contains a base64 encoded, unsigned Stellar &#x60;TransactionEnvelope&#x60; in &#x60;envelopeXdr&#x60;. |  [optional] |
+|**inputsSelection** | **Map&lt;String, Object&gt;** | For UTXO based blockchains, selections of inputs for the transaction. The value should be set to the [input selection structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection) The inputs can be retrieved from the [Retrieve Unspent Inputs endpoint.](https://developers.fireblocks.com/reference/get_vault-accounts-vaultaccountid-assetid-unspent-inputs) |  [optional] |
+|**allowBaseAssetAddress** | **Boolean** | Transfers to unmanaged wallets only. When true, if the destination doesn&#39;t have a whitelisted address for the requested asset, we&#39;ll use the destination&#39;s whitelisted address of the base asset (e.g., use the ETH address for an ERC-20). If the requested asset&#39;s whitelisted address exists, it is used. **Note:** This is a premium feature that should be enabled in your workspace. Please contact your Customer Success Manager or Fireblocks Support for more information. |  [optional] |
+|**piiData** | **Map&lt;String, Object&gt;** | For exchange compliance (e.g., Binance) and Travel Rule purposes, contains a custom JSON structure with Personally Identifiable Information (PII) relevant to the transaction. This data must be fully encrypted by the sender before being submitted to the Fireblocks API. The recommended encryption method is hybrid encryption using AES-256-GCM for the payload and RSA-OAEP for key exchange, with the recipient exchange&#39;s public key. [Learn more](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks) |  [optional] |
 
 
 

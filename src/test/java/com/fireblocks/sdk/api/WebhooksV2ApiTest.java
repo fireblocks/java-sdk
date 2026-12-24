@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateWebhookCustomHeadersRequest;
 import com.fireblocks.sdk.model.CreateWebhookMtlsConfigRequest;
@@ -50,11 +51,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for WebhooksV2Api */
-@Ignore
+@Disabled
 public class WebhooksV2ApiTest {
 
     private final WebhooksV2Api api = new WebhooksV2Api();
@@ -64,13 +65,17 @@ public class WebhooksV2ApiTest {
      *
      * <p>Creates a new webhook, which will be triggered on the specified events **Endpoint
      * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createWebhookTest() {
+    public void createWebhookTest() throws ApiException {
         CreateWebhookRequest createWebhookRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<Webhook>> response =
                 api.createWebhook(createWebhookRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -89,13 +94,17 @@ public class WebhooksV2ApiTest {
      * &#x60;client_secret_basic&#x60; on a token request), a custom &#x60;Authorization&#x60;
      * header is not sent. Attaching a set checks only that it exists in your workspace. **Endpoint
      * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createWebhookCustomHeadersTest() {
+    public void createWebhookCustomHeadersTest() throws ApiException {
         CreateWebhookCustomHeadersRequest createWebhookCustomHeadersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> response =
                 api.createWebhookCustomHeaders(createWebhookCustomHeadersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -110,13 +119,17 @@ public class WebhooksV2ApiTest {
      * certificate. The certificate is rejected with a &#x60;400&#x60; when it is not valid PEM, is
      * expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a
      * private key this workspace holds. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createWebhookMtlsConfigTest() {
+    public void createWebhookMtlsConfigTest() throws ApiException {
         CreateWebhookMtlsConfigRequest createWebhookMtlsConfigRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<WebhookMtlsConfig>> response =
                 api.createWebhookMtlsConfig(createWebhookMtlsConfigRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -131,24 +144,32 @@ public class WebhooksV2ApiTest {
      * &#x60;jwksUri&#x60; returned with the credentials; register that URL as the client&#39;s
      * &#x60;jwks_uri&#x60; on your authorization server. **Endpoint Permissions:** Owner, Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createWebhookOauthTest() {
+    public void createWebhookOauthTest() throws ApiException {
         CreateWebhookOauthRequest createWebhookOauthRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<WebhookOauthCredentials>> response =
                 api.createWebhookOauth(createWebhookOauthRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Delete webhook
      *
      * <p>Delete a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteWebhookTest() {
+    public void deleteWebhookTest() throws ApiException {
         UUID webhookId = null;
         CompletableFuture<ApiResponse<Webhook>> response = api.deleteWebhook(webhookId);
+
+        // TODO: test validations
     }
 
     /**
@@ -166,13 +187,17 @@ public class WebhooksV2ApiTest {
      * stops sending these headers with its notifications, and detached OAuth credentials stop
      * sending them on the token request. When nothing uses the set the delete succeeds either way,
      * and both lists come back empty. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteWebhookCustomHeadersTest() {
+    public void deleteWebhookCustomHeadersTest() throws ApiException {
         UUID webhookCustomHeadersId = null;
         Boolean forceDelete = null;
         CompletableFuture<ApiResponse<DeleteWebhookCustomHeadersResponse>> response =
                 api.deleteWebhookCustomHeaders(webhookCustomHeadersId, forceDelete);
+
+        // TODO: test validations
     }
 
     /**
@@ -191,13 +216,17 @@ public class WebhooksV2ApiTest {
      * endpoint that requires mTLS will reject them from that point on. When nothing references the
      * configuration the delete succeeds either way, and both lists come back empty. **Endpoint
      * Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteWebhookMtlsConfigTest() {
+    public void deleteWebhookMtlsConfigTest() throws ApiException {
         UUID webhookMtlsId = null;
         Boolean forceDelete = null;
         CompletableFuture<ApiResponse<DeleteWebhookMtlsConfigResponse>> response =
                 api.deleteWebhookMtlsConfig(webhookMtlsId, forceDelete);
+
+        // TODO: test validations
     }
 
     /**
@@ -216,26 +245,34 @@ public class WebhooksV2ApiTest {
      * deliveries from that point on. When nothing references the credentials the delete succeeds
      * either way, and &#x60;detachedWebhookIds&#x60; comes back empty. **Endpoint Permissions:**
      * Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteWebhookOauthTest() {
+    public void deleteWebhookOauthTest() throws ApiException {
         UUID webhookOauthId = null;
         Boolean forceDelete = null;
         CompletableFuture<ApiResponse<DeleteWebhookOauthResponse>> response =
                 api.deleteWebhookOauth(webhookOauthId, forceDelete);
+
+        // TODO: test validations
     }
 
     /**
      * Get webhook metrics
      *
      * <p>Get webhook metrics by webhook id and metric name
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMetricsTest() {
+    public void getMetricsTest() throws ApiException {
         UUID webhookId = null;
         String metricName = null;
         CompletableFuture<ApiResponse<WebhookMetric>> response =
                 api.getMetrics(webhookId, metricName);
+
+        // TODO: test validations
     }
 
     /**
@@ -248,50 +285,64 @@ public class WebhooksV2ApiTest {
      * choose RSA or ECDSA. A workspace may hold one key of each: the CSR returned is always the one
      * for the type requested, so a certificate signed against it matches the key used at delivery
      * time. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMtlsCsrTest() {
+    public void getMtlsCsrTest() throws ApiException {
         String keyAlgorithm = null;
         CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> response =
                 api.getMtlsCsr(keyAlgorithm);
+
+        // TODO: test validations
     }
 
     /**
      * Get notification by id
      *
      * <p>Get notification by id
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNotificationTest() {
+    public void getNotificationTest() throws ApiException {
         String webhookId = null;
         String notificationId = null;
         Boolean includeData = null;
         CompletableFuture<ApiResponse<NotificationWithData>> response =
                 api.getNotification(webhookId, notificationId, includeData);
+
+        // TODO: test validations
     }
 
     /**
      * Get notification attempts
      *
      * <p>Get notification attempts by notification id
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNotificationAttemptsTest() {
+    public void getNotificationAttemptsTest() throws ApiException {
         String webhookId = null;
         String notificationId = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<NotificationAttemptsPaginatedResponse>> response =
                 api.getNotificationAttempts(webhookId, notificationId, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
      * Get all notifications by webhook id
      *
      * <p>Get all notifications by webhook id (paginated)
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNotificationsTest() {
+    public void getNotificationsTest() throws ApiException {
         UUID webhookId = null;
         String order = null;
         String sortBy = null;
@@ -314,43 +365,57 @@ public class WebhooksV2ApiTest {
                         statuses,
                         events,
                         resourceId);
+
+        // TODO: test validations
     }
 
     /**
      * Get resend by query job status
      *
      * <p>Get the status of a resend by query job
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getResendByQueryJobStatusTest() {
+    public void getResendByQueryJobStatusTest() throws ApiException {
         String webhookId = null;
         String jobId = null;
         CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> response =
                 api.getResendByQueryJobStatus(webhookId, jobId);
+
+        // TODO: test validations
     }
 
     /**
      * Get resend job status
      *
      * <p>Get the status of a resend job
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getResendJobStatusTest() {
+    public void getResendJobStatusTest() throws ApiException {
         String webhookId = null;
         String jobId = null;
         CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> response =
                 api.getResendJobStatus(webhookId, jobId);
+
+        // TODO: test validations
     }
 
     /**
      * Get webhook by id
      *
      * <p>Retrieve a webhook by its id
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookTest() {
+    public void getWebhookTest() throws ApiException {
         UUID webhookId = null;
         CompletableFuture<ApiResponse<Webhook>> response = api.getWebhook(webhookId);
+
+        // TODO: test validations
     }
 
     /**
@@ -358,12 +423,16 @@ public class WebhooksV2ApiTest {
      *
      * <p>Retrieve a custom headers set by its id. Header values are never returned, only the header
      * names.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookCustomHeadersTest() {
+    public void getWebhookCustomHeadersTest() throws ApiException {
         UUID webhookCustomHeadersId = null;
         CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> response =
                 api.getWebhookCustomHeaders(webhookCustomHeadersId);
+
+        // TODO: test validations
     }
 
     /**
@@ -371,23 +440,31 @@ public class WebhooksV2ApiTest {
      *
      * <p>Lists every custom headers set for the workspace. Header values are never returned, only
      * the header names.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookCustomHeadersListTest() {
+    public void getWebhookCustomHeadersListTest() throws ApiException {
         CompletableFuture<ApiResponse<List<WebhookCustomHeadersSet>>> response =
                 api.getWebhookCustomHeadersList();
+
+        // TODO: test validations
     }
 
     /**
      * Get an mTLS configuration by id
      *
      * <p>Retrieve one stored mTLS configuration by its id.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookMtlsConfigTest() {
+    public void getWebhookMtlsConfigTest() throws ApiException {
         UUID webhookMtlsId = null;
         CompletableFuture<ApiResponse<WebhookMtlsConfig>> response =
                 api.getWebhookMtlsConfig(webhookMtlsId);
+
+        // TODO: test validations
     }
 
     /**
@@ -396,49 +473,65 @@ public class WebhooksV2ApiTest {
      * <p>Lists the workspace&#39;s mTLS configurations, newest first. Pass &#x60;ids&#x60; to ask
      * about particular ones instead — useful for resolving the &#x60;webhookMtlsId&#x60; values on
      * a set of webhooks in one call.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookMtlsConfigsTest() {
+    public void getWebhookMtlsConfigsTest() throws ApiException {
         List<UUID> ids = null;
         CompletableFuture<ApiResponse<List<WebhookMtlsConfig>>> response =
                 api.getWebhookMtlsConfigs(ids);
+
+        // TODO: test validations
     }
 
     /**
      * Get OAuth credentials by id
      *
      * <p>Retrieve an OAuth credential set by its id. The client secret is never returned.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookOauthTest() {
+    public void getWebhookOauthTest() throws ApiException {
         UUID webhookOauthId = null;
         CompletableFuture<ApiResponse<WebhookOauthCredentials>> response =
                 api.getWebhookOauth(webhookOauthId);
+
+        // TODO: test validations
     }
 
     /**
      * Get all OAuth credentials
      *
      * <p>Lists every OAuth credential set for the workspace. Client secrets are never returned.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhookOauthsTest() {
+    public void getWebhookOauthsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<WebhookOauthCredentials>>> response =
                 api.getWebhookOauths();
+
+        // TODO: test validations
     }
 
     /**
      * Get all webhooks
      *
      * <p>Get all webhooks (paginated).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWebhooksTest() {
+    public void getWebhooksTest() throws ApiException {
         String order = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<WebhookPaginatedResponse>> response =
                 api.getWebhooks(order, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -446,15 +539,19 @@ public class WebhooksV2ApiTest {
      *
      * <p>Resend all failed notifications for a webhook in the last 24 hours Endpoint Permission:
      * Owner, Admin, Non-Signing Admin, Editor, Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendFailedNotificationsTest() {
+    public void resendFailedNotificationsTest() throws ApiException {
         ResendFailedNotificationsRequest resendFailedNotificationsRequest = null;
         String webhookId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ResendFailedNotificationsResponse>> response =
                 api.resendFailedNotifications(
                         resendFailedNotificationsRequest, webhookId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -462,15 +559,19 @@ public class WebhooksV2ApiTest {
      *
      * <p>Resend notification by ID Endpoint Permission: Owner, Admin, Non-Signing Admin, Editor,
      * Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendNotificationByIdTest() {
+    public void resendNotificationByIdTest() throws ApiException {
         String webhookId = null;
         String notificationId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.resendNotificationById(webhookId, notificationId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -478,14 +579,18 @@ public class WebhooksV2ApiTest {
      *
      * <p>Resend notifications matching the given query filters (statuses, events, time range,
      * resource ID) Endpoint Permission: Owner, Admin, Non-Signing Admin, Editor, Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendNotificationsByQueryTest() {
+    public void resendNotificationsByQueryTest() throws ApiException {
         ResendByQueryRequest resendByQueryRequest = null;
         String webhookId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ResendByQueryResponse>> response =
                 api.resendNotificationsByQuery(resendByQueryRequest, webhookId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -493,9 +598,11 @@ public class WebhooksV2ApiTest {
      *
      * <p>Resend notifications by resource Id Endpoint Permission: Owner, Admin, Non-Signing Admin,
      * Editor, Signer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendNotificationsByResourceIdTest() {
+    public void resendNotificationsByResourceIdTest() throws ApiException {
         ResendNotificationsByResourceIdRequest resendNotificationsByResourceIdRequest = null;
         String webhookId = null;
         String idempotencyKey = null;
@@ -503,6 +610,8 @@ public class WebhooksV2ApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.resendNotificationsByResourceId(
                         resendNotificationsByResourceIdRequest, webhookId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -522,15 +631,19 @@ public class WebhooksV2ApiTest {
      * credentials: fetch them again, or register the new successor with your authorization server.
      * Use &#x60;rotate_key&#x60; for a routine rotation, which keeps the replaced key published for
      * 30 days. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void revokeWebhookOauthKeyTest() {
+    public void revokeWebhookOauthKeyTest() throws ApiException {
         UUID webhookOauthId = null;
         RevokeWebhookOauthKeyRequest revokeWebhookOauthKeyRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RevokeWebhookOauthKeyResponse>> response =
                 api.revokeWebhookOauthKey(
                         webhookOauthId, revokeWebhookOauthKeyRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -549,26 +662,34 @@ public class WebhooksV2ApiTest {
      * rotated out. The public keys are at the &#x60;jwksUri&#x60; of the credentials: fetch them
      * again, or register the new successor with your authorization server, before the next
      * rotation. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void rotateWebhookOauthKeyTest() {
+    public void rotateWebhookOauthKeyTest() throws ApiException {
         UUID webhookOauthId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RotateWebhookOauthKeyResponse>> response =
                 api.rotateWebhookOauthKey(webhookOauthId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update webhook
      *
      * <p>Update a webhook by its id Endpoint Permission: Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateWebhookTest() {
+    public void updateWebhookTest() throws ApiException {
         UpdateWebhookRequest updateWebhookRequest = null;
         UUID webhookId = null;
         CompletableFuture<ApiResponse<Webhook>> response =
                 api.updateWebhook(updateWebhookRequest, webhookId);
+
+        // TODO: test validations
     }
 
     /**
@@ -583,14 +704,18 @@ public class WebhooksV2ApiTest {
      * custom &#x60;Authorization&#x60; header is not sent: on a webhook that has OAuth credentials
      * attached (the OAuth bearer token), and on the token request of OAuth credentials that use
      * &#x60;client_secret_basic&#x60;. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateWebhookCustomHeadersTest() {
+    public void updateWebhookCustomHeadersTest() throws ApiException {
         UpdateWebhookCustomHeadersRequest updateWebhookCustomHeadersRequest = null;
         UUID webhookCustomHeadersId = null;
         CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> response =
                 api.updateWebhookCustomHeaders(
                         updateWebhookCustomHeadersRequest, webhookCustomHeadersId);
+
+        // TODO: test validations
     }
 
     /**
@@ -605,13 +730,17 @@ public class WebhooksV2ApiTest {
      * an unsupported signature algorithm, or was not issued for a private key this workspace holds.
      * Sending &#x60;name: null&#x60; removes the label. **Endpoint Permissions:** Owner, Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateWebhookMtlsConfigTest() {
+    public void updateWebhookMtlsConfigTest() throws ApiException {
         UpdateWebhookMtlsConfigRequest updateWebhookMtlsConfigRequest = null;
         UUID webhookMtlsId = null;
         CompletableFuture<ApiResponse<WebhookMtlsConfig>> response =
                 api.updateWebhookMtlsConfig(updateWebhookMtlsConfigRequest, webhookMtlsId);
+
+        // TODO: test validations
     }
 
     /**
@@ -633,12 +762,16 @@ public class WebhooksV2ApiTest {
      * Fireblocks sends its own &#x60;Authorization&#x60; header with the credentials, so a custom
      * &#x60;Authorization&#x60; header in the set is not sent. **Endpoint Permissions:** Owner,
      * Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateWebhookOauthTest() {
+    public void updateWebhookOauthTest() throws ApiException {
         UpdateWebhookOauthRequest updateWebhookOauthRequest = null;
         UUID webhookOauthId = null;
         CompletableFuture<ApiResponse<WebhookOauthCredentials>> response =
                 api.updateWebhookOauth(updateWebhookOauthRequest, webhookOauthId);
+
+        // TODO: test validations
     }
 }

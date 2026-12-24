@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkCustomerIntegrationResponse */
 @JsonPropertyOrder({
@@ -35,16 +38,16 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkCustomerIntegrationResponse {
     public static final String JSON_PROPERTY_CUSTOMER_INTEGRATION_ID = "customerIntegrationId";
     @jakarta.annotation.Nonnull private UUID customerIntegrationId;
 
     public static final String JSON_PROPERTY_API_KEY = "apiKey";
-    @jakarta.annotation.Nullable private String apiKey;
+    private JsonNullable<String> apiKey = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SECRET = "secret";
-    @jakarta.annotation.Nullable private String secret;
+    private JsonNullable<String> secret = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CREATE_DATE = "createDate";
     @jakarta.annotation.Nonnull private OffsetDateTime createDate;
@@ -62,16 +65,11 @@ public class TRLinkCustomerIntegrationResponse {
 
     @JsonCreator
     public TRLinkCustomerIntegrationResponse(
-            @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = true)
-                    UUID customerIntegrationId,
-            @JsonProperty(value = JSON_PROPERTY_CREATE_DATE, required = true)
-                    OffsetDateTime createDate,
-            @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
-                    OffsetDateTime lastUpdate,
-            @JsonProperty(value = JSON_PROPERTY_PARTNER, required = true)
-                    TRLinkPartnerResponse partner,
-            @JsonProperty(value = JSON_PROPERTY_CUSTOMER, required = true)
-                    TRLinkCustomerResponse customer) {
+            @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID) UUID customerIntegrationId,
+            @JsonProperty(JSON_PROPERTY_CREATE_DATE) OffsetDateTime createDate,
+            @JsonProperty(JSON_PROPERTY_LAST_UPDATE) OffsetDateTime lastUpdate,
+            @JsonProperty(JSON_PROPERTY_PARTNER) TRLinkPartnerResponse partner,
+            @JsonProperty(JSON_PROPERTY_CUSTOMER) TRLinkCustomerResponse customer) {
         this.customerIntegrationId = customerIntegrationId;
         this.createDate = createDate;
         this.lastUpdate = lastUpdate;
@@ -91,20 +89,20 @@ public class TRLinkCustomerIntegrationResponse {
      * @return customerIntegrationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getCustomerIntegrationId() {
         return customerIntegrationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCustomerIntegrationId(@jakarta.annotation.Nonnull UUID customerIntegrationId) {
         this.customerIntegrationId = customerIntegrationId;
     }
 
     public TRLinkCustomerIntegrationResponse apiKey(@jakarta.annotation.Nullable String apiKey) {
-        this.apiKey = apiKey;
+        this.apiKey = JsonNullable.<String>of(apiKey);
         return this;
     }
 
@@ -114,20 +112,28 @@ public class TRLinkCustomerIntegrationResponse {
      * @return apiKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_API_KEY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getApiKey() {
+        return apiKey.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getApiKey_JsonNullable() {
         return apiKey;
     }
 
     @JsonProperty(JSON_PROPERTY_API_KEY)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setApiKey(@jakarta.annotation.Nullable String apiKey) {
+    public void setApiKey_JsonNullable(JsonNullable<String> apiKey) {
         this.apiKey = apiKey;
     }
 
+    public void setApiKey(@jakarta.annotation.Nullable String apiKey) {
+        this.apiKey = JsonNullable.<String>of(apiKey);
+    }
+
     public TRLinkCustomerIntegrationResponse secret(@jakarta.annotation.Nullable String secret) {
-        this.secret = secret;
+        this.secret = JsonNullable.<String>of(secret);
         return this;
     }
 
@@ -137,16 +143,24 @@ public class TRLinkCustomerIntegrationResponse {
      * @return secret
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSecret() {
+        return secret.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SECRET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSecret_JsonNullable() {
         return secret;
     }
 
     @JsonProperty(JSON_PROPERTY_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSecret(@jakarta.annotation.Nullable String secret) {
+    public void setSecret_JsonNullable(JsonNullable<String> secret) {
         this.secret = secret;
+    }
+
+    public void setSecret(@jakarta.annotation.Nullable String secret) {
+        this.secret = JsonNullable.<String>of(secret);
     }
 
     public TRLinkCustomerIntegrationResponse createDate(
@@ -161,13 +175,13 @@ public class TRLinkCustomerIntegrationResponse {
      * @return createDate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATE_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_DATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreateDate() {
         return createDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_DATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreateDate(@jakarta.annotation.Nonnull OffsetDateTime createDate) {
         this.createDate = createDate;
@@ -185,13 +199,13 @@ public class TRLinkCustomerIntegrationResponse {
      * @return lastUpdate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getLastUpdate() {
         return lastUpdate;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUpdate(@jakarta.annotation.Nonnull OffsetDateTime lastUpdate) {
         this.lastUpdate = lastUpdate;
@@ -209,13 +223,13 @@ public class TRLinkCustomerIntegrationResponse {
      * @return partner
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTNER)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkPartnerResponse getPartner() {
         return partner;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTNER)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPartner(@jakarta.annotation.Nonnull TRLinkPartnerResponse partner) {
         this.partner = partner;
@@ -233,13 +247,13 @@ public class TRLinkCustomerIntegrationResponse {
      * @return customer
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUSTOMER)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkCustomerResponse getCustomer() {
         return customer;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCustomer(@jakarta.annotation.Nonnull TRLinkCustomerResponse customer) {
         this.customer = customer;
@@ -259,18 +273,40 @@ public class TRLinkCustomerIntegrationResponse {
         return Objects.equals(
                         this.customerIntegrationId,
                         trLinkCustomerIntegrationResponse.customerIntegrationId)
-                && Objects.equals(this.apiKey, trLinkCustomerIntegrationResponse.apiKey)
-                && Objects.equals(this.secret, trLinkCustomerIntegrationResponse.secret)
+                && equalsNullable(this.apiKey, trLinkCustomerIntegrationResponse.apiKey)
+                && equalsNullable(this.secret, trLinkCustomerIntegrationResponse.secret)
                 && Objects.equals(this.createDate, trLinkCustomerIntegrationResponse.createDate)
                 && Objects.equals(this.lastUpdate, trLinkCustomerIntegrationResponse.lastUpdate)
                 && Objects.equals(this.partner, trLinkCustomerIntegrationResponse.partner)
                 && Objects.equals(this.customer, trLinkCustomerIntegrationResponse.customer);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(
-                customerIntegrationId, apiKey, secret, createDate, lastUpdate, partner, customer);
+                customerIntegrationId,
+                hashCodeNullable(apiKey),
+                hashCodeNullable(secret),
+                createDate,
+                lastUpdate,
+                partner,
+                customer);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -295,10 +331,7 @@ public class TRLinkCustomerIntegrationResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -337,6 +370,7 @@ public class TRLinkCustomerIntegrationResponse {
         if (getCustomerIntegrationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerIntegrationId%s=%s",
                             prefix,
                             suffix,
@@ -348,6 +382,7 @@ public class TRLinkCustomerIntegrationResponse {
         if (getApiKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapiKey%s=%s",
                             prefix,
                             suffix,
@@ -358,6 +393,7 @@ public class TRLinkCustomerIntegrationResponse {
         if (getSecret() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssecret%s=%s",
                             prefix,
                             suffix,
@@ -368,6 +404,7 @@ public class TRLinkCustomerIntegrationResponse {
         if (getCreateDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screateDate%s=%s",
                             prefix,
                             suffix,
@@ -378,6 +415,7 @@ public class TRLinkCustomerIntegrationResponse {
         if (getLastUpdate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdate%s=%s",
                             prefix,
                             suffix,

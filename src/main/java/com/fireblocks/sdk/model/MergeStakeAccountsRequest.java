@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MergeStakeAccountsRequest {
     public static final String JSON_PROPERTY_SOURCE_ID = "sourceId";
     @jakarta.annotation.Nonnull private UUID sourceId;
@@ -53,9 +53,8 @@ public class MergeStakeAccountsRequest {
 
     @JsonCreator
     public MergeStakeAccountsRequest(
-            @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = true) UUID sourceId,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_ID, required = true)
-                    UUID destinationId) {
+            @JsonProperty(JSON_PROPERTY_SOURCE_ID) UUID sourceId,
+            @JsonProperty(JSON_PROPERTY_DESTINATION_ID) UUID destinationId) {
         this.sourceId = sourceId;
         this.destinationId = destinationId;
     }
@@ -71,13 +70,13 @@ public class MergeStakeAccountsRequest {
      * @return sourceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getSourceId() {
         return sourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSourceId(@jakarta.annotation.Nonnull UUID sourceId) {
         this.sourceId = sourceId;
@@ -94,13 +93,13 @@ public class MergeStakeAccountsRequest {
      * @return destinationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getDestinationId() {
         return destinationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationId(@jakarta.annotation.Nonnull UUID destinationId) {
         this.destinationId = destinationId;
@@ -118,13 +117,13 @@ public class MergeStakeAccountsRequest {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -141,13 +140,13 @@ public class MergeStakeAccountsRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevel getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevel feeLevel) {
         this.feeLevel = feeLevel;
@@ -164,13 +163,13 @@ public class MergeStakeAccountsRequest {
      * @return txNote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxNote() {
         return txNote;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxNote(@jakarta.annotation.Nullable String txNote) {
         this.txNote = txNote;
@@ -216,10 +215,7 @@ public class MergeStakeAccountsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -258,6 +254,7 @@ public class MergeStakeAccountsRequest {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -268,6 +265,7 @@ public class MergeStakeAccountsRequest {
         if (getDestinationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationId%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +276,7 @@ public class MergeStakeAccountsRequest {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +287,7 @@ public class MergeStakeAccountsRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +298,7 @@ public class MergeStakeAccountsRequest {
         if (getTxNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxNote%s=%s",
                             prefix,
                             suffix,

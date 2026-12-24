@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateCounterpartyGroupRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -46,9 +46,8 @@ public class CreateCounterpartyGroupRequest {
 
     @JsonCreator
     public CreateCounterpartyGroupRequest(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_JURISDICTION_CODES, required = true)
-                    List<String> jurisdictionCodes) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_JURISDICTION_CODES) List<String> jurisdictionCodes) {
         this.name = name;
         this.jurisdictionCodes = jurisdictionCodes;
     }
@@ -64,13 +63,13 @@ public class CreateCounterpartyGroupRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -96,13 +95,13 @@ public class CreateCounterpartyGroupRequest {
      * @return jurisdictionCodes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_JURISDICTION_CODES)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION_CODES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getJurisdictionCodes() {
         return jurisdictionCodes;
     }
 
-    @JsonProperty(JSON_PROPERTY_JURISDICTION_CODES)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION_CODES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setJurisdictionCodes(@jakarta.annotation.Nonnull List<String> jurisdictionCodes) {
         this.jurisdictionCodes = jurisdictionCodes;
@@ -120,13 +119,13 @@ public class CreateCounterpartyGroupRequest {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -172,10 +171,7 @@ public class CreateCounterpartyGroupRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -214,6 +210,7 @@ public class CreateCounterpartyGroupRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -225,13 +222,18 @@ public class CreateCounterpartyGroupRequest {
             for (int i = 0; i < getJurisdictionCodes().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sjurisdictionCodes%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getJurisdictionCodes().get(i)))));
             }
@@ -241,6 +243,7 @@ public class CreateCounterpartyGroupRequest {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,

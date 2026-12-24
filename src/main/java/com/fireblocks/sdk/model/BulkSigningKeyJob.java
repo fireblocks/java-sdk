@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** BulkSigningKeyJob */
 @JsonPropertyOrder({
@@ -38,7 +41,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BulkSigningKeyJob {
     public static final String JSON_PROPERTY_JOB_ID = "jobId";
     @jakarta.annotation.Nonnull private String jobId;
@@ -107,10 +110,10 @@ public class BulkSigningKeyJob {
     @jakarta.annotation.Nonnull private BigDecimal failed;
 
     public static final String JSON_PROPERTY_REASON = "reason";
-    @jakarta.annotation.Nullable private String reason;
+    private JsonNullable<String> reason = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_FILE_HASH = "fileHash";
-    @jakarta.annotation.Nullable private String fileHash;
+    private JsonNullable<String> fileHash = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
     @jakarta.annotation.Nonnull private BigDecimal createdAt;
@@ -122,15 +125,14 @@ public class BulkSigningKeyJob {
 
     @JsonCreator
     public BulkSigningKeyJob(
-            @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true) String jobId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true) BigDecimal total,
-            @JsonProperty(value = JSON_PROPERTY_CREATED, required = true) BigDecimal created,
-            @JsonProperty(value = JSON_PROPERTY_ALREADY_REGISTERED, required = true)
-                    BigDecimal alreadyRegistered,
-            @JsonProperty(value = JSON_PROPERTY_FAILED, required = true) BigDecimal failed,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) BigDecimal createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) BigDecimal updatedAt) {
+            @JsonProperty(JSON_PROPERTY_JOB_ID) String jobId,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_TOTAL) BigDecimal total,
+            @JsonProperty(JSON_PROPERTY_CREATED) BigDecimal created,
+            @JsonProperty(JSON_PROPERTY_ALREADY_REGISTERED) BigDecimal alreadyRegistered,
+            @JsonProperty(JSON_PROPERTY_FAILED) BigDecimal failed,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) BigDecimal createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) BigDecimal updatedAt) {
         this.jobId = jobId;
         this.status = status;
         this.total = total;
@@ -152,13 +154,13 @@ public class BulkSigningKeyJob {
      * @return jobId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getJobId() {
         return jobId;
     }
 
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setJobId(@jakarta.annotation.Nonnull String jobId) {
         this.jobId = jobId;
@@ -182,13 +184,13 @@ public class BulkSigningKeyJob {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -205,13 +207,13 @@ public class BulkSigningKeyJob {
      * @return total
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotal(@jakarta.annotation.Nonnull BigDecimal total) {
         this.total = total;
@@ -228,13 +230,13 @@ public class BulkSigningKeyJob {
      * @return created
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreated() {
         return created;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreated(@jakarta.annotation.Nonnull BigDecimal created) {
         this.created = created;
@@ -252,13 +254,13 @@ public class BulkSigningKeyJob {
      * @return alreadyRegistered
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALREADY_REGISTERED)
+    @JsonProperty(value = JSON_PROPERTY_ALREADY_REGISTERED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAlreadyRegistered() {
         return alreadyRegistered;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALREADY_REGISTERED)
+    @JsonProperty(value = JSON_PROPERTY_ALREADY_REGISTERED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlreadyRegistered(@jakarta.annotation.Nonnull BigDecimal alreadyRegistered) {
         this.alreadyRegistered = alreadyRegistered;
@@ -275,20 +277,20 @@ public class BulkSigningKeyJob {
      * @return failed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FAILED)
+    @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getFailed() {
         return failed;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILED)
+    @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFailed(@jakarta.annotation.Nonnull BigDecimal failed) {
         this.failed = failed;
     }
 
     public BulkSigningKeyJob reason(@jakarta.annotation.Nullable String reason) {
-        this.reason = reason;
+        this.reason = JsonNullable.<String>of(reason);
         return this;
     }
 
@@ -298,20 +300,28 @@ public class BulkSigningKeyJob {
      * @return reason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getReason() {
+        return reason.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getReason_JsonNullable() {
         return reason;
     }
 
     @JsonProperty(JSON_PROPERTY_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setReason(@jakarta.annotation.Nullable String reason) {
+    public void setReason_JsonNullable(JsonNullable<String> reason) {
         this.reason = reason;
     }
 
+    public void setReason(@jakarta.annotation.Nullable String reason) {
+        this.reason = JsonNullable.<String>of(reason);
+    }
+
     public BulkSigningKeyJob fileHash(@jakarta.annotation.Nullable String fileHash) {
-        this.fileHash = fileHash;
+        this.fileHash = JsonNullable.<String>of(fileHash);
         return this;
     }
 
@@ -322,16 +332,24 @@ public class BulkSigningKeyJob {
      * @return fileHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FILE_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getFileHash() {
+        return fileHash.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_FILE_HASH, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getFileHash_JsonNullable() {
         return fileHash;
     }
 
     @JsonProperty(JSON_PROPERTY_FILE_HASH)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setFileHash(@jakarta.annotation.Nullable String fileHash) {
+    public void setFileHash_JsonNullable(JsonNullable<String> fileHash) {
         this.fileHash = fileHash;
+    }
+
+    public void setFileHash(@jakarta.annotation.Nullable String fileHash) {
+        this.fileHash = JsonNullable.<String>of(fileHash);
     }
 
     public BulkSigningKeyJob createdAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
@@ -345,13 +363,13 @@ public class BulkSigningKeyJob {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -368,13 +386,13 @@ public class BulkSigningKeyJob {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull BigDecimal updatedAt) {
         this.updatedAt = updatedAt;
@@ -396,10 +414,19 @@ public class BulkSigningKeyJob {
                 && Objects.equals(this.created, bulkSigningKeyJob.created)
                 && Objects.equals(this.alreadyRegistered, bulkSigningKeyJob.alreadyRegistered)
                 && Objects.equals(this.failed, bulkSigningKeyJob.failed)
-                && Objects.equals(this.reason, bulkSigningKeyJob.reason)
-                && Objects.equals(this.fileHash, bulkSigningKeyJob.fileHash)
+                && equalsNullable(this.reason, bulkSigningKeyJob.reason)
+                && equalsNullable(this.fileHash, bulkSigningKeyJob.fileHash)
                 && Objects.equals(this.createdAt, bulkSigningKeyJob.createdAt)
                 && Objects.equals(this.updatedAt, bulkSigningKeyJob.updatedAt);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -411,10 +438,17 @@ public class BulkSigningKeyJob {
                 created,
                 alreadyRegistered,
                 failed,
-                reason,
-                fileHash,
+                hashCodeNullable(reason),
+                hashCodeNullable(fileHash),
                 createdAt,
                 updatedAt);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -442,10 +476,7 @@ public class BulkSigningKeyJob {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -484,6 +515,7 @@ public class BulkSigningKeyJob {
         if (getJobId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjobId%s=%s",
                             prefix,
                             suffix,
@@ -494,6 +526,7 @@ public class BulkSigningKeyJob {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -504,6 +537,7 @@ public class BulkSigningKeyJob {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -514,6 +548,7 @@ public class BulkSigningKeyJob {
         if (getCreated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screated%s=%s",
                             prefix,
                             suffix,
@@ -524,6 +559,7 @@ public class BulkSigningKeyJob {
         if (getAlreadyRegistered() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salreadyRegistered%s=%s",
                             prefix,
                             suffix,
@@ -534,6 +570,7 @@ public class BulkSigningKeyJob {
         if (getFailed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailed%s=%s",
                             prefix,
                             suffix,
@@ -544,6 +581,7 @@ public class BulkSigningKeyJob {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,
@@ -554,6 +592,7 @@ public class BulkSigningKeyJob {
         if (getFileHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfileHash%s=%s",
                             prefix,
                             suffix,
@@ -564,6 +603,7 @@ public class BulkSigningKeyJob {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -574,6 +614,7 @@ public class BulkSigningKeyJob {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

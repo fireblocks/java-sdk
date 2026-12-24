@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReportConflictResponse {
     public static final String JSON_PROPERTY_ERROR_CODE = "errorCode";
     @jakarta.annotation.Nonnull private Integer errorCode;
@@ -47,9 +47,9 @@ public class ReportConflictResponse {
 
     @JsonCreator
     public ReportConflictResponse(
-            @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true) Integer errorCode,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id) {
+            @JsonProperty(JSON_PROPERTY_ERROR_CODE) Integer errorCode,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ID) String id) {
         this.errorCode = errorCode;
         this.name = name;
         this.id = id;
@@ -66,13 +66,13 @@ public class ReportConflictResponse {
      * @return errorCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getErrorCode() {
         return errorCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrorCode(@jakarta.annotation.Nonnull Integer errorCode) {
         this.errorCode = errorCode;
@@ -89,13 +89,13 @@ public class ReportConflictResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -112,13 +112,13 @@ public class ReportConflictResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -160,10 +160,7 @@ public class ReportConflictResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -202,6 +199,7 @@ public class ReportConflictResponse {
         if (getErrorCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorCode%s=%s",
                             prefix,
                             suffix,
@@ -212,6 +210,7 @@ public class ReportConflictResponse {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -222,8 +221,11 @@ public class ReportConflictResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         return joiner.toString();

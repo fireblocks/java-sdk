@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyValidation {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private String status;
@@ -40,9 +40,8 @@ public class PolicyValidation {
 
     @JsonCreator
     public PolicyValidation(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status,
-            @JsonProperty(value = JSON_PROPERTY_CHECK_RESULT, required = true)
-                    PolicyCheckResult checkResult) {
+            @JsonProperty(JSON_PROPERTY_STATUS) String status,
+            @JsonProperty(JSON_PROPERTY_CHECK_RESULT) PolicyCheckResult checkResult) {
         this.status = status;
         this.checkResult = checkResult;
     }
@@ -58,13 +57,13 @@ public class PolicyValidation {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -81,13 +80,13 @@ public class PolicyValidation {
      * @return checkResult
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHECK_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_CHECK_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyCheckResult getCheckResult() {
         return checkResult;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHECK_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_CHECK_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCheckResult(@jakarta.annotation.Nonnull PolicyCheckResult checkResult) {
         this.checkResult = checkResult;
@@ -127,10 +126,7 @@ public class PolicyValidation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +165,7 @@ public class PolicyValidation {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

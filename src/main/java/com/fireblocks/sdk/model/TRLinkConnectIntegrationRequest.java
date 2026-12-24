@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkConnectIntegrationRequest */
 @JsonPropertyOrder({
@@ -28,19 +31,18 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkConnectIntegrationRequest {
     public static final String JSON_PROPERTY_API_KEY = "apiKey";
     @jakarta.annotation.Nonnull private String apiKey;
 
     public static final String JSON_PROPERTY_SECRET = "secret";
-    @jakarta.annotation.Nullable private String secret;
+    private JsonNullable<String> secret = JsonNullable.<String>undefined();
 
     public TRLinkConnectIntegrationRequest() {}
 
     @JsonCreator
-    public TRLinkConnectIntegrationRequest(
-            @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true) String apiKey) {
+    public TRLinkConnectIntegrationRequest(@JsonProperty(JSON_PROPERTY_API_KEY) String apiKey) {
         this.apiKey = apiKey;
     }
 
@@ -55,20 +57,20 @@ public class TRLinkConnectIntegrationRequest {
      * @return apiKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getApiKey() {
         return apiKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApiKey(@jakarta.annotation.Nonnull String apiKey) {
         this.apiKey = apiKey;
     }
 
     public TRLinkConnectIntegrationRequest secret(@jakarta.annotation.Nullable String secret) {
-        this.secret = secret;
+        this.secret = JsonNullable.<String>of(secret);
         return this;
     }
 
@@ -78,16 +80,24 @@ public class TRLinkConnectIntegrationRequest {
      * @return secret
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSecret() {
+        return secret.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SECRET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSecret_JsonNullable() {
         return secret;
     }
 
     @JsonProperty(JSON_PROPERTY_SECRET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSecret(@jakarta.annotation.Nullable String secret) {
+    public void setSecret_JsonNullable(JsonNullable<String> secret) {
         this.secret = secret;
+    }
+
+    public void setSecret(@jakarta.annotation.Nullable String secret) {
+        this.secret = JsonNullable.<String>of(secret);
     }
 
     /** Return true if this TRLinkConnectIntegrationRequest object is equal to o. */
@@ -102,12 +112,28 @@ public class TRLinkConnectIntegrationRequest {
         TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest =
                 (TRLinkConnectIntegrationRequest) o;
         return Objects.equals(this.apiKey, trLinkConnectIntegrationRequest.apiKey)
-                && Objects.equals(this.secret, trLinkConnectIntegrationRequest.secret);
+                && equalsNullable(this.secret, trLinkConnectIntegrationRequest.secret);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(apiKey, secret);
+        return Objects.hash(apiKey, hashCodeNullable(secret));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -125,10 +151,7 @@ public class TRLinkConnectIntegrationRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -167,6 +190,7 @@ public class TRLinkConnectIntegrationRequest {
         if (getApiKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapiKey%s=%s",
                             prefix,
                             suffix,
@@ -177,6 +201,7 @@ public class TRLinkConnectIntegrationRequest {
         if (getSecret() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssecret%s=%s",
                             prefix,
                             suffix,

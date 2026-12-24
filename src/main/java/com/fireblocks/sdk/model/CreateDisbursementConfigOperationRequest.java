@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateDisbursementConfigOperationRequest {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private DisbursementOperationType type;
@@ -40,10 +40,8 @@ public class CreateDisbursementConfigOperationRequest {
 
     @JsonCreator
     public CreateDisbursementConfigOperationRequest(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-                    DisbursementOperationType type,
-            @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
-                    DisbursementOperationConfigParams params) {
+            @JsonProperty(JSON_PROPERTY_TYPE) DisbursementOperationType type,
+            @JsonProperty(JSON_PROPERTY_PARAMS) DisbursementOperationConfigParams params) {
         this.type = type;
         this.params = params;
     }
@@ -60,13 +58,13 @@ public class CreateDisbursementConfigOperationRequest {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull DisbursementOperationType type) {
         this.type = type;
@@ -84,13 +82,13 @@ public class CreateDisbursementConfigOperationRequest {
      * @return params
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationConfigParams getParams() {
         return params;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParams(@jakarta.annotation.Nonnull DisbursementOperationConfigParams params) {
         this.params = params;
@@ -131,10 +129,7 @@ public class CreateDisbursementConfigOperationRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +168,7 @@ public class CreateDisbursementConfigOperationRequest {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

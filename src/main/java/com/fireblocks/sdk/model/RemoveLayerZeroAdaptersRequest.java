@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RemoveLayerZeroAdaptersRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -43,10 +43,8 @@ public class RemoveLayerZeroAdaptersRequest {
 
     @JsonCreator
     public RemoveLayerZeroAdaptersRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS, required = true)
-                    List<UUID> adapterTokenLinkIds) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS) List<UUID> adapterTokenLinkIds) {
         this.vaultAccountId = vaultAccountId;
         this.adapterTokenLinkIds = adapterTokenLinkIds;
     }
@@ -63,13 +61,13 @@ public class RemoveLayerZeroAdaptersRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -95,13 +93,13 @@ public class RemoveLayerZeroAdaptersRequest {
      * @return adapterTokenLinkIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UUID> getAdapterTokenLinkIds() {
         return adapterTokenLinkIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterTokenLinkIds(@jakarta.annotation.Nonnull List<UUID> adapterTokenLinkIds) {
         this.adapterTokenLinkIds = adapterTokenLinkIds;
@@ -146,10 +144,7 @@ public class RemoveLayerZeroAdaptersRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,6 +183,7 @@ public class RemoveLayerZeroAdaptersRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -200,13 +196,18 @@ public class RemoveLayerZeroAdaptersRequest {
                 if (getAdapterTokenLinkIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sadapterTokenLinkIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getAdapterTokenLinkIds().get(i)))));

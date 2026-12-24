@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateVaultAccountConnectionRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private BigDecimal vaultAccountId;
@@ -85,10 +85,9 @@ public class CreateVaultAccountConnectionRequest {
 
     @JsonCreator
     public CreateVaultAccountConnectionRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    BigDecimal vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true) FeeLevelEnum feeLevel,
-            @JsonProperty(value = JSON_PROPERTY_URI, required = true) String uri) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) BigDecimal vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_FEE_LEVEL) FeeLevelEnum feeLevel,
+            @JsonProperty(JSON_PROPERTY_URI) String uri) {
         this.vaultAccountId = vaultAccountId;
         this.feeLevel = feeLevel;
         this.uri = uri;
@@ -106,13 +105,13 @@ public class CreateVaultAccountConnectionRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull BigDecimal vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -130,13 +129,13 @@ public class CreateVaultAccountConnectionRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeeLevel(@jakarta.annotation.Nonnull FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -153,13 +152,13 @@ public class CreateVaultAccountConnectionRequest {
      * @return uri
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URI)
+    @JsonProperty(value = JSON_PROPERTY_URI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUri() {
         return uri;
     }
 
-    @JsonProperty(JSON_PROPERTY_URI)
+    @JsonProperty(value = JSON_PROPERTY_URI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUri(@jakarta.annotation.Nonnull String uri) {
         this.uri = uri;
@@ -186,13 +185,13 @@ public class CreateVaultAccountConnectionRequest {
      * @return chainIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getChainIds() {
         return chainIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChainIds(@jakarta.annotation.Nullable List<String> chainIds) {
         this.chainIds = chainIds;
@@ -238,10 +237,7 @@ public class CreateVaultAccountConnectionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -280,6 +276,7 @@ public class CreateVaultAccountConnectionRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -290,6 +287,7 @@ public class CreateVaultAccountConnectionRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -300,6 +298,7 @@ public class CreateVaultAccountConnectionRequest {
         if (getUri() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suri%s=%s",
                             prefix,
                             suffix,
@@ -311,13 +310,18 @@ public class CreateVaultAccountConnectionRequest {
             for (int i = 0; i < getChainIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%schainIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getChainIds().get(i)))));
             }

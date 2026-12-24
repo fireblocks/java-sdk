@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetPriceResponse {
     public static final String JSON_PROPERTY_LEGACY_ID = "legacyId";
     @jakarta.annotation.Nonnull private String legacyId;
@@ -87,12 +87,11 @@ public class AssetPriceResponse {
 
     @JsonCreator
     public AssetPriceResponse(
-            @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true) String legacyId,
-            @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE_AT, required = true)
-                    BigDecimal lastUpdateAt,
-            @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true) String currency,
-            @JsonProperty(value = JSON_PROPERTY_PRICE, required = true) BigDecimal price,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true) SourceEnum source) {
+            @JsonProperty(JSON_PROPERTY_LEGACY_ID) String legacyId,
+            @JsonProperty(JSON_PROPERTY_LAST_UPDATE_AT) BigDecimal lastUpdateAt,
+            @JsonProperty(JSON_PROPERTY_CURRENCY) String currency,
+            @JsonProperty(JSON_PROPERTY_PRICE) BigDecimal price,
+            @JsonProperty(JSON_PROPERTY_SOURCE) SourceEnum source) {
         this.legacyId = legacyId;
         this.lastUpdateAt = lastUpdateAt;
         this.currency = currency;
@@ -111,13 +110,13 @@ public class AssetPriceResponse {
      * @return legacyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegacyId() {
         return legacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegacyId(@jakarta.annotation.Nonnull String legacyId) {
         this.legacyId = legacyId;
@@ -134,13 +133,13 @@ public class AssetPriceResponse {
      * @return lastUpdateAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getLastUpdateAt() {
         return lastUpdateAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUpdateAt(@jakarta.annotation.Nonnull BigDecimal lastUpdateAt) {
         this.lastUpdateAt = lastUpdateAt;
@@ -157,13 +156,13 @@ public class AssetPriceResponse {
      * @return currency
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrency(@jakarta.annotation.Nonnull String currency) {
         this.currency = currency;
@@ -180,13 +179,13 @@ public class AssetPriceResponse {
      * @return price
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getPrice() {
         return price;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrice(@jakarta.annotation.Nonnull BigDecimal price) {
         this.price = price;
@@ -203,13 +202,13 @@ public class AssetPriceResponse {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SourceEnum getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull SourceEnum source) {
         this.source = source;
@@ -255,10 +254,7 @@ public class AssetPriceResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -297,6 +293,7 @@ public class AssetPriceResponse {
         if (getLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyId%s=%s",
                             prefix,
                             suffix,
@@ -307,6 +304,7 @@ public class AssetPriceResponse {
         if (getLastUpdateAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdateAt%s=%s",
                             prefix,
                             suffix,
@@ -317,6 +315,7 @@ public class AssetPriceResponse {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +326,7 @@ public class AssetPriceResponse {
         if (getPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprice%s=%s",
                             prefix,
                             suffix,
@@ -337,6 +337,7 @@ public class AssetPriceResponse {
         if (getSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssource%s=%s",
                             prefix,
                             suffix,

@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({FiatAsset.JSON_PROPERTY_ID, FiatAsset.JSON_PROPERTY_BALANCE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FiatAsset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -45,13 +45,13 @@ public class FiatAsset {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -68,13 +68,13 @@ public class FiatAsset {
      * @return balance
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalance(@jakarta.annotation.Nullable String balance) {
         this.balance = balance;
@@ -114,10 +114,7 @@ public class FiatAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -156,14 +153,18 @@ public class FiatAsset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `balance` to the URL query string
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,

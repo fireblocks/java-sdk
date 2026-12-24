@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OmnibusAddressBalances {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
@@ -54,10 +54,9 @@ public class OmnibusAddressBalances {
 
     @JsonCreator
     public OmnibusAddressBalances(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_INDEX, required = true) Integer index,
-            @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
-                    List<OmnibusAssetBalance> assets) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_INDEX) Integer index,
+            @JsonProperty(JSON_PROPERTY_ASSETS) List<OmnibusAssetBalance> assets) {
         this.address = address;
         this.index = index;
         this.assets = assets;
@@ -74,13 +73,13 @@ public class OmnibusAddressBalances {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -97,13 +96,13 @@ public class OmnibusAddressBalances {
      * @return index
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getIndex() {
         return index;
     }
 
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIndex(@jakarta.annotation.Nonnull Integer index) {
         this.index = index;
@@ -120,13 +119,13 @@ public class OmnibusAddressBalances {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -145,13 +144,13 @@ public class OmnibusAddressBalances {
      * @return lastDepositAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_DEPOSIT_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_DEPOSIT_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Long getLastDepositAt() {
         return lastDepositAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_DEPOSIT_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_DEPOSIT_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastDepositAt(@jakarta.annotation.Nullable Long lastDepositAt) {
         this.lastDepositAt = lastDepositAt;
@@ -177,13 +176,13 @@ public class OmnibusAddressBalances {
      * @return assets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OmnibusAssetBalance> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssets(@jakarta.annotation.Nonnull List<OmnibusAssetBalance> assets) {
         this.assets = assets;
@@ -229,10 +228,7 @@ public class OmnibusAddressBalances {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -271,6 +267,7 @@ public class OmnibusAddressBalances {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +278,7 @@ public class OmnibusAddressBalances {
         if (getIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sindex%s=%s",
                             prefix,
                             suffix,
@@ -291,6 +289,7 @@ public class OmnibusAddressBalances {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -301,6 +300,7 @@ public class OmnibusAddressBalances {
         if (getLastDepositAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastDepositAt%s=%s",
                             prefix,
                             suffix,
@@ -316,12 +316,14 @@ public class OmnibusAddressBalances {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

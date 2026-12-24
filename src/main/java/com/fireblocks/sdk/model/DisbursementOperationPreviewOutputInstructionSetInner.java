@@ -13,12 +13,16 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -31,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationPreviewOutputInstructionSetInner {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -49,12 +53,10 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
 
     @JsonCreator
     public DisbursementOperationPreviewOutputInstructionSetInner(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee,
-            @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
-                    Destination payeeAccount,
-            @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
-                    BigDecimal timeSeconds) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee,
+            @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT) Destination payeeAccount,
+            @JsonProperty(JSON_PROPERTY_TIME_SECONDS) BigDecimal timeSeconds) {
         this.amount = amount;
         this.fee = fee;
         this.payeeAccount = payeeAccount;
@@ -73,13 +75,13 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -97,13 +99,13 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -121,13 +123,13 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
      * @return payeeAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Destination getPayeeAccount() {
         return payeeAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayeeAccount(@jakarta.annotation.Nonnull Destination payeeAccount) {
         this.payeeAccount = payeeAccount;
@@ -145,16 +147,63 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
      * @return timeSeconds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTimeSeconds() {
         return timeSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_TIME_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeSeconds(@jakarta.annotation.Nonnull BigDecimal timeSeconds) {
         this.timeSeconds = timeSeconds;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public DisbursementOperationPreviewOutputInstructionSetInner putAdditionalProperty(
+            String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /**
@@ -181,12 +230,15 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
                         disbursementOperationPreviewOutputInstructionSetInner.payeeAccount)
                 && Objects.equals(
                         this.timeSeconds,
-                        disbursementOperationPreviewOutputInstructionSetInner.timeSeconds);
+                        disbursementOperationPreviewOutputInstructionSetInner.timeSeconds)
+                && Objects.equals(
+                        this.additionalProperties,
+                        disbursementOperationPreviewOutputInstructionSetInner.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(amount, fee, payeeAccount, timeSeconds);
+        return Objects.hash(amount, fee, payeeAccount, timeSeconds, additionalProperties);
     }
 
     @Override
@@ -197,6 +249,9 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
         sb.append("    fee: ").append(toIndentedString(fee)).append("\n");
         sb.append("    payeeAccount: ").append(toIndentedString(payeeAccount)).append("\n");
         sb.append("    timeSeconds: ").append(toIndentedString(timeSeconds)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -206,10 +261,7 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -263,6 +315,7 @@ public class DisbursementOperationPreviewOutputInstructionSetInner {
         if (getTimeSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimeSeconds%s=%s",
                             prefix,
                             suffix,

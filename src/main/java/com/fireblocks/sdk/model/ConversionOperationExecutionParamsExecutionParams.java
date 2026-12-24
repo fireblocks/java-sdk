@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationExecutionParamsExecutionParams {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -61,13 +61,13 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -85,13 +85,13 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * @return accountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountId(@jakarta.annotation.Nullable String accountId) {
         this.accountId = accountId;
@@ -109,13 +109,13 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * @return srcAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSrcAssetId() {
         return srcAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSrcAssetId(@jakarta.annotation.Nullable String srcAssetId) {
         this.srcAssetId = srcAssetId;
@@ -133,13 +133,13 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * @return destAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAssetId() {
         return destAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAssetId(@jakarta.annotation.Nullable String destAssetId) {
         this.destAssetId = destAssetId;
@@ -157,13 +157,13 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * @return slippageBasisPoints
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BASIS_POINTS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BASIS_POINTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getSlippageBasisPoints() {
         return slippageBasisPoints;
     }
 
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BASIS_POINTS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BASIS_POINTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSlippageBasisPoints(@jakarta.annotation.Nullable Integer slippageBasisPoints) {
         this.slippageBasisPoints = slippageBasisPoints;
@@ -222,10 +222,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -264,6 +261,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -274,6 +272,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -284,6 +283,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
         if (getSrcAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcAssetId%s=%s",
                             prefix,
                             suffix,
@@ -294,6 +294,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
         if (getDestAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAssetId%s=%s",
                             prefix,
                             suffix,
@@ -304,6 +305,7 @@ public class ConversionOperationExecutionParamsExecutionParams {
         if (getSlippageBasisPoints() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sslippageBasisPoints%s=%s",
                             prefix,
                             suffix,

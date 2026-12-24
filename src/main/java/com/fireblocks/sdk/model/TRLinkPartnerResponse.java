@@ -14,17 +14,18 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
-import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkPartnerResponse */
 @JsonPropertyOrder({
-    TRLinkPartnerResponse.JSON_PROPERTY_ID,
     TRLinkPartnerResponse.JSON_PROPERTY_IDENT,
     TRLinkPartnerResponse.JSON_PROPERTY_NAME,
     TRLinkPartnerResponse.JSON_PROPERTY_DESCRIPTION,
@@ -34,11 +35,8 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkPartnerResponse {
-    public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nonnull private UUID id;
-
     public static final String JSON_PROPERTY_IDENT = "ident";
     @jakarta.annotation.Nonnull private String ident;
 
@@ -46,7 +44,7 @@ public class TRLinkPartnerResponse {
     @jakarta.annotation.Nonnull private String name;
 
     public static final String JSON_PROPERTY_DESCRIPTION = "description";
-    @jakarta.annotation.Nullable private String description;
+    private JsonNullable<String> description = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BASE_URL = "baseUrl";
     @jakarta.annotation.Nonnull private String baseUrl;
@@ -61,41 +59,16 @@ public class TRLinkPartnerResponse {
 
     @JsonCreator
     public TRLinkPartnerResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_IDENT, required = true) String ident,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_BASE_URL, required = true) String baseUrl,
-            @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true) Boolean active,
-            @JsonProperty(value = JSON_PROPERTY_IS_TEST, required = true) Boolean isTest) {
-        this.id = id;
+            @JsonProperty(JSON_PROPERTY_IDENT) String ident,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_BASE_URL) String baseUrl,
+            @JsonProperty(JSON_PROPERTY_ACTIVE) Boolean active,
+            @JsonProperty(JSON_PROPERTY_IS_TEST) Boolean isTest) {
         this.ident = ident;
         this.name = name;
         this.baseUrl = baseUrl;
         this.active = active;
         this.isTest = isTest;
-    }
-
-    public TRLinkPartnerResponse id(@jakarta.annotation.Nonnull UUID id) {
-        this.id = id;
-        return this;
-    }
-
-    /**
-     * Partner unique identifier
-     *
-     * @return id
-     */
-    @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public UUID getId() {
-        return id;
-    }
-
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setId(@jakarta.annotation.Nonnull UUID id) {
-        this.id = id;
     }
 
     public TRLinkPartnerResponse ident(@jakarta.annotation.Nonnull String ident) {
@@ -109,13 +82,13 @@ public class TRLinkPartnerResponse {
      * @return ident
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IDENT)
+    @JsonProperty(value = JSON_PROPERTY_IDENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIdent() {
         return ident;
     }
 
-    @JsonProperty(JSON_PROPERTY_IDENT)
+    @JsonProperty(value = JSON_PROPERTY_IDENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIdent(@jakarta.annotation.Nonnull String ident) {
         this.ident = ident;
@@ -132,20 +105,20 @@ public class TRLinkPartnerResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
     }
 
     public TRLinkPartnerResponse description(@jakarta.annotation.Nullable String description) {
-        this.description = description;
+        this.description = JsonNullable.<String>of(description);
         return this;
     }
 
@@ -155,16 +128,24 @@ public class TRLinkPartnerResponse {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDescription() {
+        return description.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDescription_JsonNullable() {
         return description;
     }
 
     @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDescription(@jakarta.annotation.Nullable String description) {
+    public void setDescription_JsonNullable(JsonNullable<String> description) {
         this.description = description;
+    }
+
+    public void setDescription(@jakarta.annotation.Nullable String description) {
+        this.description = JsonNullable.<String>of(description);
     }
 
     public TRLinkPartnerResponse baseUrl(@jakarta.annotation.Nonnull String baseUrl) {
@@ -178,13 +159,13 @@ public class TRLinkPartnerResponse {
      * @return baseUrl
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_URL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseUrl() {
         return baseUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_URL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseUrl(@jakarta.annotation.Nonnull String baseUrl) {
         this.baseUrl = baseUrl;
@@ -201,13 +182,13 @@ public class TRLinkPartnerResponse {
      * @return active
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getActive() {
         return active;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActive(@jakarta.annotation.Nonnull Boolean active) {
         this.active = active;
@@ -224,13 +205,13 @@ public class TRLinkPartnerResponse {
      * @return isTest
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_TEST)
+    @JsonProperty(value = JSON_PROPERTY_IS_TEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsTest() {
         return isTest;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_TEST)
+    @JsonProperty(value = JSON_PROPERTY_IS_TEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsTest(@jakarta.annotation.Nonnull Boolean isTest) {
         this.isTest = isTest;
@@ -246,25 +227,39 @@ public class TRLinkPartnerResponse {
             return false;
         }
         TRLinkPartnerResponse trLinkPartnerResponse = (TRLinkPartnerResponse) o;
-        return Objects.equals(this.id, trLinkPartnerResponse.id)
-                && Objects.equals(this.ident, trLinkPartnerResponse.ident)
+        return Objects.equals(this.ident, trLinkPartnerResponse.ident)
                 && Objects.equals(this.name, trLinkPartnerResponse.name)
-                && Objects.equals(this.description, trLinkPartnerResponse.description)
+                && equalsNullable(this.description, trLinkPartnerResponse.description)
                 && Objects.equals(this.baseUrl, trLinkPartnerResponse.baseUrl)
                 && Objects.equals(this.active, trLinkPartnerResponse.active)
                 && Objects.equals(this.isTest, trLinkPartnerResponse.isTest);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(id, ident, name, description, baseUrl, active, isTest);
+        return Objects.hash(ident, name, hashCodeNullable(description), baseUrl, active, isTest);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class TRLinkPartnerResponse {\n");
-        sb.append("    id: ").append(toIndentedString(id)).append("\n");
         sb.append("    ident: ").append(toIndentedString(ident)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
         sb.append("    description: ").append(toIndentedString(description)).append("\n");
@@ -280,10 +275,7 @@ public class TRLinkPartnerResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -318,18 +310,11 @@ public class TRLinkPartnerResponse {
 
         StringJoiner joiner = new StringJoiner("&");
 
-        // add `id` to the URL query string
-        if (getId() != null) {
-            joiner.add(
-                    String.format(
-                            "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
-        }
-
         // add `ident` to the URL query string
         if (getIdent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sident%s=%s",
                             prefix,
                             suffix,
@@ -340,6 +325,7 @@ public class TRLinkPartnerResponse {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -350,6 +336,7 @@ public class TRLinkPartnerResponse {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -360,6 +347,7 @@ public class TRLinkPartnerResponse {
         if (getBaseUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseUrl%s=%s",
                             prefix,
                             suffix,
@@ -370,6 +358,7 @@ public class TRLinkPartnerResponse {
         if (getActive() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactive%s=%s",
                             prefix,
                             suffix,
@@ -380,6 +369,7 @@ public class TRLinkPartnerResponse {
         if (getIsTest() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisTest%s=%s",
                             prefix,
                             suffix,

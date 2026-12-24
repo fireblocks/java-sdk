@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAssetBalance {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -68,13 +68,12 @@ public class EmbeddedWalletAssetBalance {
 
     @JsonCreator
     public EmbeddedWalletAssetBalance(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true) String total,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true) String available,
-            @JsonProperty(value = JSON_PROPERTY_PENDING, required = true) String pending,
-            @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true) String frozen,
-            @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = true)
-                    String lockedAmount) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TOTAL) String total,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE) String available,
+            @JsonProperty(JSON_PROPERTY_PENDING) String pending,
+            @JsonProperty(JSON_PROPERTY_FROZEN) String frozen,
+            @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT) String lockedAmount) {
         this.id = id;
         this.total = total;
         this.available = available;
@@ -94,13 +93,13 @@ public class EmbeddedWalletAssetBalance {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -117,13 +116,13 @@ public class EmbeddedWalletAssetBalance {
      * @return total
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotal(@jakarta.annotation.Nonnull String total) {
         this.total = total;
@@ -140,13 +139,13 @@ public class EmbeddedWalletAssetBalance {
      * @return available
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAvailable() {
         return available;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailable(@jakarta.annotation.Nonnull String available) {
         this.available = available;
@@ -163,13 +162,13 @@ public class EmbeddedWalletAssetBalance {
      * @return pending
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPending() {
         return pending;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPending(@jakarta.annotation.Nonnull String pending) {
         this.pending = pending;
@@ -186,13 +185,13 @@ public class EmbeddedWalletAssetBalance {
      * @return frozen
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFrozen() {
         return frozen;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFrozen(@jakarta.annotation.Nonnull String frozen) {
         this.frozen = frozen;
@@ -210,13 +209,13 @@ public class EmbeddedWalletAssetBalance {
      * @return lockedAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLockedAmount(@jakarta.annotation.Nonnull String lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -233,13 +232,13 @@ public class EmbeddedWalletAssetBalance {
      * @return blockHeight
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHeight() {
         return blockHeight;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHeight(@jakarta.annotation.Nullable String blockHeight) {
         this.blockHeight = blockHeight;
@@ -256,13 +255,13 @@ public class EmbeddedWalletAssetBalance {
      * @return blockHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHash(@jakarta.annotation.Nullable String blockHash) {
         this.blockHash = blockHash;
@@ -280,13 +279,13 @@ public class EmbeddedWalletAssetBalance {
      * @return rewardInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARD_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARD_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public EmbeddedWalletAssetRewardInfo getRewardInfo() {
         return rewardInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARD_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARD_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRewardInfo(
             @jakarta.annotation.Nullable EmbeddedWalletAssetRewardInfo rewardInfo) {
@@ -350,10 +349,7 @@ public class EmbeddedWalletAssetBalance {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -392,14 +388,18 @@ public class EmbeddedWalletAssetBalance {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `total` to the URL query string
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -410,6 +410,7 @@ public class EmbeddedWalletAssetBalance {
         if (getAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailable%s=%s",
                             prefix,
                             suffix,
@@ -420,6 +421,7 @@ public class EmbeddedWalletAssetBalance {
         if (getPending() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spending%s=%s",
                             prefix,
                             suffix,
@@ -430,6 +432,7 @@ public class EmbeddedWalletAssetBalance {
         if (getFrozen() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfrozen%s=%s",
                             prefix,
                             suffix,
@@ -440,6 +443,7 @@ public class EmbeddedWalletAssetBalance {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -450,6 +454,7 @@ public class EmbeddedWalletAssetBalance {
         if (getBlockHeight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHeight%s=%s",
                             prefix,
                             suffix,
@@ -460,6 +465,7 @@ public class EmbeddedWalletAssetBalance {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,

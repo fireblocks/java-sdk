@@ -54,7 +54,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## activateArsConfig
 
-> CompletableFuture<ApiResponse<ArsConfigResponse>> activateArsConfig activateArsConfig(idempotencyKey)
+> CompletableFuture<ApiResponse<ArsConfigResponse>> activateArsConfig(idempotencyKey)
 
 Activate ARS (Address Registry Screening)
 
@@ -132,7 +132,7 @@ No authorization required
 
 ## activateByorkConfig
 
-> CompletableFuture<ApiResponse<ByorkConfigResponse>> activateByorkConfig activateByorkConfig(idempotencyKey)
+> CompletableFuture<ApiResponse<ByorkConfigResponse>> activateByorkConfig(idempotencyKey)
 
 Activate BYORK Light
 
@@ -210,7 +210,7 @@ No authorization required
 
 ## addAddressRegistryVaultOptOuts
 
-> CompletableFuture<ApiResponse<AddressRegistryAddVaultOptOutsResponse>> addAddressRegistryVaultOptOuts addAddressRegistryVaultOptOuts(addressRegistryAddVaultOptOutsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddressRegistryAddVaultOptOutsResponse>> addAddressRegistryVaultOptOuts(addressRegistryAddVaultOptOutsRequest, idempotencyKey)
 
 Add vault accounts to the address registry opt-out list
 
@@ -290,7 +290,7 @@ No authorization required
 
 ## assignVaultsToLegalEntity
 
-> CompletableFuture<ApiResponse<AssignVaultsToLegalEntityResponse>> assignVaultsToLegalEntity assignVaultsToLegalEntity(assignVaultsToLegalEntityRequest, legalEntityId, idempotencyKey)
+> CompletableFuture<ApiResponse<AssignVaultsToLegalEntityResponse>> assignVaultsToLegalEntity(assignVaultsToLegalEntityRequest, legalEntityId, idempotencyKey)
 
 Assign vault accounts to a legal entity
 
@@ -372,7 +372,7 @@ No authorization required
 
 ## createAddressRegistryProofOfOwnership
 
-> CompletableFuture<ApiResponse<AddressRegistryCreateProofOfOwnershipResponse>> createAddressRegistryProofOfOwnership createAddressRegistryProofOfOwnership(addressRegistryCreateProofOfOwnershipRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddressRegistryCreateProofOfOwnershipResponse>> createAddressRegistryProofOfOwnership(addressRegistryCreateProofOfOwnershipRequest, idempotencyKey)
 
 Create a Proof of Ownership PDF for an address
 
@@ -457,7 +457,7 @@ No authorization required
 
 ## createCounterpartyGroup
 
-> CompletableFuture<ApiResponse<CounterpartyGroup>> createCounterpartyGroup createCounterpartyGroup(createCounterpartyGroupRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CounterpartyGroup>> createCounterpartyGroup(createCounterpartyGroupRequest, idempotencyKey)
 
 Create a counterparty group
 
@@ -536,7 +536,7 @@ No authorization required
 
 ## deactivateArsConfig
 
-> CompletableFuture<ApiResponse<ArsConfigResponse>> deactivateArsConfig deactivateArsConfig(idempotencyKey)
+> CompletableFuture<ApiResponse<ArsConfigResponse>> deactivateArsConfig(idempotencyKey)
 
 Deactivate ARS (Address Registry Screening)
 
@@ -614,7 +614,7 @@ No authorization required
 
 ## deactivateByorkConfig
 
-> CompletableFuture<ApiResponse<ByorkConfigResponse>> deactivateByorkConfig deactivateByorkConfig(idempotencyKey)
+> CompletableFuture<ApiResponse<ByorkConfigResponse>> deactivateByorkConfig(idempotencyKey)
 
 Deactivate BYORK Light
 
@@ -692,7 +692,7 @@ No authorization required
 
 ## deleteCounterpartyGroup
 
-> CompletableFuture<ApiResponse<Void>> deleteCounterpartyGroup deleteCounterpartyGroup(groupId)
+> CompletableFuture<ApiResponse<Void>> deleteCounterpartyGroup(groupId)
 
 Delete a counterparty group
 
@@ -769,7 +769,7 @@ No authorization required
 
 ## deleteLegalEntity
 
-> CompletableFuture<ApiResponse<Void>> deleteLegalEntity deleteLegalEntity(legalEntityId)
+> CompletableFuture<ApiResponse<Void>> deleteLegalEntity(legalEntityId)
 
 Delete a legal entity
 
@@ -847,7 +847,7 @@ No authorization required
 
 ## getAddressRegistryCustomerParticipationStatus
 
-> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> getAddressRegistryCustomerParticipationStatus getAddressRegistryCustomerParticipationStatus()
+> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> getAddressRegistryCustomerParticipationStatus()
 
 Get your customer&#39;s address registry default
 
@@ -920,7 +920,7 @@ No authorization required
 
 ## getAddressRegistryTenantParticipationStatus
 
-> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> getAddressRegistryTenantParticipationStatus getAddressRegistryTenantParticipationStatus()
+> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> getAddressRegistryTenantParticipationStatus()
 
 Get address registry status for this workspace
 
@@ -993,7 +993,7 @@ No authorization required
 
 ## getAddressRegistryVaultOptOut
 
-> CompletableFuture<ApiResponse<AddressRegistryGetVaultOptOutResponse>> getAddressRegistryVaultOptOut getAddressRegistryVaultOptOut(vaultAccountId)
+> CompletableFuture<ApiResponse<AddressRegistryGetVaultOptOutResponse>> getAddressRegistryVaultOptOut(vaultAccountId)
 
 Get whether a vault account is opted out of the address registry
 
@@ -1071,7 +1071,7 @@ No authorization required
 
 ## getAmlPostScreeningPolicy
 
-> CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getAmlPostScreeningPolicy getAmlPostScreeningPolicy()
+> CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getAmlPostScreeningPolicy()
 
 AML - View Post-Screening Policy
 
@@ -1143,7 +1143,7 @@ No authorization required
 
 ## getAmlScreeningPolicy
 
-> CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> getAmlScreeningPolicy getAmlScreeningPolicy()
+> CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> getAmlScreeningPolicy()
 
 AML - View Screening Policy
 
@@ -1215,7 +1215,7 @@ No authorization required
 
 ## getByorkConfig
 
-> CompletableFuture<ApiResponse<ByorkConfigResponse>> getByorkConfig getByorkConfig()
+> CompletableFuture<ApiResponse<ByorkConfigResponse>> getByorkConfig()
 
 Get BYORK Light configuration
 
@@ -1289,7 +1289,7 @@ No authorization required
 
 ## getByorkVerdict
 
-> CompletableFuture<ApiResponse<GetByorkVerdictResponse>> getByorkVerdict getByorkVerdict(txId)
+> CompletableFuture<ApiResponse<GetByorkVerdictResponse>> getByorkVerdict(txId)
 
 Get BYORK Light verdict
 
@@ -1369,7 +1369,7 @@ No authorization required
 
 ## getCounterpartyGroup
 
-> CompletableFuture<ApiResponse<CounterpartyGroup>> getCounterpartyGroup getCounterpartyGroup(groupId)
+> CompletableFuture<ApiResponse<CounterpartyGroup>> getCounterpartyGroup(groupId)
 
 Get a counterparty group
 
@@ -1447,7 +1447,7 @@ No authorization required
 
 ## getLegalEntity
 
-> CompletableFuture<ApiResponse<LegalEntityRegistration>> getLegalEntity getLegalEntity(legalEntityId)
+> CompletableFuture<ApiResponse<LegalEntityRegistration>> getLegalEntity(legalEntityId)
 
 Get a legal entity
 
@@ -1525,7 +1525,7 @@ No authorization required
 
 ## getLegalEntityForAddress
 
-> CompletableFuture<ApiResponse<AddressRegistryLegalEntity>> getLegalEntityForAddress getLegalEntityForAddress(address)
+> CompletableFuture<ApiResponse<AddressRegistryLegalEntity>> getLegalEntityForAddress(address)
 
 Look up legal entity by blockchain address
 
@@ -1606,7 +1606,7 @@ No authorization required
 
 ## getPostScreeningPolicy
 
-> CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getPostScreeningPolicy getPostScreeningPolicy()
+> CompletableFuture<ApiResponse<ScreeningPolicyResponse>> getPostScreeningPolicy()
 
 Travel Rule - View Post-Screening Policy
 
@@ -1678,7 +1678,7 @@ No authorization required
 
 ## getScreeningFullDetails
 
-> CompletableFuture<ApiResponse<ComplianceResultFullPayload>> getScreeningFullDetails getScreeningFullDetails(txId)
+> CompletableFuture<ApiResponse<ComplianceResultFullPayload>> getScreeningFullDetails(txId)
 
 Provides all the compliance details for the given screened transaction.
 
@@ -1755,7 +1755,7 @@ No authorization required
 
 ## getScreeningPolicy
 
-> CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> getScreeningPolicy getScreeningPolicy()
+> CompletableFuture<ApiResponse<ScreeningProviderRulesConfigurationResponse>> getScreeningPolicy()
 
 Travel Rule - View Screening Policy
 
@@ -1827,7 +1827,7 @@ No authorization required
 
 ## listAddressRegistryVaultOptOuts
 
-> CompletableFuture<ApiResponse<AddressRegistryListVaultOptOutsResponse>> listAddressRegistryVaultOptOuts listAddressRegistryVaultOptOuts(pageCursor, pageSize, order)
+> CompletableFuture<ApiResponse<AddressRegistryListVaultOptOutsResponse>> listAddressRegistryVaultOptOuts(pageCursor, pageSize, order)
 
 List vault-level address registry opt-outs (paginated)
 
@@ -1909,7 +1909,7 @@ No authorization required
 
 ## listCounterpartyGroups
 
-> CompletableFuture<ApiResponse<CounterpartyGroupsPaginatedResponse>> listCounterpartyGroups listCounterpartyGroups(pageCursor, pageSize)
+> CompletableFuture<ApiResponse<CounterpartyGroupsPaginatedResponse>> listCounterpartyGroups(pageCursor, pageSize)
 
 List counterparty groups
 
@@ -1988,7 +1988,7 @@ No authorization required
 
 ## listLegalEntities
 
-> CompletableFuture<ApiResponse<ListLegalEntitiesResponse>> listLegalEntities listLegalEntities(vaultAccountId, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ListLegalEntitiesResponse>> listLegalEntities(vaultAccountId, pageCursor, pageSize)
 
 List legal entities (Paginated)
 
@@ -2069,7 +2069,7 @@ No authorization required
 
 ## listVaultsForLegalEntity
 
-> CompletableFuture<ApiResponse<ListVaultsForRegistrationResponse>> listVaultsForLegalEntity listVaultsForLegalEntity(legalEntityId, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ListVaultsForRegistrationResponse>> listVaultsForLegalEntity(legalEntityId, pageCursor, pageSize)
 
 List vault accounts for a legal entity (Paginated)
 
@@ -2151,7 +2151,7 @@ No authorization required
 
 ## optInAddressRegistryCustomer
 
-> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> optInAddressRegistryCustomer optInAddressRegistryCustomer(idempotencyKey)
+> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> optInAddressRegistryCustomer(idempotencyKey)
 
 Opt your customer in to the address registry
 
@@ -2229,7 +2229,7 @@ No authorization required
 
 ## optInAddressRegistryTenant
 
-> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> optInAddressRegistryTenant optInAddressRegistryTenant(idempotencyKey)
+> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> optInAddressRegistryTenant(idempotencyKey)
 
 Opt this workspace in to the address registry
 
@@ -2306,7 +2306,7 @@ No authorization required
 
 ## optOutAddressRegistryCustomer
 
-> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> optOutAddressRegistryCustomer optOutAddressRegistryCustomer()
+> CompletableFuture<ApiResponse<AddressRegistryCustomerRegistryResponse>> optOutAddressRegistryCustomer()
 
 Opt your customer out of the address registry
 
@@ -2380,7 +2380,7 @@ No authorization required
 
 ## optOutAddressRegistryTenant
 
-> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> optOutAddressRegistryTenant optOutAddressRegistryTenant()
+> CompletableFuture<ApiResponse<AddressRegistryTenantRegistryResponse>> optOutAddressRegistryTenant()
 
 Opt this workspace out of the address registry
 
@@ -2453,7 +2453,7 @@ No authorization required
 
 ## registerLegalEntity
 
-> CompletableFuture<ApiResponse<LegalEntityRegistration>> registerLegalEntity registerLegalEntity(registerLegalEntityRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<LegalEntityRegistration>> registerLegalEntity(registerLegalEntityRequest, idempotencyKey)
 
 Register a new legal entity
 
@@ -2536,7 +2536,7 @@ No authorization required
 
 ## removeAddressRegistryVaultOptOut
 
-> CompletableFuture<ApiResponse<AddressRegistryRemoveVaultOptOutResponse>> removeAddressRegistryVaultOptOut removeAddressRegistryVaultOptOut(vaultAccountId)
+> CompletableFuture<ApiResponse<AddressRegistryRemoveVaultOptOutResponse>> removeAddressRegistryVaultOptOut(vaultAccountId)
 
 Remove a single vault account from the address registry opt-out list
 
@@ -2614,7 +2614,7 @@ No authorization required
 
 ## removeAllAddressRegistryVaultOptOuts
 
-> CompletableFuture<ApiResponse<AddressRegistryRemoveAllVaultOptOutsResponse>> removeAllAddressRegistryVaultOptOuts removeAllAddressRegistryVaultOptOuts()
+> CompletableFuture<ApiResponse<AddressRegistryRemoveAllVaultOptOutsResponse>> removeAllAddressRegistryVaultOptOuts()
 
 Remove all vault-level address registry opt-outs for the workspace
 
@@ -2687,7 +2687,7 @@ No authorization required
 
 ## rescreenRejectedTransaction
 
-> CompletableFuture<ApiResponse<RescreenTransactionResponse>> rescreenRejectedTransaction rescreenRejectedTransaction(txId, rescreenTransactionRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<RescreenTransactionResponse>> rescreenRejectedTransaction(txId, rescreenTransactionRequest, idempotencyKey)
 
 Rescreen a rejected transaction
 
@@ -2768,7 +2768,7 @@ No authorization required
 
 ## retryRejectedTransactionBypassScreeningChecks
 
-> CompletableFuture<ApiResponse<CreateTransactionResponse>> retryRejectedTransactionBypassScreeningChecks retryRejectedTransactionBypassScreeningChecks(txId, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateTransactionResponse>> retryRejectedTransactionBypassScreeningChecks(txId, idempotencyKey)
 
 Bypass Screening Policy
 
@@ -2847,7 +2847,7 @@ No authorization required
 
 ## setAmlVerdict
 
-> CompletableFuture<ApiResponse<AmlVerdictManualResponse>> setAmlVerdict setAmlVerdict(amlVerdictManualRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AmlVerdictManualResponse>> setAmlVerdict(amlVerdictManualRequest, idempotencyKey)
 
 Set AML Verdict (BYORK Super Light)
 
@@ -2929,7 +2929,7 @@ No authorization required
 
 ## setByorkTimeouts
 
-> CompletableFuture<ApiResponse<ByorkConfigResponse>> setByorkTimeouts setByorkTimeouts(byorkSetTimeoutsRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ByorkConfigResponse>> setByorkTimeouts(byorkSetTimeoutsRequest, idempotencyKey)
 
 Set BYORK Light timeouts
 
@@ -3009,7 +3009,7 @@ No authorization required
 
 ## setByorkVerdict
 
-> CompletableFuture<ApiResponse<ByorkVerdictResponse>> setByorkVerdict setByorkVerdict(byorkVerdictRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ByorkVerdictResponse>> setByorkVerdict(byorkVerdictRequest, idempotencyKey)
 
 Set BYORK Light verdict
 
@@ -3092,7 +3092,7 @@ No authorization required
 
 ## updateAmlScreeningConfiguration
 
-> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateAmlScreeningConfiguration updateAmlScreeningConfiguration(idempotencyKey)
+> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateAmlScreeningConfiguration(idempotencyKey)
 
 Update AML Configuration
 
@@ -3168,7 +3168,7 @@ No authorization required
 
 ## updateCounterpartyGroup
 
-> CompletableFuture<ApiResponse<CounterpartyGroup>> updateCounterpartyGroup updateCounterpartyGroup(updateCounterpartyGroupRequest, groupId, idempotencyKey)
+> CompletableFuture<ApiResponse<CounterpartyGroup>> updateCounterpartyGroup(updateCounterpartyGroupRequest, groupId, idempotencyKey)
 
 Update a counterparty group
 
@@ -3250,7 +3250,7 @@ No authorization required
 
 ## updateLegalEntity
 
-> CompletableFuture<ApiResponse<LegalEntityRegistration>> updateLegalEntity updateLegalEntity(updateLegalEntityRequest, legalEntityId, idempotencyKey)
+> CompletableFuture<ApiResponse<LegalEntityRegistration>> updateLegalEntity(updateLegalEntityRequest, legalEntityId, idempotencyKey)
 
 Update legal entity
 
@@ -3333,7 +3333,7 @@ No authorization required
 
 ## updateScreeningConfiguration
 
-> CompletableFuture<ApiResponse<ScreeningUpdateConfigurations>> updateScreeningConfiguration updateScreeningConfiguration(screeningUpdateConfigurations, idempotencyKey)
+> CompletableFuture<ApiResponse<ScreeningUpdateConfigurations>> updateScreeningConfiguration(screeningUpdateConfigurations, idempotencyKey)
 
 Tenant - Screening Configuration
 
@@ -3411,7 +3411,7 @@ No authorization required
 
 ## updateTravelRuleConfig
 
-> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateTravelRuleConfig updateTravelRuleConfig(idempotencyKey)
+> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> updateTravelRuleConfig(idempotencyKey)
 
 Update Travel Rule Configuration
 
@@ -3487,7 +3487,7 @@ No authorization required
 
 ## verifyAddressRegistryProofOfOwnership
 
-> CompletableFuture<ApiResponse<AddressRegistryVerifyProofOfOwnershipResponse>> verifyAddressRegistryProofOfOwnership verifyAddressRegistryProofOfOwnership(addressRegistryVerifyProofOfOwnershipRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddressRegistryVerifyProofOfOwnershipResponse>> verifyAddressRegistryProofOfOwnership(addressRegistryVerifyProofOfOwnershipRequest, idempotencyKey)
 
 Verify a Proof of Ownership export
 

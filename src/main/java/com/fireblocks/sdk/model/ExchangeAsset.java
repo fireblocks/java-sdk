@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExchangeAsset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -82,13 +82,13 @@ public class ExchangeAsset {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -105,13 +105,13 @@ public class ExchangeAsset {
      * @return balance
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalance(@jakarta.annotation.Nullable String balance) {
         this.balance = balance;
@@ -128,13 +128,13 @@ public class ExchangeAsset {
      * @return lockedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLockedAmount(@jakarta.annotation.Nullable String lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -151,13 +151,13 @@ public class ExchangeAsset {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable String total) {
         this.total = total;
@@ -174,13 +174,13 @@ public class ExchangeAsset {
      * @return available
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAvailable() {
         return available;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailable(@jakarta.annotation.Nullable String available) {
         this.available = available;
@@ -197,13 +197,13 @@ public class ExchangeAsset {
      * @return credit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCredit() {
         return credit;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCredit(@jakarta.annotation.Nullable String credit) {
         this.credit = credit;
@@ -220,13 +220,13 @@ public class ExchangeAsset {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -243,13 +243,13 @@ public class ExchangeAsset {
      * @return providerSymbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProviderSymbol() {
         return providerSymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderSymbol(@jakarta.annotation.Nullable String providerSymbol) {
         this.providerSymbol = providerSymbol;
@@ -266,13 +266,13 @@ public class ExchangeAsset {
      * @return assetSymbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetSymbol() {
         return assetSymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetSymbol(@jakarta.annotation.Nullable String assetSymbol) {
         this.assetSymbol = assetSymbol;
@@ -289,13 +289,13 @@ public class ExchangeAsset {
      * @return assetLegacyId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_LEGACY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetLegacyId() {
         return assetLegacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_LEGACY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetLegacyId(@jakarta.annotation.Nullable String assetLegacyId) {
         this.assetLegacyId = assetLegacyId;
@@ -361,10 +361,7 @@ public class ExchangeAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -403,14 +400,18 @@ public class ExchangeAsset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `balance` to the URL query string
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -421,6 +422,7 @@ public class ExchangeAsset {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -431,6 +433,7 @@ public class ExchangeAsset {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -441,6 +444,7 @@ public class ExchangeAsset {
         if (getAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailable%s=%s",
                             prefix,
                             suffix,
@@ -451,6 +455,7 @@ public class ExchangeAsset {
         if (getCredit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scredit%s=%s",
                             prefix,
                             suffix,
@@ -461,6 +466,7 @@ public class ExchangeAsset {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -471,6 +477,7 @@ public class ExchangeAsset {
         if (getProviderSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderSymbol%s=%s",
                             prefix,
                             suffix,
@@ -481,6 +488,7 @@ public class ExchangeAsset {
         if (getAssetSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetSymbol%s=%s",
                             prefix,
                             suffix,
@@ -491,6 +499,7 @@ public class ExchangeAsset {
         if (getAssetLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetLegacyId%s=%s",
                             prefix,
                             suffix,

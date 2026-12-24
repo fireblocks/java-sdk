@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddedConnectedAccountItem {
     public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
     @jakarta.annotation.Nonnull private String accountId;
@@ -48,10 +48,9 @@ public class AddedConnectedAccountItem {
 
     @JsonCreator
     public AddedConnectedAccountItem(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ConnectedAccountApprovalStatus status) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_STATUS) ConnectedAccountApprovalStatus status) {
         this.accountId = accountId;
         this.name = name;
         this.status = status;
@@ -68,13 +67,13 @@ public class AddedConnectedAccountItem {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -91,13 +90,13 @@ public class AddedConnectedAccountItem {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -115,13 +114,13 @@ public class AddedConnectedAccountItem {
      * @return parentAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARENT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PARENT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getParentAccountId() {
         return parentAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARENT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PARENT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParentAccountId(@jakarta.annotation.Nullable String parentAccountId) {
         this.parentAccountId = parentAccountId;
@@ -139,13 +138,13 @@ public class AddedConnectedAccountItem {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectedAccountApprovalStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ConnectedAccountApprovalStatus status) {
         this.status = status;
@@ -189,10 +188,7 @@ public class AddedConnectedAccountItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -231,6 +227,7 @@ public class AddedConnectedAccountItem {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -241,6 +238,7 @@ public class AddedConnectedAccountItem {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -251,6 +249,7 @@ public class AddedConnectedAccountItem {
         if (getParentAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sparentAccountId%s=%s",
                             prefix,
                             suffix,
@@ -261,6 +260,7 @@ public class AddedConnectedAccountItem {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

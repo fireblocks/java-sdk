@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateAPIUser {
     public static final String JSON_PROPERTY_ROLE = "role";
     @jakarta.annotation.Nonnull private String role;
@@ -53,9 +53,9 @@ public class CreateAPIUser {
 
     @JsonCreator
     public CreateAPIUser(
-            @JsonProperty(value = JSON_PROPERTY_ROLE, required = true) String role,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_CSR_PEM, required = true) String csrPem) {
+            @JsonProperty(JSON_PROPERTY_ROLE) String role,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_CSR_PEM) String csrPem) {
         this.role = role;
         this.name = name;
         this.csrPem = csrPem;
@@ -72,13 +72,13 @@ public class CreateAPIUser {
      * @return role
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRole() {
         return role;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRole(@jakarta.annotation.Nonnull String role) {
         this.role = role;
@@ -95,13 +95,13 @@ public class CreateAPIUser {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -119,13 +119,13 @@ public class CreateAPIUser {
      * @return csrPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CSR_PEM)
+    @JsonProperty(value = JSON_PROPERTY_CSR_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCsrPem() {
         return csrPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_CSR_PEM)
+    @JsonProperty(value = JSON_PROPERTY_CSR_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCsrPem(@jakarta.annotation.Nonnull String csrPem) {
         this.csrPem = csrPem;
@@ -143,13 +143,13 @@ public class CreateAPIUser {
      * @return coSignerSetupType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CO_SIGNER_SETUP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CO_SIGNER_SETUP_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCoSignerSetupType() {
         return coSignerSetupType;
     }
 
-    @JsonProperty(JSON_PROPERTY_CO_SIGNER_SETUP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CO_SIGNER_SETUP_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCoSignerSetupType(@jakarta.annotation.Nullable String coSignerSetupType) {
         this.coSignerSetupType = coSignerSetupType;
@@ -167,13 +167,13 @@ public class CreateAPIUser {
      * @return coSignerSetupIsFirstUser
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CO_SIGNER_SETUP_IS_FIRST_USER)
+    @JsonProperty(value = JSON_PROPERTY_CO_SIGNER_SETUP_IS_FIRST_USER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCoSignerSetupIsFirstUser() {
         return coSignerSetupIsFirstUser;
     }
 
-    @JsonProperty(JSON_PROPERTY_CO_SIGNER_SETUP_IS_FIRST_USER)
+    @JsonProperty(value = JSON_PROPERTY_CO_SIGNER_SETUP_IS_FIRST_USER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCoSignerSetupIsFirstUser(
             @jakarta.annotation.Nullable Boolean coSignerSetupIsFirstUser) {
@@ -225,10 +225,7 @@ public class CreateAPIUser {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -267,6 +264,7 @@ public class CreateAPIUser {
         if (getRole() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srole%s=%s",
                             prefix,
                             suffix,
@@ -277,6 +275,7 @@ public class CreateAPIUser {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -287,6 +286,7 @@ public class CreateAPIUser {
         if (getCsrPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scsrPem%s=%s",
                             prefix,
                             suffix,
@@ -297,6 +297,7 @@ public class CreateAPIUser {
         if (getCoSignerSetupType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scoSignerSetupType%s=%s",
                             prefix,
                             suffix,
@@ -307,6 +308,7 @@ public class CreateAPIUser {
         if (getCoSignerSetupIsFirstUser() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scoSignerSetupIsFirstUser%s=%s",
                             prefix,
                             suffix,

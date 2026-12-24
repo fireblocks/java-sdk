@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDataLogDataParam {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private String data;
@@ -42,8 +42,8 @@ public class ContractDataLogDataParam {
 
     @JsonCreator
     public ContractDataLogDataParam(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) String data,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true) List<String> topics) {
+            @JsonProperty(JSON_PROPERTY_DATA) String data,
+            @JsonProperty(JSON_PROPERTY_TOPICS) List<String> topics) {
         this.data = data;
         this.topics = topics;
     }
@@ -59,13 +59,13 @@ public class ContractDataLogDataParam {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull String data) {
         this.data = data;
@@ -90,13 +90,13 @@ public class ContractDataLogDataParam {
      * @return topics
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOPICS)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getTopics() {
         return topics;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics(@jakarta.annotation.Nonnull List<String> topics) {
         this.topics = topics;
@@ -136,10 +136,7 @@ public class ContractDataLogDataParam {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -178,6 +175,7 @@ public class ContractDataLogDataParam {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,
@@ -189,13 +187,18 @@ public class ContractDataLogDataParam {
             for (int i = 0; i < getTopics().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%stopics%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getTopics().get(i)))));
             }
         }

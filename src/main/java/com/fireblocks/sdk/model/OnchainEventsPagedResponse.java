@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OnchainEventsPagedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<OnchainEvent> data;
@@ -49,8 +49,7 @@ public class OnchainEventsPagedResponse {
     public OnchainEventsPagedResponse() {}
 
     @JsonCreator
-    public OnchainEventsPagedResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) List<OnchainEvent> data) {
+    public OnchainEventsPagedResponse(@JsonProperty(JSON_PROPERTY_DATA) List<OnchainEvent> data) {
         this.data = data;
     }
 
@@ -73,13 +72,13 @@ public class OnchainEventsPagedResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OnchainEvent> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<OnchainEvent> data) {
         this.data = data;
@@ -96,13 +95,13 @@ public class OnchainEventsPagedResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
@@ -119,13 +118,13 @@ public class OnchainEventsPagedResponse {
      * @return prev
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrev() {
         return prev;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrev(@jakarta.annotation.Nullable String prev) {
         this.prev = prev;
@@ -142,13 +141,13 @@ public class OnchainEventsPagedResponse {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable Integer total) {
         this.total = total;
@@ -192,10 +191,7 @@ public class OnchainEventsPagedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -239,12 +235,14 @@ public class OnchainEventsPagedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -257,6 +255,7 @@ public class OnchainEventsPagedResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,
@@ -267,6 +266,7 @@ public class OnchainEventsPagedResponse {
         if (getPrev() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprev%s=%s",
                             prefix,
                             suffix,
@@ -277,6 +277,7 @@ public class OnchainEventsPagedResponse {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,

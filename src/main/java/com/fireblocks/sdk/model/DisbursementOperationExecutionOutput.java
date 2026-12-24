@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DisbursementOperationExecutionOutput.JSON_PROPERTY_INSTRUCTION_SET})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationExecutionOutput {
     public static final String JSON_PROPERTY_INSTRUCTION_SET = "instructionSet";
     @jakarta.annotation.Nonnull private List<DisbursementInstructionOutput> instructionSet;
@@ -35,7 +35,7 @@ public class DisbursementOperationExecutionOutput {
 
     @JsonCreator
     public DisbursementOperationExecutionOutput(
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
                     List<DisbursementInstructionOutput> instructionSet) {
         this.instructionSet = instructionSet;
     }
@@ -61,13 +61,13 @@ public class DisbursementOperationExecutionOutput {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<DisbursementInstructionOutput> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull List<DisbursementInstructionOutput> instructionSet) {
@@ -108,10 +108,7 @@ public class DisbursementOperationExecutionOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -155,12 +152,14 @@ public class DisbursementOperationExecutionOutput {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

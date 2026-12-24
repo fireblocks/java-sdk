@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Validator {
     public static final String JSON_PROPERTY_CHAIN_DESCRIPTOR = "chainDescriptor";
     @jakarta.annotation.Nonnull private String chainDescriptor;
@@ -45,10 +45,8 @@ public class Validator {
 
     @JsonCreator
     public Validator(
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_FEE_PERCENT, required = true)
-                    BigDecimal feePercent) {
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_FEE_PERCENT) BigDecimal feePercent) {
         this.chainDescriptor = chainDescriptor;
         this.feePercent = feePercent;
     }
@@ -64,13 +62,13 @@ public class Validator {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -87,13 +85,13 @@ public class Validator {
      * @return feePercent
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_PERCENT)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PERCENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getFeePercent() {
         return feePercent;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_PERCENT)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PERCENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeePercent(@jakarta.annotation.Nonnull BigDecimal feePercent) {
         this.feePercent = feePercent;
@@ -110,13 +108,13 @@ public class Validator {
      * @return isPrivate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
+    @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsPrivate() {
         return isPrivate;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PRIVATE)
+    @JsonProperty(value = JSON_PROPERTY_IS_PRIVATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsPrivate(@jakarta.annotation.Nullable Boolean isPrivate) {
         this.isPrivate = isPrivate;
@@ -158,10 +156,7 @@ public class Validator {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -200,6 +195,7 @@ public class Validator {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -210,6 +206,7 @@ public class Validator {
         if (getFeePercent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeePercent%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +217,7 @@ public class Validator {
         if (getIsPrivate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPrivate%s=%s",
                             prefix,
                             suffix,

@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidateTransactionResponse {
     public static final String JSON_PROPERTY_IS_VALID = "isValid";
     @jakarta.annotation.Nonnull private Boolean isValid;
@@ -145,17 +145,14 @@ public class TravelRuleValidateTransactionResponse {
 
     @JsonCreator
     public TravelRuleValidateTransactionResponse(
-            @JsonProperty(value = JSON_PROPERTY_IS_VALID, required = true) Boolean isValid,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type,
-            @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE, required = true)
+            @JsonProperty(JSON_PROPERTY_IS_VALID) Boolean isValid,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type,
+            @JsonProperty(JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE)
                     BeneficiaryAddressTypeEnum beneficiaryAddressType,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS_SOURCE, required = true)
-                    AddressSourceEnum addressSource,
-            @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PDID, required = true)
-                    String beneficiaryVASPdid,
-            @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME, required = true)
-                    String beneficiaryVASPname,
-            @JsonProperty(value = JSON_PROPERTY_WARNINGS, required = true) List<String> warnings) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS_SOURCE) AddressSourceEnum addressSource,
+            @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PDID) String beneficiaryVASPdid,
+            @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME) String beneficiaryVASPname,
+            @JsonProperty(JSON_PROPERTY_WARNINGS) List<String> warnings) {
         this.isValid = isValid;
         this.type = type;
         this.beneficiaryAddressType = beneficiaryAddressType;
@@ -180,13 +177,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return isValid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_VALID)
+    @JsonProperty(value = JSON_PROPERTY_IS_VALID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsValid() {
         return isValid;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_VALID)
+    @JsonProperty(value = JSON_PROPERTY_IS_VALID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsValid(@jakarta.annotation.Nonnull Boolean isValid) {
         this.isValid = isValid;
@@ -206,13 +203,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -231,13 +228,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return beneficiaryAddressType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BeneficiaryAddressTypeEnum getBeneficiaryAddressType() {
         return beneficiaryAddressType;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBeneficiaryAddressType(
             @jakarta.annotation.Nonnull BeneficiaryAddressTypeEnum beneficiaryAddressType) {
@@ -257,13 +254,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return addressSource
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressSourceEnum getAddressSource() {
         return addressSource;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressSource(@jakarta.annotation.Nonnull AddressSourceEnum addressSource) {
         this.addressSource = addressSource;
@@ -281,13 +278,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return beneficiaryVASPdid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PDID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBeneficiaryVASPdid() {
         return beneficiaryVASPdid;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PDID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBeneficiaryVASPdid(@jakarta.annotation.Nonnull String beneficiaryVASPdid) {
         this.beneficiaryVASPdid = beneficiaryVASPdid;
@@ -306,13 +303,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return beneficiaryVASPname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBeneficiaryVASPname() {
         return beneficiaryVASPname;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBeneficiaryVASPname(@jakarta.annotation.Nonnull String beneficiaryVASPname) {
         this.beneficiaryVASPname = beneficiaryVASPname;
@@ -339,13 +336,13 @@ public class TravelRuleValidateTransactionResponse {
      * @return warnings
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WARNINGS)
+    @JsonProperty(value = JSON_PROPERTY_WARNINGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getWarnings() {
         return warnings;
     }
 
-    @JsonProperty(JSON_PROPERTY_WARNINGS)
+    @JsonProperty(value = JSON_PROPERTY_WARNINGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWarnings(@jakarta.annotation.Nonnull List<String> warnings) {
         this.warnings = warnings;
@@ -416,10 +413,7 @@ public class TravelRuleValidateTransactionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -458,6 +452,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getIsValid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisValid%s=%s",
                             prefix,
                             suffix,
@@ -468,6 +463,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -478,6 +474,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getBeneficiaryAddressType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryAddressType%s=%s",
                             prefix,
                             suffix,
@@ -489,6 +486,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getAddressSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressSource%s=%s",
                             prefix,
                             suffix,
@@ -499,6 +497,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getBeneficiaryVASPdid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVASPdid%s=%s",
                             prefix,
                             suffix,
@@ -509,6 +508,7 @@ public class TravelRuleValidateTransactionResponse {
         if (getBeneficiaryVASPname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVASPname%s=%s",
                             prefix,
                             suffix,
@@ -521,13 +521,18 @@ public class TravelRuleValidateTransactionResponse {
             for (int i = 0; i < getWarnings().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%swarnings%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getWarnings().get(i)))));
             }

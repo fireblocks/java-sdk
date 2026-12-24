@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsPartyFilter.JSON_PROPERTY_CUMULATIVE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsPartyFilter {
     public static final String JSON_PROPERTY_CUMULATIVE = "cumulative";
     @jakarta.annotation.Nonnull private List<ActiveContractsCumulativeFilter> cumulative;
@@ -35,7 +35,7 @@ public class ActiveContractsPartyFilter {
 
     @JsonCreator
     public ActiveContractsPartyFilter(
-            @JsonProperty(value = JSON_PROPERTY_CUMULATIVE, required = true)
+            @JsonProperty(JSON_PROPERTY_CUMULATIVE)
                     List<ActiveContractsCumulativeFilter> cumulative) {
         this.cumulative = cumulative;
     }
@@ -61,13 +61,13 @@ public class ActiveContractsPartyFilter {
      * @return cumulative
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ActiveContractsCumulativeFilter> getCumulative() {
         return cumulative;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCumulative(
             @jakarta.annotation.Nonnull List<ActiveContractsCumulativeFilter> cumulative) {
@@ -106,10 +106,7 @@ public class ActiveContractsPartyFilter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -153,12 +150,14 @@ public class ActiveContractsPartyFilter {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%scumulative%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

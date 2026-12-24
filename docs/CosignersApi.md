@@ -19,7 +19,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addCosigner
 
-> CompletableFuture<ApiResponse<AddCosignerResponse>> addCosigner addCosigner(addCosignerRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddCosignerResponse>> addCosigner(addCosignerRequest, idempotencyKey)
 
 Add cosigner
 
@@ -98,7 +98,7 @@ No authorization required
 
 ## getCosigner
 
-> CompletableFuture<ApiResponse<Cosigner>> getCosigner getCosigner(cosignerId)
+> CompletableFuture<ApiResponse<Cosigner>> getCosigner(cosignerId)
 
 Get cosigner
 
@@ -175,7 +175,7 @@ No authorization required
 
 ## getCosignerApiUser
 
-> CompletableFuture<ApiResponse<CosignerApiUser>> getCosignerApiUser getCosignerApiUser(cosignerId, apiUserId)
+> CompletableFuture<ApiResponse<CosignerApiUser>> getCosignerApiUser(cosignerId, apiUserId)
 
 Get API user
 
@@ -254,7 +254,7 @@ No authorization required
 
 ## getCosignerApiUserRequestStatus
 
-> CompletableFuture<ApiResponse<Status>> getCosignerApiUserRequestStatus getCosignerApiUserRequestStatus(cosignerId, apiUserId, requestId)
+> CompletableFuture<ApiResponse<Status>> getCosignerApiUserRequestStatus(cosignerId, apiUserId, requestId)
 
 Get API user request status
 
@@ -335,7 +335,7 @@ No authorization required
 
 ## getCosignerApiUsers
 
-> CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> getCosignerApiUsers getCosignerApiUsers(cosignerId, order, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> getCosignerApiUsers(cosignerId, order, pageCursor, pageSize)
 
 Get all API users
 
@@ -418,7 +418,7 @@ No authorization required
 
 ## getCosigners
 
-> CompletableFuture<ApiResponse<CosignersPaginatedResponse>> getCosigners getCosigners(order, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<CosignersPaginatedResponse>> getCosigners(order, pageCursor, pageSize)
 
 Get all cosigners
 
@@ -499,7 +499,7 @@ No authorization required
 
 ## pairCosignerApiUser
 
-> CompletableFuture<ApiResponse<PairApiUserResponse>> pairCosignerApiUser pairCosignerApiUser(pairApiUserRequest, cosignerId, apiUserId, idempotencyKey)
+> CompletableFuture<ApiResponse<PairApiUserResponse>> pairCosignerApiUser(pairApiUserRequest, cosignerId, apiUserId, idempotencyKey)
 
 Pair API user
 
@@ -582,7 +582,7 @@ No authorization required
 
 ## renameCosigner
 
-> CompletableFuture<ApiResponse<Cosigner>> renameCosigner renameCosigner(renameCosigner, cosignerId)
+> CompletableFuture<ApiResponse<Cosigner>> renameCosigner(renameCosigner, cosignerId)
 
 Rename cosigner
 
@@ -661,7 +661,7 @@ No authorization required
 
 ## unpairCosignerApiUser
 
-> CompletableFuture<ApiResponse<CosignerApiUser>> unpairCosignerApiUser unpairCosignerApiUser(cosignerId, apiUserId)
+> CompletableFuture<ApiResponse<CosignerApiUser>> unpairCosignerApiUser(cosignerId, apiUserId)
 
 Unpair API user
 
@@ -740,7 +740,7 @@ No authorization required
 
 ## updateCosignerApiUserCallbackHandler
 
-> CompletableFuture<ApiResponse<UpdateCallbackHandlerResponse>> updateCosignerApiUserCallbackHandler updateCosignerApiUserCallbackHandler(updateCallbackHandlerRequest, cosignerId, apiUserId)
+> CompletableFuture<ApiResponse<UpdateCallbackHandlerResponse>> updateCosignerApiUserCallbackHandler(updateCallbackHandlerRequest, cosignerId, apiUserId)
 
 Update API user callback handler
 

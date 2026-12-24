@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateAddressResponse {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nullable private String address;
@@ -60,13 +60,13 @@ public class CreateAddressResponse {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -83,13 +83,13 @@ public class CreateAddressResponse {
      * @return legacyAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegacyAddress() {
         return legacyAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegacyAddress(@jakarta.annotation.Nullable String legacyAddress) {
         this.legacyAddress = legacyAddress;
@@ -107,13 +107,13 @@ public class CreateAddressResponse {
      * @return enterpriseAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEnterpriseAddress() {
         return enterpriseAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEnterpriseAddress(@jakarta.annotation.Nullable String enterpriseAddress) {
         this.enterpriseAddress = enterpriseAddress;
@@ -130,13 +130,13 @@ public class CreateAddressResponse {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTag(@jakarta.annotation.Nullable String tag) {
         this.tag = tag;
@@ -154,13 +154,13 @@ public class CreateAddressResponse {
      * @return bip44AddressIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BIP44_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_BIP44_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getBip44AddressIndex() {
         return bip44AddressIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_BIP44_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_BIP44_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBip44AddressIndex(@jakarta.annotation.Nullable Integer bip44AddressIndex) {
         this.bip44AddressIndex = bip44AddressIndex;
@@ -210,10 +210,7 @@ public class CreateAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -252,6 +249,7 @@ public class CreateAddressResponse {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +260,7 @@ public class CreateAddressResponse {
         if (getLegacyAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyAddress%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +271,7 @@ public class CreateAddressResponse {
         if (getEnterpriseAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senterpriseAddress%s=%s",
                             prefix,
                             suffix,
@@ -282,6 +282,7 @@ public class CreateAddressResponse {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,
@@ -292,6 +293,7 @@ public class CreateAddressResponse {
         if (getBip44AddressIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbip44AddressIndex%s=%s",
                             prefix,
                             suffix,

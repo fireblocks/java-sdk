@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoSelectionConfigEntry {
     public static final String JSON_PROPERTY_STRATEGY = "strategy";
     @jakarta.annotation.Nonnull private UtxoSelectionStrategyEnum strategy;
@@ -44,10 +44,8 @@ public class UtxoSelectionConfigEntry {
 
     @JsonCreator
     public UtxoSelectionConfigEntry(
-            @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
-                    UtxoSelectionStrategyEnum strategy,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt) {
+            @JsonProperty(JSON_PROPERTY_STRATEGY) UtxoSelectionStrategyEnum strategy,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt) {
         this.strategy = strategy;
         this.updatedAt = updatedAt;
     }
@@ -64,13 +62,13 @@ public class UtxoSelectionConfigEntry {
      * @return strategy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UtxoSelectionStrategyEnum getStrategy() {
         return strategy;
     }
 
-    @JsonProperty(JSON_PROPERTY_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_STRATEGY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStrategy(@jakarta.annotation.Nonnull UtxoSelectionStrategyEnum strategy) {
         this.strategy = strategy;
@@ -88,13 +86,13 @@ public class UtxoSelectionConfigEntry {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -134,10 +132,7 @@ public class UtxoSelectionConfigEntry {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,6 +171,7 @@ public class UtxoSelectionConfigEntry {
         if (getStrategy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstrategy%s=%s",
                             prefix,
                             suffix,
@@ -186,6 +182,7 @@ public class UtxoSelectionConfigEntry {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

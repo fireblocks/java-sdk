@@ -14,15 +14,18 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkUpdateCustomerRequest */
 @JsonPropertyOrder({
@@ -38,31 +41,33 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkUpdateCustomerRequest {
     public static final String JSON_PROPERTY_DISCOVERABLE = "discoverable";
-    @jakarta.annotation.Nullable private TRLinkDiscoverableStatus discoverable;
+    private JsonNullable<TRLinkDiscoverableStatus> discoverable =
+            JsonNullable.<TRLinkDiscoverableStatus>undefined();
 
     public static final String JSON_PROPERTY_SHORT_NAME = "shortName";
     @jakarta.annotation.Nonnull private String shortName;
 
     public static final String JSON_PROPERTY_FULL_LEGAL_NAME = "fullLegalName";
-    @jakarta.annotation.Nullable private String fullLegalName;
+    private JsonNullable<String> fullLegalName = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_GEOGRAPHIC_ADDRESS = "geographicAddress";
-    @jakarta.annotation.Nullable private TRLinkGeographicAddressRequest geographicAddress;
+    private JsonNullable<TRLinkGeographicAddressRequest> geographicAddress =
+            JsonNullable.<TRLinkGeographicAddressRequest>undefined();
 
     public static final String JSON_PROPERTY_COUNTRY_OF_REGISTRATION = "countryOfRegistration";
-    @jakarta.annotation.Nullable private String countryOfRegistration;
+    private JsonNullable<String> countryOfRegistration = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NATIONAL_IDENTIFICATION = "nationalIdentification";
-    @jakarta.annotation.Nullable private String nationalIdentification;
+    private JsonNullable<String> nationalIdentification = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DATE_OF_INCORPORATION = "dateOfIncorporation";
-    @jakarta.annotation.Nullable private LocalDate dateOfIncorporation;
+    private JsonNullable<LocalDate> dateOfIncorporation = JsonNullable.<LocalDate>undefined();
 
     public static final String JSON_PROPERTY_VAULTS = "vaults";
-    @jakarta.annotation.Nullable private List<Integer> vaults;
+    private JsonNullable<List<Integer>> vaults = JsonNullable.<List<Integer>>undefined();
 
     public static final String JSON_PROPERTY_TR_PRIMARY_PURPOSE = "trPrimaryPurpose";
     @jakarta.annotation.Nullable private String trPrimaryPurpose;
@@ -70,14 +75,13 @@ public class TRLinkUpdateCustomerRequest {
     public TRLinkUpdateCustomerRequest() {}
 
     @JsonCreator
-    public TRLinkUpdateCustomerRequest(
-            @JsonProperty(value = JSON_PROPERTY_SHORT_NAME, required = true) String shortName) {
+    public TRLinkUpdateCustomerRequest(@JsonProperty(JSON_PROPERTY_SHORT_NAME) String shortName) {
         this.shortName = shortName;
     }
 
     public TRLinkUpdateCustomerRequest discoverable(
             @jakarta.annotation.Nullable TRLinkDiscoverableStatus discoverable) {
-        this.discoverable = discoverable;
+        this.discoverable = JsonNullable.<TRLinkDiscoverableStatus>of(discoverable);
         return this;
     }
 
@@ -87,17 +91,25 @@ public class TRLinkUpdateCustomerRequest {
      * @return discoverable
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISCOVERABLE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public TRLinkDiscoverableStatus getDiscoverable() {
+        return discoverable.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DISCOVERABLE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<TRLinkDiscoverableStatus> getDiscoverable_JsonNullable() {
         return discoverable;
     }
 
     @JsonProperty(JSON_PROPERTY_DISCOVERABLE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setDiscoverable_JsonNullable(JsonNullable<TRLinkDiscoverableStatus> discoverable) {
+        this.discoverable = discoverable;
+    }
+
     public void setDiscoverable(
             @jakarta.annotation.Nullable TRLinkDiscoverableStatus discoverable) {
-        this.discoverable = discoverable;
+        this.discoverable = JsonNullable.<TRLinkDiscoverableStatus>of(discoverable);
     }
 
     public TRLinkUpdateCustomerRequest shortName(@jakarta.annotation.Nonnull String shortName) {
@@ -111,13 +123,13 @@ public class TRLinkUpdateCustomerRequest {
      * @return shortName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SHORT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getShortName() {
         return shortName;
     }
 
-    @JsonProperty(JSON_PROPERTY_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SHORT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setShortName(@jakarta.annotation.Nonnull String shortName) {
         this.shortName = shortName;
@@ -125,7 +137,7 @@ public class TRLinkUpdateCustomerRequest {
 
     public TRLinkUpdateCustomerRequest fullLegalName(
             @jakarta.annotation.Nullable String fullLegalName) {
-        this.fullLegalName = fullLegalName;
+        this.fullLegalName = JsonNullable.<String>of(fullLegalName);
         return this;
     }
 
@@ -135,21 +147,29 @@ public class TRLinkUpdateCustomerRequest {
      * @return fullLegalName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FULL_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getFullLegalName() {
+        return fullLegalName.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_FULL_LEGAL_NAME, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getFullLegalName_JsonNullable() {
         return fullLegalName;
     }
 
     @JsonProperty(JSON_PROPERTY_FULL_LEGAL_NAME)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setFullLegalName(@jakarta.annotation.Nullable String fullLegalName) {
+    public void setFullLegalName_JsonNullable(JsonNullable<String> fullLegalName) {
         this.fullLegalName = fullLegalName;
+    }
+
+    public void setFullLegalName(@jakarta.annotation.Nullable String fullLegalName) {
+        this.fullLegalName = JsonNullable.<String>of(fullLegalName);
     }
 
     public TRLinkUpdateCustomerRequest geographicAddress(
             @jakarta.annotation.Nullable TRLinkGeographicAddressRequest geographicAddress) {
-        this.geographicAddress = geographicAddress;
+        this.geographicAddress = JsonNullable.<TRLinkGeographicAddressRequest>of(geographicAddress);
         return this;
     }
 
@@ -159,22 +179,31 @@ public class TRLinkUpdateCustomerRequest {
      * @return geographicAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public TRLinkGeographicAddressRequest getGeographicAddress() {
+        return geographicAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_GEOGRAPHIC_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<TRLinkGeographicAddressRequest> getGeographicAddress_JsonNullable() {
         return geographicAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_GEOGRAPHIC_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setGeographicAddress_JsonNullable(
+            JsonNullable<TRLinkGeographicAddressRequest> geographicAddress) {
+        this.geographicAddress = geographicAddress;
+    }
+
     public void setGeographicAddress(
             @jakarta.annotation.Nullable TRLinkGeographicAddressRequest geographicAddress) {
-        this.geographicAddress = geographicAddress;
+        this.geographicAddress = JsonNullable.<TRLinkGeographicAddressRequest>of(geographicAddress);
     }
 
     public TRLinkUpdateCustomerRequest countryOfRegistration(
             @jakarta.annotation.Nullable String countryOfRegistration) {
-        this.countryOfRegistration = countryOfRegistration;
+        this.countryOfRegistration = JsonNullable.<String>of(countryOfRegistration);
         return this;
     }
 
@@ -184,22 +213,30 @@ public class TRLinkUpdateCustomerRequest {
      * @return countryOfRegistration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_REGISTRATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCountryOfRegistration() {
+        return countryOfRegistration.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_REGISTRATION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCountryOfRegistration_JsonNullable() {
         return countryOfRegistration;
     }
 
     @JsonProperty(JSON_PROPERTY_COUNTRY_OF_REGISTRATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setCountryOfRegistration_JsonNullable(JsonNullable<String> countryOfRegistration) {
+        this.countryOfRegistration = countryOfRegistration;
+    }
+
     public void setCountryOfRegistration(
             @jakarta.annotation.Nullable String countryOfRegistration) {
-        this.countryOfRegistration = countryOfRegistration;
+        this.countryOfRegistration = JsonNullable.<String>of(countryOfRegistration);
     }
 
     public TRLinkUpdateCustomerRequest nationalIdentification(
             @jakarta.annotation.Nullable String nationalIdentification) {
-        this.nationalIdentification = nationalIdentification;
+        this.nationalIdentification = JsonNullable.<String>of(nationalIdentification);
         return this;
     }
 
@@ -219,22 +256,31 @@ public class TRLinkUpdateCustomerRequest {
      * @return nationalIdentification
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNationalIdentification() {
+        return nationalIdentification.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFICATION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNationalIdentification_JsonNullable() {
         return nationalIdentification;
     }
 
     @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFICATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setNationalIdentification_JsonNullable(
+            JsonNullable<String> nationalIdentification) {
+        this.nationalIdentification = nationalIdentification;
+    }
+
     public void setNationalIdentification(
             @jakarta.annotation.Nullable String nationalIdentification) {
-        this.nationalIdentification = nationalIdentification;
+        this.nationalIdentification = JsonNullable.<String>of(nationalIdentification);
     }
 
     public TRLinkUpdateCustomerRequest dateOfIncorporation(
             @jakarta.annotation.Nullable LocalDate dateOfIncorporation) {
-        this.dateOfIncorporation = dateOfIncorporation;
+        this.dateOfIncorporation = JsonNullable.<LocalDate>of(dateOfIncorporation);
         return this;
     }
 
@@ -244,28 +290,40 @@ public class TRLinkUpdateCustomerRequest {
      * @return dateOfIncorporation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATE_OF_INCORPORATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public LocalDate getDateOfIncorporation() {
+        return dateOfIncorporation.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_INCORPORATION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<LocalDate> getDateOfIncorporation_JsonNullable() {
         return dateOfIncorporation;
     }
 
     @JsonProperty(JSON_PROPERTY_DATE_OF_INCORPORATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDateOfIncorporation(@jakarta.annotation.Nullable LocalDate dateOfIncorporation) {
+    public void setDateOfIncorporation_JsonNullable(JsonNullable<LocalDate> dateOfIncorporation) {
         this.dateOfIncorporation = dateOfIncorporation;
     }
 
+    public void setDateOfIncorporation(@jakarta.annotation.Nullable LocalDate dateOfIncorporation) {
+        this.dateOfIncorporation = JsonNullable.<LocalDate>of(dateOfIncorporation);
+    }
+
     public TRLinkUpdateCustomerRequest vaults(@jakarta.annotation.Nullable List<Integer> vaults) {
-        this.vaults = vaults;
+        this.vaults = JsonNullable.<List<Integer>>of(vaults);
         return this;
     }
 
     public TRLinkUpdateCustomerRequest addVaultsItem(Integer vaultsItem) {
-        if (this.vaults == null) {
-            this.vaults = new ArrayList<>();
+        if (this.vaults == null || !this.vaults.isPresent() || this.vaults.get() == null) {
+            this.vaults = JsonNullable.<List<Integer>>of(new ArrayList<>());
         }
-        this.vaults.add(vaultsItem);
+        try {
+            this.vaults.get().add(vaultsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -275,16 +333,24 @@ public class TRLinkUpdateCustomerRequest {
      * @return vaults
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULTS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<Integer> getVaults() {
+        return vaults.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VAULTS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<Integer>> getVaults_JsonNullable() {
         return vaults;
     }
 
     @JsonProperty(JSON_PROPERTY_VAULTS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setVaults(@jakarta.annotation.Nullable List<Integer> vaults) {
+    public void setVaults_JsonNullable(JsonNullable<List<Integer>> vaults) {
         this.vaults = vaults;
+    }
+
+    public void setVaults(@jakarta.annotation.Nullable List<Integer> vaults) {
+        this.vaults = JsonNullable.<List<Integer>>of(vaults);
     }
 
     public TRLinkUpdateCustomerRequest trPrimaryPurpose(
@@ -301,13 +367,13 @@ public class TRLinkUpdateCustomerRequest {
      * @return trPrimaryPurpose
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TR_PRIMARY_PURPOSE)
+    @JsonProperty(value = JSON_PROPERTY_TR_PRIMARY_PURPOSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTrPrimaryPurpose() {
         return trPrimaryPurpose;
     }
 
-    @JsonProperty(JSON_PROPERTY_TR_PRIMARY_PURPOSE)
+    @JsonProperty(value = JSON_PROPERTY_TR_PRIMARY_PURPOSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTrPrimaryPurpose(@jakarta.annotation.Nullable String trPrimaryPurpose) {
         this.trPrimaryPurpose = trPrimaryPurpose;
@@ -323,36 +389,52 @@ public class TRLinkUpdateCustomerRequest {
             return false;
         }
         TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest = (TRLinkUpdateCustomerRequest) o;
-        return Objects.equals(this.discoverable, trLinkUpdateCustomerRequest.discoverable)
+        return equalsNullable(this.discoverable, trLinkUpdateCustomerRequest.discoverable)
                 && Objects.equals(this.shortName, trLinkUpdateCustomerRequest.shortName)
-                && Objects.equals(this.fullLegalName, trLinkUpdateCustomerRequest.fullLegalName)
-                && Objects.equals(
+                && equalsNullable(this.fullLegalName, trLinkUpdateCustomerRequest.fullLegalName)
+                && equalsNullable(
                         this.geographicAddress, trLinkUpdateCustomerRequest.geographicAddress)
-                && Objects.equals(
+                && equalsNullable(
                         this.countryOfRegistration,
                         trLinkUpdateCustomerRequest.countryOfRegistration)
-                && Objects.equals(
+                && equalsNullable(
                         this.nationalIdentification,
                         trLinkUpdateCustomerRequest.nationalIdentification)
-                && Objects.equals(
+                && equalsNullable(
                         this.dateOfIncorporation, trLinkUpdateCustomerRequest.dateOfIncorporation)
-                && Objects.equals(this.vaults, trLinkUpdateCustomerRequest.vaults)
+                && equalsNullable(this.vaults, trLinkUpdateCustomerRequest.vaults)
                 && Objects.equals(
                         this.trPrimaryPurpose, trLinkUpdateCustomerRequest.trPrimaryPurpose);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                discoverable,
+                hashCodeNullable(discoverable),
                 shortName,
-                fullLegalName,
-                geographicAddress,
-                countryOfRegistration,
-                nationalIdentification,
-                dateOfIncorporation,
-                vaults,
+                hashCodeNullable(fullLegalName),
+                hashCodeNullable(geographicAddress),
+                hashCodeNullable(countryOfRegistration),
+                hashCodeNullable(nationalIdentification),
+                hashCodeNullable(dateOfIncorporation),
+                hashCodeNullable(vaults),
                 trPrimaryPurpose);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -385,10 +467,7 @@ public class TRLinkUpdateCustomerRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -427,6 +506,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getDiscoverable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdiscoverable%s=%s",
                             prefix,
                             suffix,
@@ -437,6 +517,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getShortName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sshortName%s=%s",
                             prefix,
                             suffix,
@@ -447,6 +528,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getFullLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfullLegalName%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +545,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getCountryOfRegistration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountryOfRegistration%s=%s",
                             prefix,
                             suffix,
@@ -474,6 +557,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getNationalIdentification() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snationalIdentification%s=%s",
                             prefix,
                             suffix,
@@ -485,6 +569,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getDateOfIncorporation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateOfIncorporation%s=%s",
                             prefix,
                             suffix,
@@ -497,13 +582,18 @@ public class TRLinkUpdateCustomerRequest {
             for (int i = 0; i < getVaults().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svaults%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getVaults().get(i)))));
             }
         }
@@ -512,6 +602,7 @@ public class TRLinkUpdateCustomerRequest {
         if (getTrPrimaryPurpose() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%strPrimaryPurpose%s=%s",
                             prefix,
                             suffix,

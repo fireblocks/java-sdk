@@ -13,12 +13,16 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -30,11 +34,11 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PaymentInstructionsOneOf {
     /** The transfer rail type for the destination */
     public enum TypeEnum {
-        PESONET(String.valueOf("PESONET"));
+        FEDWIRE(String.valueOf("FEDWIRE"));
 
         private String value;
 
@@ -67,7 +71,7 @@ public class PaymentInstructionsOneOf {
     @jakarta.annotation.Nonnull private TypeEnum type;
 
     public static final String JSON_PROPERTY_ADDRESS = "address";
-    @jakarta.annotation.Nonnull private PesonetAddress address;
+    @jakarta.annotation.Nonnull private FedwireAddress address;
 
     public static final String JSON_PROPERTY_REFERENCE_ID = "referenceId";
     @jakarta.annotation.Nullable private String referenceId;
@@ -76,8 +80,8 @@ public class PaymentInstructionsOneOf {
 
     @JsonCreator
     public PaymentInstructionsOneOf(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) PesonetAddress address) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) FedwireAddress address) {
         this.type = type;
         this.address = address;
     }
@@ -93,19 +97,19 @@ public class PaymentInstructionsOneOf {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
     }
 
-    public PaymentInstructionsOneOf address(@jakarta.annotation.Nonnull PesonetAddress address) {
+    public PaymentInstructionsOneOf address(@jakarta.annotation.Nonnull FedwireAddress address) {
         this.address = address;
         return this;
     }
@@ -116,15 +120,15 @@ public class PaymentInstructionsOneOf {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public PesonetAddress getAddress() {
+    public FedwireAddress getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setAddress(@jakarta.annotation.Nonnull PesonetAddress address) {
+    public void setAddress(@jakarta.annotation.Nonnull FedwireAddress address) {
         this.address = address;
     }
 
@@ -139,16 +143,62 @@ public class PaymentInstructionsOneOf {
      * @return referenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReferenceId() {
         return referenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReferenceId(@jakarta.annotation.Nullable String referenceId) {
         this.referenceId = referenceId;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public PaymentInstructionsOneOf putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this PaymentInstructions_oneOf object is equal to o. */
@@ -163,12 +213,14 @@ public class PaymentInstructionsOneOf {
         PaymentInstructionsOneOf paymentInstructionsOneOf = (PaymentInstructionsOneOf) o;
         return Objects.equals(this.type, paymentInstructionsOneOf.type)
                 && Objects.equals(this.address, paymentInstructionsOneOf.address)
-                && Objects.equals(this.referenceId, paymentInstructionsOneOf.referenceId);
+                && Objects.equals(this.referenceId, paymentInstructionsOneOf.referenceId)
+                && Objects.equals(
+                        this.additionalProperties, paymentInstructionsOneOf.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, address, referenceId);
+        return Objects.hash(type, address, referenceId, additionalProperties);
     }
 
     @Override
@@ -178,6 +230,9 @@ public class PaymentInstructionsOneOf {
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
         sb.append("    address: ").append(toIndentedString(address)).append("\n");
         sb.append("    referenceId: ").append(toIndentedString(referenceId)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -187,10 +242,7 @@ public class PaymentInstructionsOneOf {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -229,6 +281,7 @@ public class PaymentInstructionsOneOf {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +297,7 @@ public class PaymentInstructionsOneOf {
         if (getReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreferenceId%s=%s",
                             prefix,
                             suffix,

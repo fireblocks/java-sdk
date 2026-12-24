@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkBeneficiaryPii.JSON_PROPERTY_IVMS101})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkBeneficiaryPii {
     public static final String JSON_PROPERTY_IVMS101 = "ivms101";
     @jakarta.annotation.Nonnull private TRLinkIvms ivms101;
@@ -32,8 +32,7 @@ public class TRLinkBeneficiaryPii {
     public TRLinkBeneficiaryPii() {}
 
     @JsonCreator
-    public TRLinkBeneficiaryPii(
-            @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true) TRLinkIvms ivms101) {
+    public TRLinkBeneficiaryPii(@JsonProperty(JSON_PROPERTY_IVMS101) TRLinkIvms ivms101) {
         this.ivms101 = ivms101;
     }
 
@@ -48,13 +47,13 @@ public class TRLinkBeneficiaryPii {
      * @return ivms101
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkIvms getIvms101() {
         return ivms101;
     }
 
-    @JsonProperty(JSON_PROPERTY_IVMS101)
+    @JsonProperty(value = JSON_PROPERTY_IVMS101, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIvms101(@jakarta.annotation.Nonnull TRLinkIvms ivms101) {
         this.ivms101 = ivms101;
@@ -92,10 +91,7 @@ public class TRLinkBeneficiaryPii {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

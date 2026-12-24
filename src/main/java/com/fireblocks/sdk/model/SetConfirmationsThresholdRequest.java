@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetConfirmationsThresholdRequest.JSON_PROPERTY_NUM_OF_CONFIRMATIONS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetConfirmationsThresholdRequest {
     public static final String JSON_PROPERTY_NUM_OF_CONFIRMATIONS = "numOfConfirmations";
     @jakarta.annotation.Nullable private BigDecimal numOfConfirmations;
@@ -44,13 +44,13 @@ public class SetConfirmationsThresholdRequest {
      * @return numOfConfirmations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NUM_OF_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_NUM_OF_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getNumOfConfirmations() {
         return numOfConfirmations;
     }
 
-    @JsonProperty(JSON_PROPERTY_NUM_OF_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_NUM_OF_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNumOfConfirmations(@jakarta.annotation.Nullable BigDecimal numOfConfirmations) {
         this.numOfConfirmations = numOfConfirmations;
@@ -92,10 +92,7 @@ public class SetConfirmationsThresholdRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -134,6 +131,7 @@ public class SetConfirmationsThresholdRequest {
         if (getNumOfConfirmations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snumOfConfirmations%s=%s",
                             prefix,
                             suffix,

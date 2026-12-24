@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SimpleQuorum {
     /** Discriminator identifying the flattened single-tier shape. */
     public enum TypeEnum {
@@ -95,12 +95,10 @@ public class SimpleQuorum {
 
     @JsonCreator
     public SimpleQuorum(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true) Integer threshold,
-            @JsonProperty(value = JSON_PROPERTY_CURRENT_APPROVAL_COUNT, required = true)
-                    Integer currentApprovalCount,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    QuorumApprovalState status) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_THRESHOLD) Integer threshold,
+            @JsonProperty(JSON_PROPERTY_CURRENT_APPROVAL_COUNT) Integer currentApprovalCount,
+            @JsonProperty(JSON_PROPERTY_STATUS) QuorumApprovalState status) {
         this.type = type;
         this.threshold = threshold;
         this.currentApprovalCount = currentApprovalCount;
@@ -118,13 +116,13 @@ public class SimpleQuorum {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -141,13 +139,13 @@ public class SimpleQuorum {
      * @return threshold
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getThreshold() {
         return threshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setThreshold(@jakarta.annotation.Nonnull Integer threshold) {
         this.threshold = threshold;
@@ -165,13 +163,13 @@ public class SimpleQuorum {
      * @return currentApprovalCount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENT_APPROVAL_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_APPROVAL_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCurrentApprovalCount() {
         return currentApprovalCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENT_APPROVAL_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_APPROVAL_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrentApprovalCount(@jakarta.annotation.Nonnull Integer currentApprovalCount) {
         this.currentApprovalCount = currentApprovalCount;
@@ -188,13 +186,13 @@ public class SimpleQuorum {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumApprovalState getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull QuorumApprovalState status) {
         this.status = status;
@@ -215,13 +213,13 @@ public class SimpleQuorum {
      * @return isMandatoryOwnerApproved
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsMandatoryOwnerApproved() {
         return isMandatoryOwnerApproved;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsMandatoryOwnerApproved(
             @jakarta.annotation.Nullable Boolean isMandatoryOwnerApproved) {
@@ -248,13 +246,13 @@ public class SimpleQuorum {
      * @return members
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEMBERS)
+    @JsonProperty(value = JSON_PROPERTY_MEMBERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Integer> getMembers() {
         return members;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEMBERS)
+    @JsonProperty(value = JSON_PROPERTY_MEMBERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMembers(@jakarta.annotation.Nullable List<Integer> members) {
         this.members = members;
@@ -308,10 +306,7 @@ public class SimpleQuorum {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -350,6 +345,7 @@ public class SimpleQuorum {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -360,6 +356,7 @@ public class SimpleQuorum {
         if (getThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sthreshold%s=%s",
                             prefix,
                             suffix,
@@ -370,6 +367,7 @@ public class SimpleQuorum {
         if (getCurrentApprovalCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrentApprovalCount%s=%s",
                             prefix,
                             suffix,
@@ -381,6 +379,7 @@ public class SimpleQuorum {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -391,6 +390,7 @@ public class SimpleQuorum {
         if (getIsMandatoryOwnerApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisMandatoryOwnerApproved%s=%s",
                             prefix,
                             suffix,
@@ -403,13 +403,18 @@ public class SimpleQuorum {
             for (int i = 0; i < getMembers().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%smembers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getMembers().get(i)))));
             }
         }

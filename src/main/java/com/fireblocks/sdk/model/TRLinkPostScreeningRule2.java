@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Post-screening rule that determines the verdict based on screening results */
 @JsonPropertyOrder({
@@ -49,70 +52,70 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkPostScreeningRule2 {
     public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
-    @jakarta.annotation.Nullable private String customerId;
+    private JsonNullable<String> customerId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DIRECTION = "direction";
     @jakarta.annotation.Nullable private TRLinkTransactionDirection direction;
 
     public static final String JSON_PROPERTY_SOURCE_TYPE = "sourceType";
-    @jakarta.annotation.Nullable private String sourceType;
+    private JsonNullable<String> sourceType = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SOURCE_SUB_TYPE = "sourceSubType";
-    @jakarta.annotation.Nullable private String sourceSubType;
+    private JsonNullable<String> sourceSubType = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SOURCE_ADDRESS = "sourceAddress";
-    @jakarta.annotation.Nullable private String sourceAddress;
+    private JsonNullable<String> sourceAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DEST_TYPE = "destType";
-    @jakarta.annotation.Nullable private String destType;
+    private JsonNullable<String> destType = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DEST_SUB_TYPE = "destSubType";
-    @jakarta.annotation.Nullable private String destSubType;
+    private JsonNullable<String> destSubType = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DEST_ADDRESS = "destAddress";
-    @jakarta.annotation.Nullable private String destAddress;
+    private JsonNullable<String> destAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SOURCE_ID = "sourceId";
-    @jakarta.annotation.Nullable private String sourceId;
+    private JsonNullable<String> sourceId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DEST_ID = "destId";
-    @jakarta.annotation.Nullable private String destId;
+    private JsonNullable<String> destId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ASSET = "asset";
-    @jakarta.annotation.Nullable private String asset;
+    private JsonNullable<String> asset = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_BASE_ASSET = "baseAsset";
-    @jakarta.annotation.Nullable private String baseAsset;
+    private JsonNullable<String> baseAsset = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private ScreeningPolicyAmount amount;
 
     public static final String JSON_PROPERTY_NETWORK_PROTOCOL = "networkProtocol";
-    @jakarta.annotation.Nullable private String networkProtocol;
+    private JsonNullable<String> networkProtocol = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_OPERATION = "operation";
-    @jakarta.annotation.Nullable private String operation;
+    private JsonNullable<String> operation = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DESCRIPTION = "description";
-    @jakarta.annotation.Nullable private String description;
+    private JsonNullable<String> description = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_IS_DEFAULT = "isDefault";
-    @jakarta.annotation.Nullable private Boolean isDefault;
+    private JsonNullable<Boolean> isDefault = JsonNullable.<Boolean>undefined();
 
     public static final String JSON_PROPERTY_PROVIDER_IDENT = "providerIdent";
-    @jakarta.annotation.Nullable private String providerIdent;
+    private JsonNullable<String> providerIdent = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TRM_STATUS = "trmStatus";
-    @jakarta.annotation.Nullable private TRLinkTrmStatus trmStatus;
+    private JsonNullable<TRLinkTrmStatus> trmStatus = JsonNullable.<TRLinkTrmStatus>undefined();
 
     public static final String JSON_PROPERTY_VALID_BEFORE = "validBefore";
-    @jakarta.annotation.Nullable private BigDecimal validBefore;
+    private JsonNullable<BigDecimal> validBefore = JsonNullable.<BigDecimal>undefined();
 
     public static final String JSON_PROPERTY_VALID_AFTER = "validAfter";
-    @jakarta.annotation.Nullable private BigDecimal validAfter;
+    private JsonNullable<BigDecimal> validAfter = JsonNullable.<BigDecimal>undefined();
 
     public static final String JSON_PROPERTY_ACTION = "action";
     @jakarta.annotation.Nonnull private TRLinkPostScreeningAction action;
@@ -121,13 +124,12 @@ public class TRLinkPostScreeningRule2 {
 
     @JsonCreator
     public TRLinkPostScreeningRule2(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TRLinkPostScreeningAction action) {
+            @JsonProperty(JSON_PROPERTY_ACTION) TRLinkPostScreeningAction action) {
         this.action = action;
     }
 
     public TRLinkPostScreeningRule2 customerId(@jakarta.annotation.Nullable String customerId) {
-        this.customerId = customerId;
+        this.customerId = JsonNullable.<String>of(customerId);
         return this;
     }
 
@@ -137,16 +139,24 @@ public class TRLinkPostScreeningRule2 {
      * @return customerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCustomerId() {
+        return customerId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCustomerId_JsonNullable() {
         return customerId;
     }
 
     @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCustomerId(@jakarta.annotation.Nullable String customerId) {
+    public void setCustomerId_JsonNullable(JsonNullable<String> customerId) {
         this.customerId = customerId;
+    }
+
+    public void setCustomerId(@jakarta.annotation.Nullable String customerId) {
+        this.customerId = JsonNullable.<String>of(customerId);
     }
 
     public TRLinkPostScreeningRule2 direction(
@@ -161,20 +171,20 @@ public class TRLinkPostScreeningRule2 {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkTransactionDirection getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable TRLinkTransactionDirection direction) {
         this.direction = direction;
     }
 
     public TRLinkPostScreeningRule2 sourceType(@jakarta.annotation.Nullable String sourceType) {
-        this.sourceType = sourceType;
+        this.sourceType = JsonNullable.<String>of(sourceType);
         return this;
     }
 
@@ -184,21 +194,29 @@ public class TRLinkPostScreeningRule2 {
      * @return sourceType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSourceType() {
+        return sourceType.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSourceType_JsonNullable() {
         return sourceType;
     }
 
     @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSourceType(@jakarta.annotation.Nullable String sourceType) {
+    public void setSourceType_JsonNullable(JsonNullable<String> sourceType) {
         this.sourceType = sourceType;
+    }
+
+    public void setSourceType(@jakarta.annotation.Nullable String sourceType) {
+        this.sourceType = JsonNullable.<String>of(sourceType);
     }
 
     public TRLinkPostScreeningRule2 sourceSubType(
             @jakarta.annotation.Nullable String sourceSubType) {
-        this.sourceSubType = sourceSubType;
+        this.sourceSubType = JsonNullable.<String>of(sourceSubType);
         return this;
     }
 
@@ -208,21 +226,29 @@ public class TRLinkPostScreeningRule2 {
      * @return sourceSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSourceSubType() {
+        return sourceSubType.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSourceSubType_JsonNullable() {
         return sourceSubType;
     }
 
     @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSourceSubType(@jakarta.annotation.Nullable String sourceSubType) {
+    public void setSourceSubType_JsonNullable(JsonNullable<String> sourceSubType) {
         this.sourceSubType = sourceSubType;
+    }
+
+    public void setSourceSubType(@jakarta.annotation.Nullable String sourceSubType) {
+        this.sourceSubType = JsonNullable.<String>of(sourceSubType);
     }
 
     public TRLinkPostScreeningRule2 sourceAddress(
             @jakarta.annotation.Nullable String sourceAddress) {
-        this.sourceAddress = sourceAddress;
+        this.sourceAddress = JsonNullable.<String>of(sourceAddress);
         return this;
     }
 
@@ -232,20 +258,28 @@ public class TRLinkPostScreeningRule2 {
      * @return sourceAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSourceAddress() {
+        return sourceAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSourceAddress_JsonNullable() {
         return sourceAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSourceAddress(@jakarta.annotation.Nullable String sourceAddress) {
+    public void setSourceAddress_JsonNullable(JsonNullable<String> sourceAddress) {
         this.sourceAddress = sourceAddress;
     }
 
+    public void setSourceAddress(@jakarta.annotation.Nullable String sourceAddress) {
+        this.sourceAddress = JsonNullable.<String>of(sourceAddress);
+    }
+
     public TRLinkPostScreeningRule2 destType(@jakarta.annotation.Nullable String destType) {
-        this.destType = destType;
+        this.destType = JsonNullable.<String>of(destType);
         return this;
     }
 
@@ -255,20 +289,28 @@ public class TRLinkPostScreeningRule2 {
      * @return destType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestType() {
+        return destType.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestType_JsonNullable() {
         return destType;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestType(@jakarta.annotation.Nullable String destType) {
+    public void setDestType_JsonNullable(JsonNullable<String> destType) {
         this.destType = destType;
     }
 
+    public void setDestType(@jakarta.annotation.Nullable String destType) {
+        this.destType = JsonNullable.<String>of(destType);
+    }
+
     public TRLinkPostScreeningRule2 destSubType(@jakarta.annotation.Nullable String destSubType) {
-        this.destSubType = destSubType;
+        this.destSubType = JsonNullable.<String>of(destSubType);
         return this;
     }
 
@@ -278,20 +320,28 @@ public class TRLinkPostScreeningRule2 {
      * @return destSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestSubType() {
+        return destSubType.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestSubType_JsonNullable() {
         return destSubType;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestSubType(@jakarta.annotation.Nullable String destSubType) {
+    public void setDestSubType_JsonNullable(JsonNullable<String> destSubType) {
         this.destSubType = destSubType;
     }
 
+    public void setDestSubType(@jakarta.annotation.Nullable String destSubType) {
+        this.destSubType = JsonNullable.<String>of(destSubType);
+    }
+
     public TRLinkPostScreeningRule2 destAddress(@jakarta.annotation.Nullable String destAddress) {
-        this.destAddress = destAddress;
+        this.destAddress = JsonNullable.<String>of(destAddress);
         return this;
     }
 
@@ -301,20 +351,28 @@ public class TRLinkPostScreeningRule2 {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestAddress() {
+        return destAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestAddress_JsonNullable() {
         return destAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
+    public void setDestAddress_JsonNullable(JsonNullable<String> destAddress) {
         this.destAddress = destAddress;
     }
 
+    public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
+        this.destAddress = JsonNullable.<String>of(destAddress);
+    }
+
     public TRLinkPostScreeningRule2 sourceId(@jakarta.annotation.Nullable String sourceId) {
-        this.sourceId = sourceId;
+        this.sourceId = JsonNullable.<String>of(sourceId);
         return this;
     }
 
@@ -324,20 +382,28 @@ public class TRLinkPostScreeningRule2 {
      * @return sourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSourceId() {
+        return sourceId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSourceId_JsonNullable() {
         return sourceId;
     }
 
     @JsonProperty(JSON_PROPERTY_SOURCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
+    public void setSourceId_JsonNullable(JsonNullable<String> sourceId) {
         this.sourceId = sourceId;
     }
 
+    public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
+        this.sourceId = JsonNullable.<String>of(sourceId);
+    }
+
     public TRLinkPostScreeningRule2 destId(@jakarta.annotation.Nullable String destId) {
-        this.destId = destId;
+        this.destId = JsonNullable.<String>of(destId);
         return this;
     }
 
@@ -347,20 +413,28 @@ public class TRLinkPostScreeningRule2 {
      * @return destId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDestId() {
+        return destId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDestId_JsonNullable() {
         return destId;
     }
 
     @JsonProperty(JSON_PROPERTY_DEST_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDestId(@jakarta.annotation.Nullable String destId) {
+    public void setDestId_JsonNullable(JsonNullable<String> destId) {
         this.destId = destId;
     }
 
+    public void setDestId(@jakarta.annotation.Nullable String destId) {
+        this.destId = JsonNullable.<String>of(destId);
+    }
+
     public TRLinkPostScreeningRule2 asset(@jakarta.annotation.Nullable String asset) {
-        this.asset = asset;
+        this.asset = JsonNullable.<String>of(asset);
         return this;
     }
 
@@ -370,20 +444,28 @@ public class TRLinkPostScreeningRule2 {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAsset() {
+        return asset.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAsset_JsonNullable() {
         return asset;
     }
 
     @JsonProperty(JSON_PROPERTY_ASSET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAsset(@jakarta.annotation.Nullable String asset) {
+    public void setAsset_JsonNullable(JsonNullable<String> asset) {
         this.asset = asset;
     }
 
+    public void setAsset(@jakarta.annotation.Nullable String asset) {
+        this.asset = JsonNullable.<String>of(asset);
+    }
+
     public TRLinkPostScreeningRule2 baseAsset(@jakarta.annotation.Nullable String baseAsset) {
-        this.baseAsset = baseAsset;
+        this.baseAsset = JsonNullable.<String>of(baseAsset);
         return this;
     }
 
@@ -393,16 +475,24 @@ public class TRLinkPostScreeningRule2 {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getBaseAsset() {
+        return baseAsset.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getBaseAsset_JsonNullable() {
         return baseAsset;
     }
 
     @JsonProperty(JSON_PROPERTY_BASE_ASSET)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
+    public void setBaseAsset_JsonNullable(JsonNullable<String> baseAsset) {
         this.baseAsset = baseAsset;
+    }
+
+    public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
+        this.baseAsset = JsonNullable.<String>of(baseAsset);
     }
 
     public TRLinkPostScreeningRule2 amount(
@@ -417,13 +507,13 @@ public class TRLinkPostScreeningRule2 {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningPolicyAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable ScreeningPolicyAmount amount) {
         this.amount = amount;
@@ -431,7 +521,7 @@ public class TRLinkPostScreeningRule2 {
 
     public TRLinkPostScreeningRule2 networkProtocol(
             @jakarta.annotation.Nullable String networkProtocol) {
-        this.networkProtocol = networkProtocol;
+        this.networkProtocol = JsonNullable.<String>of(networkProtocol);
         return this;
     }
 
@@ -441,20 +531,28 @@ public class TRLinkPostScreeningRule2 {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNetworkProtocol() {
+        return networkProtocol.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNetworkProtocol_JsonNullable() {
         return networkProtocol;
     }
 
     @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
+    public void setNetworkProtocol_JsonNullable(JsonNullable<String> networkProtocol) {
         this.networkProtocol = networkProtocol;
     }
 
+    public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
+        this.networkProtocol = JsonNullable.<String>of(networkProtocol);
+    }
+
     public TRLinkPostScreeningRule2 operation(@jakarta.annotation.Nullable String operation) {
-        this.operation = operation;
+        this.operation = JsonNullable.<String>of(operation);
         return this;
     }
 
@@ -464,20 +562,28 @@ public class TRLinkPostScreeningRule2 {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getOperation() {
+        return operation.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getOperation_JsonNullable() {
         return operation;
     }
 
     @JsonProperty(JSON_PROPERTY_OPERATION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOperation(@jakarta.annotation.Nullable String operation) {
+    public void setOperation_JsonNullable(JsonNullable<String> operation) {
         this.operation = operation;
     }
 
+    public void setOperation(@jakarta.annotation.Nullable String operation) {
+        this.operation = JsonNullable.<String>of(operation);
+    }
+
     public TRLinkPostScreeningRule2 description(@jakarta.annotation.Nullable String description) {
-        this.description = description;
+        this.description = JsonNullable.<String>of(description);
         return this;
     }
 
@@ -487,20 +593,28 @@ public class TRLinkPostScreeningRule2 {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDescription() {
+        return description.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDescription_JsonNullable() {
         return description;
     }
 
     @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDescription(@jakarta.annotation.Nullable String description) {
+    public void setDescription_JsonNullable(JsonNullable<String> description) {
         this.description = description;
     }
 
+    public void setDescription(@jakarta.annotation.Nullable String description) {
+        this.description = JsonNullable.<String>of(description);
+    }
+
     public TRLinkPostScreeningRule2 isDefault(@jakarta.annotation.Nullable Boolean isDefault) {
-        this.isDefault = isDefault;
+        this.isDefault = JsonNullable.<Boolean>of(isDefault);
         return this;
     }
 
@@ -510,21 +624,29 @@ public class TRLinkPostScreeningRule2 {
      * @return isDefault
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Boolean getIsDefault() {
+        return isDefault.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Boolean> getIsDefault_JsonNullable() {
         return isDefault;
     }
 
     @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setIsDefault(@jakarta.annotation.Nullable Boolean isDefault) {
+    public void setIsDefault_JsonNullable(JsonNullable<Boolean> isDefault) {
         this.isDefault = isDefault;
+    }
+
+    public void setIsDefault(@jakarta.annotation.Nullable Boolean isDefault) {
+        this.isDefault = JsonNullable.<Boolean>of(isDefault);
     }
 
     public TRLinkPostScreeningRule2 providerIdent(
             @jakarta.annotation.Nullable String providerIdent) {
-        this.providerIdent = providerIdent;
+        this.providerIdent = JsonNullable.<String>of(providerIdent);
         return this;
     }
 
@@ -534,21 +656,29 @@ public class TRLinkPostScreeningRule2 {
      * @return providerIdent
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_IDENT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getProviderIdent() {
+        return providerIdent.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_IDENT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getProviderIdent_JsonNullable() {
         return providerIdent;
     }
 
     @JsonProperty(JSON_PROPERTY_PROVIDER_IDENT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setProviderIdent(@jakarta.annotation.Nullable String providerIdent) {
+    public void setProviderIdent_JsonNullable(JsonNullable<String> providerIdent) {
         this.providerIdent = providerIdent;
+    }
+
+    public void setProviderIdent(@jakarta.annotation.Nullable String providerIdent) {
+        this.providerIdent = JsonNullable.<String>of(providerIdent);
     }
 
     public TRLinkPostScreeningRule2 trmStatus(
             @jakarta.annotation.Nullable TRLinkTrmStatus trmStatus) {
-        this.trmStatus = trmStatus;
+        this.trmStatus = JsonNullable.<TRLinkTrmStatus>of(trmStatus);
         return this;
     }
 
@@ -558,21 +688,29 @@ public class TRLinkPostScreeningRule2 {
      * @return trmStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRM_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public TRLinkTrmStatus getTrmStatus() {
+        return trmStatus.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TRM_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<TRLinkTrmStatus> getTrmStatus_JsonNullable() {
         return trmStatus;
     }
 
     @JsonProperty(JSON_PROPERTY_TRM_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTrmStatus(@jakarta.annotation.Nullable TRLinkTrmStatus trmStatus) {
+    public void setTrmStatus_JsonNullable(JsonNullable<TRLinkTrmStatus> trmStatus) {
         this.trmStatus = trmStatus;
+    }
+
+    public void setTrmStatus(@jakarta.annotation.Nullable TRLinkTrmStatus trmStatus) {
+        this.trmStatus = JsonNullable.<TRLinkTrmStatus>of(trmStatus);
     }
 
     public TRLinkPostScreeningRule2 validBefore(
             @jakarta.annotation.Nullable BigDecimal validBefore) {
-        this.validBefore = validBefore;
+        this.validBefore = JsonNullable.<BigDecimal>of(validBefore);
         return this;
     }
 
@@ -582,20 +720,28 @@ public class TRLinkPostScreeningRule2 {
      * @return validBefore
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALID_BEFORE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public BigDecimal getValidBefore() {
+        return validBefore.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VALID_BEFORE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<BigDecimal> getValidBefore_JsonNullable() {
         return validBefore;
     }
 
     @JsonProperty(JSON_PROPERTY_VALID_BEFORE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setValidBefore(@jakarta.annotation.Nullable BigDecimal validBefore) {
+    public void setValidBefore_JsonNullable(JsonNullable<BigDecimal> validBefore) {
         this.validBefore = validBefore;
     }
 
+    public void setValidBefore(@jakarta.annotation.Nullable BigDecimal validBefore) {
+        this.validBefore = JsonNullable.<BigDecimal>of(validBefore);
+    }
+
     public TRLinkPostScreeningRule2 validAfter(@jakarta.annotation.Nullable BigDecimal validAfter) {
-        this.validAfter = validAfter;
+        this.validAfter = JsonNullable.<BigDecimal>of(validAfter);
         return this;
     }
 
@@ -605,16 +751,24 @@ public class TRLinkPostScreeningRule2 {
      * @return validAfter
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALID_AFTER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public BigDecimal getValidAfter() {
+        return validAfter.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VALID_AFTER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<BigDecimal> getValidAfter_JsonNullable() {
         return validAfter;
     }
 
     @JsonProperty(JSON_PROPERTY_VALID_AFTER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setValidAfter(@jakarta.annotation.Nullable BigDecimal validAfter) {
+    public void setValidAfter_JsonNullable(JsonNullable<BigDecimal> validAfter) {
         this.validAfter = validAfter;
+    }
+
+    public void setValidAfter(@jakarta.annotation.Nullable BigDecimal validAfter) {
+        this.validAfter = JsonNullable.<BigDecimal>of(validAfter);
     }
 
     public TRLinkPostScreeningRule2 action(
@@ -629,13 +783,13 @@ public class TRLinkPostScreeningRule2 {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkPostScreeningAction getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TRLinkPostScreeningAction action) {
         this.action = action;
@@ -651,55 +805,71 @@ public class TRLinkPostScreeningRule2 {
             return false;
         }
         TRLinkPostScreeningRule2 trLinkPostScreeningRule2 = (TRLinkPostScreeningRule2) o;
-        return Objects.equals(this.customerId, trLinkPostScreeningRule2.customerId)
+        return equalsNullable(this.customerId, trLinkPostScreeningRule2.customerId)
                 && Objects.equals(this.direction, trLinkPostScreeningRule2.direction)
-                && Objects.equals(this.sourceType, trLinkPostScreeningRule2.sourceType)
-                && Objects.equals(this.sourceSubType, trLinkPostScreeningRule2.sourceSubType)
-                && Objects.equals(this.sourceAddress, trLinkPostScreeningRule2.sourceAddress)
-                && Objects.equals(this.destType, trLinkPostScreeningRule2.destType)
-                && Objects.equals(this.destSubType, trLinkPostScreeningRule2.destSubType)
-                && Objects.equals(this.destAddress, trLinkPostScreeningRule2.destAddress)
-                && Objects.equals(this.sourceId, trLinkPostScreeningRule2.sourceId)
-                && Objects.equals(this.destId, trLinkPostScreeningRule2.destId)
-                && Objects.equals(this.asset, trLinkPostScreeningRule2.asset)
-                && Objects.equals(this.baseAsset, trLinkPostScreeningRule2.baseAsset)
+                && equalsNullable(this.sourceType, trLinkPostScreeningRule2.sourceType)
+                && equalsNullable(this.sourceSubType, trLinkPostScreeningRule2.sourceSubType)
+                && equalsNullable(this.sourceAddress, trLinkPostScreeningRule2.sourceAddress)
+                && equalsNullable(this.destType, trLinkPostScreeningRule2.destType)
+                && equalsNullable(this.destSubType, trLinkPostScreeningRule2.destSubType)
+                && equalsNullable(this.destAddress, trLinkPostScreeningRule2.destAddress)
+                && equalsNullable(this.sourceId, trLinkPostScreeningRule2.sourceId)
+                && equalsNullable(this.destId, trLinkPostScreeningRule2.destId)
+                && equalsNullable(this.asset, trLinkPostScreeningRule2.asset)
+                && equalsNullable(this.baseAsset, trLinkPostScreeningRule2.baseAsset)
                 && Objects.equals(this.amount, trLinkPostScreeningRule2.amount)
-                && Objects.equals(this.networkProtocol, trLinkPostScreeningRule2.networkProtocol)
-                && Objects.equals(this.operation, trLinkPostScreeningRule2.operation)
-                && Objects.equals(this.description, trLinkPostScreeningRule2.description)
-                && Objects.equals(this.isDefault, trLinkPostScreeningRule2.isDefault)
-                && Objects.equals(this.providerIdent, trLinkPostScreeningRule2.providerIdent)
-                && Objects.equals(this.trmStatus, trLinkPostScreeningRule2.trmStatus)
-                && Objects.equals(this.validBefore, trLinkPostScreeningRule2.validBefore)
-                && Objects.equals(this.validAfter, trLinkPostScreeningRule2.validAfter)
+                && equalsNullable(this.networkProtocol, trLinkPostScreeningRule2.networkProtocol)
+                && equalsNullable(this.operation, trLinkPostScreeningRule2.operation)
+                && equalsNullable(this.description, trLinkPostScreeningRule2.description)
+                && equalsNullable(this.isDefault, trLinkPostScreeningRule2.isDefault)
+                && equalsNullable(this.providerIdent, trLinkPostScreeningRule2.providerIdent)
+                && equalsNullable(this.trmStatus, trLinkPostScreeningRule2.trmStatus)
+                && equalsNullable(this.validBefore, trLinkPostScreeningRule2.validBefore)
+                && equalsNullable(this.validAfter, trLinkPostScreeningRule2.validAfter)
                 && Objects.equals(this.action, trLinkPostScreeningRule2.action);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                customerId,
+                hashCodeNullable(customerId),
                 direction,
-                sourceType,
-                sourceSubType,
-                sourceAddress,
-                destType,
-                destSubType,
-                destAddress,
-                sourceId,
-                destId,
-                asset,
-                baseAsset,
+                hashCodeNullable(sourceType),
+                hashCodeNullable(sourceSubType),
+                hashCodeNullable(sourceAddress),
+                hashCodeNullable(destType),
+                hashCodeNullable(destSubType),
+                hashCodeNullable(destAddress),
+                hashCodeNullable(sourceId),
+                hashCodeNullable(destId),
+                hashCodeNullable(asset),
+                hashCodeNullable(baseAsset),
                 amount,
-                networkProtocol,
-                operation,
-                description,
-                isDefault,
-                providerIdent,
-                trmStatus,
-                validBefore,
-                validAfter,
+                hashCodeNullable(networkProtocol),
+                hashCodeNullable(operation),
+                hashCodeNullable(description),
+                hashCodeNullable(isDefault),
+                hashCodeNullable(providerIdent),
+                hashCodeNullable(trmStatus),
+                hashCodeNullable(validBefore),
+                hashCodeNullable(validAfter),
                 action);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -737,10 +907,7 @@ public class TRLinkPostScreeningRule2 {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -779,6 +946,7 @@ public class TRLinkPostScreeningRule2 {
         if (getCustomerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerId%s=%s",
                             prefix,
                             suffix,
@@ -789,6 +957,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -799,6 +968,7 @@ public class TRLinkPostScreeningRule2 {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -809,6 +979,7 @@ public class TRLinkPostScreeningRule2 {
         if (getSourceSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceSubType%s=%s",
                             prefix,
                             suffix,
@@ -819,6 +990,7 @@ public class TRLinkPostScreeningRule2 {
         if (getSourceAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAddress%s=%s",
                             prefix,
                             suffix,
@@ -829,6 +1001,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,
@@ -839,6 +1012,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDestSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestSubType%s=%s",
                             prefix,
                             suffix,
@@ -849,6 +1023,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -859,6 +1034,7 @@ public class TRLinkPostScreeningRule2 {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -869,6 +1045,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestId%s=%s",
                             prefix,
                             suffix,
@@ -879,6 +1056,7 @@ public class TRLinkPostScreeningRule2 {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -889,6 +1067,7 @@ public class TRLinkPostScreeningRule2 {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -904,6 +1083,7 @@ public class TRLinkPostScreeningRule2 {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -914,6 +1094,7 @@ public class TRLinkPostScreeningRule2 {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -924,6 +1105,7 @@ public class TRLinkPostScreeningRule2 {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -934,6 +1116,7 @@ public class TRLinkPostScreeningRule2 {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,
@@ -944,6 +1127,7 @@ public class TRLinkPostScreeningRule2 {
         if (getProviderIdent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderIdent%s=%s",
                             prefix,
                             suffix,
@@ -954,6 +1138,7 @@ public class TRLinkPostScreeningRule2 {
         if (getTrmStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%strmStatus%s=%s",
                             prefix,
                             suffix,
@@ -964,6 +1149,7 @@ public class TRLinkPostScreeningRule2 {
         if (getValidBefore() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidBefore%s=%s",
                             prefix,
                             suffix,
@@ -974,6 +1160,7 @@ public class TRLinkPostScreeningRule2 {
         if (getValidAfter() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidAfter%s=%s",
                             prefix,
                             suffix,
@@ -984,6 +1171,7 @@ public class TRLinkPostScreeningRule2 {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

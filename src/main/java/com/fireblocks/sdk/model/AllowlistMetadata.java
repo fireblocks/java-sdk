@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AllowlistMetadata {
     public static final String JSON_PROPERTY_LAST_SYNCED_AT = "lastSyncedAt";
     @jakarta.annotation.Nullable private OffsetDateTime lastSyncedAt;
@@ -89,13 +89,13 @@ public class AllowlistMetadata {
      * @return lastSyncedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SYNCED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastSyncedAt() {
         return lastSyncedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_SYNCED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SYNCED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastSyncedAt(@jakarta.annotation.Nullable OffsetDateTime lastSyncedAt) {
         this.lastSyncedAt = lastSyncedAt;
@@ -112,13 +112,13 @@ public class AllowlistMetadata {
      * @return syncStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYNC_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SYNC_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SyncStatusEnum getSyncStatus() {
         return syncStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYNC_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SYNC_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSyncStatus(@jakarta.annotation.Nullable SyncStatusEnum syncStatus) {
         this.syncStatus = syncStatus;
@@ -158,10 +158,7 @@ public class AllowlistMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -200,6 +197,7 @@ public class AllowlistMetadata {
         if (getLastSyncedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastSyncedAt%s=%s",
                             prefix,
                             suffix,
@@ -210,6 +208,7 @@ public class AllowlistMetadata {
         if (getSyncStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssyncStatus%s=%s",
                             prefix,
                             suffix,

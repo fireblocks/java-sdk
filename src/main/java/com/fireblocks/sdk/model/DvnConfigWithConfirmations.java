@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DvnConfigWithConfirmations {
     public static final String JSON_PROPERTY_DVN_ADDRESSES = "dvnAddresses";
     @jakarta.annotation.Nonnull private List<String> dvnAddresses;
@@ -51,12 +51,9 @@ public class DvnConfigWithConfirmations {
 
     @JsonCreator
     public DvnConfigWithConfirmations(
-            @JsonProperty(value = JSON_PROPERTY_DVN_ADDRESSES, required = true)
-                    List<String> dvnAddresses,
-            @JsonProperty(value = JSON_PROPERTY_OPTIONAL_THRESHOLD, required = true)
-                    BigDecimal optionalThreshold,
-            @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = true)
-                    BigDecimal confirmations) {
+            @JsonProperty(JSON_PROPERTY_DVN_ADDRESSES) List<String> dvnAddresses,
+            @JsonProperty(JSON_PROPERTY_OPTIONAL_THRESHOLD) BigDecimal optionalThreshold,
+            @JsonProperty(JSON_PROPERTY_CONFIRMATIONS) BigDecimal confirmations) {
         this.dvnAddresses = dvnAddresses;
         this.optionalThreshold = optionalThreshold;
         this.confirmations = confirmations;
@@ -82,13 +79,13 @@ public class DvnConfigWithConfirmations {
      * @return dvnAddresses
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DVN_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_DVN_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getDvnAddresses() {
         return dvnAddresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_DVN_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_DVN_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDvnAddresses(@jakarta.annotation.Nonnull List<String> dvnAddresses) {
         this.dvnAddresses = dvnAddresses;
@@ -114,13 +111,13 @@ public class DvnConfigWithConfirmations {
      * @return optionalDVNAddresses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_D_V_N_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_D_V_N_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getOptionalDVNAddresses() {
         return optionalDVNAddresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_D_V_N_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_D_V_N_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOptionalDVNAddresses(
             @jakarta.annotation.Nullable List<String> optionalDVNAddresses) {
@@ -139,13 +136,13 @@ public class DvnConfigWithConfirmations {
      * @return optionalThreshold
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getOptionalThreshold() {
         return optionalThreshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOptionalThreshold(@jakarta.annotation.Nonnull BigDecimal optionalThreshold) {
         this.optionalThreshold = optionalThreshold;
@@ -163,13 +160,13 @@ public class DvnConfigWithConfirmations {
      * @return confirmations
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getConfirmations() {
         return confirmations;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConfirmations(@jakarta.annotation.Nonnull BigDecimal confirmations) {
         this.confirmations = confirmations;
@@ -219,10 +216,7 @@ public class DvnConfigWithConfirmations {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -262,13 +256,18 @@ public class DvnConfigWithConfirmations {
             for (int i = 0; i < getDvnAddresses().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdvnAddresses%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getDvnAddresses().get(i)))));
             }
@@ -279,13 +278,18 @@ public class DvnConfigWithConfirmations {
             for (int i = 0; i < getOptionalDVNAddresses().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%soptionalDVNAddresses%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(
                                                 getOptionalDVNAddresses().get(i)))));
@@ -296,6 +300,7 @@ public class DvnConfigWithConfirmations {
         if (getOptionalThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soptionalThreshold%s=%s",
                             prefix,
                             suffix,
@@ -306,6 +311,7 @@ public class DvnConfigWithConfirmations {
         if (getConfirmations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfirmations%s=%s",
                             prefix,
                             suffix,

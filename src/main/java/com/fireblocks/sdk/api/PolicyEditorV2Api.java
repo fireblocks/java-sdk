@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -31,6 +32,8 @@ import com.fireblocks.sdk.model.PublishDraftRequest;
 import com.fireblocks.sdk.model.PublishResult;
 import com.fireblocks.sdk.model.ReadOnlyDraftReviewAndValidationResponse;
 import com.fireblocks.sdk.model.UpdateDraftRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -40,6 +43,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -50,19 +54,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyEditorV2Api {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public PolicyEditorV2Api() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public PolicyEditorV2Api(ApiClient apiClient) {
@@ -85,11 +110,22 @@ public class PolicyEditorV2Api {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -125,6 +161,61 @@ public class PolicyEditorV2Api {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Get the active policy and its validation by policy type Returns the active policy and its
      * validation for a specific policy type. Endpoint Permissions: Owner, Admin, Non-Signing Admin.
      *
@@ -135,16 +226,33 @@ public class PolicyEditorV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PolicyAndValidationResponse>> getActivePolicy(
-            PolicyType policyType) {
+            @jakarta.annotation.Nonnull PolicyType policyType) {
+        return getActivePolicy(policyType, null);
+    }
+
+    /**
+     * Get the active policy and its validation by policy type Returns the active policy and its
+     * validation for a specific policy type. Endpoint Permissions: Owner, Admin, Non-Signing Admin.
+     *
+     * @param policyType The policy type(s) to retrieve. Can be a single type or multiple types by
+     *     repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
+     *     (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PolicyAndValidationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PolicyAndValidationResponse>> getActivePolicy(
+            @jakarta.annotation.Nonnull PolicyType policyType, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getActivePolicyRequestBuilder(policyType))
+                                    getActivePolicyRequestBuilder(policyType, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getActivePolicyRequestBuilder(policyType);
+                                            return getActivePolicyRequestBuilder(
+                                                    policyType, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -155,7 +263,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -173,17 +286,39 @@ public class PolicyEditorV2Api {
                                             getApiException("getActivePolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PolicyAndValidationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PolicyAndValidationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PolicyAndValidationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PolicyAndValidationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PolicyAndValidationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PolicyAndValidationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -203,7 +338,8 @@ public class PolicyEditorV2Api {
         }
     }
 
-    private HttpRequest.Builder getActivePolicyRequestBuilder(PolicyType policyType)
+    private HttpRequest.Builder getActivePolicyRequestBuilder(
+            @jakarta.annotation.Nonnull PolicyType policyType, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("getActivePolicy", "policyType", policyType);
 
@@ -235,11 +371,15 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the active draft by policy type Returns the active draft and its validation for a
      * specific policy type.
@@ -251,15 +391,32 @@ public class PolicyEditorV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> getDraft(
-            PolicyType policyType) {
+            @jakarta.annotation.Nonnull PolicyType policyType) {
+        return getDraft(policyType, null);
+    }
+
+    /**
+     * Get the active draft by policy type Returns the active draft and its validation for a
+     * specific policy type.
+     *
+     * @param policyType The policy type(s) to retrieve. Can be a single type or multiple types by
+     *     repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
+     *     (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DraftReviewAndValidationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> getDraft(
+            @jakarta.annotation.Nonnull PolicyType policyType, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getDraftRequestBuilder(policyType))
+                            ? CompletableFuture.completedFuture(
+                                    getDraftRequestBuilder(policyType, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getDraftRequestBuilder(policyType);
+                                            return getDraftRequestBuilder(policyType, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -270,7 +427,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -288,17 +450,40 @@ public class PolicyEditorV2Api {
                                             getApiException("getDraft", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DraftReviewAndValidationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DraftReviewAndValidationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            DraftReviewAndValidationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DraftReviewAndValidationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DraftReviewAndValidationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DraftReviewAndValidationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -318,7 +503,9 @@ public class PolicyEditorV2Api {
         }
     }
 
-    private HttpRequest.Builder getDraftRequestBuilder(PolicyType policyType) throws ApiException {
+    private HttpRequest.Builder getDraftRequestBuilder(
+            @jakarta.annotation.Nonnull PolicyType policyType, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("getDraft", "policyType", policyType);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -349,11 +536,15 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the current draft without starting an edit session Returns the active draft and its
      * validation for a specific policy type, without taking the edit lock. If no draft exists, the
@@ -366,16 +557,36 @@ public class PolicyEditorV2Api {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ReadOnlyDraftReviewAndValidationResponse>>
-            getDraftReadOnly(PolicyType policyType) {
+            getDraftReadOnly(@jakarta.annotation.Nonnull PolicyType policyType) {
+        return getDraftReadOnly(policyType, null);
+    }
+
+    /**
+     * Get the current draft without starting an edit session Returns the active draft and its
+     * validation for a specific policy type, without taking the edit lock. If no draft exists, the
+     * active policy is returned with a null draftId.
+     *
+     * @param policyType The policy type(s) to retrieve. Can be a single type or multiple types by
+     *     repeating the parameter (e.g., ?policyType&#x3D;TRANSFER&amp;policyType&#x3D;MINT).
+     *     (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ReadOnlyDraftReviewAndValidationResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ReadOnlyDraftReviewAndValidationResponse>>
+            getDraftReadOnly(
+                    @jakarta.annotation.Nonnull PolicyType policyType,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getDraftReadOnlyRequestBuilder(policyType))
+                                    getDraftReadOnlyRequestBuilder(policyType, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getDraftReadOnlyRequestBuilder(policyType);
+                                            return getDraftReadOnlyRequestBuilder(
+                                                    policyType, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -386,7 +597,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -404,18 +620,41 @@ public class PolicyEditorV2Api {
                                             getApiException("getDraftReadOnly", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    ReadOnlyDraftReviewAndValidationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ReadOnlyDraftReviewAndValidationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ReadOnlyDraftReviewAndValidationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ReadOnlyDraftReviewAndValidationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ReadOnlyDraftReviewAndValidationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ReadOnlyDraftReviewAndValidationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -436,7 +675,8 @@ public class PolicyEditorV2Api {
         }
     }
 
-    private HttpRequest.Builder getDraftReadOnlyRequestBuilder(PolicyType policyType)
+    private HttpRequest.Builder getDraftReadOnlyRequestBuilder(
+            @jakarta.annotation.Nonnull PolicyType policyType, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("getDraftReadOnly", "policyType", policyType);
 
@@ -468,11 +708,15 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Calculate the AOT quota for a policy rule Returns the Amount Over Time (AOT) quota calculated
      * for a specific policy rule. Endpoint Permissions: Owner, Admin, Non-Signing Admin.
@@ -485,18 +729,40 @@ public class PolicyEditorV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PolicyRuleQuotaResponse>> getPolicyRuleQuota(
-            PolicyRuleQuotaRequest policyRuleQuotaRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull PolicyRuleQuotaRequest policyRuleQuotaRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getPolicyRuleQuota(policyRuleQuotaRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Calculate the AOT quota for a policy rule Returns the Amount Over Time (AOT) quota calculated
+     * for a specific policy rule. Endpoint Permissions: Owner, Admin, Non-Signing Admin.
+     *
+     * @param policyRuleQuotaRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PolicyRuleQuotaResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PolicyRuleQuotaResponse>> getPolicyRuleQuota(
+            @jakarta.annotation.Nonnull PolicyRuleQuotaRequest policyRuleQuotaRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getPolicyRuleQuotaRequestBuilder(
-                                            policyRuleQuotaRequest, idempotencyKey))
+                                            policyRuleQuotaRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getPolicyRuleQuotaRequestBuilder(
-                                                    policyRuleQuotaRequest, idempotencyKey);
+                                                    policyRuleQuotaRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -507,7 +773,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -526,17 +797,39 @@ public class PolicyEditorV2Api {
                                                     "getPolicyRuleQuota", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PolicyRuleQuotaResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PolicyRuleQuotaResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PolicyRuleQuotaResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PolicyRuleQuotaResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PolicyRuleQuotaResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PolicyRuleQuotaResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -557,7 +850,9 @@ public class PolicyEditorV2Api {
     }
 
     private HttpRequest.Builder getPolicyRuleQuotaRequestBuilder(
-            PolicyRuleQuotaRequest policyRuleQuotaRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull PolicyRuleQuotaRequest policyRuleQuotaRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "getPolicyRuleQuota", "policyRuleQuotaRequest", policyRuleQuotaRequest);
@@ -585,11 +880,15 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Send publish request for a certain draft id Send publish request of certain draft id and
      * returns the response. **⚠️ IMPORTANT SECURITY NOTICE:** The Fireblocks Policy is a critical
@@ -609,17 +908,45 @@ public class PolicyEditorV2Api {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PublishResult>> publishDraft(
-            PublishDraftRequest publishDraftRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull PublishDraftRequest publishDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return publishDraft(publishDraftRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Send publish request for a certain draft id Send publish request of certain draft id and
+     * returns the response. **⚠️ IMPORTANT SECURITY NOTICE:** The Fireblocks Policy is a critical
+     * security guardrail. Programmatically modifying your policy via the API introduces significant
+     * security risks. As an industry best practice, Fireblocks strongly recommends manual editing
+     * accompanied by strict human oversight and approval workflows for all policy changes.
+     * Programmatic updates should only be implemented by advanced users with comprehensive,
+     * multi-layer security controls in place. If you want to learn more about the Fireblocks Policy
+     * Editor, please contact your Fireblocks Customer Success Manager or send an email to
+     * CSM@fireblocks.com.
+     *
+     * @param publishDraftRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PublishResult&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PublishResult>> publishDraft(
+            @jakarta.annotation.Nonnull PublishDraftRequest publishDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    publishDraftRequestBuilder(publishDraftRequest, idempotencyKey))
+                                    publishDraftRequestBuilder(
+                                            publishDraftRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return publishDraftRequestBuilder(
-                                                    publishDraftRequest, idempotencyKey);
+                                                    publishDraftRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -630,7 +957,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -648,17 +980,39 @@ public class PolicyEditorV2Api {
                                             getApiException("publishDraft", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PublishResult>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PublishResult>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PublishResult>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PublishResult responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PublishResult>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PublishResult>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -677,7 +1031,10 @@ public class PolicyEditorV2Api {
     }
 
     private HttpRequest.Builder publishDraftRequestBuilder(
-            PublishDraftRequest publishDraftRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull PublishDraftRequest publishDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "publishDraft", "publishDraftRequest", publishDraftRequest);
 
@@ -703,11 +1060,15 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update the draft with a new set of rules by policy types Update the draft and return its
      * validation for specific policy types. **⚠️ IMPORTANT SECURITY NOTICE:** The Fireblocks Policy
@@ -725,17 +1086,43 @@ public class PolicyEditorV2Api {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> updateDraft(
-            UpdateDraftRequest updateDraftRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateDraftRequest updateDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateDraft(updateDraftRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Update the draft with a new set of rules by policy types Update the draft and return its
+     * validation for specific policy types. **⚠️ IMPORTANT SECURITY NOTICE:** The Fireblocks Policy
+     * is a critical security guardrail. Programmatically modifying your policy via the API
+     * introduces significant security risks. As an industry best practice, Fireblocks strongly
+     * recommends manual editing accompanied by strict human oversight and approval workflows for
+     * all policy changes. Programmatic updates should only be implemented by advanced users with
+     * comprehensive, multi-layer security controls in place.
+     *
+     * @param updateDraftRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DraftReviewAndValidationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> updateDraft(
+            @jakarta.annotation.Nonnull UpdateDraftRequest updateDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateDraftRequestBuilder(updateDraftRequest, idempotencyKey))
+                                    updateDraftRequestBuilder(
+                                            updateDraftRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateDraftRequestBuilder(
-                                                    updateDraftRequest, idempotencyKey);
+                                                    updateDraftRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -746,7 +1133,12 @@ public class PolicyEditorV2Api {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -764,17 +1156,40 @@ public class PolicyEditorV2Api {
                                             getApiException("updateDraft", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DraftReviewAndValidationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DraftReviewAndValidationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            DraftReviewAndValidationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DraftReviewAndValidationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DraftReviewAndValidationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DraftReviewAndValidationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -795,7 +1210,10 @@ public class PolicyEditorV2Api {
     }
 
     private HttpRequest.Builder updateDraftRequestBuilder(
-            UpdateDraftRequest updateDraftRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull UpdateDraftRequest updateDraftRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("updateDraft", "updateDraftRequest", updateDraftRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -820,6 +1238,9 @@ public class PolicyEditorV2Api {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

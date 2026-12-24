@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuorumStatus {
     public static final String JSON_PROPERTY_REQUEST_STATUS = "requestStatus";
     @jakarta.annotation.Nonnull private QuorumRequestState requestStatus;
@@ -53,10 +53,8 @@ public class QuorumStatus {
 
     @JsonCreator
     public QuorumStatus(
-            @JsonProperty(value = JSON_PROPERTY_REQUEST_STATUS, required = true)
-                    QuorumRequestState requestStatus,
-            @JsonProperty(value = JSON_PROPERTY_QUORUM, required = true)
-                    QuorumStatusQuorum quorum) {
+            @JsonProperty(JSON_PROPERTY_REQUEST_STATUS) QuorumRequestState requestStatus,
+            @JsonProperty(JSON_PROPERTY_QUORUM) QuorumStatusQuorum quorum) {
         this.requestStatus = requestStatus;
         this.quorum = quorum;
     }
@@ -73,13 +71,13 @@ public class QuorumStatus {
      * @return requestStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUEST_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumRequestState getRequestStatus() {
         return requestStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUEST_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequestStatus(@jakarta.annotation.Nonnull QuorumRequestState requestStatus) {
         this.requestStatus = requestStatus;
@@ -105,13 +103,13 @@ public class QuorumStatus {
      * @return users
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<QuorumUser> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsers(@jakarta.annotation.Nullable List<QuorumUser> users) {
         this.users = users;
@@ -128,13 +126,13 @@ public class QuorumStatus {
      * @return quorum
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUORUM)
+    @JsonProperty(value = JSON_PROPERTY_QUORUM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumStatusQuorum getQuorum() {
         return quorum;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUORUM)
+    @JsonProperty(value = JSON_PROPERTY_QUORUM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuorum(@jakarta.annotation.Nonnull QuorumStatusQuorum quorum) {
         this.quorum = quorum;
@@ -176,10 +174,7 @@ public class QuorumStatus {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +213,7 @@ public class QuorumStatus {
         if (getRequestStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestStatus%s=%s",
                             prefix,
                             suffix,
@@ -233,12 +229,14 @@ public class QuorumStatus {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%susers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

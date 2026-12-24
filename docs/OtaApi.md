@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getOtaStatus
 
-> CompletableFuture<ApiResponse<GetOtaStatusResponse>> getOtaStatus getOtaStatus()
+> CompletableFuture<ApiResponse<GetOtaStatusResponse>> getOtaStatus()
 
 Returns current OTA status
 
@@ -84,7 +84,7 @@ No authorization required
 
 ## setOtaStatus
 
-> CompletableFuture<ApiResponse<SetOtaStatusResponse>> setOtaStatus setOtaStatus(setOtaStatusRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<SetOtaStatusResponse>> setOtaStatus(setOtaStatusRequest, idempotencyKey)
 
 Enable or disable transactions to OTA
 

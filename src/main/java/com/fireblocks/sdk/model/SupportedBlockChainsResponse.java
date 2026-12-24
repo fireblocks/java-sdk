@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SupportedBlockChainsResponse {
     public static final String JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS = "supportsAllBlockchains";
     @jakarta.annotation.Nonnull private Boolean supportsAllBlockchains;
@@ -42,8 +42,7 @@ public class SupportedBlockChainsResponse {
 
     @JsonCreator
     public SupportedBlockChainsResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS, required = true)
-                    Boolean supportsAllBlockchains) {
+            @JsonProperty(JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS) Boolean supportsAllBlockchains) {
         this.supportsAllBlockchains = supportsAllBlockchains;
     }
 
@@ -59,13 +58,13 @@ public class SupportedBlockChainsResponse {
      * @return supportsAllBlockchains
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSupportsAllBlockchains() {
         return supportsAllBlockchains;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTS_ALL_BLOCKCHAINS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSupportsAllBlockchains(
             @jakarta.annotation.Nonnull Boolean supportsAllBlockchains) {
@@ -93,13 +92,13 @@ public class SupportedBlockChainsResponse {
      * @return supportedBlockchains
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_BLOCKCHAINS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_BLOCKCHAINS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<SupportedBlockchain> getSupportedBlockchains() {
         return supportedBlockchains;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_BLOCKCHAINS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_BLOCKCHAINS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupportedBlockchains(
             @jakarta.annotation.Nullable List<SupportedBlockchain> supportedBlockchains) {
@@ -149,10 +148,7 @@ public class SupportedBlockChainsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,6 +187,7 @@ public class SupportedBlockChainsResponse {
         if (getSupportsAllBlockchains() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupportsAllBlockchains%s=%s",
                             prefix,
                             suffix,
@@ -207,12 +204,14 @@ public class SupportedBlockChainsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssupportedBlockchains%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
     public static final String JSON_PROPERTY_LAST_ON_CHAIN_CHECK = "lastOnChainCheck";
     @jakarta.annotation.Nullable private OffsetDateTime lastOnChainCheck;
@@ -54,13 +54,13 @@ public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
      * @return lastOnChainCheck
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_ON_CHAIN_CHECK)
+    @JsonProperty(value = JSON_PROPERTY_LAST_ON_CHAIN_CHECK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastOnChainCheck() {
         return lastOnChainCheck;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_ON_CHAIN_CHECK)
+    @JsonProperty(value = JSON_PROPERTY_LAST_ON_CHAIN_CHECK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastOnChainCheck(@jakarta.annotation.Nullable OffsetDateTime lastOnChainCheck) {
         this.lastOnChainCheck = lastOnChainCheck;
@@ -87,13 +87,13 @@ public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
      * @return forwarderAddresses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FORWARDER_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_FORWARDER_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getForwarderAddresses() {
         return forwarderAddresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_FORWARDER_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_FORWARDER_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setForwarderAddresses(
             @jakarta.annotation.Nullable List<String> forwarderAddresses) {
@@ -147,10 +147,7 @@ public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -189,6 +186,7 @@ public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
         if (getLastOnChainCheck() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastOnChainCheck%s=%s",
                             prefix,
                             suffix,
@@ -200,13 +198,18 @@ public class GasslessStandardConfigurationsGaslessStandardConfigurationsValue {
             for (int i = 0; i < getForwarderAddresses().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sforwarderAddresses%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getForwarderAddresses().get(i)))));
             }

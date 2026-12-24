@@ -33,11 +33,12 @@ import java.util.StringJoiner;
     CreateTokenRequestDto.JSON_PROPERTY_FEE,
     CreateTokenRequestDto.JSON_PROPERTY_FEE_LEVEL,
     CreateTokenRequestDto.JSON_PROPERTY_TX_NOTE,
+    CreateTokenRequestDto.JSON_PROPERTY_EXTERNAL_TX_ID,
     CreateTokenRequestDto.JSON_PROPERTY_EXTERNAL_ID
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateTokenRequestDto {
     public static final String JSON_PROPERTY_BLOCKCHAIN_ID = "blockchainId";
     @jakarta.annotation.Nullable private String blockchainId;
@@ -103,6 +104,9 @@ public class CreateTokenRequestDto {
     public static final String JSON_PROPERTY_TX_NOTE = "txNote";
     @jakarta.annotation.Nullable private String txNote;
 
+    public static final String JSON_PROPERTY_EXTERNAL_TX_ID = "externalTxId";
+    @jakarta.annotation.Nullable private String externalTxId;
+
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
     @jakarta.annotation.Nullable private String externalId;
 
@@ -110,9 +114,8 @@ public class CreateTokenRequestDto {
 
     @JsonCreator
     public CreateTokenRequestDto(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
                     CreateTokenRequestDtoCreateParams createParams) {
         this.vaultAccountId = vaultAccountId;
         this.createParams = createParams;
@@ -129,13 +132,13 @@ public class CreateTokenRequestDto {
      * @return blockchainId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockchainId(@jakarta.annotation.Nullable String blockchainId) {
         this.blockchainId = blockchainId;
@@ -152,13 +155,13 @@ public class CreateTokenRequestDto {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -175,13 +178,13 @@ public class CreateTokenRequestDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -199,13 +202,13 @@ public class CreateTokenRequestDto {
      * @return createParams
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CreateTokenRequestDtoCreateParams getCreateParams() {
         return createParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreateParams(
             @jakarta.annotation.Nonnull CreateTokenRequestDtoCreateParams createParams) {
@@ -223,13 +226,13 @@ public class CreateTokenRequestDto {
      * @return displayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
         this.displayName = displayName;
@@ -248,13 +251,13 @@ public class CreateTokenRequestDto {
      * @return useGasless
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUseGasless() {
         return useGasless;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseGasless(@jakarta.annotation.Nullable Boolean useGasless) {
         this.useGasless = useGasless;
@@ -272,13 +275,13 @@ public class CreateTokenRequestDto {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -295,13 +298,13 @@ public class CreateTokenRequestDto {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -319,16 +322,40 @@ public class CreateTokenRequestDto {
      * @return txNote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxNote() {
         return txNote;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxNote(@jakarta.annotation.Nullable String txNote) {
         this.txNote = txNote;
+    }
+
+    public CreateTokenRequestDto externalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
+        return this;
+    }
+
+    /**
+     * External id that can be used to identify the transaction in your system. The unique
+     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     *
+     * @return externalTxId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getExternalTxId() {
+        return externalTxId;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
     }
 
     public CreateTokenRequestDto externalId(@jakarta.annotation.Nullable String externalId) {
@@ -337,19 +364,21 @@ public class CreateTokenRequestDto {
     }
 
     /**
-     * External id that can be used to identify the transaction in your system. The unique
-     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     * Deprecated - Replaced by &#x60;externalTxId&#x60;. If both are sent, &#x60;externalTxId&#x60;
+     * is used.
      *
      * @return externalId
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalId(@jakarta.annotation.Nullable String externalId) {
         this.externalId = externalId;
@@ -374,6 +403,7 @@ public class CreateTokenRequestDto {
                 && Objects.equals(this.fee, createTokenRequestDto.fee)
                 && Objects.equals(this.feeLevel, createTokenRequestDto.feeLevel)
                 && Objects.equals(this.txNote, createTokenRequestDto.txNote)
+                && Objects.equals(this.externalTxId, createTokenRequestDto.externalTxId)
                 && Objects.equals(this.externalId, createTokenRequestDto.externalId);
     }
 
@@ -389,6 +419,7 @@ public class CreateTokenRequestDto {
                 fee,
                 feeLevel,
                 txNote,
+                externalTxId,
                 externalId);
     }
 
@@ -405,6 +436,7 @@ public class CreateTokenRequestDto {
         sb.append("    fee: ").append(toIndentedString(fee)).append("\n");
         sb.append("    feeLevel: ").append(toIndentedString(feeLevel)).append("\n");
         sb.append("    txNote: ").append(toIndentedString(txNote)).append("\n");
+        sb.append("    externalTxId: ").append(toIndentedString(externalTxId)).append("\n");
         sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -415,10 +447,7 @@ public class CreateTokenRequestDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -457,6 +486,7 @@ public class CreateTokenRequestDto {
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,
@@ -467,6 +497,7 @@ public class CreateTokenRequestDto {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -477,6 +508,7 @@ public class CreateTokenRequestDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -492,6 +524,7 @@ public class CreateTokenRequestDto {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -502,6 +535,7 @@ public class CreateTokenRequestDto {
         if (getUseGasless() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suseGasless%s=%s",
                             prefix,
                             suffix,
@@ -512,6 +546,7 @@ public class CreateTokenRequestDto {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -522,6 +557,7 @@ public class CreateTokenRequestDto {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -532,16 +568,29 @@ public class CreateTokenRequestDto {
         if (getTxNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxNote%s=%s",
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getTxNote()))));
         }
 
+        // add `externalTxId` to the URL query string
+        if (getExternalTxId() != null) {
+            joiner.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "%sexternalTxId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getExternalTxId()))));
+        }
+
         // add `externalId` to the URL query string
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,

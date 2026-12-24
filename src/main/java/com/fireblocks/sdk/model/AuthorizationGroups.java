@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AuthorizationGroups.JSON_PROPERTY_TH, AuthorizationGroups.JSON_PROPERTY_USERS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuthorizationGroups {
     public static final String JSON_PROPERTY_TH = "th";
     @jakarta.annotation.Nullable private BigDecimal th;
@@ -87,13 +87,13 @@ public class AuthorizationGroups {
      * @return th
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TH)
+    @JsonProperty(value = JSON_PROPERTY_TH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTh() {
         return th;
     }
 
-    @JsonProperty(JSON_PROPERTY_TH)
+    @JsonProperty(value = JSON_PROPERTY_TH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTh(@jakarta.annotation.Nullable BigDecimal th) {
         this.th = th;
@@ -118,13 +118,13 @@ public class AuthorizationGroups {
      * @return users
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, InnerEnum> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsers(@jakarta.annotation.Nullable Map<String, InnerEnum> users) {
         this.users = users;
@@ -164,10 +164,7 @@ public class AuthorizationGroups {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -206,8 +203,11 @@ public class AuthorizationGroups {
         if (getTh() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sth%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTh()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getTh()))));
         }
 
         // add `users` to the URL query string
@@ -215,13 +215,18 @@ public class AuthorizationGroups {
             for (String _key : getUsers().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%susers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getUsers().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getUsers().get(_key)))));

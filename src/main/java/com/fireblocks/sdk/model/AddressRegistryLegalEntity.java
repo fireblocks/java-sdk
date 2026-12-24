@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryLegalEntity {
     public static final String JSON_PROPERTY_LEI_DATA = "leiData";
     @jakarta.annotation.Nonnull private Boolean leiData;
@@ -63,14 +63,13 @@ public class AddressRegistryLegalEntity {
 
     @JsonCreator
     public AddressRegistryLegalEntity(
-            @JsonProperty(value = JSON_PROPERTY_LEI_DATA, required = true) Boolean leiData,
-            @JsonProperty(value = JSON_PROPERTY_ENTITY_NAME, required = true) String entityName,
-            @JsonProperty(value = JSON_PROPERTY_JURISDICTION, required = true) String jurisdiction,
-            @JsonProperty(value = JSON_PROPERTY_LEI, required = true) String lei,
-            @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
-                    List<String> travelRuleProviders,
-            @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true) String email,
-            @JsonProperty(value = JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE, required = true)
+            @JsonProperty(JSON_PROPERTY_LEI_DATA) Boolean leiData,
+            @JsonProperty(JSON_PROPERTY_ENTITY_NAME) String entityName,
+            @JsonProperty(JSON_PROPERTY_JURISDICTION) String jurisdiction,
+            @JsonProperty(JSON_PROPERTY_LEI) String lei,
+            @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS) List<String> travelRuleProviders,
+            @JsonProperty(JSON_PROPERTY_EMAIL) String email,
+            @JsonProperty(JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE)
                     Boolean proofOfOwnershipAvailable) {
         this.leiData = leiData;
         this.entityName = entityName;
@@ -93,13 +92,13 @@ public class AddressRegistryLegalEntity {
      * @return leiData
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEI_DATA)
+    @JsonProperty(value = JSON_PROPERTY_LEI_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getLeiData() {
         return leiData;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEI_DATA)
+    @JsonProperty(value = JSON_PROPERTY_LEI_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLeiData(@jakarta.annotation.Nonnull Boolean leiData) {
         this.leiData = leiData;
@@ -116,13 +115,13 @@ public class AddressRegistryLegalEntity {
      * @return entityName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENTITY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEntityName() {
         return entityName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTITY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEntityName(@jakarta.annotation.Nonnull String entityName) {
         this.entityName = entityName;
@@ -140,13 +139,13 @@ public class AddressRegistryLegalEntity {
      * @return jurisdiction
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_JURISDICTION)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getJurisdiction() {
         return jurisdiction;
     }
 
-    @JsonProperty(JSON_PROPERTY_JURISDICTION)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setJurisdiction(@jakarta.annotation.Nonnull String jurisdiction) {
         this.jurisdiction = jurisdiction;
@@ -163,13 +162,13 @@ public class AddressRegistryLegalEntity {
      * @return lei
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLei() {
         return lei;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLei(@jakarta.annotation.Nonnull String lei) {
         this.lei = lei;
@@ -195,13 +194,13 @@ public class AddressRegistryLegalEntity {
      * @return travelRuleProviders
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getTravelRuleProviders() {
         return travelRuleProviders;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTravelRuleProviders(
             @jakarta.annotation.Nonnull List<String> travelRuleProviders) {
@@ -219,13 +218,13 @@ public class AddressRegistryLegalEntity {
      * @return email
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEmail(@jakarta.annotation.Nonnull String email) {
         this.email = email;
@@ -244,13 +243,13 @@ public class AddressRegistryLegalEntity {
      * @return proofOfOwnershipAvailable
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getProofOfOwnershipAvailable() {
         return proofOfOwnershipAvailable;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_PROOF_OF_OWNERSHIP_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProofOfOwnershipAvailable(
             @jakarta.annotation.Nonnull Boolean proofOfOwnershipAvailable) {
@@ -315,10 +314,7 @@ public class AddressRegistryLegalEntity {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -357,6 +353,7 @@ public class AddressRegistryLegalEntity {
         if (getLeiData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sleiData%s=%s",
                             prefix,
                             suffix,
@@ -367,6 +364,7 @@ public class AddressRegistryLegalEntity {
         if (getEntityName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sentityName%s=%s",
                             prefix,
                             suffix,
@@ -377,6 +375,7 @@ public class AddressRegistryLegalEntity {
         if (getJurisdiction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjurisdiction%s=%s",
                             prefix,
                             suffix,
@@ -387,6 +386,7 @@ public class AddressRegistryLegalEntity {
         if (getLei() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slei%s=%s",
                             prefix,
                             suffix,
@@ -398,13 +398,18 @@ public class AddressRegistryLegalEntity {
             for (int i = 0; i < getTravelRuleProviders().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%stravelRuleProviders%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getTravelRuleProviders().get(i)))));
             }
@@ -414,6 +419,7 @@ public class AddressRegistryLegalEntity {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -424,6 +430,7 @@ public class AddressRegistryLegalEntity {
         if (getProofOfOwnershipAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproofOfOwnershipAvailable%s=%s",
                             prefix,
                             suffix,

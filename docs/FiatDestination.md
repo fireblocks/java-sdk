@@ -7,6 +7,7 @@
 * [ChapsDestination](ChapsDestination.md)
 * [CipsDestination](CipsDestination.md)
 * [EuropeanSEPADestination](EuropeanSEPADestination.md)
+* [FedwireDestination](FedwireDestination.md)
 * [FpsHkDestination](FpsHkDestination.md)
 * [FpsUkDestination](FpsUkDestination.md)
 * [IbanDestination](IbanDestination.md)
@@ -32,6 +33,7 @@ import com.fireblocks.sdk.model.AchDestination;
 import com.fireblocks.sdk.model.ChapsDestination;
 import com.fireblocks.sdk.model.CipsDestination;
 import com.fireblocks.sdk.model.EuropeanSEPADestination;
+import com.fireblocks.sdk.model.FedwireDestination;
 import com.fireblocks.sdk.model.FpsHkDestination;
 import com.fireblocks.sdk.model.FpsUkDestination;
 import com.fireblocks.sdk.model.IbanDestination;
@@ -80,6 +82,13 @@ public class Example {
         exampleFiatDestination.setActualInstance(exampleEuropeanSEPADestination);
         // to get back the EuropeanSEPADestination set earlier
         EuropeanSEPADestination testEuropeanSEPADestination = (EuropeanSEPADestination) exampleFiatDestination.getActualInstance();
+
+        // create a new FedwireDestination
+        FedwireDestination exampleFedwireDestination = new FedwireDestination();
+        // set FiatDestination to FedwireDestination
+        exampleFiatDestination.setActualInstance(exampleFedwireDestination);
+        // to get back the FedwireDestination set earlier
+        FedwireDestination testFedwireDestination = (FedwireDestination) exampleFiatDestination.getActualInstance();
 
         // create a new FpsHkDestination
         FpsHkDestination exampleFpsHkDestination = new FpsHkDestination();

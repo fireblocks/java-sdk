@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** OnchainTransaction2 */
 @JsonPropertyOrder({
@@ -45,7 +48,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OnchainTransaction2 {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -66,7 +69,7 @@ public class OnchainTransaction2 {
     @jakarta.annotation.Nonnull private Integer chainId;
 
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
-    @jakarta.annotation.Nullable private String contractAddress;
+    private JsonNullable<String> contractAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CUMULATIVE_GAS_USED = "cumulativeGasUsed";
     @jakarta.annotation.Nonnull private String cumulativeGasUsed;
@@ -87,7 +90,7 @@ public class OnchainTransaction2 {
     @jakarta.annotation.Nonnull private String status;
 
     public static final String JSON_PROPERTY_TO_ADDRESS = "toAddress";
-    @jakarta.annotation.Nullable private String toAddress;
+    private JsonNullable<String> toAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TRANSACTION_HASH = "transactionHash";
     @jakarta.annotation.Nonnull private String transactionHash;
@@ -102,25 +105,20 @@ public class OnchainTransaction2 {
 
     @JsonCreator
     public OnchainTransaction2(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true) String blockHash,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true) Integer blockNumber,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
-                    OffsetDateTime blockTimestamp,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true) Integer chainId,
-            @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
-                    String cumulativeGasUsed,
-            @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
-                    String effectiveGasPrice,
-            @JsonProperty(value = JSON_PROPERTY_FROM_ADDRESS, required = true) String fromAddress,
-            @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true) String gasUsed,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
-                    String transactionHash,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
-                    String transactionIndex,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_BLOCK_HASH) String blockHash,
+            @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER) Integer blockNumber,
+            @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP) OffsetDateTime blockTimestamp,
+            @JsonProperty(JSON_PROPERTY_CHAIN_ID) Integer chainId,
+            @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED) String cumulativeGasUsed,
+            @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE) String effectiveGasPrice,
+            @JsonProperty(JSON_PROPERTY_FROM_ADDRESS) String fromAddress,
+            @JsonProperty(JSON_PROPERTY_GAS_USED) String gasUsed,
+            @JsonProperty(JSON_PROPERTY_STATUS) String status,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH) String transactionHash,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX) String transactionIndex,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.id = id;
         this.baseAssetId = baseAssetId;
         this.blockHash = blockHash;
@@ -148,13 +146,13 @@ public class OnchainTransaction2 {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -171,13 +169,13 @@ public class OnchainTransaction2 {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -194,13 +192,13 @@ public class OnchainTransaction2 {
      * @return blockHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockHash(@jakarta.annotation.Nonnull String blockHash) {
         this.blockHash = blockHash;
@@ -217,13 +215,13 @@ public class OnchainTransaction2 {
      * @return blockNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getBlockNumber() {
         return blockNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockNumber(@jakarta.annotation.Nonnull Integer blockNumber) {
         this.blockNumber = blockNumber;
@@ -241,13 +239,13 @@ public class OnchainTransaction2 {
      * @return blockTimestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getBlockTimestamp() {
         return blockTimestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockTimestamp(@jakarta.annotation.Nonnull OffsetDateTime blockTimestamp) {
         this.blockTimestamp = blockTimestamp;
@@ -264,13 +262,13 @@ public class OnchainTransaction2 {
      * @return chainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainId(@jakarta.annotation.Nonnull Integer chainId) {
         this.chainId = chainId;
@@ -278,7 +276,7 @@ public class OnchainTransaction2 {
 
     public OnchainTransaction2 contractAddress(
             @jakarta.annotation.Nullable String contractAddress) {
-        this.contractAddress = contractAddress;
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
         return this;
     }
 
@@ -288,16 +286,24 @@ public class OnchainTransaction2 {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getContractAddress() {
+        return contractAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getContractAddress_JsonNullable() {
         return contractAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+    public void setContractAddress_JsonNullable(JsonNullable<String> contractAddress) {
         this.contractAddress = contractAddress;
+    }
+
+    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
     }
 
     public OnchainTransaction2 cumulativeGasUsed(
@@ -312,13 +318,13 @@ public class OnchainTransaction2 {
      * @return cumulativeGasUsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCumulativeGasUsed() {
         return cumulativeGasUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCumulativeGasUsed(@jakarta.annotation.Nonnull String cumulativeGasUsed) {
         this.cumulativeGasUsed = cumulativeGasUsed;
@@ -335,13 +341,13 @@ public class OnchainTransaction2 {
      * @return decodedLogs
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECODED_LOGS)
+    @JsonProperty(value = JSON_PROPERTY_DECODED_LOGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DecodedLog2 getDecodedLogs() {
         return decodedLogs;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECODED_LOGS)
+    @JsonProperty(value = JSON_PROPERTY_DECODED_LOGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecodedLogs(@jakarta.annotation.Nullable DecodedLog2 decodedLogs) {
         this.decodedLogs = decodedLogs;
@@ -359,13 +365,13 @@ public class OnchainTransaction2 {
      * @return effectiveGasPrice
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEffectiveGasPrice() {
         return effectiveGasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEffectiveGasPrice(@jakarta.annotation.Nonnull String effectiveGasPrice) {
         this.effectiveGasPrice = effectiveGasPrice;
@@ -382,13 +388,13 @@ public class OnchainTransaction2 {
      * @return fromAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROM_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_FROM_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFromAddress() {
         return fromAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROM_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_FROM_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFromAddress(@jakarta.annotation.Nonnull String fromAddress) {
         this.fromAddress = fromAddress;
@@ -405,13 +411,13 @@ public class OnchainTransaction2 {
      * @return gasUsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getGasUsed() {
         return gasUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGasUsed(@jakarta.annotation.Nonnull String gasUsed) {
         this.gasUsed = gasUsed;
@@ -428,20 +434,20 @@ public class OnchainTransaction2 {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
     }
 
     public OnchainTransaction2 toAddress(@jakarta.annotation.Nullable String toAddress) {
-        this.toAddress = toAddress;
+        this.toAddress = JsonNullable.<String>of(toAddress);
         return this;
     }
 
@@ -451,16 +457,24 @@ public class OnchainTransaction2 {
      * @return toAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TO_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getToAddress() {
+        return toAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TO_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getToAddress_JsonNullable() {
         return toAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_TO_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setToAddress(@jakarta.annotation.Nullable String toAddress) {
+    public void setToAddress_JsonNullable(JsonNullable<String> toAddress) {
         this.toAddress = toAddress;
+    }
+
+    public void setToAddress(@jakarta.annotation.Nullable String toAddress) {
+        this.toAddress = JsonNullable.<String>of(toAddress);
     }
 
     public OnchainTransaction2 transactionHash(@jakarta.annotation.Nonnull String transactionHash) {
@@ -474,13 +488,13 @@ public class OnchainTransaction2 {
      * @return transactionHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionHash() {
         return transactionHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionHash(@jakarta.annotation.Nonnull String transactionHash) {
         this.transactionHash = transactionHash;
@@ -498,13 +512,13 @@ public class OnchainTransaction2 {
      * @return transactionIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionIndex() {
         return transactionIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionIndex(@jakarta.annotation.Nonnull String transactionIndex) {
         this.transactionIndex = transactionIndex;
@@ -521,13 +535,13 @@ public class OnchainTransaction2 {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -549,17 +563,26 @@ public class OnchainTransaction2 {
                 && Objects.equals(this.blockNumber, onchainTransaction2.blockNumber)
                 && Objects.equals(this.blockTimestamp, onchainTransaction2.blockTimestamp)
                 && Objects.equals(this.chainId, onchainTransaction2.chainId)
-                && Objects.equals(this.contractAddress, onchainTransaction2.contractAddress)
+                && equalsNullable(this.contractAddress, onchainTransaction2.contractAddress)
                 && Objects.equals(this.cumulativeGasUsed, onchainTransaction2.cumulativeGasUsed)
                 && Objects.equals(this.decodedLogs, onchainTransaction2.decodedLogs)
                 && Objects.equals(this.effectiveGasPrice, onchainTransaction2.effectiveGasPrice)
                 && Objects.equals(this.fromAddress, onchainTransaction2.fromAddress)
                 && Objects.equals(this.gasUsed, onchainTransaction2.gasUsed)
                 && Objects.equals(this.status, onchainTransaction2.status)
-                && Objects.equals(this.toAddress, onchainTransaction2.toAddress)
+                && equalsNullable(this.toAddress, onchainTransaction2.toAddress)
                 && Objects.equals(this.transactionHash, onchainTransaction2.transactionHash)
                 && Objects.equals(this.transactionIndex, onchainTransaction2.transactionIndex)
                 && Objects.equals(this.type, onchainTransaction2.type);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -571,17 +594,24 @@ public class OnchainTransaction2 {
                 blockNumber,
                 blockTimestamp,
                 chainId,
-                contractAddress,
+                hashCodeNullable(contractAddress),
                 cumulativeGasUsed,
                 decodedLogs,
                 effectiveGasPrice,
                 fromAddress,
                 gasUsed,
                 status,
-                toAddress,
+                hashCodeNullable(toAddress),
                 transactionHash,
                 transactionIndex,
                 type);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -618,10 +648,7 @@ public class OnchainTransaction2 {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -660,14 +687,18 @@ public class OnchainTransaction2 {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `baseAssetId` to the URL query string
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -678,6 +709,7 @@ public class OnchainTransaction2 {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,
@@ -688,6 +720,7 @@ public class OnchainTransaction2 {
         if (getBlockNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockNumber%s=%s",
                             prefix,
                             suffix,
@@ -698,6 +731,7 @@ public class OnchainTransaction2 {
         if (getBlockTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockTimestamp%s=%s",
                             prefix,
                             suffix,
@@ -708,6 +742,7 @@ public class OnchainTransaction2 {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -718,6 +753,7 @@ public class OnchainTransaction2 {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -728,6 +764,7 @@ public class OnchainTransaction2 {
         if (getCumulativeGasUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scumulativeGasUsed%s=%s",
                             prefix,
                             suffix,
@@ -743,6 +780,7 @@ public class OnchainTransaction2 {
         if (getEffectiveGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seffectiveGasPrice%s=%s",
                             prefix,
                             suffix,
@@ -753,6 +791,7 @@ public class OnchainTransaction2 {
         if (getFromAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfromAddress%s=%s",
                             prefix,
                             suffix,
@@ -763,6 +802,7 @@ public class OnchainTransaction2 {
         if (getGasUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasUsed%s=%s",
                             prefix,
                             suffix,
@@ -773,6 +813,7 @@ public class OnchainTransaction2 {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -783,6 +824,7 @@ public class OnchainTransaction2 {
         if (getToAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stoAddress%s=%s",
                             prefix,
                             suffix,
@@ -793,6 +835,7 @@ public class OnchainTransaction2 {
         if (getTransactionHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionHash%s=%s",
                             prefix,
                             suffix,
@@ -803,6 +846,7 @@ public class OnchainTransaction2 {
         if (getTransactionIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionIndex%s=%s",
                             prefix,
                             suffix,
@@ -813,6 +857,7 @@ public class OnchainTransaction2 {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

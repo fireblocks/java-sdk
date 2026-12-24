@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DerivationPathConfig {
     public static final String JSON_PROPERTY_PATH = "path";
     @jakarta.annotation.Nonnull private List<BigDecimal> path;
@@ -42,8 +42,7 @@ public class DerivationPathConfig {
     public DerivationPathConfig() {}
 
     @JsonCreator
-    public DerivationPathConfig(
-            @JsonProperty(value = JSON_PROPERTY_PATH, required = true) List<BigDecimal> path) {
+    public DerivationPathConfig(@JsonProperty(JSON_PROPERTY_PATH) List<BigDecimal> path) {
         this.path = path;
     }
 
@@ -66,13 +65,13 @@ public class DerivationPathConfig {
      * @return path
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PATH)
+    @JsonProperty(value = JSON_PROPERTY_PATH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<BigDecimal> getPath() {
         return path;
     }
 
-    @JsonProperty(JSON_PROPERTY_PATH)
+    @JsonProperty(value = JSON_PROPERTY_PATH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPath(@jakarta.annotation.Nonnull List<BigDecimal> path) {
         this.path = path;
@@ -89,13 +88,13 @@ public class DerivationPathConfig {
      * @return partial
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTIAL)
+    @JsonProperty(value = JSON_PROPERTY_PARTIAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getPartial() {
         return partial;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTIAL)
+    @JsonProperty(value = JSON_PROPERTY_PARTIAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPartial(@jakarta.annotation.Nullable Boolean partial) {
         this.partial = partial;
@@ -135,10 +134,7 @@ public class DerivationPathConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -179,13 +175,18 @@ public class DerivationPathConfig {
                 if (getPath().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%spath%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getPath().get(i)))));
                 }
@@ -196,6 +197,7 @@ public class DerivationPathConfig {
         if (getPartial() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartial%s=%s",
                             prefix,
                             suffix,

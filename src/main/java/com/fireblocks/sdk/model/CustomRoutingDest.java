@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CustomRoutingDest {
     /** The network routing logic. */
     public enum SchemeEnum {
@@ -111,9 +111,9 @@ public class CustomRoutingDest {
 
     @JsonCreator
     public CustomRoutingDest(
-            @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true) SchemeEnum scheme,
-            @JsonProperty(value = JSON_PROPERTY_DST_TYPE, required = true) DstTypeEnum dstType,
-            @JsonProperty(value = JSON_PROPERTY_DST_ID, required = true) String dstId) {
+            @JsonProperty(JSON_PROPERTY_SCHEME) SchemeEnum scheme,
+            @JsonProperty(JSON_PROPERTY_DST_TYPE) DstTypeEnum dstType,
+            @JsonProperty(JSON_PROPERTY_DST_ID) String dstId) {
         this.scheme = scheme;
         this.dstType = dstType;
         this.dstId = dstId;
@@ -130,13 +130,13 @@ public class CustomRoutingDest {
      * @return scheme
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCHEME)
+    @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SchemeEnum getScheme() {
         return scheme;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCHEME)
+    @JsonProperty(value = JSON_PROPERTY_SCHEME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScheme(@jakarta.annotation.Nonnull SchemeEnum scheme) {
         this.scheme = scheme;
@@ -153,13 +153,13 @@ public class CustomRoutingDest {
      * @return dstType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DST_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DstTypeEnum getDstType() {
         return dstType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DST_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDstType(@jakarta.annotation.Nonnull DstTypeEnum dstType) {
         this.dstType = dstType;
@@ -176,13 +176,13 @@ public class CustomRoutingDest {
      * @return dstId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DST_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDstId() {
         return dstId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DST_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDstId(@jakarta.annotation.Nonnull String dstId) {
         this.dstId = dstId;
@@ -224,10 +224,7 @@ public class CustomRoutingDest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -266,6 +263,7 @@ public class CustomRoutingDest {
         if (getScheme() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscheme%s=%s",
                             prefix,
                             suffix,
@@ -276,6 +274,7 @@ public class CustomRoutingDest {
         if (getDstType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdstType%s=%s",
                             prefix,
                             suffix,
@@ -286,6 +285,7 @@ public class CustomRoutingDest {
         if (getDstId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdstId%s=%s",
                             prefix,
                             suffix,

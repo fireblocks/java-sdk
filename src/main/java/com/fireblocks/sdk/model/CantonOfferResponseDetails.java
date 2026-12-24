@@ -45,7 +45,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonOfferResponseDetails {
     public static final String JSON_PROPERTY_VERSION = "version";
     @jakarta.annotation.Nullable private Integer version;
@@ -124,13 +124,13 @@ public class CantonOfferResponseDetails {
      * @return version
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVersion(@jakarta.annotation.Nullable Integer version) {
         this.version = version;
@@ -147,13 +147,13 @@ public class CantonOfferResponseDetails {
      * @return domain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DOMAIN)
+    @JsonProperty(value = JSON_PROPERTY_DOMAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonDomainEnum getDomain() {
         return domain;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOMAIN)
+    @JsonProperty(value = JSON_PROPERTY_DOMAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDomain(@jakarta.annotation.Nullable CantonDomainEnum domain) {
         this.domain = domain;
@@ -170,13 +170,13 @@ public class CantonOfferResponseDetails {
      * @return vendor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonVendorEnum getVendor() {
         return vendor;
     }
 
-    @JsonProperty(JSON_PROPERTY_VENDOR)
+    @JsonProperty(value = JSON_PROPERTY_VENDOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVendor(@jakarta.annotation.Nullable CantonVendorEnum vendor) {
         this.vendor = vendor;
@@ -208,13 +208,13 @@ public class CantonOfferResponseDetails {
      * @return availableResponses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_RESPONSES)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_RESPONSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAvailableResponses() {
         return availableResponses;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_RESPONSES)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_RESPONSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailableResponses(
             @jakarta.annotation.Nullable List<String> availableResponses) {
@@ -233,13 +233,13 @@ public class CantonOfferResponseDetails {
      * @return expiresAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAt(@jakarta.annotation.Nullable OffsetDateTime expiresAt) {
         this.expiresAt = expiresAt;
@@ -257,13 +257,13 @@ public class CantonOfferResponseDetails {
      * @return approvalTransactionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getApprovalTransactionId() {
         return approvalTransactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovalTransactionId(
             @jakarta.annotation.Nullable String approvalTransactionId) {
@@ -282,13 +282,13 @@ public class CantonOfferResponseDetails {
      * @return originalTransactionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOriginalTransactionId() {
         return originalTransactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOriginalTransactionId(
             @jakarta.annotation.Nullable String originalTransactionId) {
@@ -308,13 +308,13 @@ public class CantonOfferResponseDetails {
      * @return responseType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getResponseType() {
         return responseType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResponseType(@jakarta.annotation.Nullable String responseType) {
         this.responseType = responseType;
@@ -333,13 +333,13 @@ public class CantonOfferResponseDetails {
      * @return allocationTransactionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALLOCATION_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ALLOCATION_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAllocationTransactionId() {
         return allocationTransactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOCATION_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ALLOCATION_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAllocationTransactionId(
             @jakarta.annotation.Nullable String allocationTransactionId) {
@@ -357,13 +357,13 @@ public class CantonOfferResponseDetails {
      * @return verdict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVerdict(@jakarta.annotation.Nullable VerdictEnum verdict) {
         this.verdict = verdict;
@@ -444,10 +444,7 @@ public class CantonOfferResponseDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -486,6 +483,7 @@ public class CantonOfferResponseDetails {
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,
@@ -496,6 +494,7 @@ public class CantonOfferResponseDetails {
         if (getDomain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdomain%s=%s",
                             prefix,
                             suffix,
@@ -506,6 +505,7 @@ public class CantonOfferResponseDetails {
         if (getVendor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svendor%s=%s",
                             prefix,
                             suffix,
@@ -517,13 +517,18 @@ public class CantonOfferResponseDetails {
             for (int i = 0; i < getAvailableResponses().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%savailableResponses%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAvailableResponses().get(i)))));
             }
@@ -533,6 +538,7 @@ public class CantonOfferResponseDetails {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,
@@ -543,6 +549,7 @@ public class CantonOfferResponseDetails {
         if (getApprovalTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprovalTransactionId%s=%s",
                             prefix,
                             suffix,
@@ -554,6 +561,7 @@ public class CantonOfferResponseDetails {
         if (getOriginalTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginalTransactionId%s=%s",
                             prefix,
                             suffix,
@@ -565,6 +573,7 @@ public class CantonOfferResponseDetails {
         if (getResponseType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresponseType%s=%s",
                             prefix,
                             suffix,
@@ -575,6 +584,7 @@ public class CantonOfferResponseDetails {
         if (getAllocationTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sallocationTransactionId%s=%s",
                             prefix,
                             suffix,
@@ -586,6 +596,7 @@ public class CantonOfferResponseDetails {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,

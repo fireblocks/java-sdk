@@ -29,7 +29,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TrustProofOfAddressCreateResponse {
     public static final String JSON_PROPERTY_TRANSACTION_ID = "transactionId";
     @jakarta.annotation.Nonnull private UUID transactionId;
@@ -41,9 +41,8 @@ public class TrustProofOfAddressCreateResponse {
 
     @JsonCreator
     public TrustProofOfAddressCreateResponse(
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true) UUID transactionId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    TypedMessageTransactionStatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_ID) UUID transactionId,
+            @JsonProperty(JSON_PROPERTY_STATUS) TypedMessageTransactionStatusEnum status) {
         this.transactionId = transactionId;
         this.status = status;
     }
@@ -60,13 +59,13 @@ public class TrustProofOfAddressCreateResponse {
      * @return transactionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTransactionId() {
         return transactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionId(@jakarta.annotation.Nonnull UUID transactionId) {
         this.transactionId = transactionId;
@@ -84,13 +83,13 @@ public class TrustProofOfAddressCreateResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypedMessageTransactionStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull TypedMessageTransactionStatusEnum status) {
         this.status = status;
@@ -131,10 +130,7 @@ public class TrustProofOfAddressCreateResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +169,7 @@ public class TrustProofOfAddressCreateResponse {
         if (getTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionId%s=%s",
                             prefix,
                             suffix,
@@ -183,6 +180,7 @@ public class TrustProofOfAddressCreateResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

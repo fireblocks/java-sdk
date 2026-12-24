@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddCollateralRequestBody;
 import com.fireblocks.sdk.model.CreateTransactionResponse;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.RemoveCollateralRequestBody;
 import com.fireblocks.sdk.model.SettlementRequestBody;
 import com.fireblocks.sdk.model.SettlementResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for OffExchangesApi */
-@Ignore
+@Disabled
 public class OffExchangesApiTest {
 
     private final OffExchangesApi api = new OffExchangesApi();
@@ -37,13 +38,17 @@ public class OffExchangesApiTest {
      * <p>Add collateral and create deposit request. Learn more about Fireblocks Off Exchange in the
      * following [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addOffExchangeTest() {
+    public void addOffExchangeTest() throws ApiException {
         AddCollateralRequestBody addCollateralRequestBody = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateTransactionResponse>> response =
                 api.addOffExchange(addCollateralRequestBody, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -52,12 +57,16 @@ public class OffExchangesApiTest {
      * <p>Returns a collateral account by mainExchangeAccountId. Learn more about Fireblocks Off
      * Exchange in the following [guide](https://developers.fireblocks.com/docs/off-exchange).
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOffExchangeCollateralAccountsTest() {
+    public void getOffExchangeCollateralAccountsTest() throws ApiException {
         String mainExchangeAccountId = null;
         CompletableFuture<ApiResponse<ExchangeAccount>> response =
                 api.getOffExchangeCollateralAccounts(mainExchangeAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -66,12 +75,16 @@ public class OffExchangesApiTest {
      * <p>Get settlements transactions from exchange. Learn more about Fireblocks Off Exchange in
      * the following [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOffExchangeSettlementTransactionsTest() {
+    public void getOffExchangeSettlementTransactionsTest() throws ApiException {
         String mainExchangeAccountId = null;
         CompletableFuture<ApiResponse<ExchangeSettlementTransactionsResponse>> response =
                 api.getOffExchangeSettlementTransactions(mainExchangeAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -80,13 +93,17 @@ public class OffExchangesApiTest {
      * <p>Remove collateral, create withdraw request. Learn more about Fireblocks Off Exchange in
      * the following [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeOffExchangeTest() {
+    public void removeOffExchangeTest() throws ApiException {
         RemoveCollateralRequestBody removeCollateralRequestBody = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateTransactionResponse>> response =
                 api.removeOffExchange(removeCollateralRequestBody, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -95,12 +112,16 @@ public class OffExchangesApiTest {
      * <p>Create settlement for a trader. Learn more about Fireblocks Off Exchange in the following
      * [guide](https://developers.fireblocks.com/docs/off-exchange). Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void settleOffExchangeTradesTest() {
+    public void settleOffExchangeTradesTest() throws ApiException {
         SettlementRequestBody settlementRequestBody = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SettlementResponse>> response =
                 api.settleOffExchangeTrades(settlementRequestBody, idempotencyKey);
+
+        // TODO: test validations
     }
 }

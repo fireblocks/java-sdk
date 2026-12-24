@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ValidateLayerZeroChannelResponse {
     public static final String JSON_PROPERTY_CORRECT = "correct";
     @jakarta.annotation.Nonnull private Boolean correct;
@@ -42,8 +42,8 @@ public class ValidateLayerZeroChannelResponse {
 
     @JsonCreator
     public ValidateLayerZeroChannelResponse(
-            @JsonProperty(value = JSON_PROPERTY_CORRECT, required = true) Boolean correct,
-            @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true) List<String> errors) {
+            @JsonProperty(JSON_PROPERTY_CORRECT) Boolean correct,
+            @JsonProperty(JSON_PROPERTY_ERRORS) List<String> errors) {
         this.correct = correct;
         this.errors = errors;
     }
@@ -59,13 +59,13 @@ public class ValidateLayerZeroChannelResponse {
      * @return correct
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CORRECT)
+    @JsonProperty(value = JSON_PROPERTY_CORRECT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getCorrect() {
         return correct;
     }
 
-    @JsonProperty(JSON_PROPERTY_CORRECT)
+    @JsonProperty(value = JSON_PROPERTY_CORRECT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCorrect(@jakarta.annotation.Nonnull Boolean correct) {
         this.correct = correct;
@@ -91,13 +91,13 @@ public class ValidateLayerZeroChannelResponse {
      * @return errors
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getErrors() {
         return errors;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrors(@jakarta.annotation.Nonnull List<String> errors) {
         this.errors = errors;
@@ -138,10 +138,7 @@ public class ValidateLayerZeroChannelResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -180,6 +177,7 @@ public class ValidateLayerZeroChannelResponse {
         if (getCorrect() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scorrect%s=%s",
                             prefix,
                             suffix,
@@ -191,13 +189,18 @@ public class ValidateLayerZeroChannelResponse {
             for (int i = 0; i < getErrors().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%serrors%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getErrors().get(i)))));
             }
         }

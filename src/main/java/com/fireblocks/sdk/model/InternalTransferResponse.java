@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** InternalTransferResponse */
 @JsonPropertyOrder({
@@ -32,25 +35,25 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class InternalTransferResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nonnull private Boolean success;
 
     public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nullable private String id;
+    private JsonNullable<String> id = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STATUS = "status";
-    @jakarta.annotation.Nullable private String status;
+    private JsonNullable<Integer> status = JsonNullable.<Integer>undefined();
 
     public static final String JSON_PROPERTY_SYSTEM_MESSAGES = "systemMessages";
-    @jakarta.annotation.Nullable private List<SystemMessageInfo> systemMessages;
+    private JsonNullable<List<SystemMessageInfo>> systemMessages =
+            JsonNullable.<List<SystemMessageInfo>>undefined();
 
     public InternalTransferResponse() {}
 
     @JsonCreator
-    public InternalTransferResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true) Boolean success) {
+    public InternalTransferResponse(@JsonProperty(JSON_PROPERTY_SUCCESS) Boolean success) {
         this.success = success;
     }
 
@@ -65,20 +68,20 @@ public class InternalTransferResponse {
      * @return success
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
     }
 
     public InternalTransferResponse id(@jakarta.annotation.Nullable String id) {
-        this.id = id;
+        this.id = JsonNullable.<String>of(id);
         return this;
     }
 
@@ -88,53 +91,76 @@ public class InternalTransferResponse {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getId() {
+        return id.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getId_JsonNullable() {
         return id;
     }
 
     @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setId(@jakarta.annotation.Nullable String id) {
+    public void setId_JsonNullable(JsonNullable<String> id) {
         this.id = id;
     }
 
-    public InternalTransferResponse status(@jakarta.annotation.Nullable String status) {
-        this.status = status;
+    public void setId(@jakarta.annotation.Nullable String id) {
+        this.id = JsonNullable.<String>of(id);
+    }
+
+    public InternalTransferResponse status(@jakarta.annotation.Nullable Integer status) {
+        this.status = JsonNullable.<Integer>of(status);
         return this;
     }
 
     /**
-     * The transfer status returned by the transaction manager. Only present when the transfer was
-     * processed via the transaction manager flow.
+     * The internal transfer request status code. A value of &#x60;0&#x60; means the request
+     * succeeded, not that the transfer has completed. Only present for asynchronous internal
+     * transfers.
      *
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonIgnore
+    public Integer getStatus() {
+        return status.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public String getStatus() {
+    public JsonNullable<Integer> getStatus_JsonNullable() {
         return status;
     }
 
     @JsonProperty(JSON_PROPERTY_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setStatus(@jakarta.annotation.Nullable String status) {
+    public void setStatus_JsonNullable(JsonNullable<Integer> status) {
         this.status = status;
+    }
+
+    public void setStatus(@jakarta.annotation.Nullable Integer status) {
+        this.status = JsonNullable.<Integer>of(status);
     }
 
     public InternalTransferResponse systemMessages(
             @jakarta.annotation.Nullable List<SystemMessageInfo> systemMessages) {
-        this.systemMessages = systemMessages;
+        this.systemMessages = JsonNullable.<List<SystemMessageInfo>>of(systemMessages);
         return this;
     }
 
     public InternalTransferResponse addSystemMessagesItem(SystemMessageInfo systemMessagesItem) {
-        if (this.systemMessages == null) {
-            this.systemMessages = new ArrayList<>();
+        if (this.systemMessages == null
+                || !this.systemMessages.isPresent()
+                || this.systemMessages.get() == null) {
+            this.systemMessages = JsonNullable.<List<SystemMessageInfo>>of(new ArrayList<>());
         }
-        this.systemMessages.add(systemMessagesItem);
+        try {
+            this.systemMessages.get().add(systemMessagesItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -145,17 +171,26 @@ public class InternalTransferResponse {
      * @return systemMessages
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYSTEM_MESSAGES)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<SystemMessageInfo> getSystemMessages() {
+        return systemMessages.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SYSTEM_MESSAGES, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<SystemMessageInfo>> getSystemMessages_JsonNullable() {
         return systemMessages;
     }
 
     @JsonProperty(JSON_PROPERTY_SYSTEM_MESSAGES)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setSystemMessages_JsonNullable(
+            JsonNullable<List<SystemMessageInfo>> systemMessages) {
+        this.systemMessages = systemMessages;
+    }
+
     public void setSystemMessages(
             @jakarta.annotation.Nullable List<SystemMessageInfo> systemMessages) {
-        this.systemMessages = systemMessages;
+        this.systemMessages = JsonNullable.<List<SystemMessageInfo>>of(systemMessages);
     }
 
     /** Return true if this InternalTransferResponse object is equal to o. */
@@ -169,14 +204,34 @@ public class InternalTransferResponse {
         }
         InternalTransferResponse internalTransferResponse = (InternalTransferResponse) o;
         return Objects.equals(this.success, internalTransferResponse.success)
-                && Objects.equals(this.id, internalTransferResponse.id)
-                && Objects.equals(this.status, internalTransferResponse.status)
-                && Objects.equals(this.systemMessages, internalTransferResponse.systemMessages);
+                && equalsNullable(this.id, internalTransferResponse.id)
+                && equalsNullable(this.status, internalTransferResponse.status)
+                && equalsNullable(this.systemMessages, internalTransferResponse.systemMessages);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(success, id, status, systemMessages);
+        return Objects.hash(
+                success,
+                hashCodeNullable(id),
+                hashCodeNullable(status),
+                hashCodeNullable(systemMessages));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -196,10 +251,7 @@ public class InternalTransferResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -238,6 +290,7 @@ public class InternalTransferResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -248,14 +301,18 @@ public class InternalTransferResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -271,12 +328,14 @@ public class InternalTransferResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssystemMessages%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

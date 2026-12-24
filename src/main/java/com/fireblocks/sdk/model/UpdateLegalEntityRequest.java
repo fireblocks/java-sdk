@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateLegalEntityRequest.JSON_PROPERTY_IS_DEFAULT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateLegalEntityRequest {
     public static final String JSON_PROPERTY_IS_DEFAULT = "isDefault";
     @jakarta.annotation.Nonnull private Boolean isDefault;
@@ -33,8 +33,7 @@ public class UpdateLegalEntityRequest {
     public UpdateLegalEntityRequest() {}
 
     @JsonCreator
-    public UpdateLegalEntityRequest(
-            @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true) Boolean isDefault) {
+    public UpdateLegalEntityRequest(@JsonProperty(JSON_PROPERTY_IS_DEFAULT) Boolean isDefault) {
         this.isDefault = isDefault;
     }
 
@@ -49,13 +48,13 @@ public class UpdateLegalEntityRequest {
      * @return isDefault
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsDefault() {
         return isDefault;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsDefault(@jakarta.annotation.Nonnull Boolean isDefault) {
         this.isDefault = isDefault;
@@ -93,10 +92,7 @@ public class UpdateLegalEntityRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class UpdateLegalEntityRequest {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,
