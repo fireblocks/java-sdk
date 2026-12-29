@@ -20,6 +20,7 @@ import com.fireblocks.sdk.model.AddCosignerResponse;
 import com.fireblocks.sdk.model.ApiUsersPaginatedResponse;
 import com.fireblocks.sdk.model.Cosigner;
 import com.fireblocks.sdk.model.CosignerApiUser;
+import com.fireblocks.sdk.model.CosignerVersion;
 import com.fireblocks.sdk.model.CosignersPaginatedResponse;
 import com.fireblocks.sdk.model.PairApiUserRequest;
 import com.fireblocks.sdk.model.PairApiUserResponse;
@@ -125,6 +126,30 @@ public class CosignersApiTest {
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> response =
                 api.getCosignerApiUsers(cosignerId, order, pageCursor, pageSize);
+
+        // TODO: test validations
+    }
+
+    /**
+     * Get cosigner version
+     *
+     * <p>Get the version a cosigner runs, whether a newer version is available, and the installer
+     * of the newest version. &#x60;current&#x60; is &#x60;null&#x60; when the version the cosigner
+     * runs is not known, for example when it has not reported one yet. To find out whether a
+     * cosigner is up to date, check that &#x60;upgradeAvailable&#x60; is &#x60;false&#x60;;
+     * &#x60;null&#x60; means that it cannot be told. Versions are compared by name, as numbers:
+     * &#x60;2026.10.31&#x60; is newer than &#x60;2026.9.16&#x60;, and any date-named version is
+     * newer than a plain version number such as &#x60;3.7.1&#x60;. &#x60;upgradeAvailable&#x60; is
+     * &#x60;true&#x60; only when the name of &#x60;latest&#x60; is newer than the name of
+     * &#x60;current&#x60;. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getCosignerVersionTest() throws ApiException {
+        UUID cosignerId = null;
+        CompletableFuture<ApiResponse<CosignerVersion>> response =
+                api.getCosignerVersion(cosignerId);
 
         // TODO: test validations
     }

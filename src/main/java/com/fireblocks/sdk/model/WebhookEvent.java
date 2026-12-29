@@ -136,7 +136,9 @@ public enum WebhookEvent {
     AUTOMATION_EXECUTION_UPDATE("automation_execution.update"),
 
     LEDGER_CANTON_DEVELOPMENT_FUND_COUPON_RECEIVED(
-            "ledger.canton.development_fund_coupon_received");
+            "ledger.canton.development_fund_coupon_received"),
+
+    BULK_TRANSFER_STATUS_UPDATE("bulk_transfer.status.update");
 
     private String value;
 

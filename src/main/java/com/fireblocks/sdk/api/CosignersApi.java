@@ -28,6 +28,7 @@ import com.fireblocks.sdk.model.AddCosignerResponse;
 import com.fireblocks.sdk.model.ApiUsersPaginatedResponse;
 import com.fireblocks.sdk.model.Cosigner;
 import com.fireblocks.sdk.model.CosignerApiUser;
+import com.fireblocks.sdk.model.CosignerVersion;
 import com.fireblocks.sdk.model.CosignersPaginatedResponse;
 import com.fireblocks.sdk.model.PairApiUserRequest;
 import com.fireblocks.sdk.model.PairApiUserResponse;
@@ -1023,6 +1024,169 @@ public class CosignersApi {
         } else {
             localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
         }
+
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+
+    /**
+     * Get cosigner version Get the version a cosigner runs, whether a newer version is available,
+     * and the installer of the newest version. &#x60;current&#x60; is &#x60;null&#x60; when the
+     * version the cosigner runs is not known, for example when it has not reported one yet. To find
+     * out whether a cosigner is up to date, check that &#x60;upgradeAvailable&#x60; is
+     * &#x60;false&#x60;; &#x60;null&#x60; means that it cannot be told. Versions are compared by
+     * name, as numbers: &#x60;2026.10.31&#x60; is newer than &#x60;2026.9.16&#x60;, and any
+     * date-named version is newer than a plain version number such as &#x60;3.7.1&#x60;.
+     * &#x60;upgradeAvailable&#x60; is &#x60;true&#x60; only when the name of &#x60;latest&#x60; is
+     * newer than the name of &#x60;current&#x60;. Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @return CompletableFuture&lt;ApiResponse&lt;CosignerVersion&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CosignerVersion>> getCosignerVersion(
+            @jakarta.annotation.Nonnull UUID cosignerId) {
+        return getCosignerVersion(cosignerId, null);
+    }
+
+    /**
+     * Get cosigner version Get the version a cosigner runs, whether a newer version is available,
+     * and the installer of the newest version. &#x60;current&#x60; is &#x60;null&#x60; when the
+     * version the cosigner runs is not known, for example when it has not reported one yet. To find
+     * out whether a cosigner is up to date, check that &#x60;upgradeAvailable&#x60; is
+     * &#x60;false&#x60;; &#x60;null&#x60; means that it cannot be told. Versions are compared by
+     * name, as numbers: &#x60;2026.10.31&#x60; is newer than &#x60;2026.9.16&#x60;, and any
+     * date-named version is newer than a plain version number such as &#x60;3.7.1&#x60;.
+     * &#x60;upgradeAvailable&#x60; is &#x60;true&#x60; only when the name of &#x60;latest&#x60; is
+     * newer than the name of &#x60;current&#x60;. Endpoint Permission: Owner, Admin, Non-Signing
+     * Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CosignerVersion&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CosignerVersion>> getCosignerVersion(
+            @jakarta.annotation.Nonnull UUID cosignerId, Map<String, String> headers) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getCosignerVersionRequestBuilder(cosignerId, headers))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getCosignerVersionRequestBuilder(
+                                                    cosignerId, headers);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "getCosignerVersion",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "getCosignerVersion", localVarResponse));
+                                }
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CosignerVersion>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CosignerVersion responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CosignerVersion>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CosignerVersion>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<CosignerVersion>>failedFuture(
+                                                            toApiFailure(localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder getCosignerVersionRequestBuilder(
+            @jakarta.annotation.Nonnull UUID cosignerId, Map<String, String> headers)
+            throws ApiException {
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "getCosignerVersion", "cosignerId", cosignerId.toString());
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/cosigners/{cosignerId}/version"
+                        .replace("{cosignerId}", ApiClient.urlEncode(cosignerId.toString()));
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
         localVarRequestBuilder.header("Accept", "application/json");
 

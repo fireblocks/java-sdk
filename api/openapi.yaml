@@ -11444,6 +11444,77 @@ paths:
           \ api_user_id, request_id);"
       x-accepts:
       - application/json
+  /cosigners/{cosignerId}/version:
+    get:
+      description: |-
+        Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version.
+        `current` is `null` when the version the cosigner runs is not known, for example when it has not reported one yet.
+        To find out whether a cosigner is up to date, check that `upgradeAvailable` is `false`; `null` means that it cannot be told.
+        Versions are compared by name, as numbers: `2026.10.31` is newer than `2026.9.16`, and any date-named version is newer than a plain version number such as `3.7.1`. `upgradeAvailable` is `true` only when the name of `latest` is newer than the name of `current`.
+        Endpoint Permission: Owner, Admin, Non-Signing Admin.
+      operationId: getCosignerVersion
+      parameters:
+      - description: The unique identifier of the cosigner
+        example: 44fcead0-7053-4831-a53a-df7fb90d440f
+        explode: false
+        in: path
+        name: cosignerId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CosignerVersion"
+          description: The version of the cosigner
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: No cosigner with the given ID exists.
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Get cosigner version
+      tags:
+      - Cosigners
+      x-lifecycle:
+        state: ga
+      x-rate-limit-category: read
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<CosignerVersion>> = fireblocks.cosigners.getCosignerVersion(cosignersApiGetCosignerVersionRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: CompletableFuture<ApiResponse<CosignerVersion>> response = fireblocks.cosigners().getCosignerVersion(cosignerId);
+          name: Fireblocks SDK Java example
+        - language: python
+          code: response = fireblocks.cosigners.get_cosigner_version(cosigner_id);
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<CosignerVersion>> = fireblocks.cosigners.getCosignerVersion(cosignersApiGetCosignerVersionRequest);"
+      - lang: Java
+        source: CompletableFuture<ApiResponse<CosignerVersion>> response = fireblocks.cosigners().getCosignerVersion(cosignerId);
+      - lang: Python
+        source: response = fireblocks.cosigners.get_cosigner_version(cosigner_id);
+      x-accepts:
+      - application/json
   /tokenization/contracts:
     get:
       description: Return a filtered lean representation of the deployed contracts
@@ -29262,6 +29333,171 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /tags_settings:
+    get:
+      description: "Returns the effective workspace tag settings. A pending enable\
+        \ request does not change the effective setting. Available to all user roles,\
+        \ including viewers."
+      operationId: getTagsSettings
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TagsSettings"
+          description: Current workspace tag settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The credentials are invalid
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error response
+      summary: Get workspace tag settings
+      tags:
+      - Tags
+      x-rate-limit-category: read
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<TagsSettings>> = fireblocks.tags.getTagsSettings();"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: CompletableFuture<ApiResponse<TagsSettings>> response = fireblocks.tags().getTagsSettings();
+          name: Fireblocks SDK Java example
+        - language: python
+          code: response = fireblocks.tags.get_tags_settings();
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<TagsSettings>> = fireblocks.tags.getTagsSettings();"
+      - lang: Java
+        source: CompletableFuture<ApiResponse<TagsSettings>> response = fireblocks.tags().getTagsSettings();
+      - lang: Python
+        source: response = fireblocks.tags.get_tags_settings();
+      x-accepts:
+      - application/json
+  /tags_settings/auto_approve_protected_tags_on_vault_creation:
+    put:
+      description: "Sets whether protected tags attached during vault account creation\
+        \ are approved automatically. Enabling is a workspace configuration change,\
+        \ so it triggers a configuration change approval request, and the setting\
+        \ stays disabled until the quorum approves that request. Disabling applies\
+        \ immediately and cancels a pending enable request. Requires an admin user."
+      operationId: updateAutoApproveProtectedTagsOnVaultCreation
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutoApproveProtectedTagsOnVaultCreation"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutoApproveProtectedTagsOnVaultCreation"
+          description: "The setting has the requested value. When disabling, a pending\
+            \ enable request is cancelled."
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TagsSettingApprovalRequest"
+          description: A configuration change approval request was triggered. The
+            setting is enabled only after the quorum approves it.
+          headers:
+            Location:
+              description: "URL of the configuration change approval request, `/v1/approvals/{requestId}`"
+              explode: false
+              schema:
+                example: /v1/approvals/12345
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The request body is invalid
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The credentials are invalid
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Operation is only allowed to admin users
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: An approval for this setting is already pending
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error response
+      summary: Update automatic approval of protected tags
+      tags:
+      - Tags
+      x-rate-limit-category: async
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<AutoApproveProtectedTagsOnVaultCreation>>\
+            \ = fireblocks.tags.updateAutoApproveProtectedTagsOnVaultCreation(tagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>>\
+            \ response = fireblocks.tags().updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.tags.update_auto_approve_protected_tags_on_vault_creation(auto_approve_protected_tags_on_vault_creation,\
+            \ idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<AutoApproveProtectedTagsOnVaultCreation>>\
+          \ = fireblocks.tags.updateAutoApproveProtectedTagsOnVaultCreation(tagsApiUpdateAutoApproveProtectedTagsOnVaultCreationRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>>\
+          \ response = fireblocks.tags().updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.tags.update_auto_approve_protected_tags_on_vault_creation(auto_approve_protected_tags_on_vault_creation,\
+          \ idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /tags/{tagId}:
     delete:
       description: |-
@@ -36240,6 +36476,1540 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /transfer_orchestrator/bulk_transfers:
+    get:
+      description: |-
+        Returns a paginated list of the workspace's bulk transfers, newest first unless `sortBy`/`order` say otherwise. A `pageCursor` must be replayed with the same filters and sort it was issued with.
+        Endpoint Permissions: any workspace role.
+      operationId: getBulkTransfers
+      parameters:
+      - description: Number of results per page.
+        example: 50
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          format: int32
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `next` cursor from the previous page. Omit to fetch the first
+          page.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          maxLength: 2048
+          type: string
+        style: form
+      - description: Return only bulk transfers in any of these list statuses.
+        explode: true
+        in: query
+        name: statuses
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/BulkTransferListStatusFilter"
+          maxItems: 8
+          type: array
+          uniqueItems: true
+        style: form
+      - description: Exclude bulk transfers in any of these list statuses. A status
+          cannot appear in both `statuses` and `excludeStatuses`.
+        explode: true
+        in: query
+        name: excludeStatuses
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/BulkTransferListStatusFilter"
+          maxItems: 8
+          type: array
+          uniqueItems: true
+        style: form
+      - description: Case-insensitive prefix match on the display name.
+        example: payroll
+        explode: true
+        in: query
+        name: displayNamePrefix
+        required: false
+        schema:
+          maxLength: 128
+          type: string
+        style: form
+      - description: Sort field. Defaults to creation time.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          enum:
+          - createdAt
+          - displayName
+          type: string
+        style: form
+      - description: Sort direction. Defaults to descending for creation time and
+          ascending for display name.
+        explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfersPagedResponse"
+          description: A page of bulk transfers
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: List bulk transfers
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfersPagedResponse>>\
+            \ = fireblocks.transferOrchestrator.getBulkTransfers(transferOrchestratorApiGetBulkTransfersRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransfersPagedResponse>> response\
+            \ = fireblocks.transferOrchestrator().getBulkTransfers(pageSize, pageCursor,\
+            \ statuses, excludeStatuses, displayNamePrefix, sortBy, order);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.get_bulk_transfers(page_size,\
+            \ page_cursor, statuses, exclude_statuses, display_name_prefix, sort_by,\
+            \ order);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfersPagedResponse>>\
+          \ = fireblocks.transferOrchestrator.getBulkTransfers(transferOrchestratorApiGetBulkTransfersRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransfersPagedResponse>> response\
+          \ = fireblocks.transferOrchestrator().getBulkTransfers(pageSize, pageCursor,\
+          \ statuses, excludeStatuses, displayNamePrefix, sortBy, order);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.get_bulk_transfers(page_size,\
+          \ page_cursor, statuses, exclude_statuses, display_name_prefix, sort_by,\
+          \ order);"
+      x-accepts:
+      - application/json
+    post:
+      description: |-
+        Creates a bulk transfer from a declaration and its transfer request rows, sent in one JSON body. The bulk transfer is created as a draft; poll Get a bulk transfer for its validation result. Nonfatal row errors are retained as invalid rows in the draft. If row validation or the source prevents creation, or the request is invalid (including a missing, invalid or unsupported `schemaVersion`), the endpoint returns HTTP 400 and nothing is created. Reusing a `clientRequestId` with the same content returns the existing bulk transfer; reusing it with different content returns HTTP 409.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: createBulkTransfer
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBulkTransferRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: The created bulk transfer
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "Invalid request, unsupported row format version, or row or\
+            \ source validation failure that prevents creation. No bulk transfer is\
+            \ created."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The `clientRequestId` was already used with different content.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Create a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: high_compute
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.createBulkTransfer(transferOrchestratorApiCreateBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().createBulkTransfer(createBulkTransferRequest,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.create_bulk_transfer(create_bulk_transfer_request,\
+            \ idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.createBulkTransfer(transferOrchestratorApiCreateBulkTransferRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().createBulkTransfer(createBulkTransferRequest,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.create_bulk_transfer(create_bulk_transfer_request,\
+          \ idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}:
+    delete:
+      description: |-
+        Permanently deletes a bulk transfer in the DRAFT phase, together with its transfer requests. A bulk transfer past DRAFT cannot be deleted; cancel it instead. Deleting an already deleted bulk transfer returns 404.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: deleteBulkTransfer
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: The bulk transfer was deleted
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Delete a draft bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteBulkTransfer(transferOrchestratorApiDeleteBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteBulkTransfer(bulkTransferId);
+          name: Fireblocks SDK Java example
+        - language: python
+          code: response = fireblocks.transfer_orchestrator.delete_bulk_transfer(bulk_transfer_id);
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteBulkTransfer(transferOrchestratorApiDeleteBulkTransferRequest);"
+      - lang: Java
+        source: CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteBulkTransfer(bulkTransferId);
+      - lang: Python
+        source: response = fireblocks.transfer_orchestrator.delete_bulk_transfer(bulk_transfer_id);
+      x-accepts:
+      - application/json
+    get:
+      description: |-
+        Returns the current state of a bulk transfer: its live phase and status, counts, totals and latest validation run.
+        Endpoint Permissions: any workspace role.
+      operationId: getBulkTransfer
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: The bulk transfer
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Get a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: read
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.getBulkTransfer(transferOrchestratorApiGetBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().getBulkTransfer(bulkTransferId);
+          name: Fireblocks SDK Java example
+        - language: python
+          code: response = fireblocks.transfer_orchestrator.get_bulk_transfer(bulk_transfer_id);
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.getBulkTransfer(transferOrchestratorApiGetBulkTransferRequest);"
+      - lang: Java
+        source: CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().getBulkTransfer(bulkTransferId);
+      - lang: Python
+        source: response = fireblocks.transfer_orchestrator.get_bulk_transfer(bulk_transfer_id);
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Replaces the source (vault account or wallet pool) of a bulk transfer in the DRAFT phase and returns the updated bulk transfer. Sending the current source is a no-op. A different source clears the simulation, so the bulk transfer must be validated again before submit, and bumps the version of every valid transfer request.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: updateBulkTransfer
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBulkTransferRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: The updated bulk transfer
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Change the source of a draft bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.updateBulkTransfer(transferOrchestratorApiUpdateBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().updateBulkTransfer(updateBulkTransferRequest,\
+            \ bulkTransferId);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.update_bulk_transfer(update_bulk_transfer_request,\
+            \ bulk_transfer_id);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.updateBulkTransfer(transferOrchestratorApiUpdateBulkTransferRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().updateBulkTransfer(updateBulkTransferRequest,\
+          \ bulkTransferId);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.update_bulk_transfer(update_bulk_transfer_request,\
+          \ bulk_transfer_id);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/assets:
+    get:
+      description: |-
+        Returns the per-asset totals of a bulk transfer's valid transfer requests, ordered by USD value descending, then by asset ID. Assets without a USD value come last.
+        Endpoint Permissions: any workspace role.
+      operationId: getBulkTransferAssets
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: Number of results per page. Maximum 100. Defaults to 100.
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Cursor returned from the previous response (the `next` field)
+          to fetch the next page.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          maxLength: 2048
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListBulkTransferAssetsResponse"
+          description: A page of the bulk transfer's assets
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: List the assets of a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<ListBulkTransferAssetsResponse>>\
+            \ = fireblocks.transferOrchestrator.getBulkTransferAssets(transferOrchestratorApiGetBulkTransferAssetsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<ListBulkTransferAssetsResponse>> response\
+            \ = fireblocks.transferOrchestrator().getBulkTransferAssets(bulkTransferId,\
+            \ pageSize, pageCursor);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_assets(bulk_transfer_id,\
+            \ page_size, page_cursor);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<ListBulkTransferAssetsResponse>>\
+          \ = fireblocks.transferOrchestrator.getBulkTransferAssets(transferOrchestratorApiGetBulkTransferAssetsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<ListBulkTransferAssetsResponse>> response\
+          \ = fireblocks.transferOrchestrator().getBulkTransferAssets(bulkTransferId,\
+          \ pageSize, pageCursor);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_assets(bulk_transfer_id,\
+          \ page_size, page_cursor);"
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/batches:
+    get:
+      description: |-
+        Returns a page of the bulk transfer's on-chain batches, ordered by batch position. Each batch is one transaction. Empty until the bulk transfer is submitted.
+        Endpoint Permissions: any workspace role.
+      operationId: getBulkTransferBatches
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: Case-insensitive prefix match on any member transfer request's
+          destination.
+        explode: true
+        in: query
+        name: destinationPrefix
+        required: false
+        schema:
+          maxLength: 128
+          minLength: 3
+          type: string
+        style: form
+      - description: Return only the batch with this ID.
+        explode: true
+        in: query
+        name: batchId
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: form
+      - description: Return only the batch with this transaction ID.
+        explode: true
+        in: query
+        name: transactionId
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: form
+      - description: Return only the batches in one of these states.
+        explode: true
+        in: query
+        name: states
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/TransferRequestStateFilter"
+          type: array
+        style: form
+      - description: Number of results per page.
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `next` value from the previous page. Omit to fetch the first
+          page. Bound to the filters it was issued with.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          maxLength: 2048
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransferBatchesPagedResponse"
+          description: A page of batches
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "Bad request: `bulkTransferId` is not a UUID, a query parameter\
+            \ is invalid, or `pageCursor` was not issued for these filters."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The bulk transfer does not exist in this workspace.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: List the batches of a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransferBatchesPagedResponse>>\
+            \ = fireblocks.transferOrchestrator.getBulkTransferBatches(transferOrchestratorApiGetBulkTransferBatchesRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransferBatchesPagedResponse>>\
+            \ response = fireblocks.transferOrchestrator().getBulkTransferBatches(bulkTransferId,\
+            \ destinationPrefix, batchId, transactionId, states, pageSize, pageCursor);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_batches(bulk_transfer_id,\
+            \ destination_prefix, batch_id, transaction_id, states, page_size, page_cursor);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransferBatchesPagedResponse>>\
+          \ = fireblocks.transferOrchestrator.getBulkTransferBatches(transferOrchestratorApiGetBulkTransferBatchesRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransferBatchesPagedResponse>>\
+          \ response = fireblocks.transferOrchestrator().getBulkTransferBatches(bulkTransferId,\
+          \ destinationPrefix, batchId, transactionId, states, pageSize, pageCursor);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_batches(bulk_transfer_id,\
+          \ destination_prefix, batch_id, transaction_id, states, page_size, page_cursor);"
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/cancel:
+    post:
+      description: |-
+        Cancels a bulk transfer. Transfer requests not yet sent are canceled; batches already sent run to their final outcome. Returns 202 with the bulk transfer in phase CANCELING while sent batches are still in flight, otherwise 200 with it TERMINAL. Canceling a bulk transfer that is already canceling or terminal returns its current state. Poll the get endpoint for the final status.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: cancelBulkTransfer
+      parameters:
+      - description: The ID of the bulk transfer to cancel.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: "The bulk transfer, already terminal"
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: "The bulk transfer, still canceling"
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Cancel a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.cancelBulkTransfer(transferOrchestratorApiCancelBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().cancelBulkTransfer(bulkTransferId,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.cancel_bulk_transfer(bulk_transfer_id,\
+            \ idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.cancelBulkTransfer(transferOrchestratorApiCancelBulkTransferRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().cancelBulkTransfer(bulkTransferId,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.cancel_bulk_transfer(bulk_transfer_id,\
+          \ idempotency_key);"
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/invalid_transfer_requests:
+    get:
+      description: |-
+        Returns the rows of a bulk transfer that failed validation, so they can be fixed or deleted.
+        Endpoint Permissions: any workspace role.
+      operationId: getInvalidBulkTransferRequests
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: Only return rows with one of these asset IDs.
+        explode: true
+        in: query
+        name: assetIds
+        required: false
+        schema:
+          items:
+            minLength: 1
+            type: string
+          type: array
+        style: form
+      - description: Case-insensitive prefix match on the destination.
+        explode: true
+        in: query
+        name: destinationPrefix
+        required: false
+        schema:
+          maxLength: 128
+          minLength: 3
+          type: string
+        style: form
+      - description: Field to sort by.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: sourceRowNumber
+          enum:
+          - sourceRowNumber
+          - assetId
+          type: string
+        style: form
+      - description: Sort direction.
+        explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
+      - description: Number of rows per page.
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `next` value of the previous page.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          maxLength: 2048
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvalidTransferRequestsPagedResponse"
+          description: A page of invalid transfer requests
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The bulk transfer was not found.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: List invalid transfer requests of a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<InvalidTransferRequestsPagedResponse>>\
+            \ = fireblocks.transferOrchestrator.getInvalidBulkTransferRequests(transferOrchestratorApiGetInvalidBulkTransferRequestsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<InvalidTransferRequestsPagedResponse>>\
+            \ response = fireblocks.transferOrchestrator().getInvalidBulkTransferRequests(bulkTransferId,\
+            \ assetIds, destinationPrefix, sortBy, order, pageSize, pageCursor);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.get_invalid_bulk_transfer_requests(bulk_transfer_id,\
+            \ asset_ids, destination_prefix, sort_by, order, page_size, page_cursor);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<InvalidTransferRequestsPagedResponse>>\
+          \ = fireblocks.transferOrchestrator.getInvalidBulkTransferRequests(transferOrchestratorApiGetInvalidBulkTransferRequestsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<InvalidTransferRequestsPagedResponse>>\
+          \ response = fireblocks.transferOrchestrator().getInvalidBulkTransferRequests(bulkTransferId,\
+          \ assetIds, destinationPrefix, sortBy, order, pageSize, pageCursor);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.get_invalid_bulk_transfer_requests(bulk_transfer_id,\
+          \ asset_ids, destination_prefix, sort_by, order, page_size, page_cursor);"
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/submit:
+    post:
+      description: |-
+        Submits a draft bulk transfer for execution. `expectedSimulationId` must be the ID of the bulk transfer's latest completed validation run, and the bulk transfer must not have changed since that run. Only the user who created the bulk transfer can submit it. Execution continues asynchronously; poll Get a bulk transfer for its progress. Reusing a `clientRequestId` with the same `expectedSimulationId` returns the current bulk transfer; reusing it with a different one returns HTTP 409. An incompatible bulk transfer state or stale validation run also returns HTTP 409.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: submitBulkTransfer
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitBulkTransferRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransfer"
+          description: The submitted bulk transfer
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Submit a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: high_compute
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.submitBulkTransfer(transferOrchestratorApiSubmitBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().submitBulkTransfer(submitBulkTransferRequest,\
+            \ bulkTransferId, idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.submit_bulk_transfer(submit_bulk_transfer_request,\
+            \ bulk_transfer_id, idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransfer>> = fireblocks.transferOrchestrator.submitBulkTransfer(transferOrchestratorApiSubmitBulkTransferRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransfer>> response = fireblocks.transferOrchestrator().submitBulkTransfer(submitBulkTransferRequest,\
+          \ bulkTransferId, idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.submit_bulk_transfer(submit_bulk_transfer_request,\
+          \ bulk_transfer_id, idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/transfer_requests:
+    get:
+      description: |-
+        Returns a page of the bulk transfer's valid transfer requests with their live state. Invalid rows are not included.
+        Endpoint Permissions: any workspace role.
+      operationId: getBulkTransferRequests
+      parameters:
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: Return only the transfer requests in this batch.
+        explode: true
+        in: query
+        name: batchId
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: form
+      - description: Return only the transfer requests in one of these states. Repeat
+          the parameter for several states.
+        explode: true
+        in: query
+        name: states
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/TransferRequestStateFilter"
+          type: array
+        style: form
+      - description: "Return only the transfer requests for one of these assets. Exact,\
+          \ case-sensitive match. Repeat the parameter for several assets."
+        explode: true
+        in: query
+        name: assetIds
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: Case-insensitive prefix match on the destination.
+        explode: true
+        in: query
+        name: destinationPrefix
+        required: false
+        schema:
+          maxLength: 128
+          minLength: 3
+          type: string
+        style: form
+      - description: Sort key. Defaults to source row order.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          enum:
+          - sourceRowNumber
+          - assetId
+          type: string
+        style: form
+      - description: Sort direction for every sort key. Defaults to ascending.
+        explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
+      - description: Number of results per page.
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `next` value from the previous page. Omit to fetch the first
+          page. Bound to the filters and sort it was issued with.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          maxLength: 2048
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferRequestsPagedResponse"
+          description: A page of transfer requests
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "Bad request: `bulkTransferId` is not a UUID, a query parameter\
+            \ is invalid, or `pageCursor` was not issued for these filters."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: The bulk transfer does not exist in this workspace.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: List the transfer requests of a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<TransferRequestsPagedResponse>>\
+            \ = fireblocks.transferOrchestrator.getBulkTransferRequests(transferOrchestratorApiGetBulkTransferRequestsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<TransferRequestsPagedResponse>> response\
+            \ = fireblocks.transferOrchestrator().getBulkTransferRequests(bulkTransferId,\
+            \ batchId, states, assetIds, destinationPrefix, sortBy, order, pageSize,\
+            \ pageCursor);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_requests(bulk_transfer_id,\
+            \ batch_id, states, asset_ids, destination_prefix, sort_by, order, page_size,\
+            \ page_cursor);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<TransferRequestsPagedResponse>>\
+          \ = fireblocks.transferOrchestrator.getBulkTransferRequests(transferOrchestratorApiGetBulkTransferRequestsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<TransferRequestsPagedResponse>> response\
+          \ = fireblocks.transferOrchestrator().getBulkTransferRequests(bulkTransferId,\
+          \ batchId, states, assetIds, destinationPrefix, sortBy, order, pageSize,\
+          \ pageCursor);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.get_bulk_transfer_requests(bulk_transfer_id,\
+          \ batch_id, states, asset_ids, destination_prefix, sort_by, order, page_size,\
+          \ page_cursor);"
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/bulk_transfers/{bulkTransferId}/validate:
+    post:
+      description: |-
+        Starts an asynchronous validation run on a DRAFT bulk transfer: a funds and fee check and a USD valuation. Poll the bulk transfer until `simulation.state` leaves `RUNNING`. If it is `COMPLETED`, pass `simulation.simulationId` to submit. If it is `FAILED` or `CANCELED`, resolve the cause and validate again.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor. Only the user who created the bulk transfer can validate it.
+      operationId: validateBulkTransfer
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: The ID of the bulk transfer.
+        explode: false
+        in: path
+        name: bulkTransferId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ValidateBulkTransferRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkTransferSimulation"
+          description: Validation run started; the current run is returned on replay
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Validate a bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: high_compute
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<BulkTransferSimulation>>\
+            \ = fireblocks.transferOrchestrator.validateBulkTransfer(transferOrchestratorApiValidateBulkTransferRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<BulkTransferSimulation>> response =\
+            \ fireblocks.transferOrchestrator().validateBulkTransfer(validateBulkTransferRequest,\
+            \ bulkTransferId, idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.validate_bulk_transfer(validate_bulk_transfer_request,\
+            \ bulk_transfer_id, idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<BulkTransferSimulation>>\
+          \ = fireblocks.transferOrchestrator.validateBulkTransfer(transferOrchestratorApiValidateBulkTransferRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<BulkTransferSimulation>> response =\
+          \ fireblocks.transferOrchestrator().validateBulkTransfer(validateBulkTransferRequest,\
+          \ bulkTransferId, idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.validate_bulk_transfer(validate_bulk_transfer_request,\
+          \ bulk_transfer_id, idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/invalid_transfer_requests/{transferRequestId}:
+    delete:
+      description: |-
+        Removes one transfer request that failed validation from a draft bulk transfer. Invalid transfer requests never block validate or submit; deleting them is cleanup.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: deleteInvalidTransferRequest
+      parameters:
+      - description: "The ID of the invalid transfer request, as returned by the invalid\
+          \ transfer requests list."
+        explode: false
+        in: path
+        name: transferRequestId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: "The version of the invalid transfer request, as returned by\
+          \ the invalid transfer requests list. When sent and it does not match, the\
+          \ request fails with VERSION_MISMATCH."
+        explode: true
+        in: query
+        name: expectedVersion
+        required: false
+        schema:
+          format: int32
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "204":
+          description: The invalid transfer request was removed
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Delete an invalid transfer request
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteInvalidTransferRequest(transferOrchestratorApiDeleteInvalidTransferRequestRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteInvalidTransferRequest(transferRequestId,\
+            \ expectedVersion);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.delete_invalid_transfer_request(transfer_request_id,\
+            \ expected_version);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteInvalidTransferRequest(transferOrchestratorApiDeleteInvalidTransferRequestRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteInvalidTransferRequest(transferRequestId,\
+          \ expectedVersion);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.delete_invalid_transfer_request(transfer_request_id,\
+          \ expected_version);"
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Edits one invalid row of a draft bulk transfer and validates it again. Omitted fields keep their current values. If the row now passes, it moves to the valid transfer requests with the same ID and the bulk transfer's validation run is cleared; edit it afterwards with the transfer request endpoint, as this one then returns 404 for it. If it still fails, it stays invalid with its new validation issues and the call still succeeds.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: updateInvalidTransferRequest
+      parameters:
+      - description: The ID of the invalid transfer request.
+        explode: false
+        in: path
+        name: transferRequestId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTransferRequestRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateTransferRequestResponse"
+          description: "The edited row, now valid or still invalid"
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Fix an invalid transfer request
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<UpdateTransferRequestResponse>>\
+            \ = fireblocks.transferOrchestrator.updateInvalidTransferRequest(transferOrchestratorApiUpdateInvalidTransferRequestRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<UpdateTransferRequestResponse>> response\
+            \ = fireblocks.transferOrchestrator().updateInvalidTransferRequest(updateTransferRequestRequest,\
+            \ transferRequestId);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.update_invalid_transfer_request(update_transfer_request_request,\
+            \ transfer_request_id);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<UpdateTransferRequestResponse>>\
+          \ = fireblocks.transferOrchestrator.updateInvalidTransferRequest(transferOrchestratorApiUpdateInvalidTransferRequestRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<UpdateTransferRequestResponse>> response\
+          \ = fireblocks.transferOrchestrator().updateInvalidTransferRequest(updateTransferRequestRequest,\
+          \ transferRequestId);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.update_invalid_transfer_request(update_transfer_request_request,\
+          \ transfer_request_id);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /transfer_orchestrator/transfer_requests/{transferRequestId}:
+    delete:
+      description: |-
+        Removes one valid transfer request from a bulk transfer in the DRAFT phase. The draft's validation result is cleared, so validate the bulk transfer again before submitting it.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: deleteTransferRequest
+      parameters:
+      - description: The ID of the transfer request to delete.
+        explode: false
+        in: path
+        name: transferRequestId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      - description: "The transfer request's current version. When provided, the delete\
+          \ fails with 409 if the transfer request has changed since."
+        explode: true
+        in: query
+        name: expectedVersion
+        required: false
+        schema:
+          format: int32
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "204":
+          description: The transfer request was deleted.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Delete a transfer request from a draft bulk transfer
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteTransferRequest(transferOrchestratorApiDeleteTransferRequestRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteTransferRequest(transferRequestId,\
+            \ expectedVersion);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.delete_transfer_request(transfer_request_id,\
+            \ expected_version);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<void>> = fireblocks.transferOrchestrator.deleteTransferRequest(transferOrchestratorApiDeleteTransferRequestRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<Void>> response = fireblocks.transferOrchestrator().deleteTransferRequest(transferRequestId,\
+          \ expectedVersion);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.delete_transfer_request(transfer_request_id,\
+          \ expected_version);"
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Updates a valid transfer request of a draft bulk transfer. Fields that are not sent keep their current values, and the merged transfer request is validated again with the same rules as create. An update that would make the transfer request invalid is rejected and nothing is written. A successful update clears the bulk transfer's validation result, so validate the bulk transfer again before submitting it. The customer reference cannot be updated.
+        Endpoint Permissions: Owner, Admin, Signer, Non-Signing Admin, Editor.
+      operationId: updateTransferRequest
+      parameters:
+      - description: The ID of the transfer request.
+        explode: false
+        in: path
+        name: transferRequestId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTransferRequestRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferRequest"
+          description: The updated transfer request
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: Error Response
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+      summary: Update a transfer request
+      tags:
+      - Transfer Orchestrator
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<TransferRequest>> = fireblocks.transferOrchestrator.updateTransferRequest(transferOrchestratorApiUpdateTransferRequestRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<TransferRequest>> response = fireblocks.transferOrchestrator().updateTransferRequest(updateTransferRequestRequest,\
+            \ transferRequestId);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transfer_orchestrator.update_transfer_request(update_transfer_request_request,\
+            \ transfer_request_id);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<TransferRequest>> = fireblocks.transferOrchestrator.updateTransferRequest(transferOrchestratorApiUpdateTransferRequestRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<TransferRequest>> response = fireblocks.transferOrchestrator().updateTransferRequest(updateTransferRequestRequest,\
+          \ transferRequestId);"
+      - lang: Python
+        source: "response = fireblocks.transfer_orchestrator.update_transfer_request(update_transfer_request_request,\
+          \ transfer_request_id);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /screening/travel_rule/providers/trust/proof_of_address:
     post:
       description: Creates a cryptographic proof of address ownership for TRUST network.
@@ -40456,7 +42226,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/VaultAccount"
-          description: A Vault Account object
+          description: |
+            A Vault Account object. If `tagIds` was sent, `tags` lists the attached tags. `tags` is omitted if
+            attaching them could not be confirmed or their details could not be fetched; get the vault account to
+            check which tags are attached.
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -49084,7 +50857,9 @@ components:
         tagIds:
           description: "Optional - IDs of the tags to attach to the new vault account.\
             \ The vault account and its tags are created together; if the tags cannot\
-            \ be attached, the vault account is not created."
+            \ be attached, the vault account is not created. Attaching protected tags\
+            \ requires the `auto_approve_protected_tags_on_vault_creation` tags setting\
+            \ to be enabled for the workspace (see `PUT /tags_settings/auto_approve_protected_tags_on_vault_creation`)."
           example:
           - df4c0987-30da-4976-8dcf-bc2dd41ae331
           items:
@@ -70690,6 +72465,7 @@ components:
       - order.updated
       - automation_execution.update
       - ledger.canton.development_fund_coupon_received
+      - bulk_transfer.status.update
       type: string
     Webhook:
       example:
@@ -78500,11 +80276,13 @@ components:
           format: date-time
           type: string
         status:
-          description: Transaction outcome.
+          description: "Transaction outcome. SUPERSEDED: another transaction on the\
+            \ same nonce (a speed-up or replacement) landed in its place."
           enum:
           - PENDING
           - COMPLETED
           - FAILED
+          - SUPERSEDED
           example: COMPLETED
           type: string
         amount:
@@ -103131,6 +104909,44 @@ components:
       required:
       - label
       type: object
+    TagsSettings:
+      example:
+        autoApproveProtectedTagsOnVaultCreation: false
+      properties:
+        autoApproveProtectedTagsOnVaultCreation:
+          description: "Whether protected tags attached during vault account creation\
+            \ are automatically approved. Defaults to false, so protected tags still\
+            \ need approval."
+          example: false
+          type: boolean
+      required:
+      - autoApproveProtectedTagsOnVaultCreation
+      type: object
+    AutoApproveProtectedTagsOnVaultCreation:
+      example:
+        enabled: true
+      properties:
+        enabled:
+          description: Whether protected tags attached during vault account creation
+            are approved automatically
+          example: true
+          type: boolean
+      required:
+      - enabled
+      type: object
+    TagsSettingApprovalRequest:
+      example:
+        approvalRequestId: "12345"
+      properties:
+        approvalRequestId:
+          description: ID of the configuration change approval request that was triggered.
+            The setting changes only after the quorum approves it.
+          example: "12345"
+          format: numeric
+          type: string
+      required:
+      - approvalRequestId
+      type: object
     UpdateTagRequest:
       example:
         label: VIP
@@ -103302,6 +105118,119 @@ components:
           description: The new name of the cosigner
           example: My Cosigner 1
           type: string
+      type: object
+    CurrentCosignerVersion:
+      description: "The version the cosigner runs, or `null` if it is not known"
+      example:
+        name: 2026.09.16
+      nullable: true
+      properties:
+        name:
+          description: "The version the cosigner runs. For recent versions this is\
+            \ the release date, for example `2026.09.16`; older versions are plain\
+            \ version numbers, for example `3.7.1`."
+          example: 2026.09.16
+          type: string
+      required:
+      - name
+      type: object
+    CosignerVersionInstaller:
+      description: "Installer of this version, or `null` if there is none (`SANDBOX`\
+        \ and `PLAIN` cosigners, no installer published, or it could not be retrieved)."
+      example:
+        url: https://example.com/install-script/cosigner-v2026.10.31?signature=EXAMPLE
+        urlExpiresAt: 2026-11-30T10:00:00.000Z
+      nullable: true
+      properties:
+        url:
+          description: "Signed download link of the installer of this version. It\
+            \ is a secret, so do not share or log it."
+          example: https://example.com/install-script/cosigner-v2026.10.31?signature=EXAMPLE
+          format: uri
+          type: string
+        urlExpiresAt:
+          description: "When the download link stops working (ISO 8601, UTC). This\
+            \ is about the link only, not about how long the version is supported."
+          example: 2026-11-30T10:00:00Z
+          format: date-time
+          type: string
+      required:
+      - url
+      - urlExpiresAt
+      type: object
+    LatestCosignerVersion:
+      description: "The newest version, with its installer. `null` when the cosigner\
+        \ is up to date (`upgradeAvailable` is `false`), but also when no newest version\
+        \ is known or the type of the cosigner is not known, so `null` on its own\
+        \ does not mean that the cosigner is up to date. It is still returned when\
+        \ `upgradeAvailable` is `null` because the version the cosigner runs is unknown\
+        \ or cannot be compared."
+      example:
+        name: 2026.10.31
+        installer:
+          url: https://example.com/install-script/cosigner-v2026.10.31?signature=EXAMPLE
+          urlExpiresAt: 2026-11-30T10:00:00.000Z
+      nullable: true
+      properties:
+        name:
+          description: The newest version available for this type of cosigner
+          example: 2026.10.31
+          type: string
+        installer:
+          $ref: "#/components/schemas/CosignerVersionInstaller"
+      required:
+      - installer
+      - name
+      type: object
+    CosignerVersion:
+      example:
+        cosignerId: 44fcead0-7053-4831-a53a-df7fb90d440f
+        cosignerType: AWS-NITRO
+        current:
+          name: 2026.09.16
+        upgradeAvailable: true
+        latest:
+          name: 2026.10.31
+          installer:
+            url: https://example.com/install-script/cosigner-v2026.10.31?signature=EXAMPLE
+            urlExpiresAt: 2026-11-30T10:00:00.000Z
+      properties:
+        cosignerId:
+          description: The unique identifier of the cosigner
+          example: 44fcead0-7053-4831-a53a-df7fb90d440f
+          format: uuid
+          type: string
+        cosignerType:
+          description: "The type of the cosigner, or `null` if it is not known"
+          enum:
+          - SANDBOX
+          - SGX
+          - GCP-CONFSPACE
+          - AWS-NITRO
+          - PLAIN
+          - null
+          example: AWS-NITRO
+          nullable: true
+          type: string
+        current:
+          $ref: "#/components/schemas/CurrentCosignerVersion"
+        upgradeAvailable:
+          description: "Whether a newer version exists: `true`, `false` (the cosigner\
+            \ is up to date), or `null` when it cannot be told. It is `null`, never\
+            \ `false`, when the version the cosigner runs is not known, when no newest\
+            \ version is known for its type (or its type is not known), or when the\
+            \ two version names cannot be compared."
+          example: true
+          nullable: true
+          type: boolean
+        latest:
+          $ref: "#/components/schemas/LatestCosignerVersion"
+      required:
+      - cosignerId
+      - cosignerType
+      - current
+      - latest
+      - upgradeAvailable
       type: object
     CallbackHandler:
       example:
@@ -106475,6 +108404,1441 @@ components:
           type: array
       required:
       - activeContracts
+      type: object
+    BulkTransferListStatusFilter:
+      description: A list status to filter bulk transfers by.
+      enum:
+      - DRAFT
+      - PROCESSING
+      - PENDING_APPROVAL
+      - QUEUED
+      - COMPLETED
+      - PARTIALLY_COMPLETED
+      - FAILED
+      - CANCELED
+      example: COMPLETED
+      type: string
+    TransferRequestCounts:
+      description: "Always satisfies: total = nonTerminal + settled + terminalUnsettled"
+      example:
+        total: 100
+        nonTerminal: 20
+        settled: 70
+        terminalUnsettled: 10
+      properties:
+        total:
+          description: Total number of transfer requests.
+          example: 100
+          type: integer
+        nonTerminal:
+          description: Number of transfer requests that have not reached a terminal
+            state.
+          example: 20
+          type: integer
+        settled:
+          description: Number of transfer requests that settled.
+          example: 70
+          type: integer
+        terminalUnsettled:
+          description: Number of transfer requests that reached a terminal state without
+            settling.
+          example: 10
+          type: integer
+      required:
+      - nonTerminal
+      - settled
+      - terminalUnsettled
+      - total
+      type: object
+    BulkTransferValidationSummary:
+      description: "Counts for the submitted input rows, reported separately from\
+        \ transfer request counts."
+      nullable: true
+      properties:
+        inputRowCount:
+          description: Number of rows in the submitted input.
+          example: 1000
+          type: integer
+        invalidRowCount:
+          description: Number of input rows that failed validation.
+          example: 3
+          type: integer
+      required:
+      - inputRowCount
+      - invalidRowCount
+      type: object
+    BulkTransferListStatus:
+      description: "Simplified status derived from phase and status, for display."
+      enum:
+      - DRAFT
+      - PROCESSING
+      - PENDING_APPROVAL
+      - QUEUED
+      - COMPLETED
+      - PARTIALLY_COMPLETED
+      - FAILED
+      - CANCELED
+      example: COMPLETED
+      type: string
+    UsdValuation:
+      nullable: true
+      properties:
+        ratesReadAt:
+          description: When the exchange rates used for the valuation were read.
+          example: 2026-01-01T12:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        totalUsd:
+          description: Total USD value of the bulk transfer.
+          example: "37500.00"
+          type: string
+        partial:
+          description: Whether the valuation is partial because some assets could
+            not be priced.
+          example: false
+          type: boolean
+        unpricedAssetIds:
+          description: IDs of assets that could not be priced.
+          example: []
+          items:
+            type: string
+          type: array
+      required:
+      - partial
+      - totalUsd
+      - unpricedAssetIds
+      type: object
+    TransferRequestStatusSummary:
+      nullable: true
+      properties:
+        processing:
+          description: Number of items still processing.
+          example: 20
+          type: integer
+        completed:
+          description: Number of items completed.
+          example: 70
+          type: integer
+        failed:
+          description: Number of items that failed.
+          example: 10
+          type: integer
+      required:
+      - completed
+      - failed
+      - processing
+      type: object
+    PolicyReview:
+      nullable: true
+      properties:
+        state:
+          description: The state of the policy review.
+          enum:
+          - PENDING
+          - RUNNING
+          - COMPLETED
+          - PARTIAL
+          - UNAVAILABLE
+          example: COMPLETED
+          type: string
+        setReason:
+          description: The policy engine's reason when the bulk transfer was blocked
+            without a rule; absent otherwise.
+          example: No policy rule matched the transfer
+          type: string
+        reviewedBatches:
+          description: Number of batches reviewed so far.
+          example: 4
+          type: integer
+        totalBatches:
+          description: Total number of batches to review.
+          example: 10
+          type: integer
+      required:
+      - reviewedBatches
+      - state
+      - totalBatches
+      type: object
+    BulkTransferBase:
+      properties:
+        id:
+          description: The ID of the bulk transfer.
+          example: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+          format: uuid
+          type: string
+        clientRequestId:
+          description: Client-supplied idempotency key for the request that created
+            the bulk transfer.
+          example: payroll-2026-01
+          type: string
+        displayName:
+          description: Human-readable name of the bulk transfer.
+          example: January payroll
+          type: string
+        recoveryOfBulkTransferId:
+          description: The ID of the bulk transfer this one recovers; absent when
+            it is not a recovery.
+          example: 7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f
+          format: uuid
+          type: string
+        phase:
+          description: The lifecycle phase of the bulk transfer.
+          enum:
+          - VALIDATING
+          - AWAITING_POLICY
+          - AWAITING_BATCH_AUTHORIZATION
+          - READY_TO_DISPATCH
+          - DISPATCHING
+          - MONITORING
+          - CANCELING
+          - TERMINAL
+          - DRAFT
+          - UPLOADED
+          example: MONITORING
+          type: string
+        status:
+          description: The status of the bulk transfer.
+          enum:
+          - COMPLETED
+          - PARTIALLY_COMPLETED
+          - VALIDATION_FAILED
+          - POLICY_REJECTED
+          - AUTHORIZATION_FAILED
+          - CANCELED
+          - FAILED
+          - VALIDATION_RETRYING
+          - VALIDATION_RETRY_PAUSED
+          - POLICY_RETRYING
+          - POLICY_RETRY_PAUSED
+          - AWAITING_CUSTOMER_APPROVAL
+          - AUTHORIZATION_RETRYING
+          - AUTHORIZATION_RETRY_PAUSED
+          - DISPATCH_DISABLED
+          - DISPATCH_RETRYING
+          - CANCEL_REQUESTED
+          - RECONCILIATION_REQUIRED
+          - DISPATCH_RETRY_PAUSED
+          - BALANCE_CHECK_RETRYING
+          - VALIDATING
+          - SIMULATING
+          example: COMPLETED
+          type: string
+        statusSince:
+          description: When the bulk transfer entered its current status.
+          example: 2026-01-01T12:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        transferRequestCounts:
+          $ref: "#/components/schemas/TransferRequestCounts"
+        validationSummary:
+          allOf:
+          - $ref: "#/components/schemas/BulkTransferValidationSummary"
+          description: Returned only when getting a single bulk transfer; null in
+            list responses.
+          example:
+            inputRowCount: 1000
+            invalidRowCount: 3
+        batchCount:
+          description: Number of batches derived from the bulk transfer.
+          example: 10
+          type: integer
+        createdAt:
+          description: When the bulk transfer was created.
+          example: 2026-01-01T12:00:00Z
+          format: date-time
+          type: string
+        updatedAt:
+          description: When the bulk transfer was last updated.
+          example: 2026-01-01T12:05:00Z
+          format: date-time
+          type: string
+        expiresAt:
+          description: When the bulk transfer expires.
+          example: 2026-01-02T12:00:00Z
+          format: date-time
+          type: string
+        terminatedAt:
+          description: When the bulk transfer reached a terminal state; null until
+            then.
+          example: 2026-01-01T13:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        schemaVersion:
+          description: Version of the input layout declared when the bulk transfer
+            was created.
+          example: v1
+          type: string
+        sourceType:
+          description: The type of the source the transfers are funded from.
+          enum:
+          - VAULT_ACCOUNT
+          - WALLET_POOL
+          example: VAULT_ACCOUNT
+          type: string
+        sourceId:
+          description: The ID of the source the transfers are funded from.
+          example: "12"
+          type: string
+        sourceName:
+          description: The name of the source the transfers are funded from.
+          example: Treasury
+          type: string
+        summaryStatus:
+          $ref: "#/components/schemas/BulkTransferListStatus"
+        valuation:
+          allOf:
+          - $ref: "#/components/schemas/UsdValuation"
+          description: USD valuation taken at simulation; null until the bulk transfer
+            has been simulated.
+          example:
+            ratesReadAt: 2026-01-01T12:00:00.000Z
+            totalUsd: "37500.00"
+            partial: false
+            unpricedAssetIds: []
+        totalAmountUsd:
+          description: Total USD value of the valid transfer requests; absent when
+            not priced.
+          example: "37500.00"
+          type: string
+        batchStatusSummary:
+          allOf:
+          - $ref: "#/components/schemas/TransferRequestStatusSummary"
+          description: Batch counts by status. Returned only when getting a single
+            bulk transfer; null in list responses.
+          example:
+            processing: 2
+            completed: 7
+            failed: 1
+        initiatorName:
+          description: The name of the user who initiated the bulk transfer; absent
+            when it cannot be resolved.
+          example: Jane Doe
+          type: string
+        policyReview:
+          allOf:
+          - $ref: "#/components/schemas/PolicyReview"
+          description: Null unless a policy rule blocked the bulk transfer.
+          example:
+            state: COMPLETED
+            reviewedBatches: 10
+            totalBatches: 10
+      required:
+      - batchCount
+      - clientRequestId
+      - createdAt
+      - displayName
+      - expiresAt
+      - id
+      - phase
+      - schemaVersion
+      - sourceId
+      - sourceName
+      - sourceType
+      - summaryStatus
+      - transferRequestCounts
+      - updatedAt
+      type: object
+    FundsAssessmentStatus:
+      description: Overall result of the funds assessment.
+      enum:
+      - SUFFICIENT
+      - INSUFFICIENT
+      - UNSUPPORTED
+      - UNAVAILABLE
+      example: INSUFFICIENT
+      type: string
+    FundsAssessmentSummary:
+      additionalProperties: false
+      description: Funds assessment status without details. Retrieve a single bulk
+        transfer for the full assessment.
+      nullable: true
+      properties:
+        status:
+          $ref: "#/components/schemas/FundsAssessmentStatus"
+      required:
+      - status
+      type: object
+    BulkTransferSimulationBase:
+      nullable: true
+      properties:
+        simulationId:
+          description: The ID of the simulation.
+          example: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+          type: string
+        state:
+          description: The state of the simulation.
+          enum:
+          - RUNNING
+          - COMPLETED
+          - FAILED
+          - CANCELED
+          example: COMPLETED
+          type: string
+        startedAt:
+          description: When the simulation started.
+          example: 2026-01-01T12:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        deadlineAt:
+          description: Deadline by which the simulation must complete.
+          example: 2026-01-01T12:05:00Z
+          format: date-time
+          nullable: true
+          type: string
+        completedAt:
+          description: When the simulation completed; null while it is running.
+          example: 2026-01-01T12:01:00Z
+          format: date-time
+          nullable: true
+          type: string
+        error:
+          description: The error code when the simulation did not complete successfully;
+            absent otherwise.
+          enum:
+          - TIMED_OUT
+          - CANCELED
+          - NOT_ELIGIBLE
+          - INPUT_CHANGED
+          example: TIMED_OUT
+          type: string
+      required:
+      - simulationId
+      - state
+      type: object
+    BulkTransferListSimulationDetails:
+      nullable: true
+      properties:
+        balance:
+          $ref: "#/components/schemas/FundsAssessmentSummary"
+      type: object
+    BulkTransferListSimulation:
+      allOf:
+      - $ref: "#/components/schemas/BulkTransferSimulationBase"
+      - $ref: "#/components/schemas/BulkTransferListSimulationDetails"
+      nullable: true
+      type: object
+    BulkTransferListItemDetails:
+      properties:
+        fundingFailure:
+          $ref: "#/components/schemas/FundsAssessmentSummary"
+        simulation:
+          $ref: "#/components/schemas/BulkTransferListSimulation"
+      type: object
+    BulkTransferListItem:
+      allOf:
+      - $ref: "#/components/schemas/BulkTransferBase"
+      - $ref: "#/components/schemas/BulkTransferListItemDetails"
+    BulkTransfersPagedResponse:
+      example:
+        data: []
+        next: next-page-cursor
+        total: 37
+      properties:
+        data:
+          description: The page of bulk transfers.
+          example: []
+          items:
+            $ref: "#/components/schemas/BulkTransferListItem"
+          type: array
+        next:
+          description: Cursor to the next page; absent on the last page. Replay it
+            with the same filters and sort it was issued with.
+          example: next-page-cursor
+          type: string
+        total:
+          description: The number of bulk transfers matching the filters. Computed
+            once on the first page and carried in the cursor so subsequent pages return
+            the same total without recounting.
+          example: 37
+          format: int32
+          type: integer
+      required:
+      - data
+      - total
+      type: object
+    TransferRequestRow:
+      properties:
+        destinationType:
+          description: "`VAULT_ACCOUNT` (destination is a vault account ID), `ONE_TIME_ADDRESS`\
+            \ (destination is a blockchain address) or `UNMANAGED_WALLET` (destination\
+            \ is an external wallet ID)."
+          example: VAULT_ACCOUNT
+          maxLength: 32
+          type: string
+        destination:
+          description: "The destination, interpreted according to `destinationType`."
+          example: "7"
+          maxLength: 256
+          type: string
+        assetId:
+          description: The ID of the asset to transfer.
+          example: USDC
+          maxLength: 128
+          type: string
+        amount:
+          description: "Positive decimal amount in asset units, with no sign or exponent."
+          example: "100.5"
+          maxLength: 80
+          type: string
+        customerReference:
+          description: Free-text reference for the transfer request.
+          example: invoice-981
+          maxLength: 256
+          type: string
+      required:
+      - amount
+      - assetId
+      - destination
+      - destinationType
+      type: object
+    CreateBulkTransferRequest:
+      example:
+        clientRequestId: payroll-2026-11-05
+        displayName: November payroll
+        schemaVersion: "1"
+        sourceType: VAULT_ACCOUNT
+        sourceId: "12"
+        recoveryOfBulkTransferId: 7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f
+        rows:
+        - destinationType: VAULT_ACCOUNT
+          destination: "7"
+          assetId: USDC
+          amount: "100.5"
+      properties:
+        clientRequestId:
+          description: "Idempotency key for the bulk transfer, scoped to the workspace."
+          example: payroll-2026-11-05
+          maxLength: 128
+          minLength: 1
+          type: string
+        displayName:
+          description: Human-readable name of the bulk transfer.
+          example: November payroll
+          maxLength: 128
+          minLength: 1
+          type: string
+        schemaVersion:
+          description: Version of the row format. Only `1` is supported.
+          example: "1"
+          maxLength: 16
+          minLength: 1
+          type: string
+        sourceType:
+          description: The type of the source the transfers are sent from.
+          enum:
+          - VAULT_ACCOUNT
+          - WALLET_POOL
+          example: VAULT_ACCOUNT
+          type: string
+        sourceId:
+          description: The ID of the vault account or wallet pool the transfers are
+            sent from.
+          example: "12"
+          maxLength: 128
+          minLength: 1
+          pattern: "^[A-Za-z0-9_-]+$"
+          type: string
+        recoveryOfBulkTransferId:
+          description: The ID of the bulk transfer this one recovers.
+          example: 7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f
+          format: uuid
+          type: string
+        rows:
+          description: "The transfer requests, one per row. The row number is the\
+            \ index plus one."
+          example:
+          - destinationType: VAULT_ACCOUNT
+            destination: "7"
+            assetId: USDC
+            amount: "100.5"
+          items:
+            $ref: "#/components/schemas/TransferRequestRow"
+          maxItems: 10000
+          minItems: 1
+          type: array
+      required:
+      - clientRequestId
+      - displayName
+      - rows
+      - schemaVersion
+      - sourceId
+      - sourceType
+      type: object
+    FundsBalance:
+      additionalProperties: false
+      properties:
+        sourceId:
+          description: The ID of the source the balance belongs to.
+          example: "12"
+          type: string
+        assetId:
+          description: The ID of the asset.
+          example: ETH
+          type: string
+        available:
+          description: "Available balance. All monetary strings use decimal asset\
+            \ units. Absent fee/total means unknown, not zero."
+          example: "10.5"
+          type: string
+        requiredAmount:
+          description: "Amount required by the transfer requests, excluding fees."
+          example: "12.5"
+          type: string
+        requiredFee:
+          description: Fee required by the transfer requests; absent when unknown.
+          example: "0.01"
+          type: string
+        missingAmount:
+          description: Shortfall of the transfer amount relative to the available
+            balance.
+          example: "2.0"
+          type: string
+        missingTotal:
+          description: Total shortfall including fees; absent when unknown.
+          example: "2.01"
+          type: string
+      required:
+      - assetId
+      - available
+      - missingAmount
+      - requiredAmount
+      - sourceId
+      type: object
+    FundsFeeCheck:
+      additionalProperties: false
+      properties:
+        sourceId:
+          description: The ID of the source the fee check applies to.
+          example: "12"
+          type: string
+        assetId:
+          description: The ID of the asset.
+          example: ETH
+          type: string
+        status:
+          description: Result of the fee check.
+          enum:
+          - SKIPPED
+          - UNSUPPORTED
+          - UNAVAILABLE
+          - CHECKED
+          example: CHECKED
+          type: string
+        reason:
+          description: Explanation for the fee check status.
+          example: Fee estimate computed
+          type: string
+      required:
+      - assetId
+      - reason
+      - sourceId
+      - status
+      type: object
+    FundsIssue:
+      additionalProperties: false
+      properties:
+        sourceId:
+          description: The ID of the source the issue relates to.
+          example: "12"
+          type: string
+        assetId:
+          description: The ID of the asset the issue relates to.
+          example: ETH
+          type: string
+        code:
+          description: Code identifying the issue.
+          example: BALANCE_UNAVAILABLE
+          type: string
+      required:
+      - assetId
+      - code
+      - sourceId
+      type: object
+    FundsAssessment:
+      additionalProperties: false
+      example:
+        status: INSUFFICIENT
+        checkedAt: 2026-01-01T12:01:00Z
+        balances: []
+        feeChecks: []
+        issues: []
+        blockedTransferRequestCount: 5
+      nullable: true
+      properties:
+        status:
+          $ref: "#/components/schemas/FundsAssessmentStatus"
+        checkedAt:
+          description: When the funds were checked.
+          example: 2026-01-01T12:01:00Z
+          format: date-time
+          nullable: true
+          type: string
+        balances:
+          description: "Per-source, per-asset balance results."
+          example: []
+          items:
+            $ref: "#/components/schemas/FundsBalance"
+          type: array
+        feeChecks:
+          description: "Per-source, per-asset fee check results."
+          example: []
+          items:
+            $ref: "#/components/schemas/FundsFeeCheck"
+          type: array
+        issues:
+          description: Issues found while assessing funds.
+          example: []
+          items:
+            $ref: "#/components/schemas/FundsIssue"
+          type: array
+        blockedTransferRequestCount:
+          description: Number of transfer requests blocked by the funds assessment.
+          example: 5
+          type: integer
+      required:
+      - balances
+      - feeChecks
+      - issues
+      - status
+      type: object
+    BulkTransferSimulationDetails:
+      nullable: true
+      properties:
+        balance:
+          $ref: "#/components/schemas/FundsAssessment"
+      type: object
+    BulkTransferSimulation:
+      allOf:
+      - $ref: "#/components/schemas/BulkTransferSimulationBase"
+      - $ref: "#/components/schemas/BulkTransferSimulationDetails"
+      example:
+        simulationId: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+        state: COMPLETED
+        startedAt: 2026-01-01T12:00:00Z
+        deadlineAt: 2026-01-01T12:05:00Z
+        completedAt: 2026-01-01T12:01:00Z
+        error: TIMED_OUT
+        balance:
+          status: INSUFFICIENT
+          checkedAt: 2026-01-01T12:01:00Z
+          balances: []
+          feeChecks: []
+          issues: []
+          blockedTransferRequestCount: 5
+      nullable: true
+      type: object
+    BulkTransferDetails:
+      properties:
+        fundingFailure:
+          $ref: "#/components/schemas/FundsAssessment"
+        simulation:
+          $ref: "#/components/schemas/BulkTransferSimulation"
+      type: object
+    BulkTransfer:
+      allOf:
+      - $ref: "#/components/schemas/BulkTransferBase"
+      - $ref: "#/components/schemas/BulkTransferDetails"
+      example:
+        id: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+        clientRequestId: payroll-2026-01
+        displayName: January payroll
+        recoveryOfBulkTransferId: 7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f
+        phase: MONITORING
+        status: COMPLETED
+        statusSince: 2026-01-01T12:00:00Z
+        transferRequestCounts:
+          total: 100
+          nonTerminal: 20
+          settled: 70
+          terminalUnsettled: 10
+        validationSummary:
+          inputRowCount: 1000
+          invalidRowCount: 3
+        batchCount: 10
+        createdAt: 2026-01-01T12:00:00Z
+        updatedAt: 2026-01-01T12:05:00Z
+        expiresAt: 2026-01-02T12:00:00Z
+        terminatedAt: 2026-01-01T13:00:00Z
+        schemaVersion: v1
+        sourceType: VAULT_ACCOUNT
+        sourceId: "12"
+        sourceName: Treasury
+        summaryStatus: COMPLETED
+        valuation:
+          ratesReadAt: 2026-01-01T12:00:00.000Z
+          totalUsd: "37500.00"
+          partial: false
+          unpricedAssetIds: []
+        totalAmountUsd: "37500.00"
+        batchStatusSummary:
+          processing: 2
+          completed: 7
+          failed: 1
+        initiatorName: Jane Doe
+        policyReview:
+          state: COMPLETED
+          reviewedBatches: 10
+          totalBatches: 10
+        fundingFailure:
+          status: INSUFFICIENT
+          checkedAt: 2026-01-01T12:01:00Z
+          balances: []
+          feeChecks: []
+          issues: []
+          blockedTransferRequestCount: 5
+        simulation:
+          simulationId: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+          state: COMPLETED
+          startedAt: 2026-01-01T12:00:00Z
+          deadlineAt: 2026-01-01T12:05:00Z
+          completedAt: 2026-01-01T12:01:00Z
+          error: TIMED_OUT
+          balance:
+            status: INSUFFICIENT
+            checkedAt: 2026-01-01T12:01:00Z
+            balances: []
+            feeChecks: []
+            issues: []
+            blockedTransferRequestCount: 5
+    UpdateBulkTransferRequest:
+      example:
+        sourceType: VAULT_ACCOUNT
+        sourceId: "12"
+      properties:
+        sourceType:
+          description: The type of the new source.
+          enum:
+          - VAULT_ACCOUNT
+          - WALLET_POOL
+          example: VAULT_ACCOUNT
+          type: string
+        sourceId:
+          description: "The ID of the new source. A vault account ID, or a wallet\
+            \ pool ID (UUID)."
+          example: "12"
+          maxLength: 128
+          pattern: "^[A-Za-z0-9_-]+$"
+          type: string
+      required:
+      - sourceId
+      - sourceType
+      type: object
+    UpdateTransferRequestRequest:
+      example:
+        bulkTransferId: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+        expectedVersion: 1
+        destinationType: ONE_TIME_ADDRESS
+        destination: "0x1111111111111111111111111111111111111111"
+        assetId: ETH
+        amount: "0.5"
+      properties:
+        bulkTransferId:
+          description: "The ID of the bulk transfer that owns the transfer request.\
+            \ Optional; when sent, it must match."
+          example: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+          format: uuid
+          type: string
+        expectedVersion:
+          description: The transfer request's current version. The update fails if
+            it has changed.
+          example: 1
+          format: int32
+          minimum: 1
+          type: integer
+        destinationType:
+          description: The new destination type.
+          enum:
+          - VAULT_ACCOUNT
+          - ONE_TIME_ADDRESS
+          - UNMANAGED_WALLET
+          example: ONE_TIME_ADDRESS
+          type: string
+        destination:
+          description: "The new destination, interpreted according to `destinationType`."
+          example: "0x1111111111111111111111111111111111111111"
+          maxLength: 256
+          type: string
+        assetId:
+          description: The new asset ID.
+          example: ETH
+          maxLength: 128
+          type: string
+        amount:
+          description: "The new amount, a positive decimal in asset units with no\
+            \ sign or exponent."
+          example: "0.5"
+          maxLength: 80
+          type: string
+      required:
+      - expectedVersion
+      type: object
+    DestinationType:
+      description: "`VAULT_ACCOUNT` (destination is a vault account ID), `ONE_TIME_ADDRESS`\
+        \ (destination is a blockchain address) or `UNMANAGED_WALLET` (destination\
+        \ is an external wallet ID)."
+      enum:
+      - VAULT_ACCOUNT
+      - ONE_TIME_ADDRESS
+      - UNMANAGED_WALLET
+      example: ONE_TIME_ADDRESS
+      type: string
+    TransferRequestState:
+      description: The state of a transfer request.
+      enum:
+      - NOT_STARTED
+      - AWAITING_AUTHORIZATION
+      - AUTHORIZED
+      - SUBMITTING
+      - SUBMITTED
+      - RECONCILING
+      - SETTLED
+      - NOT_STARTED_POLICY_REJECTED
+      - NOT_STARTED_AUTHORIZATION_FAILED
+      - NOT_STARTED_INTERNAL_FAILURE
+      - FAILED_BEFORE_BROADCAST
+      - REJECTED_BY_BLOCKCHAIN
+      - DROPPED_BY_BLOCKCHAIN
+      - EXECUTION_REVERTED
+      - CANCELED
+      - NOT_STARTED_EXPIRED
+      - NOT_STARTED_VALIDATION_FAILED
+      example: SUBMITTED
+      type: string
+    TransferRequest:
+      example:
+        id: 3f2b8c1e-7a4d-4e8a-9b51-2c6d0e9f1a10
+        bulkTransferId: 9d1e4b7a-2c3f-4a5b-8e6d-7f0a1b2c3d4e
+        sourceRowNumber: 1
+        sourceType: VAULT_ACCOUNT
+        sourceId: "12"
+        destinationType: ONE_TIME_ADDRESS
+        destination: "0x1111111111111111111111111111111111111111"
+        assetId: USDC
+        amount: "125.5"
+        executedAmount: "125.5"
+        customerReference: payroll-2026-11-row-1
+        state: SUBMITTED
+        batchId: 5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d
+        childTransactionId: c0ffee00-1111-4222-8333-444455556666
+        transactionHash: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
+        reasonCode: INSUFFICIENT_FUNDS
+        stateChangedAt: 2026-11-05T10:20:00Z
+        transactionStatus: BROADCASTING
+        transactionSubStatus: ""
+        version: 1
+        amountUsd: "125.50"
+      properties:
+        id:
+          description: The ID of the transfer request.
+          example: 3f2b8c1e-7a4d-4e8a-9b51-2c6d0e9f1a10
+          format: uuid
+          type: string
+        bulkTransferId:
+          description: The ID of the bulk transfer that owns the transfer request.
+          example: 9d1e4b7a-2c3f-4a5b-8e6d-7f0a1b2c3d4e
+          format: uuid
+          type: string
+        sourceRowNumber:
+          description: "For a JSON create request, the 1-based index in `rows`."
+          example: 1
+          type: integer
+        sourceType:
+          description: The type of the source the transfer is funded from.
+          enum:
+          - VAULT_ACCOUNT
+          - WALLET_POOL
+          example: VAULT_ACCOUNT
+          type: string
+        sourceId:
+          description: The ID of the source the transfer is funded from.
+          example: "12"
+          type: string
+        destinationType:
+          $ref: "#/components/schemas/DestinationType"
+        destination:
+          description: "The destination, interpreted according to `destinationType`."
+          example: "0x1111111111111111111111111111111111111111"
+          type: string
+        assetId:
+          description: The Fireblocks asset ID.
+          example: USDC
+          type: string
+        amount:
+          description: "Canonical decimal amount in asset units, as submitted or edited."
+          example: "125.5"
+          type: string
+        executedAmount:
+          description: The amount sent to execution.
+          example: "125.5"
+          type: string
+        customerReference:
+          description: Free-text reference for the transfer request; empty when none
+            was set.
+          example: payroll-2026-11-row-1
+          type: string
+        state:
+          $ref: "#/components/schemas/TransferRequestState"
+        batchId:
+          description: The ID of the batch the transfer request belongs to; absent
+            until batched.
+          example: 5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d
+          format: uuid
+          type: string
+        childTransactionId:
+          description: The Fireblocks transaction ID that carries the transfer request;
+            absent until dispatched.
+          example: c0ffee00-1111-4222-8333-444455556666
+          format: uuid
+          type: string
+        transactionHash:
+          description: The blockchain transaction hash; absent until known.
+          example: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
+          type: string
+        reasonCode:
+          description: The reason the transfer request did not settle; absent unless
+            a terminal result set it.
+          example: INSUFFICIENT_FUNDS
+          type: string
+        stateChangedAt:
+          description: When the transfer request reached a terminal result; null until
+            then.
+          example: 2026-11-05T10:20:00Z
+          format: date-time
+          nullable: true
+          type: string
+        transactionStatus:
+          description: Latest status of the carrying transaction; empty until the
+            batch was accepted.
+          example: BROADCASTING
+          type: string
+        transactionSubStatus:
+          description: Latest sub-status of the carrying transaction; empty when none.
+          example: ""
+          type: string
+        version:
+          description: The transfer request's version. Send it as `expectedVersion`
+            on the next update.
+          example: 1
+          type: integer
+        amountUsd:
+          description: Amount in USD at the simulation-time rate. Absent when the
+            bulk transfer was not priced or the asset has no rate.
+          example: "125.50"
+          type: string
+      required:
+      - amount
+      - assetId
+      - bulkTransferId
+      - customerReference
+      - destination
+      - destinationType
+      - executedAmount
+      - id
+      - sourceId
+      - sourceRowNumber
+      - sourceType
+      - state
+      - transactionStatus
+      - transactionSubStatus
+      - version
+      type: object
+    InvalidTransferRequest:
+      example:
+        id: 3f1c2a9e-8b7d-4e21-9a0c-5d6e7f8a9b01
+        bulkTransferId: 7a2b4c6d-1e3f-4a5b-8c7d-9e0f1a2b3c4d
+        sourceRowNumber: 2
+        destinationType: ONE_TIME_ADDRESS
+        destination: "0xdef1234567890abcdef1234567890abcdef12345"
+        assetId: ETH
+        amount: "-5"
+        customerReference: payroll-42
+        validationError: "An amount is a positive decimal number, without a sign or\
+          \ exponent"
+        version: 1
+      properties:
+        id:
+          description: The ID of the invalid transfer request.
+          example: 3f1c2a9e-8b7d-4e21-9a0c-5d6e7f8a9b01
+          format: uuid
+          type: string
+        bulkTransferId:
+          description: The ID of the bulk transfer.
+          example: 7a2b4c6d-1e3f-4a5b-8c7d-9e0f1a2b3c4d
+          format: uuid
+          type: string
+        sourceRowNumber:
+          description: "For a JSON create request, the 1-based index in `rows`."
+          example: 2
+          type: integer
+        destinationType:
+          description: "Destination type as submitted; empty when the cell was empty,\
+            \ too long, or the row had the wrong column count."
+          example: ONE_TIME_ADDRESS
+          type: string
+        destination:
+          description: "Destination as submitted; empty when the cell was empty, too\
+            \ long, or the row had the wrong column count."
+          example: "0xdef1234567890abcdef1234567890abcdef12345"
+          type: string
+        assetId:
+          description: "Asset ID as submitted; empty when the cell was empty, too\
+            \ long, or the row had the wrong column count."
+          example: ETH
+          type: string
+        amount:
+          description: "Amount as submitted, not normalized; empty when the cell was\
+            \ empty, too long, or the row had the wrong column count."
+          example: "-5"
+          type: string
+        customerReference:
+          description: "Customer reference as submitted; empty when the cell was empty,\
+            \ too long, contained disallowed characters, or the row had the wrong\
+            \ column count."
+          example: payroll-42
+          type: string
+        validationError:
+          description: Message of the first validation issue recorded for this row;
+            absent when no issue was kept for the row.
+          example: "An amount is a positive decimal number, without a sign or exponent"
+          type: string
+        version:
+          description: "Optimistic-lock version of the row, incremented on each edit.\
+            \ Send it as `expectedVersion` on the next update or delete."
+          example: 1
+          type: integer
+      required:
+      - amount
+      - assetId
+      - bulkTransferId
+      - customerReference
+      - destination
+      - destinationType
+      - id
+      - sourceRowNumber
+      - version
+      type: object
+    UpdateTransferRequestResponse:
+      additionalProperties: false
+      description: The edited row. Exactly one of `transferRequest` or `invalidTransferRequest`
+        is present.
+      example:
+        transferRequest:
+          id: 3f2b8c1e-7a4d-4e8a-9b51-2c6d0e9f1a10
+          bulkTransferId: 9d1e4b7a-2c3f-4a5b-8e6d-7f0a1b2c3d4e
+          sourceRowNumber: 1
+          sourceType: VAULT_ACCOUNT
+          sourceId: "12"
+          destinationType: ONE_TIME_ADDRESS
+          destination: "0x1111111111111111111111111111111111111111"
+          assetId: USDC
+          amount: "125.5"
+          executedAmount: "125.5"
+          customerReference: payroll-2026-11-row-1
+          state: SUBMITTED
+          batchId: 5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d
+          childTransactionId: c0ffee00-1111-4222-8333-444455556666
+          transactionHash: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
+          reasonCode: INSUFFICIENT_FUNDS
+          stateChangedAt: 2026-11-05T10:20:00Z
+          transactionStatus: BROADCASTING
+          transactionSubStatus: ""
+          version: 1
+          amountUsd: "125.50"
+        invalidTransferRequest:
+          id: 3f1c2a9e-8b7d-4e21-9a0c-5d6e7f8a9b01
+          bulkTransferId: 7a2b4c6d-1e3f-4a5b-8c7d-9e0f1a2b3c4d
+          sourceRowNumber: 2
+          destinationType: ONE_TIME_ADDRESS
+          destination: "0xdef1234567890abcdef1234567890abcdef12345"
+          assetId: ETH
+          amount: "-5"
+          customerReference: payroll-42
+          validationError: "An amount is a positive decimal number, without a sign\
+            \ or exponent"
+          version: 1
+      properties:
+        transferRequest:
+          $ref: "#/components/schemas/TransferRequest"
+        invalidTransferRequest:
+          $ref: "#/components/schemas/InvalidTransferRequest"
+      type: object
+    TransferRequestStateFilter:
+      description: A state to filter transfer requests or batches by.
+      enum:
+      - NOT_STARTED
+      - AWAITING_AUTHORIZATION
+      - AUTHORIZED
+      - SUBMITTING
+      - SUBMITTED
+      - RECONCILING
+      - SETTLED
+      - NOT_STARTED_POLICY_REJECTED
+      - NOT_STARTED_AUTHORIZATION_FAILED
+      - NOT_STARTED_INTERNAL_FAILURE
+      - FAILED_BEFORE_BROADCAST
+      - REJECTED_BY_BLOCKCHAIN
+      - DROPPED_BY_BLOCKCHAIN
+      - EXECUTION_REVERTED
+      - CANCELED
+      - NOT_STARTED_EXPIRED
+      - NOT_STARTED_VALIDATION_FAILED
+      example: SUBMITTED
+      type: string
+    TransferRequestsPagedResponse:
+      example:
+        data:
+        - id: 3f2b8c1e-7a4d-4e8a-9b51-2c6d0e9f1a10
+          bulkTransferId: 9d1e4b7a-2c3f-4a5b-8e6d-7f0a1b2c3d4e
+          sourceRowNumber: 1
+          sourceType: VAULT_ACCOUNT
+          sourceId: "12"
+          destinationType: ONE_TIME_ADDRESS
+          destination: "0x1111111111111111111111111111111111111111"
+          assetId: USDC
+          amount: "125.5"
+          executedAmount: "125.5"
+          customerReference: payroll-2026-11-row-1
+          state: SUBMITTED
+          batchId: 5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d
+          childTransactionId: c0ffee00-1111-4222-8333-444455556666
+          transactionStatus: BROADCASTING
+          transactionSubStatus: ""
+          version: 1
+          amountUsd: "125.50"
+        next: djE6YWJjZGVmMDEyMzQ1Njc4OToxMjM
+      properties:
+        data:
+          description: The transfer requests on this page.
+          example:
+          - id: 3f2b8c1e-7a4d-4e8a-9b51-2c6d0e9f1a10
+            bulkTransferId: 9d1e4b7a-2c3f-4a5b-8e6d-7f0a1b2c3d4e
+            sourceRowNumber: 1
+            sourceType: VAULT_ACCOUNT
+            sourceId: "12"
+            destinationType: ONE_TIME_ADDRESS
+            destination: "0x1111111111111111111111111111111111111111"
+            assetId: USDC
+            amount: "125.5"
+            executedAmount: "125.5"
+            customerReference: payroll-2026-11-row-1
+            state: SUBMITTED
+            batchId: 5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d
+            childTransactionId: c0ffee00-1111-4222-8333-444455556666
+            transactionStatus: BROADCASTING
+            transactionSubStatus: ""
+            version: 1
+            amountUsd: "125.50"
+          items:
+            $ref: "#/components/schemas/TransferRequest"
+          type: array
+        next:
+          description: Cursor for the next page; absent on the last page.
+          example: djE6YWJjZGVmMDEyMzQ1Njc4OToxMjM
+          type: string
+      required:
+      - data
+      type: object
+    BulkTransferBatch:
+      properties:
+        batchId:
+          description: The ID of the batch.
+          example: 3f0c2a9e-6a51-4c1b-9a43-2f5f2b0e7d11
+          format: uuid
+          type: string
+        childTransactionId:
+          description: The Fireblocks transaction ID of the batch; absent until the
+            transaction is created.
+          example: 8d7e1c44-0b2a-4f6e-b1c9-5a3d2e9f0a12
+          format: uuid
+          type: string
+        assetId:
+          description: The Fireblocks asset ID.
+          example: USDC
+          type: string
+        amount:
+          description: "Sum of the batch's transfer request amounts, in asset units."
+          example: "1250.5"
+          type: string
+        transferRequestCount:
+          description: Number of transfer requests in the batch.
+          example: 42
+          type: integer
+        state:
+          $ref: "#/components/schemas/TransferRequestState"
+      required:
+      - amount
+      - assetId
+      - batchId
+      - state
+      - transferRequestCount
+      type: object
+    BulkTransferBatchesPagedResponse:
+      example:
+        data:
+        - batchId: 3f0c2a9e-6a51-4c1b-9a43-2f5f2b0e7d11
+          childTransactionId: 8d7e1c44-0b2a-4f6e-b1c9-5a3d2e9f0a12
+          assetId: USDC
+          amount: "1250.5"
+          transferRequestCount: 42
+          state: SUBMITTED
+        next: djE6YWJjZGVmMDEyMzQ1Njc4OToy
+      properties:
+        data:
+          description: The batches on this page.
+          example:
+          - batchId: 3f0c2a9e-6a51-4c1b-9a43-2f5f2b0e7d11
+            childTransactionId: 8d7e1c44-0b2a-4f6e-b1c9-5a3d2e9f0a12
+            assetId: USDC
+            amount: "1250.5"
+            transferRequestCount: 42
+            state: SUBMITTED
+          items:
+            $ref: "#/components/schemas/BulkTransferBatch"
+          type: array
+        next:
+          description: Cursor for the next page; absent on the last page.
+          example: djE6YWJjZGVmMDEyMzQ1Njc4OToy
+          type: string
+      required:
+      - data
+      type: object
+    SubmitBulkTransferRequest:
+      example:
+        clientRequestId: submit-2026-11-05-001
+        expectedSimulationId: 6f1c2a8e-3b7d-4c11-9a2e-5d0b8f4e7a13
+      properties:
+        clientRequestId:
+          description: Idempotency key for the submission.
+          example: submit-2026-11-05-001
+          maxLength: 128
+          minLength: 1
+          type: string
+        expectedSimulationId:
+          description: The `simulationId` of the bulk transfer's latest completed
+            validation run.
+          example: 6f1c2a8e-3b7d-4c11-9a2e-5d0b8f4e7a13
+          format: uuid
+          type: string
+      required:
+      - clientRequestId
+      - expectedSimulationId
+      type: object
+    ValidateBulkTransferRequest:
+      example:
+        clientRequestId: validate-2026-01-01-001
+        expectedSimulationId: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+      properties:
+        clientRequestId:
+          description: Idempotency key for this validation start. Reusing it with
+            different content returns 409.
+          example: validate-2026-01-01-001
+          maxLength: 128
+          minLength: 1
+          type: string
+        expectedSimulationId:
+          description: The current `simulation.simulationId` of the bulk transfer.
+            Omit when the bulk transfer was never validated; required to validate
+            again.
+          example: 3f2b8c1e-9a4d-4c55-8b7e-1d2f3a4b5c6d
+          format: uuid
+          type: string
+      required:
+      - clientRequestId
+      type: object
+    InvalidTransferRequestsPagedResponse:
+      example:
+        data:
+        - id: 3f1c2a9e-8b7d-4e21-9a0c-5d6e7f8a9b01
+          bulkTransferId: 7a2b4c6d-1e3f-4a5b-8c7d-9e0f1a2b3c4d
+          sourceRowNumber: 2
+          destinationType: ONE_TIME_ADDRESS
+          destination: "0xdef1234567890abcdef1234567890abcdef12345"
+          assetId: ETH
+          amount: "-5"
+          customerReference: payroll-42
+          validationError: "An amount is a positive decimal number, without a sign\
+            \ or exponent"
+          version: 1
+        next: eyJvZmZzZXQiOjEwMH0
+      properties:
+        data:
+          description: "Rows of the bulk transfer that failed validation, in the requested\
+            \ order."
+          example:
+          - id: 3f1c2a9e-8b7d-4e21-9a0c-5d6e7f8a9b01
+            bulkTransferId: 7a2b4c6d-1e3f-4a5b-8c7d-9e0f1a2b3c4d
+            sourceRowNumber: 2
+            destinationType: ONE_TIME_ADDRESS
+            destination: "0xdef1234567890abcdef1234567890abcdef12345"
+            assetId: ETH
+            amount: "-5"
+            customerReference: payroll-42
+            validationError: "An amount is a positive decimal number, without a sign\
+              \ or exponent"
+            version: 1
+          items:
+            $ref: "#/components/schemas/InvalidTransferRequest"
+          type: array
+        next:
+          description: Cursor for the next page; absent on the last page.
+          example: eyJvZmZzZXQiOjEwMH0
+          type: string
+      required:
+      - data
+      type: object
+    BulkTransferAsset:
+      properties:
+        assetId:
+          description: The asset ID.
+          example: USDC
+          type: string
+        amount:
+          description: "Sum of the asset's transfer request amounts, in asset units."
+          example: "1500.25"
+          type: string
+        amountUsd:
+          description: USD value at the rates saved by the latest simulation. Absent
+            before a simulation or when the asset has no rate.
+          example: "1500.25"
+          type: string
+      required:
+      - amount
+      - assetId
+      type: object
+    ListBulkTransferAssetsResponse:
+      example:
+        data:
+        - assetId: USDC
+          amount: "1500.25"
+          amountUsd: "1500.25"
+        next: eyJvZmZzZXQiOjEwMH0
+        total: 1
+      properties:
+        data:
+          description: "The bulk transfer's assets, ordered by USD value descending,\
+            \ then by asset ID. Assets without a USD value come last."
+          example:
+          - assetId: USDC
+            amount: "1500.25"
+            amountUsd: "1500.25"
+          items:
+            $ref: "#/components/schemas/BulkTransferAsset"
+          type: array
+        next:
+          description: Cursor of the next page. Absent on the last page.
+          example: eyJvZmZzZXQiOjEwMH0
+          type: string
+        total:
+          description: "Number of assets in the bulk transfer, across all pages."
+          example: 1
+          type: integer
+      required:
+      - data
+      - total
       type: object
     get_filter_parameter:
       properties:

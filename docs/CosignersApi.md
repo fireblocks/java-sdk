@@ -9,6 +9,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**getCosignerApiUser**](CosignersApi.md#getCosignerApiUser) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId} | Get API user |
 | [**getCosignerApiUserRequestStatus**](CosignersApi.md#getCosignerApiUserRequestStatus) | **GET** /cosigners/{cosignerId}/api_users/{apiUserId}/{requestId} | Get API user request status |
 | [**getCosignerApiUsers**](CosignersApi.md#getCosignerApiUsers) | **GET** /cosigners/{cosignerId}/api_users | Get all API users |
+| [**getCosignerVersion**](CosignersApi.md#getCosignerVersion) | **GET** /cosigners/{cosignerId}/version | Get cosigner version |
 | [**getCosigners**](CosignersApi.md#getCosigners) | **GET** /cosigners | Get all cosigners |
 | [**pairCosignerApiUser**](CosignersApi.md#pairCosignerApiUser) | **PUT** /cosigners/{cosignerId}/api_users/{apiUserId} | Pair API user |
 | [**renameCosigner**](CosignersApi.md#renameCosigner) | **PATCH** /cosigners/{cosignerId} | Rename cosigner |
@@ -413,6 +414,84 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A paginated response containing CosignerApiUser objects |  * X-Request-ID -  <br>  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
+
+
+## getCosignerVersion
+
+> CompletableFuture<ApiResponse<CosignerVersion>> getCosignerVersion(cosignerId)
+
+Get cosigner version
+
+Get the version a cosigner runs, whether a newer version is available, and the installer of the newest version. &#x60;current&#x60; is &#x60;null&#x60; when the version the cosigner runs is not known, for example when it has not reported one yet. To find out whether a cosigner is up to date, check that &#x60;upgradeAvailable&#x60; is &#x60;false&#x60;; &#x60;null&#x60; means that it cannot be told. Versions are compared by name, as numbers: &#x60;2026.10.31&#x60; is newer than &#x60;2026.9.16&#x60;, and any date-named version is newer than a plain version number such as &#x60;3.7.1&#x60;. &#x60;upgradeAvailable&#x60; is &#x60;true&#x60; only when the name of &#x60;latest&#x60; is newer than the name of &#x60;current&#x60;. Endpoint Permission: Owner, Admin, Non-Signing Admin.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.CosignersApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        UUID cosignerId = UUID.fromString("44fcead0-7053-4831-a53a-df7fb90d440f"); // UUID | The unique identifier of the cosigner
+        try {
+            CompletableFuture<ApiResponse<CosignerVersion>> response = fireblocks.cosigners().getCosignerVersion(cosignerId);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling CosignersApi#getCosignerVersion");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **cosignerId** | **UUID**| The unique identifier of the cosigner | |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**CosignerVersion**](CosignerVersion.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The version of the cosigner |  * X-Request-ID -  <br>  |
+| **404** | No cosigner with the given ID exists. |  -  |
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 

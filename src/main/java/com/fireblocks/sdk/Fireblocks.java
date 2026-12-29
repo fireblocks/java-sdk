@@ -88,6 +88,7 @@ public class Fireblocks {
     private TrLinkApi trLink;
     private TradingApi trading;
     private TransactionsApi transactions;
+    private TransferOrchestratorApi transferOrchestrator;
     private TravelRuleApi travelRule;
     private UserGroupsApi userGroups;
     private UsersApi users;
@@ -628,6 +629,13 @@ public class Fireblocks {
             transactions = new TransactionsApi(apiClient, signingExecutor);
         }
         return transactions;
+    }
+
+    public TransferOrchestratorApi transferOrchestrator() {
+        if (transferOrchestrator == null) {
+            transferOrchestrator = new TransferOrchestratorApi(apiClient, signingExecutor);
+        }
+        return transferOrchestrator;
     }
 
     public TravelRuleApi travelRule() {

@@ -104,13 +104,18 @@ public class PositionRelatedTransaction {
     public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
     @jakarta.annotation.Nonnull private OffsetDateTime timestamp;
 
-    /** Transaction outcome. */
+    /**
+     * Transaction outcome. SUPERSEDED: another transaction on the same nonce (a speed-up or
+     * replacement) landed in its place.
+     */
     public enum StatusEnum {
         PENDING(String.valueOf("PENDING")),
 
         COMPLETED(String.valueOf("COMPLETED")),
 
-        FAILED(String.valueOf("FAILED"));
+        FAILED(String.valueOf("FAILED")),
+
+        SUPERSEDED(String.valueOf("SUPERSEDED"));
 
         private String value;
 
@@ -265,7 +270,8 @@ public class PositionRelatedTransaction {
     }
 
     /**
-     * Transaction outcome.
+     * Transaction outcome. SUPERSEDED: another transaction on the same nonce (a speed-up or
+     * replacement) landed in its place.
      *
      * @return status
      */

@@ -9,6 +9,8 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**getApprovalRequest**](TagsApi.md#getApprovalRequest) | **GET** /tags/approval_requests/{id} | Get an approval request by id |
 | [**getTag**](TagsApi.md#getTag) | **GET** /tags/{tagId} | Get a tag |
 | [**getTags**](TagsApi.md#getTags) | **GET** /tags | Get list of tags |
+| [**getTagsSettings**](TagsApi.md#getTagsSettings) | **GET** /tags_settings | Get workspace tag settings |
+| [**updateAutoApproveProtectedTagsOnVaultCreation**](TagsApi.md#updateAutoApproveProtectedTagsOnVaultCreation) | **PUT** /tags_settings/auto_approve_protected_tags_on_vault_creation | Update automatic approval of protected tags |
 | [**updateTag**](TagsApi.md#updateTag) | **PATCH** /tags/{tagId} | Update a tag |
 
 
@@ -409,6 +411,164 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Tags fetched successfully |  * X-Request-ID -  <br>  |
+
+
+## getTagsSettings
+
+> CompletableFuture<ApiResponse<TagsSettings>> getTagsSettings()
+
+Get workspace tag settings
+
+Returns the effective workspace tag settings. A pending enable request does not change the effective setting. Available to all user roles, including viewers.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.TagsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        try {
+            CompletableFuture<ApiResponse<TagsSettings>> response = fireblocks.tags().getTagsSettings();
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling TagsApi#getTagsSettings");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+CompletableFuture<ApiResponse<[**TagsSettings**](TagsSettings.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Current workspace tag settings |  -  |
+| **401** | The credentials are invalid |  -  |
+| **0** | Error response |  -  |
+
+
+## updateAutoApproveProtectedTagsOnVaultCreation
+
+> CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>> updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation, idempotencyKey)
+
+Update automatic approval of protected tags
+
+Sets whether protected tags attached during vault account creation are approved automatically. Enabling is a workspace configuration change, so it triggers a configuration change approval request, and the setting stays disabled until the quorum approves that request. Disabling applies immediately and cancels a pending enable request. Requires an admin user.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.TagsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        AutoApproveProtectedTagsOnVaultCreation autoApproveProtectedTagsOnVaultCreation = new AutoApproveProtectedTagsOnVaultCreation(); // AutoApproveProtectedTagsOnVaultCreation | 
+        String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+        try {
+            CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>> response = fireblocks.tags().updateAutoApproveProtectedTagsOnVaultCreation(autoApproveProtectedTagsOnVaultCreation, idempotencyKey);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling TagsApi#updateAutoApproveProtectedTagsOnVaultCreation");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **autoApproveProtectedTagsOnVaultCreation** | [**AutoApproveProtectedTagsOnVaultCreation**](AutoApproveProtectedTagsOnVaultCreation.md)|  | |
+| **idempotencyKey** | **String**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**AutoApproveProtectedTagsOnVaultCreation**](AutoApproveProtectedTagsOnVaultCreation.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The setting has the requested value. When disabling, a pending enable request is cancelled. |  -  |
+| **202** | A configuration change approval request was triggered. The setting is enabled only after the quorum approves it. |  * Location - URL of the configuration change approval request, &#x60;/v1/approvals/{requestId}&#x60; <br>  |
+| **400** | The request body is invalid |  -  |
+| **401** | The credentials are invalid |  -  |
+| **403** | Operation is only allowed to admin users |  -  |
+| **409** | An approval for this setting is already pending |  -  |
+| **0** | Error response |  -  |
 
 
 ## updateTag
