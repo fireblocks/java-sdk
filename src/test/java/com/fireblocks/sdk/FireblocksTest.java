@@ -979,6 +979,14 @@ public class FireblocksTest {
     }
 
     @Test
+    public void testGetTransferOrchestratorApi() {
+        setupFireblocks(true, null, null);
+        TransferOrchestratorApi transferOrchestrator = fireblocks.transferOrchestrator();
+        Assert.assertNotNull(transferOrchestrator);
+        Assert.assertSame(transferOrchestrator, fireblocks.transferOrchestrator());
+    }
+
+    @Test
     public void testGetTravelRuleApi() {
         setupFireblocks(true, null, null);
         TravelRuleApi travelRule = fireblocks.travelRule();

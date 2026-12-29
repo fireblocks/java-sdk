@@ -170,6 +170,7 @@ docs/AuditLogsApi.md
 docs/AuditorData.md
 docs/AuthorizationGroups.md
 docs/AuthorizationInfo.md
+docs/AutoApproveProtectedTagsOnVaultCreation.md
 docs/AutomationSettingsRequest.md
 docs/AutomationSettingsResponse.md
 docs/BalanceHistoryItemDto.md
@@ -200,6 +201,23 @@ docs/BpsFee.md
 docs/BulkProofOfOwnership.md
 docs/BulkSigningKey.md
 docs/BulkSigningKeyJob.md
+docs/BulkTransfer.md
+docs/BulkTransferAsset.md
+docs/BulkTransferBase.md
+docs/BulkTransferBatch.md
+docs/BulkTransferBatchesPagedResponse.md
+docs/BulkTransferDetails.md
+docs/BulkTransferListItem.md
+docs/BulkTransferListItemDetails.md
+docs/BulkTransferListSimulation.md
+docs/BulkTransferListSimulationDetails.md
+docs/BulkTransferListStatus.md
+docs/BulkTransferListStatusFilter.md
+docs/BulkTransferSimulation.md
+docs/BulkTransferSimulationBase.md
+docs/BulkTransferSimulationDetails.md
+docs/BulkTransferValidationSummary.md
+docs/BulkTransfersPagedResponse.md
 docs/BusinessEntityTypeEnum.md
 docs/BusinessIdentification.md
 docs/ByorkConfigResponse.md
@@ -343,6 +361,8 @@ docs/ConvertAssetsRequest.md
 docs/ConvertAssetsResponse.md
 docs/Cosigner.md
 docs/CosignerApiUser.md
+docs/CosignerVersion.md
+docs/CosignerVersionInstaller.md
 docs/CosignersApi.md
 docs/CosignersPaginatedResponse.md
 docs/CounterpartyGroup.md
@@ -356,6 +376,7 @@ docs/CreateBlockchainRequest.md
 docs/CreateBlockchainResponse.md
 docs/CreateBulkSigningKeys.md
 docs/CreateBulkSigningKeysResponse.md
+docs/CreateBulkTransferRequest.md
 docs/CreateConfigOperationRequest.md
 docs/CreateConnectionRequest.md
 docs/CreateConnectionResponse.md
@@ -406,6 +427,7 @@ docs/CreateWebhookMtlsConfigRequest.md
 docs/CreateWebhookOauthRequest.md
 docs/CreateWebhookRequest.md
 docs/CreateWorkflowExecutionRequestParamsInner.md
+docs/CurrentCosignerVersion.md
 docs/CustomRoutingDest.md
 docs/DAppAddressConfig.md
 docs/DVPSettlement.md
@@ -435,6 +457,7 @@ docs/Destination.md
 docs/DestinationConfig.md
 docs/DestinationTransferPeerPath.md
 docs/DestinationTransferPeerPathResponse.md
+docs/DestinationType.md
 docs/DirectAccess.md
 docs/DirectAccessProvider.md
 docs/DirectAccessProviderInfo.md
@@ -567,6 +590,12 @@ docs/FpsUkPaymentInfo.md
 docs/FreezeTransactionResponse.md
 docs/FunctionDoc.md
 docs/Funds.md
+docs/FundsAssessment.md
+docs/FundsAssessmentStatus.md
+docs/FundsAssessmentSummary.md
+docs/FundsBalance.md
+docs/FundsFeeCheck.md
+docs/FundsIssue.md
 docs/GasStationConfiguration.md
 docs/GasStationConfigurationResponse.md
 docs/GasStationPropertiesResponse.md
@@ -642,6 +671,8 @@ docs/InternalTransferDestination.md
 docs/InternalTransferResponse.md
 docs/InternalWalletsApi.md
 docs/InvalidParamaterValueError.md
+docs/InvalidTransferRequest.md
+docs/InvalidTransferRequestsPagedResponse.md
 docs/InvestApi.md
 docs/InvestAssetClass.md
 docs/InvestAverageAnnualTotalReturns.md
@@ -682,6 +713,7 @@ docs/JobCreated.md
 docs/JsActiveContract.md
 docs/KeyLinkApi.md
 docs/KeysApi.md
+docs/LatestCosignerVersion.md
 docs/LayerZeroAdapterCreateParams.md
 docs/LbtPaymentInfo.md
 docs/LeanAbiFunction.md
@@ -699,6 +731,7 @@ docs/ListApprovalsResponse.md
 docs/ListAssetsResponse.md
 docs/ListBlockchainsResponse.md
 docs/ListBlockchainsResponse2.md
+docs/ListBulkTransferAssetsResponse.md
 docs/ListLegalEntitiesResponse.md
 docs/ListOmnibusAddressesResponse.md
 docs/ListOwnedCollectionsResponse.md
@@ -854,6 +887,7 @@ docs/PolicyEditorV2Api.md
 docs/PolicyMetadataEntry.md
 docs/PolicyOperator.md
 docs/PolicyResponse.md
+docs/PolicyReview.md
 docs/PolicyRule.md
 docs/PolicyRuleCheckResult.md
 docs/PolicyRuleError.md
@@ -1111,6 +1145,7 @@ docs/StellarRippleCreateParamsDto.md
 docs/StepConfig.md
 docs/StepOperationConfig.md
 docs/StepResult.md
+docs/SubmitBulkTransferRequest.md
 docs/SubmitOrderRequirementRequest.md
 docs/SupportedBlockChainsResponse.md
 docs/SupportedBlockchain.md
@@ -1213,6 +1248,8 @@ docs/TagAttachmentOperationAction.md
 docs/TagType.md
 docs/TagsApi.md
 docs/TagsPagedResponse.md
+docs/TagsSettingApprovalRequest.md
+docs/TagsSettings.md
 docs/TemplatesPaginatedResponse.md
 docs/TempoApi.md
 docs/TempoTransferDestination.md
@@ -1285,6 +1322,7 @@ docs/TransferOperationFailureData.md
 docs/TransferOperationPreview.md
 docs/TransferOperationPreviewOutput.md
 docs/TransferOperationType.md
+docs/TransferOrchestratorApi.md
 docs/TransferPeerPathSubType.md
 docs/TransferPeerPathType.md
 docs/TransferPeerSubTypeEnum.md
@@ -1292,6 +1330,13 @@ docs/TransferPeerTypeEnum.md
 docs/TransferPeerTypeEnum2.md
 docs/TransferRail.md
 docs/TransferReceipt.md
+docs/TransferRequest.md
+docs/TransferRequestCounts.md
+docs/TransferRequestRow.md
+docs/TransferRequestState.md
+docs/TransferRequestStateFilter.md
+docs/TransferRequestStatusSummary.md
+docs/TransferRequestsPagedResponse.md
 docs/TransferValidationFailure.md
 docs/TravelRuleActionEnum.md
 docs/TravelRuleAddress.md
@@ -1362,6 +1407,7 @@ docs/UnstakeRequest.md
 docs/UpdateAssetUserMetadataRequest.md
 docs/UpdateAutomationSettingsRequest.md
 docs/UpdateBlockchainResponse.md
+docs/UpdateBulkTransferRequest.md
 docs/UpdateCallbackHandlerRequest.md
 docs/UpdateCallbackHandlerResponse.md
 docs/UpdateConnectedAccountCredentialsRequest.md
@@ -1373,6 +1419,8 @@ docs/UpdateLegalEntityRequest.md
 docs/UpdateOmnibusAddressDescriptionRequest.md
 docs/UpdateTagRequest.md
 docs/UpdateTokenOwnershipStatusDto.md
+docs/UpdateTransferRequestRequest.md
+docs/UpdateTransferRequestResponse.md
 docs/UpdateVaultAccountAssetAddressRequest.md
 docs/UpdateVaultAccountRequest.md
 docs/UpdateWebhookCustomHeadersRequest.md
@@ -1383,6 +1431,7 @@ docs/UpdateWorkflowStatusRequest.md
 docs/UpdateWorkflowStatusResponse.md
 docs/UpsertUtxoSelectionConfigRequest.md
 docs/UsWirePaymentInfo.md
+docs/UsdValuation.md
 docs/UsdcGatewayWalletAsset.md
 docs/UsdcGatewayWalletInfoResponse.md
 docs/UsdcGatewayWalletStatusResponse.md
@@ -1415,6 +1464,7 @@ docs/UtxoSelectionFilters.md
 docs/UtxoSelectionParams.md
 docs/UtxoSelectionStrategyEnum.md
 docs/ValidateAddressResponse.md
+docs/ValidateBulkTransferRequest.md
 docs/ValidateLayerZeroChannelResponse.md
 docs/ValidationKeyDto.md
 docs/Validator.md
@@ -1539,6 +1589,7 @@ src/main/java/com/fireblocks/sdk/api/TokenizationApi.java
 src/main/java/com/fireblocks/sdk/api/TrLinkApi.java
 src/main/java/com/fireblocks/sdk/api/TradingApi.java
 src/main/java/com/fireblocks/sdk/api/TransactionsApi.java
+src/main/java/com/fireblocks/sdk/api/TransferOrchestratorApi.java
 src/main/java/com/fireblocks/sdk/api/TravelRuleApi.java
 src/main/java/com/fireblocks/sdk/api/UserGroupsApi.java
 src/main/java/com/fireblocks/sdk/api/UsersApi.java
@@ -1710,6 +1761,7 @@ src/main/java/com/fireblocks/sdk/model/AuditLogEntry.java
 src/main/java/com/fireblocks/sdk/model/AuditorData.java
 src/main/java/com/fireblocks/sdk/model/AuthorizationGroups.java
 src/main/java/com/fireblocks/sdk/model/AuthorizationInfo.java
+src/main/java/com/fireblocks/sdk/model/AutoApproveProtectedTagsOnVaultCreation.java
 src/main/java/com/fireblocks/sdk/model/AutomationSettingsRequest.java
 src/main/java/com/fireblocks/sdk/model/AutomationSettingsResponse.java
 src/main/java/com/fireblocks/sdk/model/BalanceHistoryItemDto.java
@@ -1738,6 +1790,23 @@ src/main/java/com/fireblocks/sdk/model/BpsFee.java
 src/main/java/com/fireblocks/sdk/model/BulkProofOfOwnership.java
 src/main/java/com/fireblocks/sdk/model/BulkSigningKey.java
 src/main/java/com/fireblocks/sdk/model/BulkSigningKeyJob.java
+src/main/java/com/fireblocks/sdk/model/BulkTransfer.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferAsset.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferBase.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferBatch.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferBatchesPagedResponse.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferDetails.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListItem.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListItemDetails.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListSimulation.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListSimulationDetails.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListStatus.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferListStatusFilter.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferSimulation.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferSimulationBase.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferSimulationDetails.java
+src/main/java/com/fireblocks/sdk/model/BulkTransferValidationSummary.java
+src/main/java/com/fireblocks/sdk/model/BulkTransfersPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/BusinessEntityTypeEnum.java
 src/main/java/com/fireblocks/sdk/model/BusinessIdentification.java
 src/main/java/com/fireblocks/sdk/model/ByorkConfigResponse.java
@@ -1871,6 +1940,8 @@ src/main/java/com/fireblocks/sdk/model/ConvertAssetsRequest.java
 src/main/java/com/fireblocks/sdk/model/ConvertAssetsResponse.java
 src/main/java/com/fireblocks/sdk/model/Cosigner.java
 src/main/java/com/fireblocks/sdk/model/CosignerApiUser.java
+src/main/java/com/fireblocks/sdk/model/CosignerVersion.java
+src/main/java/com/fireblocks/sdk/model/CosignerVersionInstaller.java
 src/main/java/com/fireblocks/sdk/model/CosignersPaginatedResponse.java
 src/main/java/com/fireblocks/sdk/model/CounterpartyGroup.java
 src/main/java/com/fireblocks/sdk/model/CounterpartyGroupsPaginatedResponse.java
@@ -1883,6 +1954,7 @@ src/main/java/com/fireblocks/sdk/model/CreateBlockchainRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateBlockchainResponse.java
 src/main/java/com/fireblocks/sdk/model/CreateBulkSigningKeys.java
 src/main/java/com/fireblocks/sdk/model/CreateBulkSigningKeysResponse.java
+src/main/java/com/fireblocks/sdk/model/CreateBulkTransferRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateConfigOperationRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateConnectionRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateConnectionResponse.java
@@ -1933,6 +2005,7 @@ src/main/java/com/fireblocks/sdk/model/CreateWebhookMtlsConfigRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateWebhookOauthRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateWebhookRequest.java
 src/main/java/com/fireblocks/sdk/model/CreateWorkflowExecutionRequestParamsInner.java
+src/main/java/com/fireblocks/sdk/model/CurrentCosignerVersion.java
 src/main/java/com/fireblocks/sdk/model/CustomRoutingDest.java
 src/main/java/com/fireblocks/sdk/model/DAppAddressConfig.java
 src/main/java/com/fireblocks/sdk/model/DVPSettlement.java
@@ -1961,6 +2034,7 @@ src/main/java/com/fireblocks/sdk/model/Destination.java
 src/main/java/com/fireblocks/sdk/model/DestinationConfig.java
 src/main/java/com/fireblocks/sdk/model/DestinationTransferPeerPath.java
 src/main/java/com/fireblocks/sdk/model/DestinationTransferPeerPathResponse.java
+src/main/java/com/fireblocks/sdk/model/DestinationType.java
 src/main/java/com/fireblocks/sdk/model/DirectAccess.java
 src/main/java/com/fireblocks/sdk/model/DirectAccessProvider.java
 src/main/java/com/fireblocks/sdk/model/DirectAccessProviderInfo.java
@@ -2088,6 +2162,12 @@ src/main/java/com/fireblocks/sdk/model/FpsUkPaymentInfo.java
 src/main/java/com/fireblocks/sdk/model/FreezeTransactionResponse.java
 src/main/java/com/fireblocks/sdk/model/FunctionDoc.java
 src/main/java/com/fireblocks/sdk/model/Funds.java
+src/main/java/com/fireblocks/sdk/model/FundsAssessment.java
+src/main/java/com/fireblocks/sdk/model/FundsAssessmentStatus.java
+src/main/java/com/fireblocks/sdk/model/FundsAssessmentSummary.java
+src/main/java/com/fireblocks/sdk/model/FundsBalance.java
+src/main/java/com/fireblocks/sdk/model/FundsFeeCheck.java
+src/main/java/com/fireblocks/sdk/model/FundsIssue.java
 src/main/java/com/fireblocks/sdk/model/GasStationConfiguration.java
 src/main/java/com/fireblocks/sdk/model/GasStationConfigurationResponse.java
 src/main/java/com/fireblocks/sdk/model/GasStationPropertiesResponse.java
@@ -2160,6 +2240,8 @@ src/main/java/com/fireblocks/sdk/model/InternalTransferAddress.java
 src/main/java/com/fireblocks/sdk/model/InternalTransferDestination.java
 src/main/java/com/fireblocks/sdk/model/InternalTransferResponse.java
 src/main/java/com/fireblocks/sdk/model/InvalidParamaterValueError.java
+src/main/java/com/fireblocks/sdk/model/InvalidTransferRequest.java
+src/main/java/com/fireblocks/sdk/model/InvalidTransferRequestsPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/InvestAssetClass.java
 src/main/java/com/fireblocks/sdk/model/InvestAverageAnnualTotalReturns.java
 src/main/java/com/fireblocks/sdk/model/InvestBpsFee.java
@@ -2197,6 +2279,7 @@ src/main/java/com/fireblocks/sdk/model/InvestYieldBasis.java
 src/main/java/com/fireblocks/sdk/model/IssueApiUserPairingTokenResponse.java
 src/main/java/com/fireblocks/sdk/model/JobCreated.java
 src/main/java/com/fireblocks/sdk/model/JsActiveContract.java
+src/main/java/com/fireblocks/sdk/model/LatestCosignerVersion.java
 src/main/java/com/fireblocks/sdk/model/LayerZeroAdapterCreateParams.java
 src/main/java/com/fireblocks/sdk/model/LbtPaymentInfo.java
 src/main/java/com/fireblocks/sdk/model/LeanAbiFunction.java
@@ -2214,6 +2297,7 @@ src/main/java/com/fireblocks/sdk/model/ListApprovalsResponse.java
 src/main/java/com/fireblocks/sdk/model/ListAssetsResponse.java
 src/main/java/com/fireblocks/sdk/model/ListBlockchainsResponse.java
 src/main/java/com/fireblocks/sdk/model/ListBlockchainsResponse2.java
+src/main/java/com/fireblocks/sdk/model/ListBulkTransferAssetsResponse.java
 src/main/java/com/fireblocks/sdk/model/ListLegalEntitiesResponse.java
 src/main/java/com/fireblocks/sdk/model/ListOmnibusAddressesResponse.java
 src/main/java/com/fireblocks/sdk/model/ListOwnedCollectionsResponse.java
@@ -2362,6 +2446,7 @@ src/main/java/com/fireblocks/sdk/model/PolicyCurrency.java
 src/main/java/com/fireblocks/sdk/model/PolicyMetadataEntry.java
 src/main/java/com/fireblocks/sdk/model/PolicyOperator.java
 src/main/java/com/fireblocks/sdk/model/PolicyResponse.java
+src/main/java/com/fireblocks/sdk/model/PolicyReview.java
 src/main/java/com/fireblocks/sdk/model/PolicyRule.java
 src/main/java/com/fireblocks/sdk/model/PolicyRuleCheckResult.java
 src/main/java/com/fireblocks/sdk/model/PolicyRuleError.java
@@ -2614,6 +2699,7 @@ src/main/java/com/fireblocks/sdk/model/StellarRippleCreateParamsDto.java
 src/main/java/com/fireblocks/sdk/model/StepConfig.java
 src/main/java/com/fireblocks/sdk/model/StepOperationConfig.java
 src/main/java/com/fireblocks/sdk/model/StepResult.java
+src/main/java/com/fireblocks/sdk/model/SubmitBulkTransferRequest.java
 src/main/java/com/fireblocks/sdk/model/SubmitOrderRequirementRequest.java
 src/main/java/com/fireblocks/sdk/model/SupportedBlockChainsResponse.java
 src/main/java/com/fireblocks/sdk/model/SupportedBlockchain.java
@@ -2715,6 +2801,8 @@ src/main/java/com/fireblocks/sdk/model/Tag.java
 src/main/java/com/fireblocks/sdk/model/TagAttachmentOperationAction.java
 src/main/java/com/fireblocks/sdk/model/TagType.java
 src/main/java/com/fireblocks/sdk/model/TagsPagedResponse.java
+src/main/java/com/fireblocks/sdk/model/TagsSettingApprovalRequest.java
+src/main/java/com/fireblocks/sdk/model/TagsSettings.java
 src/main/java/com/fireblocks/sdk/model/TemplatesPaginatedResponse.java
 src/main/java/com/fireblocks/sdk/model/TempoTransferDestination.java
 src/main/java/com/fireblocks/sdk/model/TempoTransferDestinationItem.java
@@ -2789,6 +2877,13 @@ src/main/java/com/fireblocks/sdk/model/TransferPeerTypeEnum.java
 src/main/java/com/fireblocks/sdk/model/TransferPeerTypeEnum2.java
 src/main/java/com/fireblocks/sdk/model/TransferRail.java
 src/main/java/com/fireblocks/sdk/model/TransferReceipt.java
+src/main/java/com/fireblocks/sdk/model/TransferRequest.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestCounts.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestRow.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestState.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestStateFilter.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestStatusSummary.java
+src/main/java/com/fireblocks/sdk/model/TransferRequestsPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/TransferValidationFailure.java
 src/main/java/com/fireblocks/sdk/model/TravelRuleActionEnum.java
 src/main/java/com/fireblocks/sdk/model/TravelRuleAddress.java
@@ -2858,6 +2953,7 @@ src/main/java/com/fireblocks/sdk/model/UnstakeRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateAssetUserMetadataRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateAutomationSettingsRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateBlockchainResponse.java
+src/main/java/com/fireblocks/sdk/model/UpdateBulkTransferRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateCallbackHandlerRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateCallbackHandlerResponse.java
 src/main/java/com/fireblocks/sdk/model/UpdateConnectedAccountCredentialsRequest.java
@@ -2869,6 +2965,8 @@ src/main/java/com/fireblocks/sdk/model/UpdateLegalEntityRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateOmnibusAddressDescriptionRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateTagRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateTokenOwnershipStatusDto.java
+src/main/java/com/fireblocks/sdk/model/UpdateTransferRequestRequest.java
+src/main/java/com/fireblocks/sdk/model/UpdateTransferRequestResponse.java
 src/main/java/com/fireblocks/sdk/model/UpdateVaultAccountAssetAddressRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateVaultAccountRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateWebhookCustomHeadersRequest.java
@@ -2879,6 +2977,7 @@ src/main/java/com/fireblocks/sdk/model/UpdateWorkflowStatusRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateWorkflowStatusResponse.java
 src/main/java/com/fireblocks/sdk/model/UpsertUtxoSelectionConfigRequest.java
 src/main/java/com/fireblocks/sdk/model/UsWirePaymentInfo.java
+src/main/java/com/fireblocks/sdk/model/UsdValuation.java
 src/main/java/com/fireblocks/sdk/model/UsdcGatewayWalletAsset.java
 src/main/java/com/fireblocks/sdk/model/UsdcGatewayWalletInfoResponse.java
 src/main/java/com/fireblocks/sdk/model/UsdcGatewayWalletStatusResponse.java
@@ -2908,6 +3007,7 @@ src/main/java/com/fireblocks/sdk/model/UtxoSelectionFilters.java
 src/main/java/com/fireblocks/sdk/model/UtxoSelectionParams.java
 src/main/java/com/fireblocks/sdk/model/UtxoSelectionStrategyEnum.java
 src/main/java/com/fireblocks/sdk/model/ValidateAddressResponse.java
+src/main/java/com/fireblocks/sdk/model/ValidateBulkTransferRequest.java
 src/main/java/com/fireblocks/sdk/model/ValidateLayerZeroChannelResponse.java
 src/main/java/com/fireblocks/sdk/model/ValidationKeyDto.java
 src/main/java/com/fireblocks/sdk/model/Validator.java
@@ -3004,6 +3104,7 @@ src/test/java/com/fireblocks/sdk/api/TokenizationApiTest.java
 src/test/java/com/fireblocks/sdk/api/TrLinkApiTest.java
 src/test/java/com/fireblocks/sdk/api/TradingApiTest.java
 src/test/java/com/fireblocks/sdk/api/TransactionsApiTest.java
+src/test/java/com/fireblocks/sdk/api/TransferOrchestratorApiTest.java
 src/test/java/com/fireblocks/sdk/api/TravelRuleApiTest.java
 src/test/java/com/fireblocks/sdk/api/UserGroupsApiTest.java
 src/test/java/com/fireblocks/sdk/api/UsersApiTest.java
@@ -3174,6 +3275,7 @@ src/test/java/com/fireblocks/sdk/model/AuditLogEntryTest.java
 src/test/java/com/fireblocks/sdk/model/AuditorDataTest.java
 src/test/java/com/fireblocks/sdk/model/AuthorizationGroupsTest.java
 src/test/java/com/fireblocks/sdk/model/AuthorizationInfoTest.java
+src/test/java/com/fireblocks/sdk/model/AutoApproveProtectedTagsOnVaultCreationTest.java
 src/test/java/com/fireblocks/sdk/model/AutomationSettingsRequestTest.java
 src/test/java/com/fireblocks/sdk/model/AutomationSettingsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/BalanceHistoryItemDtoTest.java
@@ -3202,6 +3304,23 @@ src/test/java/com/fireblocks/sdk/model/BpsFeeTest.java
 src/test/java/com/fireblocks/sdk/model/BulkProofOfOwnershipTest.java
 src/test/java/com/fireblocks/sdk/model/BulkSigningKeyJobTest.java
 src/test/java/com/fireblocks/sdk/model/BulkSigningKeyTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferAssetTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferBaseTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferBatchTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferBatchesPagedResponseTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferDetailsTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListItemDetailsTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListItemTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListSimulationDetailsTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListSimulationTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListStatusFilterTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferListStatusTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferSimulationBaseTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferSimulationDetailsTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferSimulationTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransferValidationSummaryTest.java
+src/test/java/com/fireblocks/sdk/model/BulkTransfersPagedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/BusinessEntityTypeEnumTest.java
 src/test/java/com/fireblocks/sdk/model/BusinessIdentificationTest.java
 src/test/java/com/fireblocks/sdk/model/ByorkConfigResponseTest.java
@@ -3335,6 +3454,8 @@ src/test/java/com/fireblocks/sdk/model/ConvertAssetsRequestTest.java
 src/test/java/com/fireblocks/sdk/model/ConvertAssetsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/CosignerApiUserTest.java
 src/test/java/com/fireblocks/sdk/model/CosignerTest.java
+src/test/java/com/fireblocks/sdk/model/CosignerVersionInstallerTest.java
+src/test/java/com/fireblocks/sdk/model/CosignerVersionTest.java
 src/test/java/com/fireblocks/sdk/model/CosignersPaginatedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/CounterpartyGroupTest.java
 src/test/java/com/fireblocks/sdk/model/CounterpartyGroupsPaginatedResponseTest.java
@@ -3347,6 +3468,7 @@ src/test/java/com/fireblocks/sdk/model/CreateBlockchainRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateBlockchainResponseTest.java
 src/test/java/com/fireblocks/sdk/model/CreateBulkSigningKeysResponseTest.java
 src/test/java/com/fireblocks/sdk/model/CreateBulkSigningKeysTest.java
+src/test/java/com/fireblocks/sdk/model/CreateBulkTransferRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateConfigOperationRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateConnectionRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateConnectionResponseTest.java
@@ -3397,6 +3519,7 @@ src/test/java/com/fireblocks/sdk/model/CreateWebhookMtlsConfigRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateWebhookOauthRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateWebhookRequestTest.java
 src/test/java/com/fireblocks/sdk/model/CreateWorkflowExecutionRequestParamsInnerTest.java
+src/test/java/com/fireblocks/sdk/model/CurrentCosignerVersionTest.java
 src/test/java/com/fireblocks/sdk/model/CustomRoutingDestTest.java
 src/test/java/com/fireblocks/sdk/model/DAppAddressConfigTest.java
 src/test/java/com/fireblocks/sdk/model/DVPSettlementTest.java
@@ -3425,6 +3548,7 @@ src/test/java/com/fireblocks/sdk/model/DestinationConfigTest.java
 src/test/java/com/fireblocks/sdk/model/DestinationTest.java
 src/test/java/com/fireblocks/sdk/model/DestinationTransferPeerPathResponseTest.java
 src/test/java/com/fireblocks/sdk/model/DestinationTransferPeerPathTest.java
+src/test/java/com/fireblocks/sdk/model/DestinationTypeTest.java
 src/test/java/com/fireblocks/sdk/model/DirectAccessProviderInfoTest.java
 src/test/java/com/fireblocks/sdk/model/DirectAccessProviderTest.java
 src/test/java/com/fireblocks/sdk/model/DirectAccessResponseInfoTest.java
@@ -3551,6 +3675,12 @@ src/test/java/com/fireblocks/sdk/model/FpsUkDestinationTest.java
 src/test/java/com/fireblocks/sdk/model/FpsUkPaymentInfoTest.java
 src/test/java/com/fireblocks/sdk/model/FreezeTransactionResponseTest.java
 src/test/java/com/fireblocks/sdk/model/FunctionDocTest.java
+src/test/java/com/fireblocks/sdk/model/FundsAssessmentStatusTest.java
+src/test/java/com/fireblocks/sdk/model/FundsAssessmentSummaryTest.java
+src/test/java/com/fireblocks/sdk/model/FundsAssessmentTest.java
+src/test/java/com/fireblocks/sdk/model/FundsBalanceTest.java
+src/test/java/com/fireblocks/sdk/model/FundsFeeCheckTest.java
+src/test/java/com/fireblocks/sdk/model/FundsIssueTest.java
 src/test/java/com/fireblocks/sdk/model/FundsTest.java
 src/test/java/com/fireblocks/sdk/model/GasStationConfigurationResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GasStationConfigurationTest.java
@@ -3624,6 +3754,8 @@ src/test/java/com/fireblocks/sdk/model/InternalTransferAddressTest.java
 src/test/java/com/fireblocks/sdk/model/InternalTransferDestinationTest.java
 src/test/java/com/fireblocks/sdk/model/InternalTransferResponseTest.java
 src/test/java/com/fireblocks/sdk/model/InvalidParamaterValueErrorTest.java
+src/test/java/com/fireblocks/sdk/model/InvalidTransferRequestTest.java
+src/test/java/com/fireblocks/sdk/model/InvalidTransferRequestsPagedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/InvestAssetClassTest.java
 src/test/java/com/fireblocks/sdk/model/InvestAverageAnnualTotalReturnsTest.java
 src/test/java/com/fireblocks/sdk/model/InvestBpsFeeTest.java
@@ -3661,6 +3793,7 @@ src/test/java/com/fireblocks/sdk/model/InvestYieldBasisTest.java
 src/test/java/com/fireblocks/sdk/model/IssueApiUserPairingTokenResponseTest.java
 src/test/java/com/fireblocks/sdk/model/JobCreatedTest.java
 src/test/java/com/fireblocks/sdk/model/JsActiveContractTest.java
+src/test/java/com/fireblocks/sdk/model/LatestCosignerVersionTest.java
 src/test/java/com/fireblocks/sdk/model/LayerZeroAdapterCreateParamsTest.java
 src/test/java/com/fireblocks/sdk/model/LbtPaymentInfoTest.java
 src/test/java/com/fireblocks/sdk/model/LeanAbiFunctionTest.java
@@ -3678,6 +3811,7 @@ src/test/java/com/fireblocks/sdk/model/ListApprovalsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ListAssetsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ListBlockchainsResponse2Test.java
 src/test/java/com/fireblocks/sdk/model/ListBlockchainsResponseTest.java
+src/test/java/com/fireblocks/sdk/model/ListBulkTransferAssetsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ListLegalEntitiesResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ListOmnibusAddressesResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ListOwnedCollectionsResponseTest.java
@@ -3826,6 +3960,7 @@ src/test/java/com/fireblocks/sdk/model/PolicyCurrencyTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyMetadataEntryTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyOperatorTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyResponseTest.java
+src/test/java/com/fireblocks/sdk/model/PolicyReviewTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyRuleCheckResultTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyRuleErrorTest.java
 src/test/java/com/fireblocks/sdk/model/PolicyRuleQuotaParticipantTest.java
@@ -4078,6 +4213,7 @@ src/test/java/com/fireblocks/sdk/model/StellarRippleCreateParamsDtoTest.java
 src/test/java/com/fireblocks/sdk/model/StepConfigTest.java
 src/test/java/com/fireblocks/sdk/model/StepOperationConfigTest.java
 src/test/java/com/fireblocks/sdk/model/StepResultTest.java
+src/test/java/com/fireblocks/sdk/model/SubmitBulkTransferRequestTest.java
 src/test/java/com/fireblocks/sdk/model/SubmitOrderRequirementRequestTest.java
 src/test/java/com/fireblocks/sdk/model/SupportedBlockChainsResponseTest.java
 src/test/java/com/fireblocks/sdk/model/SupportedBlockchainTest.java
@@ -4179,6 +4315,8 @@ src/test/java/com/fireblocks/sdk/model/TagAttachmentOperationActionTest.java
 src/test/java/com/fireblocks/sdk/model/TagTest.java
 src/test/java/com/fireblocks/sdk/model/TagTypeTest.java
 src/test/java/com/fireblocks/sdk/model/TagsPagedResponseTest.java
+src/test/java/com/fireblocks/sdk/model/TagsSettingApprovalRequestTest.java
+src/test/java/com/fireblocks/sdk/model/TagsSettingsTest.java
 src/test/java/com/fireblocks/sdk/model/TemplatesPaginatedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/TempoTransferDestinationItemTest.java
 src/test/java/com/fireblocks/sdk/model/TempoTransferDestinationTest.java
@@ -4253,6 +4391,13 @@ src/test/java/com/fireblocks/sdk/model/TransferPeerTypeEnum2Test.java
 src/test/java/com/fireblocks/sdk/model/TransferPeerTypeEnumTest.java
 src/test/java/com/fireblocks/sdk/model/TransferRailTest.java
 src/test/java/com/fireblocks/sdk/model/TransferReceiptTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestCountsTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestRowTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestStateFilterTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestStateTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestStatusSummaryTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestTest.java
+src/test/java/com/fireblocks/sdk/model/TransferRequestsPagedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/TransferValidationFailureTest.java
 src/test/java/com/fireblocks/sdk/model/TravelRuleActionEnumTest.java
 src/test/java/com/fireblocks/sdk/model/TravelRuleAddressTest.java
@@ -4322,6 +4467,7 @@ src/test/java/com/fireblocks/sdk/model/UnstakeRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateAssetUserMetadataRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateAutomationSettingsRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateBlockchainResponseTest.java
+src/test/java/com/fireblocks/sdk/model/UpdateBulkTransferRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateCallbackHandlerRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateCallbackHandlerResponseTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateConnectedAccountCredentialsRequestTest.java
@@ -4333,6 +4479,8 @@ src/test/java/com/fireblocks/sdk/model/UpdateLegalEntityRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateOmnibusAddressDescriptionRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateTagRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateTokenOwnershipStatusDtoTest.java
+src/test/java/com/fireblocks/sdk/model/UpdateTransferRequestRequestTest.java
+src/test/java/com/fireblocks/sdk/model/UpdateTransferRequestResponseTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateVaultAccountAssetAddressRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateVaultAccountRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateWebhookCustomHeadersRequestTest.java
@@ -4343,6 +4491,7 @@ src/test/java/com/fireblocks/sdk/model/UpdateWorkflowStatusRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateWorkflowStatusResponseTest.java
 src/test/java/com/fireblocks/sdk/model/UpsertUtxoSelectionConfigRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UsWirePaymentInfoTest.java
+src/test/java/com/fireblocks/sdk/model/UsdValuationTest.java
 src/test/java/com/fireblocks/sdk/model/UsdcGatewayWalletAssetTest.java
 src/test/java/com/fireblocks/sdk/model/UsdcGatewayWalletInfoResponseTest.java
 src/test/java/com/fireblocks/sdk/model/UsdcGatewayWalletStatusResponseTest.java
@@ -4372,6 +4521,7 @@ src/test/java/com/fireblocks/sdk/model/UtxoSelectionFiltersTest.java
 src/test/java/com/fireblocks/sdk/model/UtxoSelectionParamsTest.java
 src/test/java/com/fireblocks/sdk/model/UtxoSelectionStrategyEnumTest.java
 src/test/java/com/fireblocks/sdk/model/ValidateAddressResponseTest.java
+src/test/java/com/fireblocks/sdk/model/ValidateBulkTransferRequestTest.java
 src/test/java/com/fireblocks/sdk/model/ValidateLayerZeroChannelResponseTest.java
 src/test/java/com/fireblocks/sdk/model/ValidationKeyDtoTest.java
 src/test/java/com/fireblocks/sdk/model/ValidatorTest.java

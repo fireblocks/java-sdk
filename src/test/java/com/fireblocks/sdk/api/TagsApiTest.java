@@ -16,10 +16,12 @@ package com.fireblocks.sdk.api;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ApprovalRequest;
+import com.fireblocks.sdk.model.AutoApproveProtectedTagsOnVaultCreation;
 import com.fireblocks.sdk.model.CreateTagRequest;
 import com.fireblocks.sdk.model.Tag;
 import com.fireblocks.sdk.model.TagType;
 import com.fireblocks.sdk.model.TagsPagedResponse;
+import com.fireblocks.sdk.model.TagsSettings;
 import com.fireblocks.sdk.model.UpdateTagRequest;
 import java.math.BigDecimal;
 import java.util.List;
@@ -127,6 +129,43 @@ public class TagsApiTest {
                         isProtected,
                         type,
                         allowedEntityType);
+
+        // TODO: test validations
+    }
+
+    /**
+     * Get workspace tag settings
+     *
+     * <p>Returns the effective workspace tag settings. A pending enable request does not change the
+     * effective setting. Available to all user roles, including viewers.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getTagsSettingsTest() throws ApiException {
+        CompletableFuture<ApiResponse<TagsSettings>> response = api.getTagsSettings();
+
+        // TODO: test validations
+    }
+
+    /**
+     * Update automatic approval of protected tags
+     *
+     * <p>Sets whether protected tags attached during vault account creation are approved
+     * automatically. Enabling is a workspace configuration change, so it triggers a configuration
+     * change approval request, and the setting stays disabled until the quorum approves that
+     * request. Disabling applies immediately and cancels a pending enable request. Requires an
+     * admin user.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateAutoApproveProtectedTagsOnVaultCreationTest() throws ApiException {
+        AutoApproveProtectedTagsOnVaultCreation autoApproveProtectedTagsOnVaultCreation = null;
+        String idempotencyKey = null;
+        CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>> response =
+                api.updateAutoApproveProtectedTagsOnVaultCreation(
+                        autoApproveProtectedTagsOnVaultCreation, idempotencyKey);
 
         // TODO: test validations
     }

@@ -696,7 +696,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A Vault Account object |  * X-Request-ID -  <br>  |
+| **200** | A Vault Account object. If &#x60;tagIds&#x60; was sent, &#x60;tags&#x60; lists the attached tags. &#x60;tags&#x60; is omitted if attaching them could not be confirmed or their details could not be fetched; get the vault account to check which tags are attached.  |  * X-Request-ID -  <br>  |
 | **400** | - Invalid request parameters (including invalid &#x60;tagIds&#x60;). - The customer reference ID includes characters that are not allowed. - A vault account with the same name already exists. - The vault account type is not supported by the workspace. - &#x60;autoAssign&#x60; is true but there are no available keys to assign. - The number of tags exceeds the maximum allowed per vault account.  |  * X-Request-ID -  <br>  |
 | **403** | - &#x60;tagIds&#x60; was sent but creating vault accounts with tags is not enabled for the workspace. - Creating a vault account with protected tags is not allowed for this workspace.  |  * X-Request-ID -  <br>  |
 | **404** | - One or more of the requested tags were not found.  |  * X-Request-ID -  <br>  |

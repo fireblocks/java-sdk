@@ -24,10 +24,12 @@ import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
 import com.fireblocks.sdk.model.ApprovalRequest;
+import com.fireblocks.sdk.model.AutoApproveProtectedTagsOnVaultCreation;
 import com.fireblocks.sdk.model.CreateTagRequest;
 import com.fireblocks.sdk.model.Tag;
 import com.fireblocks.sdk.model.TagType;
 import com.fireblocks.sdk.model.TagsPagedResponse;
+import com.fireblocks.sdk.model.TagsSettings;
 import com.fireblocks.sdk.model.UpdateTagRequest;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -1019,6 +1021,340 @@ public class TagsApi {
         localVarRequestBuilder.header("Accept", "application/json");
 
         localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+
+    /**
+     * Get workspace tag settings Returns the effective workspace tag settings. A pending enable
+     * request does not change the effective setting. Available to all user roles, including
+     * viewers.
+     *
+     * @return CompletableFuture&lt;ApiResponse&lt;TagsSettings&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TagsSettings>> getTagsSettings() {
+        return getTagsSettings(null);
+    }
+
+    /**
+     * Get workspace tag settings Returns the effective workspace tag settings. A pending enable
+     * request does not change the effective setting. Available to all user roles, including
+     * viewers.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TagsSettings&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TagsSettings>> getTagsSettings(
+            Map<String, String> headers) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTagsSettingsRequestBuilder(headers))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTagsSettingsRequestBuilder(headers);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "getTagsSettings",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException("getTagsSettings", localVarResponse));
+                                }
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TagsSettings>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TagsSettings responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TagsSettings>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TagsSettings>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<TagsSettings>>failedFuture(
+                                                            toApiFailure(localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder getTagsSettingsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath = "/tags_settings";
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+
+    /**
+     * Update automatic approval of protected tags Sets whether protected tags attached during vault
+     * account creation are approved automatically. Enabling is a workspace configuration change, so
+     * it triggers a configuration change approval request, and the setting stays disabled until the
+     * quorum approves that request. Disabling applies immediately and cancels a pending enable
+     * request. Requires an admin user.
+     *
+     * @param autoApproveProtectedTagsOnVaultCreation (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @return CompletableFuture&lt;ApiResponse&lt;AutoApproveProtectedTagsOnVaultCreation&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>>
+            updateAutoApproveProtectedTagsOnVaultCreation(
+                    @jakarta.annotation.Nonnull
+                            AutoApproveProtectedTagsOnVaultCreation
+                                    autoApproveProtectedTagsOnVaultCreation,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateAutoApproveProtectedTagsOnVaultCreation(
+                autoApproveProtectedTagsOnVaultCreation, idempotencyKey, null);
+    }
+
+    /**
+     * Update automatic approval of protected tags Sets whether protected tags attached during vault
+     * account creation are approved automatically. Enabling is a workspace configuration change, so
+     * it triggers a configuration change approval request, and the setting stays disabled until the
+     * quorum approves that request. Disabling applies immediately and cancels a pending enable
+     * request. Requires an admin user.
+     *
+     * @param autoApproveProtectedTagsOnVaultCreation (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AutoApproveProtectedTagsOnVaultCreation&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AutoApproveProtectedTagsOnVaultCreation>>
+            updateAutoApproveProtectedTagsOnVaultCreation(
+                    @jakarta.annotation.Nonnull
+                            AutoApproveProtectedTagsOnVaultCreation
+                                    autoApproveProtectedTagsOnVaultCreation,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateAutoApproveProtectedTagsOnVaultCreationRequestBuilder(
+                                            autoApproveProtectedTagsOnVaultCreation,
+                                            idempotencyKey,
+                                            headers))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateAutoApproveProtectedTagsOnVaultCreationRequestBuilder(
+                                                    autoApproveProtectedTagsOnVaultCreation,
+                                                    idempotencyKey,
+                                                    headers);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "updateAutoApproveProtectedTagsOnVaultCreation",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "updateAutoApproveProtectedTagsOnVaultCreation",
+                                                    localVarResponse));
+                                }
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AutoApproveProtectedTagsOnVaultCreation>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AutoApproveProtectedTagsOnVaultCreation responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AutoApproveProtectedTagsOnVaultCreation>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        AutoApproveProtectedTagsOnVaultCreation>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<
+                                                                    AutoApproveProtectedTagsOnVaultCreation>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder updateAutoApproveProtectedTagsOnVaultCreationRequestBuilder(
+            @jakarta.annotation.Nonnull
+                    AutoApproveProtectedTagsOnVaultCreation autoApproveProtectedTagsOnVaultCreation,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
+        ValidationUtils.assertParamExists(
+                "updateAutoApproveProtectedTagsOnVaultCreation",
+                "autoApproveProtectedTagsOnVaultCreation",
+                autoApproveProtectedTagsOnVaultCreation);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath = "/tags_settings/auto_approve_protected_tags_on_vault_creation";
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        if (idempotencyKey != null) {
+            localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+        }
+        localVarRequestBuilder.header("Content-Type", "application/json");
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        try {
+            byte[] localVarPostBody =
+                    memberVarObjectMapper.writeValueAsBytes(
+                            autoApproveProtectedTagsOnVaultCreation);
+            localVarRequestBuilder.method(
+                    "PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }

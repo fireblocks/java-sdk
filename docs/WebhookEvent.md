@@ -123,5 +123,7 @@
 
 * `LEDGER_CANTON_DEVELOPMENT_FUND_COUPON_RECEIVED` (value: `"ledger.canton.development_fund_coupon_received"`)
 
+* `BULK_TRANSFER_STATUS_UPDATE` (value: `"bulk_transfer.status.update"`)
+
 
 

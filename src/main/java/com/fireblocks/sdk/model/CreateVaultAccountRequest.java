@@ -266,6 +266,9 @@ public class CreateVaultAccountRequest {
     /**
      * Optional - IDs of the tags to attach to the new vault account. The vault account and its tags
      * are created together; if the tags cannot be attached, the vault account is not created.
+     * Attaching protected tags requires the
+     * &#x60;auto_approve_protected_tags_on_vault_creation&#x60; tags setting to be enabled for the
+     * workspace (see &#x60;PUT /tags_settings/auto_approve_protected_tags_on_vault_creation&#x60;).
      *
      * @return tagIds
      */
